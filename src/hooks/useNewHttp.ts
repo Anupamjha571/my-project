@@ -1,0 +1,60 @@
+import { useRouter } from 'next/router';
+import { useState } from 'react';
+import { callFlutterHandlers } from '@/utils/helper';
+
+const useNewHttp = () => {
+  const [errorMessage, setErrorMessage] = useState(null);
+  const router = useRouter();
+
+  const sendHttpRequest = async (
+    url: string,
+    method: string,
+    body?: any,
+    action?: any,
+    customHeaders?: any,
+    token?: string | null,
+    contentType?: string | null,
+    isUrlEncoded?: boolean,
+    cbWay: any = true
+  ) => {
+    const newBody = isUrlEncoded ? body : body ? JSON?.stringify(body) : null;
+    try {
+      setErrorMessage(null);
+      const response = await fetch(url.replace(/\+/g, '%2B'), {
+        method,
+        body: newBody,
+        headers: {
+          Authorization: token || `Bearer ${localStorage.getItem('token')}`,
+          'content-type': contentType || 'application/json',
+          ...customHeaders,
+        },
+      });
+      if (response.status === 401) {
+        localStorage.clear();
+        router.replace('/login');
+        if (window.flutter_inappwebview) {
+          callFlutterHandlers({
+            logout: true,
+          });
+        }
+      }
+
+      if (!response.ok) {
+        const errorResponse = await response.json();
+        action(errorResponse);
+        throw errorResponse?.errorMessage || new Error('Something went wrong');
+      }
+      const data = await response.json();
+      if (cbWay) {
+        action(data, response);
+      } else {
+        return data;
+      }
+    } catch (e) {
+      setErrorMessage(e);
+    }
+  };
+  return [errorMessage, sendHttpRequest];
+};
+
+export default useNewHttp;

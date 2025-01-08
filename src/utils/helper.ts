@@ -1,0 +1,538 @@
+/* eslint-disable prefer-const */
+import moment from 'moment';
+import type { GetServerSidePropsContext } from 'next';
+import Router from 'next/router';
+
+import { StatusConstants } from './constants';
+import { getPath } from './urlHelper';
+
+export const capitalize = (str: string) => {
+  const arr = str?.split(' ');
+
+  for (let i = 0; i < arr?.length; i += 1) {
+    arr[i] = arr[i].charAt(0).toUpperCase() + arr[i].slice(1).toLowerCase();
+  }
+
+  return arr?.join(' ');
+};
+
+export const sendDeeplink = (path: string, query: string) => {
+  // const url = `https://merchant-dev.kredmint.in/kredmintlink/${path}?${query}`;
+  const url = `kredmintlink://${path}?${query}`;
+
+  // const url = `exp://192.168.0.101:19000/--/${path}?${query}`;
+
+  window.location.href = url;
+};
+
+export const sendMessageToApp = (dataJson) => {
+  if (!window || typeof window === 'undefined') {
+  } else if (window?.ReactNativeWebView) {
+    window.ReactNativeWebView.postMessage(JSON.stringify(dataJson));
+  }
+};
+
+export const setLocalStorage = (key, value) => {
+  localStorage.setItem(key, value);
+  if (!window || typeof window === 'undefined') {
+  } else if (window?.ReactNativeWebView) {
+    window.ReactNativeWebView.postMessage(
+      JSON.stringify({
+        message: 'set_item_localStorage',
+        payload: {
+          key: `web_${key}`,
+          value,
+        },
+      })
+    );
+  }
+};
+
+export const deleteLocalStorage = (key) => {
+  localStorage.removeItem(key);
+  if (!window || typeof window === 'undefined') {
+  } else if (window?.ReactNativeWebView) {
+    window.ReactNativeWebView.postMessage(
+      JSON.stringify({
+        message: 'delete_item_localStorage',
+        payload: {
+          key: `web_${key}`,
+        },
+      })
+    );
+  }
+};
+
+export const formatCurrency = (amount: number) => {
+  return amount?.toLocaleString('en-IN', {
+    maximumFractionDigits: 0,
+    // style: 'currency',
+    // currency: 'INR',
+  });
+};
+
+export const disableField = (form: any, disable: boolean, field: string) => {
+  return form.map((obj: { id: string }) => {
+    if (obj?.id === field) {
+      return { ...obj, disable };
+    }
+    return obj;
+  });
+};
+
+export function getWindowDimensions() {
+  if (typeof window !== 'undefined') {
+    const { innerWidth: width, innerHeight: height } = window;
+    return {
+      width,
+      height,
+    };
+  }
+  return {
+    width: 0,
+    height: 0,
+  };
+}
+
+export const getStatusColor = (status: string) => {
+  let statusColor = '';
+  if (status === 'PAID') {
+    statusColor = 'text-[#58BF68]';
+  } else if (status === 'PARTIAL_PAID') {
+    statusColor = 'text-[#FF9A6C]';
+  } else {
+    statusColor = 'text-red-100';
+  }
+  return statusColor;
+};
+
+export const getStatusWords = (status: string) => {
+  let statusWord = '';
+  if (status === 'PAID') {
+    statusWord = 'Paid';
+  } else if (status === 'PARTIAL_PAID') {
+    statusWord = 'Partial Paid';
+  } else if (status === 'CANCELLED') {
+    statusWord = 'Cancelled';
+  } else {
+    statusWord = 'UnPaid';
+  }
+  return statusWord;
+};
+
+export const getValueAndLabel = (columnData) => {
+  return columnData
+    ?.filter((column) => column?.show !== undefined)
+    .map((column) => {
+      return {
+        value: column.accessor,
+        label: column.Header,
+      };
+    });
+};
+
+export const getTrimmedData = (obj) => {
+  if (obj && typeof obj === 'object') {
+    Object.keys(obj).map((key) => {
+      if (typeof obj[key] === 'object') {
+        getTrimmedData(obj[key]);
+      } else if (typeof obj[key] === 'string') {
+        obj[key] = obj[key].trim();
+      }
+    });
+  }
+  return obj;
+};
+
+export const getActualPaymentForPartner = (
+  amt: number,
+  inRate: number,
+  tds: number
+) => {
+  const tdsAmount = amt * (tds / 100);
+
+  const intrest = ((amt * (inRate / 100)) / 365) * 30;
+  const actualAmt = amt - (tdsAmount + intrest);
+
+  return Math.round(actualAmt);
+};
+
+export function getDateIntoMS(date) {
+  if (!date) return;
+  const [day, month, year] = date.split('-');
+
+  // Create a new Date object using the parsed values
+  const myDate = new Date(`${year}-${month}-${day}`);
+
+  // Convert the date to milliseconds
+  const milliseconds = myDate.getTime();
+  return milliseconds;
+}
+
+export function areConsecutiveDays(date1: number, date2: number) {
+  // Calculate the difference in milliseconds
+  const diffInMS = Math.abs(date2 - date1);
+
+  // Number of milliseconds in a day (24 hours * 60 minutes * 60 seconds * 1000 milliseconds)
+  const millisecondsInDay = 24 * 60 * 60 * 1000;
+
+  // Check if the difference is equal to the number of milliseconds in a day
+  return diffInMS === millisecondsInDay;
+}
+
+export const getStatusColorFromConstant = (status: string) => {
+  const statusColor = StatusConstants.filter((ele) => {
+    return ele.label === status;
+  });
+  return statusColor[0]?.value || '';
+};
+export const redirectToExternalWebsite = (data) => {
+  window.location.href = data?.payload?.data?.lenderStepUrl;
+};
+
+export const getMinDate = (): string => {
+  const currentDate = new Date();
+  const minDate = new Date(
+    currentDate.getFullYear() - 21,
+    currentDate.getMonth(),
+    currentDate.getDate()
+  );
+  return minDate.toISOString().split('T')[0];
+};
+
+const getCurrentFinancialYear = () => {
+  const today = new Date();
+  const currentYear = today.getFullYear();
+  const currentMonth = today.getMonth() + 1; // Month is zero-based
+  const isCurrentFinancialYear = currentMonth >= 4; // In India, financial year starts from April (month 4)
+  return isCurrentFinancialYear ? currentYear : currentYear - 1;
+};
+
+export const getLastTwoFinancialYears = () => {
+  const currentFinancialYear = getCurrentFinancialYear();
+  const lastFinancialYear = currentFinancialYear - 1;
+  const secondLastFinancialYear = currentFinancialYear - 2;
+  return [
+    {
+      type: 'file',
+      id: `itr_1`,
+      fileLabel: `Itr ${currentFinancialYear - 1}-${currentFinancialYear}`,
+      docType: `ITR_${currentFinancialYear - 1}_${currentFinancialYear}`,
+      placeholder: `ITR ${currentFinancialYear - 1}-${currentFinancialYear}`,
+      name: '',
+      fileId: '',
+      isUploaded: '',
+      form: {
+        required: `Itr ${
+          currentFinancialYear - 1
+        }-${currentFinancialYear} is required`,
+      },
+    },
+    {
+      type: 'file',
+      id: `itr_2`,
+      fileLabel: `Itr ${secondLastFinancialYear}-${lastFinancialYear}`,
+      docType: `ITR_${secondLastFinancialYear}_${lastFinancialYear}`,
+      placeholder: `ITR ${secondLastFinancialYear}-${lastFinancialYear}`,
+      isUploaded: '',
+      name: '',
+      fileId: '',
+      form: {
+        required: `Itr ${secondLastFinancialYear}-${lastFinancialYear} is required`,
+      },
+    },
+  ];
+};
+
+// async function pincode() {
+//   try {
+//     const response = await fetch(
+//       `https://maps.googleapis.com/maps/api/geocode/json?address=${details?.pincode}&key=AIzaSyC5dquFJ9uVZVR-qyxXfVN2NvOgCTqTZl0`
+//     );
+//     const data = await response.json();
+//     const { results } = data;
+//     if (results && results.length > 0) {
+//       const addressComponents = results[0].address_components;
+//       const cityData = addressComponents.find((component) =>
+//         component.types.includes('administrative_area_level_3')
+//       );
+//       const stateData = addressComponents.find((component) =>
+//         component.types.includes('administrative_area_level_1')
+//       );
+//       console.log({ addressComponents, cityData, stateData });
+//       // if (cityData) {
+//       //   console.log(cityData);
+//       // }
+//       // if (stateData) {
+//       //   console.log(state);
+//       // }
+//     }
+//   } catch (error) {
+//     console.error('Error fetching data:', error);
+//   }
+// }
+
+export async function fetchWithAuth(
+  endpoint: string,
+  token: string | undefined,
+  context: GetServerSidePropsContext
+) {
+  const res = await fetch(endpoint, {
+    method: 'GET',
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  if (res.status === 401 && !context.req) {
+    // If it's a client-side redirect
+    Router.replace('/login');
+    return { props: {} }; // Return empty props to prevent flickering
+  }
+  if (res.status === 401) {
+    // If it's a server-side redirect
+    return {
+      redirect: {
+        destination: '/login',
+        permanent: false,
+      },
+    };
+  }
+
+  const data = await res.json();
+  return {
+    props: {
+      data,
+    },
+  };
+}
+
+export async function stepApifetchWithAuth(context: GetServerSidePropsContext) {
+  // Function to parse the cookie string
+  const parseCookies = (cookieString: string) => {
+    return cookieString
+      .split(';')
+      .map((cookie) => cookie.trim())
+      .reduce((acc, cookie) => {
+        const [key, value] = cookie.split('=');
+        acc[key] = value;
+        return acc;
+      }, {});
+  };
+
+  // Parse the cookies from the request header
+  const cookies = parseCookies(context.req.headers.cookie || '');
+
+  // Extract the id value
+  const id = cookies?.id || null;
+
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_ACCOUNT}/account/v2/step?userId=${id}`,
+    {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${context.req.cookies.token}`,
+      },
+    }
+  );
+
+  if (res.status === 401 && !context.req) {
+    // If it's a client-side redirect
+    Router.replace('/login');
+    return { props: {} }; // Return empty props to prevent flickering
+  }
+  if (res.status === 401) {
+    // If it's a server-side redirect
+    return {
+      redirect: {
+        destination: '/login',
+        permanent: false,
+      },
+    };
+  }
+
+  const data = await res.json();
+  const route = getPath(data?.payload?.data?.pageType);
+  return {
+    redirect: {
+      destination: route,
+      permanent: true,
+    },
+  };
+}
+
+export const flattenObject = (obj, parentKey = '', res = {}) => {
+  for (let key in obj) {
+    if (obj.hasOwnProperty(key)) {
+      const propName = parentKey ? `${parentKey}.${key}` : key;
+      if (
+        typeof obj[key] === 'object' &&
+        obj[key] !== null &&
+        !Array.isArray(obj[key])
+      ) {
+        flattenObject(obj[key], propName, res);
+      } else {
+        res[propName] = obj[key];
+      }
+    }
+  }
+  return res;
+};
+
+export function convertToTitleCase(str: string | undefined) {
+  if (!str) return;
+  if (str === '/') return 'Dashboard';
+
+  // Remove leading and trailing slashes
+  const trimmedStr = str?.replace(/^\/|\/$/g, '');
+
+  // Split the string by hyphen
+  const words = trimmedStr?.split(/[-/]/);
+
+  // Capitalize the first letter of each word and join them with a space
+  const titleCaseStr = words
+    ?.map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+
+  return titleCaseStr;
+}
+
+export const getMonthGstName = () => {
+  let today = new Date();
+  let currentMonth = today.getMonth(); // current month (0-11)
+  let currentYear = today.getFullYear(); // current year
+
+  // Determine the starting month of the last financial year (April as starting month)
+  let startMonth = currentMonth >= 3 ? 3 : 3 - 12; // April is month 3 (0-based index)
+
+  // Calculate the previous financial year
+  let startYear = currentMonth >= 3 ? currentYear - 1 : currentYear - 2;
+
+  // Create an array to hold the last 12 months of the previous financial year
+  let months = [];
+
+  // Loop backwards to get the last 12 months
+  for (let i = startMonth; months.length < 12; i++) {
+    if (i < 0) {
+      // Adjust for negative months (e.g., wrap around to previous year)
+      months.push({
+        type: 'file',
+        id: `${i}`,
+        isUploaded: '',
+        fileLabel: 'Gst',
+        fileId: '',
+        docType: `GST_STATEMENT_${moment()
+          .month(i + 12)
+          .format('MMM')
+          .toUpperCase()}_${moment()
+          .year(startYear)
+          .month(i + 12)
+          .format('YYYY')
+          .toUpperCase()}`,
+        placeholder: moment()
+          .year(startYear)
+          .month(i + 12)
+          .format('MMM YYYY'),
+        form: {
+          required: `GST_STATEMENT_${moment()
+            .year(startYear)
+            .month(i + 12)
+            .format('MMM YYYY')
+            .toUpperCase()} is required`,
+        },
+      });
+    } else {
+      months.push({
+        type: 'file',
+        id: `${i}`,
+        isUploaded: '',
+        fileLabel: 'Gst',
+        fileId: '',
+        docType: `GST_STATEMENT_${moment()
+          .month(i)
+          .format('MMM')
+          .toUpperCase()}_${moment()
+          .year(startYear)
+          .month(i)
+          .format('YYYY')
+          .toUpperCase()}`,
+        placeholder: moment().year(startYear).month(i).format('MMM YYYY'),
+        form: {
+          required: `GST_STATEMENT_${moment()
+            .year(startYear)
+            .month(i)
+            .format('MMM YYYY')
+            .toUpperCase()} is required`,
+        },
+      });
+    }
+  }
+
+  return months;
+};
+
+export function getQuarterGstName() {
+  const lastTwoQuarter = [];
+  for (let i = 4; i > 0; i -= 1) {
+    const quarter = `${moment()
+      .subtract(3 * i, 'month')
+      .startOf('quarter')
+      .format('MMM')
+      .toUpperCase()}_${moment()
+      .subtract(3 * i, 'month')
+      .endOf('quarter')
+      .format('MMM_YYYY')
+      .toUpperCase()}`;
+    const quarterName = `${moment()
+      .subtract(3 * i, 'month')
+      .startOf('quarter')
+      .format('MMM_YYYY')
+      .toUpperCase()}_${moment()
+      .subtract(3 * i, 'month')
+      .endOf('quarter')
+      .format('MMM_YYYY')
+      .toUpperCase()}`;
+
+    const dateData = {
+      type: 'file',
+      isUploaded: '',
+      id: `quarter_${i}`,
+      fileLabel: 'Gst',
+      docType: `GST_STATEMENT_${quarterName}`,
+      placeholder: quarterName,
+      fileId: '',
+      name: '',
+      form: {
+        required: `GST_STATEMENT_${quarter} is required`,
+      },
+    };
+
+    lastTwoQuarter.push(dateData);
+  }
+  return lastTwoQuarter;
+}
+
+export function callFlutterHandlers(data) {
+  window.flutter_inappwebview
+    .callHandler('flutterSide')
+    .then((result) => {
+      window.flutter_inappwebview.callHandler('javascriptSide', data, result);
+    })
+    .catch((err) => {
+      console.log(err);
+    });
+}
+
+export function LoadScriptForRazorPay(src) {
+  return new Promise((resolve) => {
+    const script = document.createElement('script');
+    script.src = src;
+    script.onload = () => {
+      resolve(true);
+    };
+    script.onerror = () => {
+      resolve(false);
+    };
+    document.body.appendChild(script);
+  });
+}

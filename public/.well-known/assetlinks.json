@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.schn9891.onecodewebnew",
+      "sha256_cert_fingerprints": [
+        "75:4D:22:A7:53:D0:DD:0D:E4:76:A4:1F:FA:19:53:93:D4:E3:1C:84:BD:13:B5:3E:FB:AD:7E:8C:A9:8D:97:B8",
+        "C8:FF:FE:BC:34:9D:83:34:A5:EF:A4:71:60:37:D0:34:56:3E:FC:7E:C5:59:D4:C0:1A:D9:4C:91:54:03:D3:9A"
+      ]
+    }
+  }
+]

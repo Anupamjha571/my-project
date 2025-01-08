@@ -1,0 +1,36 @@
+import Router from 'next/router';
+import { callFlutterHandlers } from './helper';
+
+const FetchApi = async (
+  url: string,
+  method: string,
+  headers: any,
+  data?: any
+) => {
+  const options = {
+    method,
+    headers: {
+      'Content-Type': 'application/json',
+      ...headers,
+    },
+    body: data ? JSON.stringify(data) : null,
+  };
+
+  const response = await fetch(url.replace(/\+/g, '%2B'), options);
+
+  if (response.status === 401) {
+    localStorage.clear();
+    Router.replace('/login');
+    if (window.flutter_inappwebview) {
+      callFlutterHandlers({
+        logout: true,
+      });
+    }
+    return undefined;
+  }
+  const result = await response?.json();
+
+  return result;
+};
+
+export default FetchApi;
