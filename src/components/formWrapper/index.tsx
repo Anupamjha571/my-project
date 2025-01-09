@@ -63,7 +63,7 @@ const FormWrapper = (props) => {
         })}
       </div>
       {pathname === '/login/' ? (
-        <p className="mb-10 mt-5 text-xs font-normal text-gray-0">
+        <p className="mt-16 text-xs font-normal text-gray-0">
           {`${LoginScreenText.byContinuing}`}
           <span className="cursor-pointer text-blue-100">{`${LoginScreenText.termsAndCond}`}</span>
           and
@@ -72,7 +72,7 @@ const FormWrapper = (props) => {
           </span>
         </p>
       ) : null}
-
+      <div className="mt-5"></div>
       <Button btnName={btnText} btnType={'primary'} />
     </form>
   );
