@@ -62,18 +62,20 @@ const FormWrapper = (props) => {
           );
         })}
       </div>
-      {pathname === '/login/' ? (
-        <p className="mt-16 text-xs font-normal text-gray-0">
-          {`${LoginScreenText.byContinuing}`}
-          <span className="cursor-pointer text-blue-100">{`${LoginScreenText.termsAndCond}`}</span>
-          and
-          <span className="cursor-pointer text-blue-100">
-            {`${LoginScreenText.privacy}`}
-          </span>
-        </p>
-      ) : null}
-      <div className="mt-5"></div>
-      <Button btnName={btnText} btnType={'primary'} />
+      <div className="flex h-[35vh] flex-col justify-end">
+        {pathname === '/login/' ? (
+          <p className="mt-16 text-xs font-normal text-gray-0">
+            {`${LoginScreenText.byContinuing}`}
+            <span className="cursor-pointer text-blue-100">{`${LoginScreenText.termsAndCond}`}</span>
+            and
+            <span className="cursor-pointer text-blue-100">
+              {`${LoginScreenText.privacy}`}
+            </span>
+          </p>
+        ) : null}
+        <div className="mt-5"></div>
+        <Button btnName={btnText} btnType={'primary'} />
+      </div>
     </form>
   );
 };

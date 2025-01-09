@@ -13,6 +13,7 @@ const Index = () => {
     register,
     handleSubmit,
     formState: { errors },
+    watch,
   } = useForm();
   return (
     <AuthMain
@@ -37,6 +38,7 @@ const Index = () => {
         errors={errors}
         register={register}
         handleSubmit={handleSubmit}
+        watch={watch}
       />
     </AuthMain>
   );
