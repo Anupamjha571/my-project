@@ -4,7 +4,6 @@ import RightSvg from '@/public/right.svg';
 import type { FormFieldProps } from '@/utils/interfaceConstants';
 
 export const LoginInput = ({
-  label,
   id,
   type,
   placeholder,
@@ -73,7 +72,6 @@ export const LoginInput = ({
 };
 
 export const Input = ({
-  label,
   id,
   type,
   placeholder,
@@ -85,6 +83,7 @@ export const Input = ({
   span,
   disable,
   onPaste,
+  watch,
 }: FormFieldProps) => {
   const value = watch(id);
   return (
