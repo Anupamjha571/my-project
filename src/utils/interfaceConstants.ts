@@ -19,4 +19,5 @@ export interface FormFieldProps {
   errorFields?: boolean;
   span: string;
   disable?: boolean;
+  watch: any;
 }

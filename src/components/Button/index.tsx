@@ -10,7 +10,7 @@ interface ButtonProps {
 }
 
 const Button: FC<ButtonProps> = ({ btnName, btnImg, btnType, className }) => {
-  const btnStyle = `w-full rounded-[100px] p-4 text-center text-sm font-medium ${
+  const btnStyle = `w-full rounded-[100px] p-3 text-center text-sm font-medium ${
     btnType === 'primary'
       ? 'bg-blue-100 text-white-300'
       : 'border border-solid border-gray-100'

@@ -12,6 +12,7 @@ const Index = () => {
     register,
     handleSubmit,
     formState: { errors },
+    watch,
   } = useForm();
   return (
     <AuthMain
@@ -21,17 +22,13 @@ const Index = () => {
       subTitle={LoginScreenText.subTitle}
     >
       <div className="mt-6"></div>
-      {/* <LoginInput
-        {...LoginScreenText.loginForm}
-        errors={errors}
-        register={register}
-      /> */}
       <FormWrapper
         btnText={LoginScreenText.otp}
         form={LoginScreenText.loginForm}
         errors={errors}
         register={register}
         handleSubmit={handleSubmit}
+        watch={watch}
       />
       <div className="mt-12 flex h-[15vh] flex-col justify-between">
         <div className="flex w-full items-center justify-between">
