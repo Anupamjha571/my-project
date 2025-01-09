@@ -1,7 +1,4 @@
 import '../styles/global.css';
-import 'react-toastify/dist/ReactToastify.css';
-import 'react-date-range/dist/styles.css';
-import 'react-date-range/dist/theme/default.css';
 
 import type { AppProps } from 'next/app';
 import { usePathname } from 'next/navigation';
@@ -9,11 +6,10 @@ import { useRouter } from 'next/router';
 import Script from 'next/script';
 import NextTopLoader from 'nextjs-toploader';
 import { useEffect } from 'react';
+import { Toaster } from 'react-hot-toast';
 import { QueryClient, QueryClientProvider } from 'react-query';
-import { ToastContainer } from 'react-toastify';
 
 import useWindowDimesions from '@/hooks/useWindowDimensions';
-import { GlobalTemplateForDesktop } from '@/templates/GlobalTemplateForDesktop';
 
 import useDisableRightClick from '../hooks/useDisableRightClick';
 
@@ -29,34 +25,14 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
       top.location = self.location;
     }
   }, []);
-  const getLayout =
-    Component.getLayout ??
-    ((page) => (
-      <GlobalTemplateForDesktop heading={pathname}>
-        {page}
-      </GlobalTemplateForDesktop>
-    ));
   return (
     <>
       {/* <Script src='https://sdk.cashfree.com/js/v3/cashfree.js' /> */}
-      <Script
-        strategy="lazyOnload"
-        src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS}`}
-      />
-      <Script strategy="lazyOnload" id="google-analytics">
-        {`
-                    window.dataLayer = window.dataLayer || [];
-                    function gtag(){dataLayer.push(arguments);}
-                    gtag('js', new Date());
-                    gtag('config', '${process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS}', {
-                    page_path: window.location.pathname,
-                    });
-                `}
-      </Script>
       <QueryClientProvider client={queryClient}>
         <NextTopLoader />
 
-        {isDesktopView ? (
+        <Component {...pageProps} />
+        {/* {isDesktopView ? (
           <div className="relative hidden sm:block">
             {router?.pathname !== '/login' &&
             router?.pathname !== '/otp' &&
@@ -73,16 +49,26 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
           <div className="block sm:hidden">
             <Component {...pageProps} />
           </div>
-        )}
+        )} */}
 
-        <ToastContainer
+        <Toaster
           position="top-right"
-          autoClose={1500}
-          hideProgressBar={false}
-          closeOnClick={true}
-          draggable={true}
-          theme="light"
+          toastOptions={{
+            success: {
+              style: {
+                background: 'green',
+                color: 'white',
+              },
+            },
+            error: {
+              style: {
+                background: 'red',
+                color: 'white',
+              },
+            },
+          }}
         />
+
         <Script src="https://checkout.razorpay.com/v1/checkout.js" />
         {/* <Script src='https://sdk.cashfree.com/js/v3/cashfree.js' /> */}
       </QueryClientProvider>

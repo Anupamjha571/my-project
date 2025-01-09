@@ -1,0 +1,81 @@
+import { usePathname } from 'next/navigation';
+import React from 'react';
+
+import { LoginScreenText } from '@/utils/constants';
+
+import Button from '../Button';
+import { Input, LoginInput } from '../Input';
+
+const FormWrapper = (props) => {
+  const pathname = usePathname();
+  const {
+    form,
+    register,
+    errors,
+    disable,
+    onPaste,
+    watch,
+    handleSubmit,
+    submitHandler,
+    btnText,
+  } = props;
+
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (Object.keys(errors).length === 0) {
+          handleSubmit(submitHandler)(e);
+        }
+      }}
+    >
+      <div className="grid w-full grid-cols-1 gap-x-4">
+        {form?.map((item, index: number) => {
+          const errorById = !!errors[item.id];
+
+          if (item.inputType === 'login') {
+            return (
+              <LoginInput
+                key={index}
+                register={register}
+                {...item}
+                errors={errors}
+                errorFields={errorById}
+                disable={disable}
+                onPaste={onPaste}
+                watch={watch}
+              />
+            );
+          }
+
+          return (
+            <Input
+              key={index}
+              register={register}
+              {...item}
+              errors={errors}
+              errorFields={errorById}
+              disable={disable}
+              onPaste={onPaste}
+              watch={watch}
+            />
+          );
+        })}
+      </div>
+      {pathname === '/login/' ? (
+        <p className="mb-10 mt-5 text-xs font-normal text-gray-0">
+          {`${LoginScreenText.byContinuing}`}
+          <span className="cursor-pointer text-blue-100">{`${LoginScreenText.termsAndCond}`}</span>
+          and
+          <span className="cursor-pointer text-blue-100">
+            {`${LoginScreenText.privacy}`}
+          </span>
+        </p>
+      ) : null}
+
+      <Button btnName={btnText} btnType={'primary'} />
+    </form>
+  );
+};
+
+export default FormWrapper;

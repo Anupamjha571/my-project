@@ -1,39 +1,30 @@
+import Image from 'next/image';
 import type { ReactNode } from 'react';
 
-import Progressheader from '@/components/progressHeader';
-
-type IMainProps = {
-  meta: ReactNode;
+type IAuthMainProps = {
   children: ReactNode;
   title: string;
-  subHeading: string;
-  showStepper?: boolean;
-  subHeadingChild?: string;
-  stepper?: boolean;
-  stepperPaths?: any;
-  n?: number;
-  isDesktopView?: boolean;
-  childrenClass?: string;
+  subTitle: string;
+  img: any;
+  eclipiseSvg: any;
 };
 
-const Main = (props: IMainProps) => (
-  <div className={`text-gray-700 antialiased ${props.isDesktopView && 'w-96'}`}>
-    {props.meta}
-    <div className="mx-auto max-w-screen-md">
-      <Progressheader
-        subHeadingChild={props.subHeadingChild}
-        title={props.title}
-        subHeading={props.subHeading}
-        showStepper={props.showStepper}
-        stepper={props.stepper}
-        stepperPaths={props.stepperPaths}
-        n={props.n}
-      />
-      <div className={`content mx-4 py-5 text-xl ${props.childrenClass}`}>
-        {props.children}
-      </div>
+const AuthMain = (props: IAuthMainProps) => (
+  <div className={`p-4 text-gray-700 antialiased`}>
+    <div className="flex flex-col items-center gap-4 pt-16">
+      <Image src={props.img} alt="MainSvg" />
+      <Image src={props.eclipiseSvg} alt="ShadowSvg" />
     </div>
+    <div className="mt-7 flex flex-col gap-2 text-black-1000">
+      <h3 className="text-xl font-medium">{props.title}</h3>
+      {props.subTitle ? (
+        <h5 className="text-sm font-normal">{props.subTitle}</h5>
+      ) : (
+        ''
+      )}
+    </div>
+    {props.children}
   </div>
 );
 
-export { Main };
+export { AuthMain };

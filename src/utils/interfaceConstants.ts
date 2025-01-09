@@ -1,63 +1,22 @@
-import type { ActionMeta, MultiValue } from 'react-select';
-
-export interface ResType {
+export interface Errortype {
+  message: string;
   type: string;
-  url: string;
-  redirect: boolean;
-  body: any;
-  headers: any;
-  ok: boolean;
-  status: number;
-  statusText: string;
-}
-export interface SearchedId {
-  value?: string;
-  label?: string;
 }
 
-export interface RetailTableData {
-  id: string;
-  payerId: string;
-  paymentDate: number;
-  creationDate: number;
-  receiverName: string;
-  utrNumber: null;
-  amount: number;
-  preferredPaymentDuration: number;
-  status: string;
-  actualPaymentDate: number;
-  invoiceNumber: string;
-  transactionRefId: string;
-  comment: string;
+export interface FormType {
+  required: string;
 }
-
-export interface LoginApiRes {
-  payload: string;
-  timeStamps: number;
-}
-
-export interface UploadFilesType {
-  docType: string;
-  fileLabel: string;
-  form: { required: string };
-  id: string;
-  name: string;
+export interface FormFieldProps {
   placeholder: string;
-  type: string;
+  label?: string;
+  id?: any;
+  errors?: Errortype[];
+  register?: any;
+  form?: FormType;
+  type?: string;
+  max?: Date | number;
+  onPaste?: () => void;
+  errorFields?: boolean;
+  span: string;
+  disable?: boolean;
 }
-
-export interface DeleteFileType {
-  documentType: string;
-  id: string | number;
-}
-
-export interface DeleteApiRes {
-  error: any;
-  payload: boolean;
-  timestamp: number;
-}
-
-export type SelectChangeHandler = (
-  selectedOptions: MultiValue<any>,
-  actionMeta: ActionMeta<any>
-) => void;
