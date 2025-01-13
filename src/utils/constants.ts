@@ -44,3 +44,8 @@ export const OtpScreenText = {
     },
   ],
 };
+
+export const DocumentReqScreenText = {
+  title: 'Below are the documents required for the loan application:',
+  subTitle: '',
+};
