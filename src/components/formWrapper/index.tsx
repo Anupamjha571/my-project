@@ -62,7 +62,7 @@ const FormWrapper = (props) => {
           );
         })}
       </div>
-      <div className="flex h-[35vh] flex-col justify-end">
+      <div className="flex h-[25vh] flex-col justify-end">
         {pathname === '/login/' ? (
           <p className="mt-16 text-xs font-normal text-gray-0">
             {`${LoginScreenText.byContinuing}`}

@@ -30,7 +30,7 @@ const Login = () => {
         handleSubmit={handleSubmit}
         watch={watch}
       />
-      <div className="mt-4 flex h-[10vh] flex-col justify-between">
+      <div className="mt-4 flex h-[5vh] flex-col justify-between">
         <div className="flex w-full items-center justify-between">
           <div className="w-1/3 border-t border-solid border-gray-100"></div>
           <span>OR</span>
