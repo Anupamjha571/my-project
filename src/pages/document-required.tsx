@@ -7,20 +7,22 @@ import documentSvg from '@/public/document.svg';
 import kycInfo from '@/public/kycInfoIcon.svg';
 import userIcon from '@/public/user.svg';
 import vector from '@/public/Vector.svg';
+import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
 import { AuthMain } from '@/templates/AuthMain';
 import { DocumentReqScreenText } from '@/utils/constants';
 
-const DocumentReq = () => {
+const DocumentRequired = () => {
   return (
     <AuthMain
       img={documentSvg}
-      eclipiseSvg={documentSvg}
+      eclipiseSvg={WelcomeEclipiseSvg}
       title={DocumentReqScreenText.title}
       subTitle={DocumentReqScreenText.subTitle}
+      headerText={DocumentReqScreenText.headerText}
     >
       <div className="mt-7 p-4">
         <div className="relative border-l-2 border-dotted  border-[#477DFF] ">
-          <div className="mb-10 ms-4 flex flex-col gap-4">
+          <div className="mb-10 flex h-full flex-col gap-4 border-l-2 border-[#477DFF] pl-4 ">
             <div className="absolute -start-4 mt-1 flex size-6 w-8 items-center justify-center rounded-full   ">
               <Image src={kycInfo} alt="kyc-info" />
             </div>
@@ -82,4 +84,4 @@ const DocumentReq = () => {
   );
 };
 
-export default DocumentReq;
+export default DocumentRequired;

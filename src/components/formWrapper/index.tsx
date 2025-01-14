@@ -47,6 +47,19 @@ const FormWrapper = (props) => {
               />
             );
           }
+          // if (item?.inputType === 'checkbox') {
+          //   return (
+          //     <div className="mb-2 flex items-center gap-1">
+          //       <input
+          //         type="checkbox"
+          //         id={'checkbox'}
+          //         // onChange={onChange}
+          //         className="cursor-pointer"
+          //       />
+          //       <h3>{item?.text}</h3>
+          //     </div>
+          //   );
+          // }
 
           return (
             <Input
@@ -62,7 +75,7 @@ const FormWrapper = (props) => {
           );
         })}
       </div>
-      <div className="flex h-[25vh] flex-col justify-end">
+      <div className="flex h-[20vh] flex-col justify-end">
         {pathname === '/login/' ? (
           <p className="mt-16 text-xs font-normal text-gray-0">
             {`${LoginScreenText.byContinuing}`}

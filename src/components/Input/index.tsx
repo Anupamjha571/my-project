@@ -20,7 +20,9 @@ export const LoginInput = ({
   const value = watch(id);
   return (
     <div
-      className={`self-start ${span === 'two' ? 'col-span-2' : 'col-span-1'}`}
+      className={`mb-5 self-start ${
+        span === 'two' ? 'col-span-2' : 'col-span-1'
+      }`}
     >
       <div
         className={`relative flex w-full rounded-lg border border-solid bg-white-0 text-base leading-5 text-black-1000 outline-none ${
@@ -88,7 +90,9 @@ export const Input = ({
   const value = watch(id);
   return (
     <div
-      className={`self-start ${span === 'two' ? 'col-span-2' : 'col-span-1'}`}
+      className={`mb-5 self-start ${
+        span === 'two' ? 'col-span-2' : 'col-span-1'
+      }`}
     >
       <div
         className={`relative flex w-full rounded-lg border border-solid bg-white-0 text-base leading-5 text-black-1000 outline-none ${
@@ -107,7 +111,7 @@ export const Input = ({
             className={`w-full text-xs outline-none placeholder:text-xs placeholder:text-gray-0`}
             type={type}
             disabled={disable}
-            placeholder={`+91   ${placeholder}`}
+            placeholder={placeholder}
             id={id}
             maxLength={max}
             onPaste={onPaste}
