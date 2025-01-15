@@ -135,3 +135,55 @@ export const Input = ({
     </div>
   );
 };
+
+export const Checkbox = ({
+  id,
+  label,
+  errors,
+  register,
+  form,
+  errorFields,
+  disable,
+  watch,
+}: {
+  id: string;
+  label: string;
+  errors: any;
+  register: any;
+  form: any;
+  errorFields?: boolean;
+  disable?: boolean;
+  watch?: any;
+}) => {
+  const value = watch(id);
+
+  return (
+    <div className="mb-5">
+      <div className="flex">
+        <input
+          type="checkbox"
+          id={id}
+          disabled={disable}
+          className={`size-5 rounded border border-gray-100 text-blue-600 outline-none focus:ring-2 focus:ring-blue-500 ${
+            errorFields ? 'border-[#FF0000]' : ''
+          }`}
+          {...register(id, {
+            ...form,
+            validate: (value: boolean) => {
+              return value || 'This field is required';
+            },
+          })}
+        />
+        <label
+          htmlFor={id}
+          className={`ml-2 text-sm text-black-1000 ${
+            disable ? 'text-gray-400' : ''
+          }`}
+        >
+          {label}
+        </label>
+      </div>
+      <div className="mt-1 text-xxs text-red-100">{errors?.[id]?.message}</div>
+    </div>
+  );
+};

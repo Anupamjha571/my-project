@@ -4,7 +4,7 @@ import React from 'react';
 import { LoginScreenText } from '@/utils/constants';
 
 import Button from '../Button';
-import { Input, LoginInput } from '../Input';
+import { Checkbox, Input, LoginInput } from '../Input';
 
 const FormWrapper = (props) => {
   const pathname = usePathname();
@@ -47,19 +47,20 @@ const FormWrapper = (props) => {
               />
             );
           }
-          // if (item?.inputType === 'checkbox') {
-          //   return (
-          //     <div className="mb-2 flex items-center gap-1">
-          //       <input
-          //         type="checkbox"
-          //         id={'checkbox'}
-          //         // onChange={onChange}
-          //         className="cursor-pointer"
-          //       />
-          //       <h3>{item?.text}</h3>
-          //     </div>
-          //   );
-          // }
+          if (item?.inputType === 'checkbox') {
+            return (
+              <Checkbox
+                key={index}
+                register={register}
+                {...item}
+                errors={errors}
+                errorFields={errorById}
+                disable={disable}
+                onPaste={onPaste}
+                watch={watch}
+              />
+            );
+          }
 
           return (
             <Input

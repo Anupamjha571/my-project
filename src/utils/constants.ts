@@ -79,6 +79,16 @@ export const GstDetailsForm = [
       required: 'GST number is required',
     },
   },
+  {
+    label: ' I don’t have a GST number',
+    type: 'number',
+    inputType: 'checkbox',
+    id: 'gstNumber',
+    placeholder: 'GST number',
+    // form: {
+    //   required: 'GST number is required',
+    // },
+  },
 ];
 export const NameDetailsForm = [
   {
@@ -103,6 +113,27 @@ export const PanDetailsForm = [
     form: {
       required: 'PAN number is required',
     },
+  },
+  {
+    label:
+      'I confirm the above pan belongs to me. I authorize the lender/lending partners on KredMint app to pull my records from CKYCR, run credit checks on my behalf, obtain my report and share the report with other lending partners.',
+    type: 'number',
+    inputType: 'checkbox',
+    id: 'panNumber',
+    // form: {
+    //   required: 'Please check the box',
+    // },
+  },
+  {
+    label:
+      ' By continuing, I agree to CIBIL Terms and Conditions and authorise Kredmint Technologies to run CIBIL check for my profile.',
+    type: 'number',
+    inputType: 'checkbox',
+    id: 'panNumber',
+    placeholder: 'GST number',
+    // form: {
+    //   required: 'Please check the box',
+    // },
   },
 ];
 export const EmailPageForm = [

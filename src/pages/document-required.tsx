@@ -21,9 +21,9 @@ const DocumentRequired = () => {
       headerText={DocumentReqScreenText.headerText}
     >
       <div className="mt-7 p-4">
-        <div className="relative border-l-2 border-dotted  border-[#477DFF] ">
-          <div className="mb-10 flex h-full flex-col gap-4 border-l-2 border-[#477DFF] pl-4 ">
-            <div className="absolute -start-4 mt-1 flex size-6 w-8 items-center justify-center rounded-full   ">
+        <div className="relative">
+          <div className="flex h-full flex-col gap-4 border-l-2 border-dotted border-[#477DFF] pb-10 pl-4 ">
+            <div className="absolute -start-4 mt-1 flex size-6 w-9 items-center justify-center rounded-full   ">
               <Image src={kycInfo} alt="kyc-info" />
             </div>
             <div className="ms-3">
@@ -36,9 +36,9 @@ const DocumentRequired = () => {
               </p>
             </div>
           </div>
-          <div className="mb-10 ms-4">
+          <div className="flex h-full flex-col gap-4 border-l-2 border-dotted border-[#477DFF] pb-10 pl-4 ">
             <div className="flex flex-col gap-4">
-              <div className="absolute -start-4  mt-1 flex size-6 w-8 items-center justify-center rounded-full   ">
+              <div className="absolute -start-4  mt-1 flex size-6 w-9 items-center justify-center rounded-full   ">
                 <Image src={userIcon} alt="user" />
               </div>
               <div className="ms-3">
@@ -52,9 +52,9 @@ const DocumentRequired = () => {
               </div>
             </div>
           </div>
-          <div className=" ms-4">
+          <div className=" pb-10 pl-4">
             <div className="flex flex-col gap-4">
-              <div className="absolute -start-4  mt-1 flex size-6 w-8 items-center justify-center rounded-full   ">
+              <div className="absolute -start-4  mt-1 flex size-6 w-9 items-center justify-center rounded-full   ">
                 <Image src={businessIcon} alt="business" />
               </div>
               <div className="ms-3 flex flex-col gap-2">
