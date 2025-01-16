@@ -38,7 +38,7 @@ export const LoginInput = ({
             {placeholder}
           </span>
           <input
-            className={`w-full text-xs outline-none placeholder:text-xs placeholder:text-gray-0`}
+            className={`w-full text-xs outline-none placeholder:text-xs placeholder:text-[#636566]`}
             type={type}
             disabled={disable}
             placeholder={`+91   ${placeholder}`}
@@ -100,7 +100,7 @@ export const Input = ({
         }`}
       >
         <div
-          className={`flex h-12 w-full flex-col justify-center p-3 ${
+          className={`flex h-10 w-full flex-col justify-center p-3 ${
             value ? 'py-1' : ''
           }`}
         >
@@ -108,7 +108,7 @@ export const Input = ({
             {placeholder}
           </span>
           <input
-            className={`w-full text-xs outline-none placeholder:text-xs placeholder:text-gray-0`}
+            className={`w-full text-xs text-[#636566] opacity-60 outline-none placeholder:text-xs`}
             type={type}
             disabled={disable}
             placeholder={placeholder}

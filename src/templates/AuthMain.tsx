@@ -77,9 +77,13 @@ const AuthMain = (props: IAuthMainProps) => (
       /> */}
         </div>
         <div className="mt-7 flex flex-col gap-2 text-black-1000">
-          <h3 className="text-xl font-medium">{props.title}</h3>
+          <h3 className="text-xl font-medium tracking-[0.08px]">
+            {props.title}
+          </h3>
           {props.subTitle ? (
-            <h5 className="text-sm font-normal">{props.subTitle}</h5>
+            <h5 className="text-sm font-normal tracking-[0.07px] opacity-80">
+              {props.subTitle}
+            </h5>
           ) : (
             ''
           )}

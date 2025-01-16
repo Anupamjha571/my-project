@@ -2,7 +2,7 @@ import React from 'react';
 import { useForm } from 'react-hook-form';
 
 import FormWrapper from '@/components/formWrapper';
-import WelcomeSvg from '@/public/welcome.svg';
+import BusinessSvg from '@/public/business-img.svg';
 import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
 import { AuthMain } from '@/templates/AuthMain';
 import { GstDetailsForm, GstDetailsScreenText } from '@/utils/constants';
@@ -16,7 +16,7 @@ const BusinessDetails = () => {
   } = useForm();
   return (
     <AuthMain
-      img={WelcomeSvg}
+      img={BusinessSvg}
       eclipiseSvg={WelcomeEclipiseSvg}
       title={GstDetailsScreenText.title}
       subTitle={GstDetailsScreenText.subTitle}
