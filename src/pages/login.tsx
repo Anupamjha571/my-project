@@ -44,7 +44,7 @@ const Login = () => {
         watch={watch}
         submitHandler={submitHandler}
       />
-      <div className="mt-4 flex h-[5vh] flex-col justify-between">
+      <div className="mt-4 flex flex-col justify-between gap-4">
         <div className="flex w-full items-center justify-between">
           <div className="w-1/3 border-t border-solid border-gray-100"></div>
           <span>OR</span>
