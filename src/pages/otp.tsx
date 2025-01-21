@@ -21,6 +21,7 @@ const Index = () => {
       eclipiseSvg={WelcomeEclipiseSvg}
       title={OtpScreenText.title}
       subTitle={OtpScreenText.subTitle}
+      headerText={OtpScreenText.headerText}
     >
       <p className="mt-2 text-sm font-normal">
         +91 {cookies?.mobile}{' '}

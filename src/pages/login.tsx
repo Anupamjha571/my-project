@@ -1,3 +1,4 @@
+import { useRouter } from 'next/router';
 import { useForm } from 'react-hook-form';
 
 import Button from '@/components/Button';
@@ -8,18 +9,26 @@ import { AuthMain } from '@/templates/AuthMain';
 import { LoginScreenText } from '@/utils/constants';
 
 const Login = () => {
+  const router = useRouter();
   const {
     register,
     handleSubmit,
     formState: { errors },
     watch,
   } = useForm();
+
+  const submitHandler = async (data: any) => {
+    console.log(data);
+    await router.push('/otp');
+  };
+
   return (
     <AuthMain
       img={WelcomeSvg}
       eclipiseSvg={WelcomeEclipiseSvg}
       title={LoginScreenText.title}
       subTitle={LoginScreenText.subTitle}
+      hideHeader={true}
     >
       <div className="mt-6"></div>
       <FormWrapper
@@ -29,6 +38,7 @@ const Login = () => {
         register={register}
         handleSubmit={handleSubmit}
         watch={watch}
+        submitHandler={submitHandler}
       />
       <div className="mt-4 flex h-[5vh] flex-col justify-between">
         <div className="flex w-full items-center justify-between">
