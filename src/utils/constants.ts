@@ -150,7 +150,7 @@ export const EmailPageForm = [
   },
   {
     label: 'Password',
-    type: 'number',
+    type: 'password',
     inputType: 'text',
     id: 'password',
     placeholder: 'Password',
