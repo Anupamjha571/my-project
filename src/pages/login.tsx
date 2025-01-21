@@ -22,6 +22,10 @@ const Login = () => {
     await router.push('/otp');
   };
 
+  const onContinueWIthEmail = async () => {
+    await router.push('/email-login');
+  };
+
   return (
     <AuthMain
       img={WelcomeSvg}
@@ -46,7 +50,11 @@ const Login = () => {
           <span>OR</span>
           <div className="w-1/3 border-t border-solid border-gray-100"></div>
         </div>
-        <Button btnName={LoginScreenText.continue} btnType={'secondary'} />
+        <Button
+          btnName={LoginScreenText.continue}
+          btnType={'secondary'}
+          onClick={onContinueWIthEmail}
+        />
       </div>
     </AuthMain>
   );
