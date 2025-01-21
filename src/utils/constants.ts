@@ -29,7 +29,7 @@ export const OtpScreenText = {
   secondsVia: ' seconds via:',
   sms: 'SMS',
   whatsApp: 'WhatsApp',
-  headerText: 'Welcome To Kredmint',
+  headerText: 'OTP Verification',
   loginForm: [
     {
       label: 'Otp Number',
