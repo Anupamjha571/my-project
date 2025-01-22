@@ -47,8 +47,10 @@ module.exports = {
         },
         yellow: {
           0: '#FF9933',
+          10: '#FFF8DE',
           100: 'rgba(255, 153, 51, 0.1)',
           1000: 'rgba(226, 22, 22, 0.1)',
+          c1: '#91740C',
         },
         black: {
           10: '#202224',
@@ -59,6 +61,10 @@ module.exports = {
           0: '0px 0px 14px rgba(0, 0, 0, 0.25)',
           10: '0px 0px 12px rgba(0, 0, 0, 0.09)',
           100: '0px 1px 20px rgba(0, 0, 0, 0.15)',
+        },
+        green: {
+          0: '#E2FFDE',
+          10: '#1D910C',
         },
       },
       height: {

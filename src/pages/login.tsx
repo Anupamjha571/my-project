@@ -1,4 +1,5 @@
 import { useRouter } from 'next/router';
+import { useCookies } from 'react-cookie';
 import { useForm } from 'react-hook-form';
 
 import Button from '@/components/Button';
@@ -10,6 +11,7 @@ import { LoginScreenText } from '@/utils/constants';
 
 const Login = () => {
   const router = useRouter();
+  const [cookies, setCookie] = useCookies(['mobile']);
   const {
     register,
     handleSubmit,
@@ -18,7 +20,7 @@ const Login = () => {
   } = useForm();
 
   const submitHandler = async (data: any) => {
-    console.log(data);
+    setCookie('mobile', data.phoneNumber, { path: '/' });
     await router.push('/otp');
   };
 
