@@ -1,3 +1,5 @@
+import { useRouter } from 'next/router';
+import { useCookies } from 'react-cookie';
 import { useForm } from 'react-hook-form';
 
 import Button from '@/components/Button';
@@ -8,18 +10,31 @@ import { AuthMain } from '@/templates/AuthMain';
 import { LoginScreenText } from '@/utils/constants';
 
 const Login = () => {
+  const router = useRouter();
+  const [cookies, setCookie] = useCookies(['mobile']);
   const {
     register,
     handleSubmit,
     formState: { errors },
     watch,
   } = useForm();
+
+  const submitHandler = async (data: any) => {
+    setCookie('mobile', data.phoneNumber, { path: '/' });
+    await router.push('/otp');
+  };
+
+  const onContinueWIthEmail = async () => {
+    await router.push('/email-login');
+  };
+
   return (
     <AuthMain
       img={WelcomeSvg}
       eclipiseSvg={WelcomeEclipiseSvg}
       title={LoginScreenText.title}
       subTitle={LoginScreenText.subTitle}
+      hideHeader={true}
     >
       <div className="mt-6"></div>
       <FormWrapper
@@ -29,14 +44,19 @@ const Login = () => {
         register={register}
         handleSubmit={handleSubmit}
         watch={watch}
+        submitHandler={submitHandler}
       />
-      <div className="mt-4 flex h-[5vh] flex-col justify-between">
+      <div className="mt-4 flex flex-col justify-between gap-4">
         <div className="flex w-full items-center justify-between">
           <div className="w-1/3 border-t border-solid border-gray-100"></div>
           <span>OR</span>
           <div className="w-1/3 border-t border-solid border-gray-100"></div>
         </div>
-        <Button btnName={LoginScreenText.continue} btnType={'secondary'} />
+        <Button
+          btnName={LoginScreenText.continue}
+          btnType={'secondary'}
+          onClick={onContinueWIthEmail}
+        />
       </div>
     </AuthMain>
   );

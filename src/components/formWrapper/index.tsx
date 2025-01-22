@@ -4,7 +4,7 @@ import React from 'react';
 import { LoginScreenText } from '@/utils/constants';
 
 import Button from '../Button';
-import { Input, LoginInput } from '../Input';
+import { Checkbox, Input, LoginInput } from '../Input';
 
 const FormWrapper = (props) => {
   const pathname = usePathname();
@@ -47,6 +47,20 @@ const FormWrapper = (props) => {
               />
             );
           }
+          if (item?.inputType === 'checkbox') {
+            return (
+              <Checkbox
+                key={index}
+                register={register}
+                {...item}
+                errors={errors}
+                errorFields={errorById}
+                disable={disable}
+                onPaste={onPaste}
+                watch={watch}
+              />
+            );
+          }
 
           return (
             <Input
@@ -62,7 +76,7 @@ const FormWrapper = (props) => {
           );
         })}
       </div>
-      <div className="flex h-[25vh] flex-col justify-end">
+      <div className="flex h-[18vh] flex-col justify-end">
         {pathname === '/login/' ? (
           <p className="mt-16 text-xs font-normal text-gray-0">
             {`${LoginScreenText.byContinuing}`}

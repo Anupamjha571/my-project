@@ -20,7 +20,9 @@ export const LoginInput = ({
   const value = watch(id);
   return (
     <div
-      className={`self-start ${span === 'two' ? 'col-span-2' : 'col-span-1'}`}
+      className={`mb-5 self-start ${
+        span === 'two' ? 'col-span-2' : 'col-span-1'
+      }`}
     >
       <div
         className={`relative flex w-full rounded-lg border border-solid bg-white-0 text-base leading-5 text-black-1000 outline-none ${
@@ -36,7 +38,7 @@ export const LoginInput = ({
             {placeholder}
           </span>
           <input
-            className={`w-full text-xs outline-none placeholder:text-xs placeholder:text-gray-0`}
+            className={`w-full text-xs outline-none placeholder:text-xs placeholder:text-gray-1000`}
             type={type}
             disabled={disable}
             placeholder={`+91   ${placeholder}`}
@@ -88,7 +90,9 @@ export const Input = ({
   const value = watch(id);
   return (
     <div
-      className={`self-start ${span === 'two' ? 'col-span-2' : 'col-span-1'}`}
+      className={`mb-5 self-start ${
+        span === 'two' ? 'col-span-2' : 'col-span-1'
+      }`}
     >
       <div
         className={`relative flex w-full rounded-lg border border-solid bg-white-0 text-base leading-5 text-black-1000 outline-none ${
@@ -96,7 +100,7 @@ export const Input = ({
         }`}
       >
         <div
-          className={`flex h-12 w-full flex-col justify-center p-3 ${
+          className={`flex h-10 w-full flex-col justify-center p-3 ${
             value ? 'py-1' : ''
           }`}
         >
@@ -104,10 +108,10 @@ export const Input = ({
             {placeholder}
           </span>
           <input
-            className={`w-full text-xs outline-none placeholder:text-xs placeholder:text-gray-0`}
+            className={`w-full text-xs outline-none placeholder:text-xs placeholder:text-gray-1000`}
             type={type}
             disabled={disable}
-            placeholder={`+91   ${placeholder}`}
+            placeholder={placeholder}
             id={id}
             maxLength={max}
             onPaste={onPaste}
@@ -126,6 +130,58 @@ export const Input = ({
             })}
           />
         </div>
+      </div>
+      <div className="mt-1 text-xxs text-red-100">{errors?.[id]?.message}</div>
+    </div>
+  );
+};
+
+export const Checkbox = ({
+  id,
+  label,
+  errors,
+  register,
+  form,
+  errorFields,
+  disable,
+  watch,
+}: {
+  id: string;
+  label: string;
+  errors: any;
+  register: any;
+  form: any;
+  errorFields?: boolean;
+  disable?: boolean;
+  watch?: any;
+}) => {
+  const value = watch(id);
+
+  return (
+    <div className="mb-5">
+      <div className="flex">
+        <input
+          type="checkbox"
+          id={id}
+          disabled={disable}
+          className={`size-5 rounded border border-gray-100 text-blue-600 outline-none focus:ring-2 focus:ring-blue-500 ${
+            errorFields ? 'border-[#FF0000]' : ''
+          }`}
+          {...register(id, {
+            ...form,
+            validate: (value: boolean) => {
+              return value || 'This field is required';
+            },
+          })}
+        />
+        <label
+          htmlFor={id}
+          className={`ml-2 text-sm text-black-1000 ${
+            disable ? 'text-gray-400' : ''
+          }`}
+        >
+          {label}
+        </label>
       </div>
       <div className="mt-1 text-xxs text-red-100">{errors?.[id]?.message}</div>
     </div>

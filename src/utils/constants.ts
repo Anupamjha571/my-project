@@ -29,6 +29,7 @@ export const OtpScreenText = {
   secondsVia: ' seconds via:',
   sms: 'SMS',
   whatsApp: 'WhatsApp',
+  headerText: 'OTP Verification',
   loginForm: [
     {
       label: 'Otp Number',
@@ -44,3 +45,117 @@ export const OtpScreenText = {
     },
   ],
 };
+
+export const DocumentReqScreenText = {
+  title: 'Below are the documents required for the loan application:',
+  subTitle: '',
+  headerText: 'Documents Required',
+};
+
+export const GstDetailsScreenText = {
+  title: 'Provide your GST number',
+  subTitle: 'We ask this to verify business tax registration status.',
+  headerText: 'Gst Details',
+};
+export const NameScreenText = {
+  title: 'Let’s start with your name',
+  subTitle: 'Enter your name as per your PAN card',
+  headerText: 'What’s your name?',
+};
+
+export const PanDetailsScreenText = {
+  title: 'Provide your PAN number',
+  subTitle: 'We ask this to authenticate key individuals involved.',
+  headerText: 'PAN Details',
+};
+
+export const GstDetailsForm = [
+  {
+    label: 'GST Number',
+    type: 'number',
+    inputType: 'number',
+    id: 'gstNumber',
+    placeholder: 'GST number',
+    form: {
+      required: 'GST number is required',
+    },
+  },
+  {
+    label: ' I don’t have a GST number',
+    type: 'number',
+    inputType: 'checkbox',
+    id: 'gstNumber',
+    placeholder: 'GST number',
+    // form: {
+    //   required: 'GST number is required',
+    // },
+  },
+];
+export const NameDetailsForm = [
+  {
+    label: 'Full Name',
+    type: 'text',
+    inputType: 'text',
+    id: 'fullName',
+    placeholder: 'Enter full name',
+    form: {
+      required: 'Full number is required',
+    },
+  },
+];
+
+export const PanDetailsForm = [
+  {
+    label: 'PAN number',
+    type: 'number',
+    inputType: 'number',
+    id: 'phoneNumber',
+    placeholder: '10 digit PAN number',
+    form: {
+      required: 'PAN number is required',
+    },
+  },
+  {
+    label:
+      'I confirm the above pan belongs to me. I authorize the lender/lending partners on KredMint app to pull my records from CKYCR, run credit checks on my behalf, obtain my report and share the report with other lending partners.',
+    type: 'number',
+    inputType: 'checkbox',
+    id: 'panNumber',
+    // form: {
+    //   required: 'Please check the box',
+    // },
+  },
+  {
+    label:
+      ' By continuing, I agree to CIBIL Terms and Conditions and authorise Kredmint Technologies to run CIBIL check for my profile.',
+    type: 'number',
+    inputType: 'checkbox',
+    id: 'panNumber',
+    placeholder: 'GST number',
+    // form: {
+    //   required: 'Please check the box',
+    // },
+  },
+];
+export const EmailPageForm = [
+  {
+    label: 'Email',
+    type: 'email',
+    inputType: 'text',
+    id: 'email',
+    placeholder: 'Email',
+    form: {
+      required: 'Email is required',
+    },
+  },
+  {
+    label: 'Password',
+    type: 'password',
+    inputType: 'text',
+    id: 'password',
+    placeholder: 'Password',
+    form: {
+      required: 'Password is required',
+    },
+  },
+];
