@@ -159,3 +159,18 @@ export const EmailPageForm = [
     },
   },
 ];
+
+export const KredmintBenefits = [
+  {
+    heading: 'Quick approvals for businesses',
+    text: 'Efficient approval process to support your business growth.',
+  },
+  {
+    heading: 'Flexible repayment options',
+    text: 'Flexible terms designed to keep your business moving.',
+  },
+  {
+    heading: 'Interest rate as low as 1.5% to 2.5%',
+    text: 'Benefit from interest rates as low as 1.5% for your growth.',
+  },
+];

@@ -27,9 +27,13 @@ module.exports = {
           10: '#DBDBDB',
           100: '#DADCDD',
           1000: '#636566',
+          c1: '#CBCBCB',
+          c2: '#F7F7F7',
         },
         blue: {
           100: '#244CA1',
+          c1: '#EDF7FF',
+          c2: '#F5FAFF',
         },
         white: {
           0: '#FFFFFF',
@@ -56,6 +60,7 @@ module.exports = {
           10: '#202224',
           100: '#131212',
           1000: '#3B3E43',
+          c1: '#686868',
         },
         shadow: {
           0: '0px 0px 14px rgba(0, 0, 0, 0.25)',
