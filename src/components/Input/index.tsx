@@ -164,7 +164,7 @@ export const Checkbox = ({
           type="checkbox"
           id={id}
           disabled={disable}
-          className={`size-5 rounded border border-gray-100 text-blue-600 outline-none focus:ring-2 focus:ring-blue-500 ${
+          className={`size-5 cursor-pointer rounded border border-gray-100 text-blue-600 outline-none focus:ring-2 focus:ring-blue-500 ${
             errorFields ? 'border-[#FF0000]' : ''
           }`}
           {...register(id, {
