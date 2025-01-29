@@ -12,4 +12,5 @@ const UseDisableRightClick = () => {
     };
   }, []);
 };
+
 export default UseDisableRightClick;
