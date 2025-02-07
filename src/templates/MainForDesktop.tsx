@@ -6,14 +6,16 @@ import { GstDetailsScreenText } from '@/utils/constants';
 import type { WithChildren } from '@/utils/interfaceConstants';
 
 const MainForDesktop: React.FC<WithChildren> = ({ children }) => (
-  <div className="flex h-screen flex-col bg-gray-c2">
-    <Header />
-    <OnBoardingCard
-      heading={GstDetailsScreenText.headerText}
-      subHeading={GstDetailsScreenText.subTitle}
-    >
-      {children}
-    </OnBoardingCard>
+  <div className="hidden sm:block">
+    <div className="flex h-screen flex-col bg-gray-c2">
+      <Header />
+      <OnBoardingCard
+        heading={GstDetailsScreenText.headerText}
+        subHeading={GstDetailsScreenText.subTitle}
+      >
+        {children}
+      </OnBoardingCard>
+    </div>
   </div>
 );
 

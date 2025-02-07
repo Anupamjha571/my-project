@@ -170,7 +170,7 @@ export const Checkbox = ({
           {...register(id, {
             ...form,
             validate: (value: boolean) => {
-              return value || 'This field is required';
+              return value;
             },
           })}
         />

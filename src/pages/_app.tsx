@@ -43,11 +43,17 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
       <QueryClientProvider client={queryClient}>
         <NextTopLoader />
 
-        {isStepperRoute ? (
-          getOnBoardingLayout(<Component {...pageProps} />)
-        ) : (
+        <div className="relative hidden sm:block">
+          {isStepperRoute ? (
+            getOnBoardingLayout(<Component {...pageProps} />)
+          ) : (
+            <Component {...pageProps} />
+          )}
+        </div>
+
+        <div className="block sm:hidden">
           <Component {...pageProps} />
-        )}
+        </div>
 
         <Toaster
           position="top-right"

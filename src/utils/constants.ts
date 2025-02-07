@@ -56,6 +56,7 @@ export const GstDetailsScreenText = {
   title: 'Provide your GST number',
   subTitle: 'We ask this to verify business tax registration status.',
   headerText: 'Gst Details',
+  btnText: 'Proceed',
 };
 export const NameScreenText = {
   title: 'Let’s start with your name',
@@ -84,11 +85,11 @@ export const GstDetailsForm = [
     label: ' I don’t have a GST number',
     type: 'number',
     inputType: 'checkbox',
-    id: 'gstNumber',
+    id: 'gstCheckbox',
     placeholder: 'GST number',
-    // form: {
-    //   required: 'GST number is required',
-    // },
+    form: {
+      required: false,
+    },
   },
 ];
 export const NameDetailsForm = [

@@ -1,0 +1,54 @@
+import React from 'react';
+import { useForm } from 'react-hook-form';
+
+import FormWrapper from '@/components/formWrapper';
+import BusinessSvg from '@/public/business-img.svg';
+import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
+import { AuthMain } from '@/templates/AuthMain';
+import { GstDetailsForm, GstDetailsScreenText } from '@/utils/constants';
+
+const BusinessIdentity = () => {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    watch,
+  } = useForm();
+
+  const FormSection = () => (
+    <div className="mt-8">
+      <FormWrapper
+        btnText={GstDetailsScreenText.btnText}
+        form={GstDetailsForm}
+        errors={errors}
+        register={register}
+        handleSubmit={handleSubmit}
+        watch={watch}
+      />
+    </div>
+  );
+
+  return (
+    <>
+      <div className="block sm:hidden">
+        <AuthMain
+          img={BusinessSvg}
+          eclipiseSvg={WelcomeEclipiseSvg}
+          title={GstDetailsScreenText.title}
+          subTitle={GstDetailsScreenText.subTitle}
+          headerText={GstDetailsScreenText.headerText}
+        >
+          <FormSection />
+          <div className="mt-2 flex items-center justify-center gap-2">
+            <p className="text-xs font-normal text-[#244CA1]">Skip this step</p>
+          </div>
+        </AuthMain>
+      </div>
+      <div className="hidden sm:block">
+        <FormSection />
+      </div>
+    </>
+  );
+};
+
+export default BusinessIdentity;
