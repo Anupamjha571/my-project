@@ -2,20 +2,28 @@ import '../styles/global.css';
 
 import type { AppProps } from 'next/app';
 import { usePathname } from 'next/navigation';
-import { useRouter } from 'next/router';
 import Script from 'next/script';
 import NextTopLoader from 'nextjs-toploader';
-import { useEffect } from 'react';
+import type { ReactElement, ReactNode } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Toaster } from 'react-hot-toast';
 import { QueryClient, QueryClientProvider } from 'react-query';
 
 import MainForDesktop from '@/templates/MainForDesktop';
+import { StepperData } from '@/utils/constants';
 
 import useDisableRightClick from '../hooks/useDisableRightClick';
 
+type NextPageWithLayout = {
+  getLayout?: (page: ReactElement) => ReactNode;
+};
+
 const MyApp = ({ Component, pageProps }: AppProps) => {
-  const router = useRouter();
   const pathname = usePathname();
+
+  const isStepperRoute = useMemo(() => {
+    return StepperData.some((step) => step.route === pathname);
+  }, [StepperData, pathname]);
 
   useDisableRightClick();
   const queryClient = new QueryClient();
@@ -25,8 +33,9 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
     }
   }, []);
 
-  const getLayout =
-    Component.getLayout ?? ((page) => <MainForDesktop>{page}</MainForDesktop>);
+  const getOnBoardingLayout =
+    (Component as NextPageWithLayout).getLayout ??
+    ((page) => <MainForDesktop>{page}</MainForDesktop>);
 
   return (
     <>
@@ -34,8 +43,8 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
       <QueryClientProvider client={queryClient}>
         <NextTopLoader />
 
-        {router.pathname === '/' ? (
-          getLayout(<Component {...pageProps} />)
+        {isStepperRoute ? (
+          getOnBoardingLayout(<Component {...pageProps} />)
         ) : (
           <Component {...pageProps} />
         )}
