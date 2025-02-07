@@ -9,14 +9,13 @@ import { useEffect } from 'react';
 import { Toaster } from 'react-hot-toast';
 import { QueryClient, QueryClientProvider } from 'react-query';
 
-import useWindowDimesions from '@/hooks/useWindowDimensions';
+import MainForDesktop from '@/templates/MainForDesktop';
 
 import useDisableRightClick from '../hooks/useDisableRightClick';
 
 const MyApp = ({ Component, pageProps }: AppProps) => {
   const router = useRouter();
   const pathname = usePathname();
-  const { isDesktopView } = useWindowDimesions();
 
   useDisableRightClick();
   const queryClient = new QueryClient();
@@ -25,31 +24,21 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
       top.location = self.location;
     }
   }, []);
+
+  const getLayout =
+    Component.getLayout ?? ((page) => <MainForDesktop>{page}</MainForDesktop>);
+
   return (
     <>
       {/* <Script src='https://sdk.cashfree.com/js/v3/cashfree.js' /> */}
       <QueryClientProvider client={queryClient}>
         <NextTopLoader />
 
-        <Component {...pageProps} />
-        {/* {isDesktopView ? (
-          <div className="relative hidden sm:block">
-            {router?.pathname !== '/login' &&
-            router?.pathname !== '/otp' &&
-            router?.pathname !== '/payment-details' &&
-            router?.pathname !== '/payment-confirm' &&
-            router?.pathname !== '/auth' &&
-            router?.pathname !== `/initiate-payment` ? (
-              getLayout(<Component {...pageProps} />)
-            ) : (
-              <Component {...pageProps} />
-            )}
-          </div>
+        {router.pathname === '/' ? (
+          getLayout(<Component {...pageProps} />)
         ) : (
-          <div className="block sm:hidden">
-            <Component {...pageProps} />
-          </div>
-        )} */}
+          <Component {...pageProps} />
+        )}
 
         <Toaster
           position="top-right"
