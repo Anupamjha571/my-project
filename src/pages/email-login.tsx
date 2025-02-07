@@ -17,7 +17,7 @@ const EmailPage = () => {
     formState: { errors },
     watch,
   } = useForm();
-  const submitHandler = async (data: any) => router.push('/business-identity');
+  const submitHandler = async (data: any) => router.push('/');
   return (
     <AuthMain
       img={EmailScreenSvg}
