@@ -40,7 +40,14 @@ export const OtpScreenText = {
       placeholder: '-',
       form: {
         required: 'Phone number is required',
-        maxLength: 10,
+        minLength: {
+          value: 10,
+          message: 'Phone number must have 10 characters',
+        },
+        maxLength: {
+          value: 10,
+          message: 'Phone number must have 10 characters',
+        },
       },
     },
   ],
