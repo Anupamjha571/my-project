@@ -2,6 +2,7 @@ import React from 'react';
 import { useForm } from 'react-hook-form';
 
 import FormWrapper from '@/components/formWrapper';
+import useWindowDimesions from '@/hooks/useWindowDimensions';
 import BusinessSvg from '@/public/business-img.svg';
 import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
 import { AuthMain } from '@/templates/AuthMain';
@@ -30,26 +31,29 @@ const BusinessIdentity = () => {
       />
     </div>
   );
-
+  const { isDesktopView } = useWindowDimesions();
   return (
     <>
-      <div className="block sm:hidden">
-        <AuthMain
-          img={BusinessSvg}
-          eclipiseSvg={WelcomeEclipiseSvg}
-          title={GstDetailsScreenText.title}
-          subTitle={GstDetailsScreenText.subTitle}
-          headerText={GstDetailsScreenText.headerText}
-        >
-          <FormSection />
-          <div className="mt-2 flex items-center justify-center gap-2">
-            <p className="text-xs font-normal text-[#244CA1]">Skip this step</p>
-          </div>
-        </AuthMain>
-      </div>
-      <div className="hidden sm:block">
+      {!isDesktopView ? (
+        <div className="block sm:hidden">
+          <AuthMain
+            img={BusinessSvg}
+            eclipiseSvg={WelcomeEclipiseSvg}
+            title={GstDetailsScreenText.title}
+            subTitle={GstDetailsScreenText.subTitle}
+            headerText={GstDetailsScreenText.headerText}
+          >
+            <FormSection />
+            <div className="mt-2 flex items-center justify-center gap-2">
+              <p className="text-xs font-normal text-[#244CA1]">
+                Skip this step
+              </p>
+            </div>
+          </AuthMain>
+        </div>
+      ) : (
         <FormSection />
-      </div>
+      )}
     </>
   );
 };
