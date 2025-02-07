@@ -17,6 +17,7 @@ const FormWrapper = (props) => {
     watch,
     handleSubmit,
     submitHandler,
+    forgotPass,
     btnText,
   } = props;
 
@@ -76,6 +77,7 @@ const FormWrapper = (props) => {
           );
         })}
       </div>
+      {forgotPass && <p className="text-blue-100">Forgot Password?</p>}
       <div className="flex h-[18vh] flex-col justify-end">
         {pathname === '/login/' ? (
           <p className="mt-16 text-xs font-normal text-gray-0">
