@@ -17,6 +17,7 @@ const EmailPage = () => {
     formState: { errors },
     watch,
   } = useForm();
+  const submitHandler = async (data: any) => router.push('/business-identity');
   return (
     <AuthMain
       img={EmailScreenSvg}
@@ -55,6 +56,7 @@ const EmailPage = () => {
           register={register}
           handleSubmit={handleSubmit}
           watch={watch}
+          submitHandler={submitHandler}
         />
       </div>
       {/* <div className="mt-2 flex items-center justify-center gap-2">
