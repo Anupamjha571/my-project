@@ -174,3 +174,14 @@ export const KredmintBenefits = [
     text: 'Benefit from interest rates as low as 1.5% for your growth.',
   },
 ];
+
+export const StepperData = [
+  { pageName: 'GST Number', route: '/' },
+  { pageName: 'Business Details', route: '/business-details/' },
+  { pageName: 'Director Details', route: '/director-details/' },
+  { pageName: 'Bank Details', route: '/bank-details/' },
+  { pageName: 'ITR Details', route: '/itr-details/' },
+  { pageName: 'GST Details', route: '/gst-details/' },
+];
+
+export const SeecureText = `Your data is 100% safe and secure.`;

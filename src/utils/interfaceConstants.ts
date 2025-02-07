@@ -21,3 +21,10 @@ export interface FormFieldProps {
   disable?: boolean;
   watch: any;
 }
+export interface WithChildren {
+  children: React.ReactNode;
+}
+export interface OnBoardingCardProps extends WithChildren {
+  heading: string;
+  subHeading: string;
+}

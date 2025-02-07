@@ -29,11 +29,14 @@ module.exports = {
           1000: '#636566',
           c1: '#CBCBCB',
           c2: '#F7F7F7',
+          c3: '#D1D1D1',
+          c4: '#F2F2F2',
         },
         blue: {
           100: '#244CA1',
           c1: '#EDF7FF',
           c2: '#F5FAFF',
+          c3: '#F0F7FF',
         },
         white: {
           0: '#FFFFFF',
@@ -70,6 +73,8 @@ module.exports = {
         green: {
           0: '#E2FFDE',
           10: '#1D910C',
+          100: '#E7FBE7',
+          c1: '#238C41',
         },
       },
       height: {

@@ -9,7 +9,11 @@ import userIcon from '@/public/user.svg';
 import vector from '@/public/Vector.svg';
 import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
 import { AuthMain } from '@/templates/AuthMain';
-import { DocumentReqScreenText } from '@/utils/constants';
+import {
+  DocumentReqScreenText,
+  SeecureText,
+  SeecureText,
+} from '@/utils/constants';
 
 const DocumentRequired = () => {
   return (
@@ -76,9 +80,7 @@ const DocumentRequired = () => {
 
       <div className="mt-2 flex items-center justify-center gap-2">
         <Image src={vector} alt="" />
-        <p className="text-xs font-normal">
-          Your data is 100% safe and secure.
-        </p>
+        <p className="text-xs font-normal">{SeecureText}</p>
       </div>
     </AuthMain>
   );
