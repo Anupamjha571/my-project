@@ -44,6 +44,7 @@ export const LoginInput = ({
             placeholder={`+91   ${placeholder}`}
             id={id}
             maxLength={max}
+            autoFocus
             onPaste={onPaste}
             onWheel={(e: React.ChangeEvent<HTMLInputElement>) =>
               e.target.blur()
@@ -114,6 +115,7 @@ export const Input = ({
             placeholder={placeholder}
             id={id}
             maxLength={max}
+            autoFocus
             onPaste={onPaste}
             onWheel={(e: React.ChangeEvent<HTMLInputElement>) =>
               e.target.blur()
