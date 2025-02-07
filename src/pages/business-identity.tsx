@@ -15,6 +15,8 @@ const BusinessIdentity = () => {
     watch,
   } = useForm();
 
+  const submitHandler = (data: any) => console.log({ data });
+
   const FormSection = () => (
     <div className="mt-8">
       <FormWrapper
@@ -24,6 +26,7 @@ const BusinessIdentity = () => {
         register={register}
         handleSubmit={handleSubmit}
         watch={watch}
+        submitHandler={submitHandler}
       />
     </div>
   );

@@ -73,16 +73,18 @@ export const PanDetailsScreenText = {
 export const GstDetailsForm = [
   {
     label: 'GST Number',
-    type: 'number',
-    inputType: 'number',
+    type: 'text',
+    inputType: 'text',
     id: 'gstNumber',
     placeholder: 'GST number',
     form: {
       required: 'GST number is required',
+      minLength: { value: 15, message: 'GST number must have 15 characters' },
+      maxLength: { value: 15, message: 'GST number must have 15 characters' },
     },
   },
   {
-    label: ' I don’t have a GST number',
+    label: 'I don’t have a GST number',
     type: 'number',
     inputType: 'checkbox',
     id: 'gstCheckbox',
@@ -114,6 +116,8 @@ export const PanDetailsForm = [
     placeholder: '10 digit PAN number',
     form: {
       required: 'PAN number is required',
+      minLength: { value: 10, message: 'PAN number must have 10 characters' },
+      maxLength: { value: 10, message: 'PAN number must have 10 characters' },
     },
   },
   {

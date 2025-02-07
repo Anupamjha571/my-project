@@ -9,6 +9,7 @@ import { useEffect, useMemo } from 'react';
 import { Toaster } from 'react-hot-toast';
 import { QueryClient, QueryClientProvider } from 'react-query';
 
+import useWindowDimesions from '@/hooks/useWindowDimensions';
 import MainForDesktop from '@/templates/MainForDesktop';
 import { StepperData } from '@/utils/constants';
 
@@ -19,6 +20,7 @@ type NextPageWithLayout = {
 };
 
 const MyApp = ({ Component, pageProps }: AppProps) => {
+  const { isDesktopView } = useWindowDimesions();
   const pathname = usePathname();
 
   const isStepperRoute = useMemo(() => {
@@ -42,19 +44,19 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
       {/* <Script src='https://sdk.cashfree.com/js/v3/cashfree.js' /> */}
       <QueryClientProvider client={queryClient}>
         <NextTopLoader />
-
-        <div className="relative hidden sm:block">
-          {isStepperRoute ? (
-            getOnBoardingLayout(<Component {...pageProps} />)
-          ) : (
+        {isDesktopView ? (
+          <div className="relative hidden sm:block">
+            {isStepperRoute ? (
+              getOnBoardingLayout(<Component {...pageProps} />)
+            ) : (
+              <Component {...pageProps} />
+            )}
+          </div>
+        ) : (
+          <div className="block sm:hidden">
             <Component {...pageProps} />
-          )}
-        </div>
-
-        <div className="block sm:hidden">
-          <Component {...pageProps} />
-        </div>
-
+          </div>
+        )}
         <Toaster
           position="top-right"
           toastOptions={{
