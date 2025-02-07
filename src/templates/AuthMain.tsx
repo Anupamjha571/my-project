@@ -52,7 +52,7 @@ const AuthMain = (props: IAuthMainProps) => (
       </div>
     </div>
     <div className="hidden sm:block">
-      <AuthMainForDesktop />
+      <AuthMainForDesktop children={props.children} />
     </div>
   </>
 );

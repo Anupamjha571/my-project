@@ -1,9 +1,11 @@
+import Image from 'next/image';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
 import { useForm } from 'react-hook-form';
 
 import Button from '@/components/Button';
+import BackArrow from '@/public/BackArrow.svg';
 import SMSSVG from '@/public/sms.svg';
 import WelcomeSvg from '@/public/welcome.svg';
 import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
@@ -83,6 +85,21 @@ const Index = () => {
       subTitle={OtpScreenText.subTitle}
       headerText={OtpScreenText.headerText}
     >
+      <div className="flex flex-col gap-12">
+        <div className=" flex items-center gap-3">
+          <Image
+            src={BackArrow}
+            alt="BackIcon"
+            className="hidden cursor-pointer sm:block"
+            onClick={() => router.back()}
+          />
+          <p className=" hidden text-base font-medium sm:block">Go back </p>
+        </div>
+
+        <p className=" hidden text-base font-medium sm:block">
+          Enter the 4 digit OTP you received on{' '}
+        </p>
+      </div>
       <p className="mt-2 text-sm font-normal">
         +91 {mobileNum}{' '}
         <span
@@ -110,7 +127,7 @@ const Index = () => {
             />
           ))}
         </div>
-        <p className="mt-14 text-xs font-normal opacity-80">
+        <p className="mt-14 text-xs font-normal opacity-80 sm:mt-48">
           Didn&apos;t receive the OTP? Retry in <b>{timeLeft}</b> seconds via:
         </p>
         <div className="mt-4 flex w-[84%] items-center justify-between gap-4">

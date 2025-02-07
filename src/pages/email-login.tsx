@@ -1,7 +1,10 @@
+import Image from 'next/image';
+import router from 'next/router';
 import React from 'react';
 import { useForm } from 'react-hook-form';
 
 import FormWrapper from '@/components/formWrapper';
+import BackArrow from '@/public/BackArrow.svg';
 import EmailScreenSvg from '@/public/EmailScreen.svg';
 import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
 import { AuthMain } from '@/templates/AuthMain';
@@ -22,8 +25,30 @@ const EmailPage = () => {
       subTitle={NameScreenText.subTitle}
       headerText={NameScreenText.headerText}
     >
+      <div className="flex flex-col gap-12">
+        <div className=" flex items-center gap-3">
+          <Image
+            src={BackArrow}
+            alt="BackIcon"
+            className="hidden cursor-pointer sm:block"
+            onClick={() => router.back()}
+          />
+          <p className=" hidden text-base  font-normal text-[#3B3E43] opacity-80 sm:block">
+            Go back{' '}
+          </p>
+        </div>
+
+        <p className=" hidden text-3xl font-medium text-black-1000 sm:block">
+          Sign in{' '}
+        </p>
+      </div>
+      <p className=" mt-10 hidden text-base font-medium sm:block">
+        {' '}
+        Sign in with email and password
+      </p>
       <div className="mt-8">
         <FormWrapper
+          forgotPass={true}
           btnText={'Proceed '}
           form={EmailPageForm}
           errors={errors}

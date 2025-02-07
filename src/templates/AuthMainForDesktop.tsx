@@ -49,10 +49,12 @@ const AuthMainForDesktop = (props: IAuthMainProps) => (
       className="flex items-center justify-center"
       style={{ height: 'calc(100vh - 76px)' }}
     >
-      <AuthBenefits />
-      <div className="w-[423px] rounded-r-lg bg-white-0 p-8">
-        <h1 className="text-3xl font-medium text-black-1000">Sign In</h1>
-        {props.children}
+      <div className="flex justify-center p-3 sm:w-full">
+        <AuthBenefits />
+        <div className="flex w-[423px] flex-col rounded-r-lg bg-white-0 p-8">
+          {/* <h1 className="mb-6 text-3xl font-medium text-black-1000">Sign In</h1> */}
+          {props.children}
+        </div>
       </div>
     </div>
   </div>

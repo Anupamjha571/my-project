@@ -37,6 +37,13 @@ const Login = () => {
       hideHeader={true}
     >
       <div className="mt-6"></div>
+      {/* <h1 className="text-3xl font-medium text-black-1000 sm:block">Sign In</h1> */}
+      <p className="mb-6 hidden text-3xl font-medium text-black-1000 sm:block">
+        Sign In{' '}
+      </p>
+      <p className="mb-4 hidden text-base font-medium sm:block">
+        Sign in with phone number{' '}
+      </p>
       <FormWrapper
         btnText={LoginScreenText.otp}
         form={LoginScreenText.loginForm}
