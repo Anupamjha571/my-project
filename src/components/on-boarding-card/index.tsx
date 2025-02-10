@@ -15,7 +15,7 @@ const OnBoardingCard: React.FC<OnBoardingCardProps> = ({
 }) => {
   const router = useRouter();
   return (
-    <div className="m-auto">
+    <div className="relative m-auto my-8 overflow-y-auto">
       <div className="rounded-t-lg bg-white-0 p-8">
         <button
           className="flex gap-2 text-xs font-normal"
@@ -27,12 +27,12 @@ const OnBoardingCard: React.FC<OnBoardingCardProps> = ({
           <div className="flex flex-col gap-2">
             <h1 className="text-2xl font-medium text-black-1000">{heading}</h1>
             <h4 className="text-sm font-normal text-black-c1">{subHeading}</h4>
-            {children}
           </div>
           <Image src={GstSvg} alt="GstSvg" />
         </div>
+        {children}
       </div>
-      <div className="rounded-b-lg">
+      <div className="absolute inset-x-0 bottom-0 z-50 rounded-b-lg">
         <label
           className="flex items-center justify-center gap-2 bg-blue-c3 py-4 text-xs font-normal"
           style={{ backgroundColor: '#F0F7FF' }}

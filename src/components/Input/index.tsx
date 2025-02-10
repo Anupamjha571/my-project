@@ -106,13 +106,14 @@ export const Input = ({
           }`}
         >
           <span className={`text-xxs ${value ? 'block' : 'hidden'}`}>
-            {placeholder}
+            {placeholder}{' '}
+            {form?.required ? <span className="text-red-100">*</span> : ''}
           </span>
           <input
             className={`w-full text-xs outline-none placeholder:text-xs placeholder:text-gray-1000`}
             type={type}
             disabled={disable}
-            placeholder={placeholder}
+            placeholder={`${placeholder}   ${form?.required ? '*' : ''}`}
             id={id}
             maxLength={max}
             autoFocus

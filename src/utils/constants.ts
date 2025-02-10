@@ -117,9 +117,9 @@ export const NameDetailsForm = [
 export const PanDetailsForm = [
   {
     label: 'PAN number',
-    type: 'number',
-    inputType: 'number',
-    id: 'phoneNumber',
+    type: 'text',
+    inputType: 'text',
+    id: 'panNumber',
     placeholder: '10 digit PAN number',
     form: {
       required: 'PAN number is required',
@@ -208,3 +208,85 @@ export const StepperData = [
 ];
 
 export const SeecureText = `Your data is 100% safe and secure.`;
+
+export const BusinessDetailsConstants = [
+  {
+    label: 'Your residence is - ',
+    type: 'password',
+    inputType: 'radio',
+    id: 'residenceType',
+    form: {
+      required: 'Residence type is required',
+    },
+  },
+  {
+    label: 'Director basic information',
+    inputType: 'heading',
+  },
+  {
+    label: 'Director PAN',
+    type: 'text',
+    inputType: 'text',
+    id: 'panNumber',
+    placeholder: 'Director PAN',
+    form: {
+      required: 'PAN number is required',
+      minLength: { value: 10, message: 'PAN number must have 10 characters' },
+      maxLength: { value: 10, message: 'PAN number must have 10 characters' },
+    },
+  },
+  {
+    label: 'Director Name',
+    type: 'text',
+    inputType: 'text',
+    id: 'directorName',
+    placeholder: 'Director name',
+    form: {
+      required: 'Name is required',
+    },
+  },
+  {
+    label: 'Director Email',
+    type: 'text',
+    inputType: 'text',
+    id: 'directorEmail',
+    placeholder: 'Director email',
+    form: {
+      required: 'Email is required',
+    },
+  },
+  {
+    label: 'Aadhar Card',
+    type: 'text',
+    inputType: 'text',
+    id: 'aadharCard',
+    placeholder: 'Aadhar card',
+    form: {
+      required: 'Aadhar number is required',
+      minLength: {
+        value: 16,
+        message: 'Aadhar number must have 16 characters',
+      },
+      maxLength: {
+        value: 16,
+        message: 'Aadhar number must have 16 characters',
+      },
+    },
+  },
+  {
+    label: 'Aadhar Card',
+    type: 'date',
+    inputType: 'date',
+    id: 'dob',
+    placeholder: 'date of birth',
+    form: {
+      required: 'DOB is required',
+    },
+  },
+  // {
+  //   label: 'Director address details',
+  //   inputType: 'heading',
+  // },
+];
+
+export const OnBoardingCardBtnClass = 'absolute right-8 w-64 bottom-[8%]';

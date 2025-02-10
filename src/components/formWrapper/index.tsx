@@ -5,6 +5,7 @@ import { LoginScreenText } from '@/utils/constants';
 
 import Button from '../Button';
 import { Checkbox, Input, LoginInput } from '../Input';
+import ToggleButton from '../ToggleBtn';
 
 const FormWrapper = (props) => {
   const pathname = usePathname();
@@ -19,6 +20,9 @@ const FormWrapper = (props) => {
     submitHandler,
     forgotPass,
     btnText,
+    setValue,
+    btnClass,
+    btnDivClass,
   } = props;
 
   return (
@@ -33,6 +37,17 @@ const FormWrapper = (props) => {
       <div className="grid w-full grid-cols-1 gap-x-4">
         {form?.map((item, index: number) => {
           const errorById = !!errors[item.id];
+
+          if (item.inputType === 'heading') {
+            return (
+              <h3
+                key={index}
+                className="mt-4 text-sm font-medium text-black-1000"
+              >
+                {item.label}
+              </h3>
+            );
+          }
 
           if (item.inputType === 'login') {
             return (
@@ -63,6 +78,20 @@ const FormWrapper = (props) => {
             );
           }
 
+          if (item?.inputType === 'radio') {
+            return (
+              <ToggleButton
+                {...item}
+                errors={errors}
+                key={index}
+                register={register}
+                handleSubmit={handleSubmit}
+                watch={watch}
+                setValue={setValue}
+              />
+            );
+          }
+
           return (
             <Input
               key={index}
@@ -78,7 +107,7 @@ const FormWrapper = (props) => {
         })}
       </div>
       {forgotPass && <p className="text-blue-100">Forgot Password?</p>}
-      <div className="flex h-[18vh] flex-col justify-end">
+      <div className={`flex h-[18vh] flex-col justify-end ${btnDivClass}`}>
         {pathname === '/login/' ? (
           <p className="mt-16 text-xs font-normal text-gray-0">
             {`${LoginScreenText.byContinuing}`}
@@ -90,7 +119,7 @@ const FormWrapper = (props) => {
           </p>
         ) : null}
         <div className="mt-5"></div>
-        <Button btnName={btnText} btnType={'primary'} />
+        <Button btnName={btnText} btnType={'primary'} className={btnClass} />
       </div>
     </form>
   );
