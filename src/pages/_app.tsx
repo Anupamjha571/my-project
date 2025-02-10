@@ -24,7 +24,7 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
   const pathname = usePathname();
 
   const isStepperRoute = useMemo(() => {
-    return StepperData.some((step) => step.route === pathname);
+    return StepperData.find((step) => step.route === pathname);
   }, [StepperData, pathname]);
 
   useDisableRightClick();
@@ -37,7 +37,9 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
 
   const getOnBoardingLayout =
     (Component as NextPageWithLayout).getLayout ??
-    ((page) => <MainForDesktop>{page}</MainForDesktop>);
+    ((page) => (
+      <MainForDesktop title={isStepperRoute?.headings}>{page}</MainForDesktop>
+    ));
 
   return (
     <>

@@ -1,3 +1,4 @@
+import { useRouter } from 'next/router';
 import React from 'react';
 import { useForm } from 'react-hook-form';
 
@@ -9,14 +10,18 @@ import { AuthMain } from '@/templates/AuthMain';
 import { GstDetailsForm, GstDetailsScreenText } from '@/utils/constants';
 
 const BusinessIdentity = () => {
+  const router = useRouter();
   const {
     register,
     handleSubmit,
     formState: { errors },
     watch,
   } = useForm();
+  const { isDesktopView } = useWindowDimesions();
 
-  const submitHandler = (data: any) => console.log({ data });
+  const submitHandler = async (data: any) => {
+    await router.push('/business-details');
+  };
 
   const FormSection = () => (
     <div className="mt-8">
@@ -31,7 +36,6 @@ const BusinessIdentity = () => {
       />
     </div>
   );
-  const { isDesktopView } = useWindowDimesions();
   return (
     <>
       {!isDesktopView ? (

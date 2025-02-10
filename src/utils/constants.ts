@@ -92,7 +92,7 @@ export const GstDetailsForm = [
   },
   {
     label: 'I don’t have a GST number',
-    type: 'number',
+    type: 'checkbox',
     inputType: 'checkbox',
     id: 'gstCheckbox',
     placeholder: 'GST number',
@@ -187,9 +187,20 @@ export const KredmintBenefits = [
   },
 ];
 
+export const BusinessDetailsScreenText = {
+  title: 'Provide business details',
+  subTitle: 'We ask this to assess business profile and operations.',
+  headerText: 'Business Details',
+  btnText: 'Proceed',
+};
+
 export const StepperData = [
-  { pageName: 'GST Number', route: '/' },
-  { pageName: 'Business Details', route: '/business-details/' },
+  { pageName: 'GST Number', route: '/', headings: GstDetailsScreenText },
+  {
+    pageName: 'Business Details',
+    route: '/business-details/',
+    headings: BusinessDetailsScreenText,
+  },
   { pageName: 'Director Details', route: '/director-details/' },
   { pageName: 'Bank Details', route: '/bank-details/' },
   { pageName: 'ITR Details', route: '/itr-details/' },

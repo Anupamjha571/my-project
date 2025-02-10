@@ -28,3 +28,10 @@ export interface OnBoardingCardProps extends WithChildren {
   heading: string;
   subHeading: string;
 }
+
+export interface MainForDesktopProps extends WithChildren {
+  title: {
+    headerText: string;
+    subTitle: string;
+  };
+}

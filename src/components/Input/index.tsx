@@ -146,7 +146,6 @@ export const Checkbox = ({
   form,
   errorFields,
   disable,
-  watch,
 }: {
   id: string;
   label: string;
@@ -155,10 +154,7 @@ export const Checkbox = ({
   form: any;
   errorFields?: boolean;
   disable?: boolean;
-  watch?: any;
 }) => {
-  const value = watch(id);
-
   return (
     <div className="mb-5">
       <div className="flex">
@@ -169,13 +165,9 @@ export const Checkbox = ({
           className={`size-5 cursor-pointer rounded border border-gray-100 text-blue-600 outline-none focus:ring-2 focus:ring-blue-500 ${
             errorFields ? 'border-[#FF0000]' : ''
           }`}
-          {...register(id, {
-            ...form,
-            validate: (value: boolean) => {
-              return value;
-            },
-          })}
+          {...register(id, { ...form })}
         />
+
         <label
           htmlFor={id}
           className={`ml-2 text-sm text-black-1000 ${
