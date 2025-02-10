@@ -1,5 +1,6 @@
 import React from 'react';
 
+import ToggleButton from '@/components/ToggleBtn';
 import useWindowDimesions from '@/hooks/useWindowDimensions';
 import BusinessSvg from '@/public/business-img.svg';
 import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
@@ -27,7 +28,7 @@ const BuisnessDetails = () => {
           </AuthMain>
         </div>
       ) : (
-        <></>
+        <ToggleButton />
       )}
     </>
   );
