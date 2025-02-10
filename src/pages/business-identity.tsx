@@ -22,6 +22,9 @@ const BusinessIdentity = () => {
   const submitHandler = async (data: any) => {
     await router.push('/business-details');
   };
+  const handleCheckboxChange = () => {
+    router.push('/pan-details');
+  };
 
   const FormSection = () => (
     <div className="mt-8">
@@ -33,6 +36,7 @@ const BusinessIdentity = () => {
         handleSubmit={handleSubmit}
         watch={watch}
         submitHandler={submitHandler}
+        onCheckboxChange={handleCheckboxChange}
       />
     </div>
   );

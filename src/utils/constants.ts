@@ -77,6 +77,12 @@ export const PanDetailsScreenText = {
   headerText: 'PAN Details',
 };
 
+export const ConfirmKycScreenText = {
+  title: 'Confirm your details',
+  subTitle: '',
+  headerText: 'Confirm KYC ',
+};
+
 export const GstDetailsForm = [
   {
     label: 'GST Number',
@@ -193,6 +199,12 @@ export const BusinessDetailsScreenText = {
   headerText: 'Business Details',
   btnText: 'Proceed',
 };
+export const PanDetailScreenText = {
+  title: 'Provide your business PAN number',
+  subTitle: 'We ask this to authenticate key individuals involved.',
+  headerText: 'Pan Details',
+  btnText: 'Proceed',
+};
 
 export const StepperData = [
   { pageName: 'GST Number', route: '/', headings: GstDetailsScreenText },
@@ -201,10 +213,21 @@ export const StepperData = [
     route: '/business-details/',
     headings: BusinessDetailsScreenText,
   },
+  {
+    pageName: 'Pan Details',
+    route: '/pan-details/',
+    headings: PanDetailScreenText,
+  },
+
   { pageName: 'Director Details', route: '/director-details/' },
   { pageName: 'Bank Details', route: '/bank-details/' },
   { pageName: 'ITR Details', route: '/itr-details/' },
   { pageName: 'GST Details', route: '/gst-details/' },
+  {
+    pageName: 'Confirm Kyc',
+    route: '/confirm-kyc/',
+    headings: GstDetailsScreenText,
+  },
 ];
 
 export const SeecureText = `Your data is 100% safe and secure.`;

@@ -19,6 +19,7 @@ const FormWrapper = (props) => {
     submitHandler,
     forgotPass,
     btnText,
+    onCheckboxChange,
   } = props;
 
   return (
@@ -59,6 +60,7 @@ const FormWrapper = (props) => {
                 disable={disable}
                 onPaste={onPaste}
                 watch={watch}
+                onCheckboxChange={onCheckboxChange}
               />
             );
           }
