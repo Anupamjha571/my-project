@@ -54,7 +54,7 @@ const BuisnessDetails = () => {
             watch={watch}
             submitHandler={submitHandler}
             setValue={setValue}
-            btnClass={OnBoardingCardBtnClass}
+            btnClass={`${OnBoardingCardBtnClass} bottom-[11%]`}
             btnDivClass={'h-[7vh]'}
           />
         </div>

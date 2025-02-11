@@ -3,7 +3,7 @@ import moment from 'moment';
 import type { GetServerSidePropsContext } from 'next';
 import Router from 'next/router';
 
-import { StatusConstants } from './constants';
+import { SpanValues, StatusConstants } from './constants';
 import { getPath } from './urlHelper';
 
 export const capitalize = (str: string) => {
@@ -536,3 +536,8 @@ export function LoadScriptForRazorPay(src) {
     document.body.appendChild(script);
   });
 }
+
+export const getColSpanValue = (span: string) => {
+  const value = SpanValues.filter((v) => span === v.key);
+  return value.length > 0 ? value?.[0].value : '';
+};

@@ -2,6 +2,7 @@ import { usePathname } from 'next/navigation';
 import React from 'react';
 
 import { LoginScreenText } from '@/utils/constants';
+import { getColSpanValue } from '@/utils/helper';
 
 import Button from '../Button';
 import { Checkbox, Input, LoginInput } from '../Input';
@@ -34,18 +35,17 @@ const FormWrapper = (props) => {
         }
       }}
     >
-      <div className="grid w-full grid-cols-1 gap-x-4">
+      <div className="grid w-full grid-cols-6 gap-x-4">
         {form?.map((item, index: number) => {
           const errorById = !!errors[item.id];
 
           if (item.inputType === 'heading') {
             return (
-              <h3
-                key={index}
-                className="mt-4 text-sm font-medium text-black-1000"
-              >
-                {item.label}
-              </h3>
+              <div key={index} className={`mb-3 ${getColSpanValue(item.span)}`}>
+                <h3 className="mt-4 text-sm font-medium text-black-1000">
+                  {item.label}
+                </h3>
+              </div>
             );
           }
 
@@ -80,15 +80,16 @@ const FormWrapper = (props) => {
 
           if (item?.inputType === 'radio') {
             return (
-              <ToggleButton
-                {...item}
-                errors={errors}
-                key={index}
-                register={register}
-                handleSubmit={handleSubmit}
-                watch={watch}
-                setValue={setValue}
-              />
+              <div key={index} className={`${getColSpanValue(item.span)}`}>
+                <ToggleButton
+                  {...item}
+                  errors={errors}
+                  register={register}
+                  handleSubmit={handleSubmit}
+                  watch={watch}
+                  setValue={setValue}
+                />
+              </div>
             );
           }
 

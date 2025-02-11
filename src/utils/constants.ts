@@ -194,6 +194,13 @@ export const BusinessDetailsScreenText = {
   btnText: 'Proceed',
 };
 
+export const DirectorDetailsScreenText = {
+  title: 'Provide director details',
+  subTitle: 'We ask this to authenticate key individuals involved.',
+  headerText: 'Director Details',
+  btnText: 'Proceed',
+};
+
 export const StepperData = [
   { pageName: 'GST Number', route: '/', headings: GstDetailsScreenText },
   {
@@ -201,7 +208,11 @@ export const StepperData = [
     route: '/business-details/',
     headings: BusinessDetailsScreenText,
   },
-  { pageName: 'Director Details', route: '/director-details/' },
+  {
+    pageName: 'Director Details',
+    route: '/director-details/',
+    headings: DirectorDetailsScreenText,
+  },
   { pageName: 'Bank Details', route: '/bank-details/' },
   { pageName: 'ITR Details', route: '/itr-details/' },
   { pageName: 'GST Details', route: '/gst-details/' },
@@ -211,6 +222,63 @@ export const SeecureText = `Your data is 100% safe and secure.`;
 
 export const BusinessDetailsConstants = [
   {
+    label: 'Business address',
+    inputType: 'heading',
+    span: 'two',
+  },
+  {
+    label: 'Capital Needed',
+    inputType: 'heading',
+    span: 'two',
+  },
+  {
+    label: 'Address Line 1',
+    type: 'text',
+    inputType: 'text',
+    id: 'addressLine1',
+    placeholder: 'Address Line 1',
+    form: {
+      required: 'Address line 1 is required',
+    },
+    span: 'two',
+  },
+  {
+    label: 'Address Line 2',
+    type: 'text',
+    inputType: 'text',
+    id: 'addressLine2',
+    placeholder: 'Address Line 2',
+    form: {
+      required: false,
+    },
+    span: 'two',
+  },
+  {
+    label: 'Address Line 3',
+    type: 'text',
+    inputType: 'text',
+    id: 'addressLine3',
+    placeholder: 'Address Line 3',
+    form: {
+      required: false,
+    },
+    span: 'two',
+  },
+  {
+    label: 'Pincode',
+    type: 'number',
+    inputType: 'text',
+    id: 'pincode',
+    placeholder: 'Pincode',
+    form: {
+      required: 'pincode is required',
+    },
+    span: 'two',
+  },
+];
+
+export const DirectorDetailsConstants = [
+  {
     label: 'Your residence is - ',
     type: 'password',
     inputType: 'radio',
@@ -218,10 +286,17 @@ export const BusinessDetailsConstants = [
     form: {
       required: 'Residence type is required',
     },
+    span: 'one',
   },
   {
     label: 'Director basic information',
     inputType: 'heading',
+    span: 'two',
+  },
+  {
+    label: 'Director address details',
+    inputType: 'heading',
+    span: 'two',
   },
   {
     label: 'Director PAN',
@@ -234,6 +309,18 @@ export const BusinessDetailsConstants = [
       minLength: { value: 10, message: 'PAN number must have 10 characters' },
       maxLength: { value: 10, message: 'PAN number must have 10 characters' },
     },
+    span: 'two',
+  },
+  {
+    label: 'Address Line 1',
+    type: 'text',
+    inputType: 'text',
+    id: 'addressLine1',
+    placeholder: 'Address Line 1',
+    form: {
+      required: 'Address line 1 is required',
+    },
+    span: 'two',
   },
   {
     label: 'Director Name',
@@ -244,6 +331,18 @@ export const BusinessDetailsConstants = [
     form: {
       required: 'Name is required',
     },
+    span: 'two',
+  },
+  {
+    label: 'Address Line 2',
+    type: 'text',
+    inputType: 'text',
+    id: 'addressLine2',
+    placeholder: 'Address Line 2',
+    form: {
+      required: false,
+    },
+    span: 'two',
   },
   {
     label: 'Director Email',
@@ -254,6 +353,18 @@ export const BusinessDetailsConstants = [
     form: {
       required: 'Email is required',
     },
+    span: 'two',
+  },
+  {
+    label: 'Address Line 3',
+    type: 'text',
+    inputType: 'text',
+    id: 'addressLine3',
+    placeholder: 'Address Line 3',
+    form: {
+      required: false,
+    },
+    span: 'two',
   },
   {
     label: 'Aadhar Card',
@@ -261,6 +372,7 @@ export const BusinessDetailsConstants = [
     inputType: 'text',
     id: 'aadharCard',
     placeholder: 'Aadhar card',
+    span: 'two',
     form: {
       required: 'Aadhar number is required',
       minLength: {
@@ -274,6 +386,17 @@ export const BusinessDetailsConstants = [
     },
   },
   {
+    label: 'Pincode',
+    type: 'number',
+    inputType: 'text',
+    id: 'pincode',
+    placeholder: 'Pincode',
+    form: {
+      required: 'pincode is required',
+    },
+    span: 'two',
+  },
+  {
     label: 'Aadhar Card',
     type: 'date',
     inputType: 'date',
@@ -282,11 +405,14 @@ export const BusinessDetailsConstants = [
     form: {
       required: 'DOB is required',
     },
+    span: 'two',
   },
-  // {
-  //   label: 'Director address details',
-  //   inputType: 'heading',
-  // },
 ];
 
 export const OnBoardingCardBtnClass = 'absolute right-8 !w-64 bottom-[8%]';
+
+export const SpanValues = [
+  { key: 'one', value: 'col-span-6' },
+  { key: 'two', value: 'col-span-3' },
+  { key: 'three', value: 'col-span-2' },
+];

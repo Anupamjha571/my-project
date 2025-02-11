@@ -1,6 +1,7 @@
 import Image from 'next/image';
 
 import RightSvg from '@/public/right.svg';
+import { getColSpanValue } from '@/utils/helper';
 import type { FormFieldProps } from '@/utils/interfaceConstants';
 
 export const LoginInput = ({
@@ -90,11 +91,7 @@ export const Input = ({
 }: FormFieldProps) => {
   const value = watch(id);
   return (
-    <div
-      className={`mb-5 self-start ${
-        span === 'two' ? 'col-span-2' : 'col-span-1'
-      }`}
-    >
+    <div className={`mb-5 self-start  ${getColSpanValue(span)}`}>
       <div
         className={`relative flex w-full rounded-lg border border-solid bg-white-0 text-base leading-5 text-black-1000 outline-none ${
           errorFields ? 'border-[#FF0000]' : 'border-gray-100'
