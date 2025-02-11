@@ -1,3 +1,14 @@
+import type {
+  FieldErrors,
+  UseFormRegister,
+  UseFormSetValue,
+  UseFormWatch,
+} from 'react-hook-form';
+
+type FormValues = {
+  [key: string]: string;
+};
+
 export interface Errortype {
   message: string;
   type: string;
@@ -6,6 +17,7 @@ export interface Errortype {
 export interface FormType {
   required: string;
 }
+
 export interface FormFieldProps {
   placeholder: string;
   label?: string;
@@ -21,9 +33,11 @@ export interface FormFieldProps {
   disable?: boolean;
   watch: any;
 }
+
 export interface WithChildren {
   children: React.ReactNode;
 }
+
 export interface OnBoardingCardProps extends WithChildren {
   heading: string;
   subHeading: string;
@@ -34,4 +48,14 @@ export interface MainForDesktopProps extends WithChildren {
     headerText: string;
     subTitle: string;
   };
+}
+
+export interface ToggleButtonProps {
+  mainClass?: string;
+  knobClass?: string;
+  id: string;
+  errors: FieldErrors<FormValues>;
+  register: UseFormRegister<FormValues>;
+  watch: UseFormWatch<FormValues>;
+  setValue: UseFormSetValue<FormValues>;
 }

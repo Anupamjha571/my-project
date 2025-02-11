@@ -7,7 +7,11 @@ import useWindowDimesions from '@/hooks/useWindowDimensions';
 import BusinessSvg from '@/public/business-img.svg';
 import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
 import { AuthMain } from '@/templates/AuthMain';
-import { GstDetailsForm, GstDetailsScreenText } from '@/utils/constants';
+import {
+  GstDetailsForm,
+  GstDetailsScreenText,
+  OnBoardingCardBtnClass,
+} from '@/utils/constants';
 
 const BusinessIdentity = () => {
   const router = useRouter();
@@ -26,7 +30,7 @@ const BusinessIdentity = () => {
     router.push('/pan-details');
   };
 
-  const FormSection = () => (
+  const FormSection = ({ btnClass }) => (
     <div className="mt-8">
       <FormWrapper
         btnText={GstDetailsScreenText.btnText}
@@ -37,6 +41,7 @@ const BusinessIdentity = () => {
         watch={watch}
         submitHandler={submitHandler}
         onCheckboxChange={handleCheckboxChange}
+        btnClass={`${btnClass} bottom-[12%]`}
       />
     </div>
   );
@@ -51,7 +56,7 @@ const BusinessIdentity = () => {
             subTitle={GstDetailsScreenText.subTitle}
             headerText={GstDetailsScreenText.headerText}
           >
-            <FormSection />
+            <FormSection btnClass={undefined} />
             <div className="mt-2 flex items-center justify-center gap-2">
               <p className="text-xs font-normal text-[#244CA1]">
                 Skip this step
@@ -60,7 +65,7 @@ const BusinessIdentity = () => {
           </AuthMain>
         </div>
       ) : (
-        <FormSection />
+        <FormSection btnClass={OnBoardingCardBtnClass} />
       )}
     </>
   );
