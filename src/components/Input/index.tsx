@@ -144,6 +144,7 @@ export const Checkbox = ({
   form,
   errorFields,
   disable,
+  onCheckboxChange,
 }: {
   id: string;
   label: string;
@@ -152,6 +153,7 @@ export const Checkbox = ({
   form: any;
   errorFields?: boolean;
   disable?: boolean;
+  onCheckboxChange?: any;
 }) => {
   return (
     <div className="mb-5">
@@ -164,6 +166,11 @@ export const Checkbox = ({
             errorFields ? 'border-[#FF0000]' : ''
           }`}
           {...register(id, { ...form })}
+          onChange={(e) => {
+            if (onCheckboxChange) {
+              onCheckboxChange(e);
+            }
+          }}
         />
 
         <label
