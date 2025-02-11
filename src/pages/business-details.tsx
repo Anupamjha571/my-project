@@ -1,14 +1,30 @@
 import React from 'react';
+import { useForm } from 'react-hook-form';
 
-import ToggleButton from '@/components/ToggleBtn';
+import FormWrapper from '@/components/formWrapper';
 import useWindowDimesions from '@/hooks/useWindowDimensions';
 import BusinessSvg from '@/public/business-img.svg';
 import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
 import { AuthMain } from '@/templates/AuthMain';
-import { BusinessDetailsScreenText } from '@/utils/constants';
+import {
+  BusinessDetailsConstants,
+  BusinessDetailsScreenText,
+  OnBoardingCardBtnClass,
+} from '@/utils/constants';
 
 const BuisnessDetails = () => {
   const { isDesktopView } = useWindowDimesions();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    watch,
+    setValue,
+  } = useForm();
+  const submitHandler = async (data: any) => {
+    console.log(data);
+  };
+
   return (
     <>
       {!isDesktopView ? (
@@ -28,7 +44,20 @@ const BuisnessDetails = () => {
           </AuthMain>
         </div>
       ) : (
-        <ToggleButton />
+        <div>
+          <FormWrapper
+            btnText={'Proceed'}
+            form={BusinessDetailsConstants}
+            errors={errors}
+            register={register}
+            handleSubmit={handleSubmit}
+            watch={watch}
+            submitHandler={submitHandler}
+            setValue={setValue}
+            btnClass={`${OnBoardingCardBtnClass} bottom-[11%]`}
+            btnDivClass={'h-[7vh]'}
+          />
+        </div>
       )}
     </>
   );

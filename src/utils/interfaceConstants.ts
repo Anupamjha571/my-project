@@ -1,3 +1,14 @@
+import type {
+  FieldErrors,
+  UseFormRegister,
+  UseFormSetValue,
+  UseFormWatch,
+} from 'react-hook-form';
+
+type FormValues = {
+  [key: string]: string;
+};
+
 export interface Errortype {
   message: string;
   type: string;
@@ -42,4 +53,9 @@ export interface MainForDesktopProps extends WithChildren {
 export interface ToggleButtonProps {
   mainClass?: string;
   knobClass?: string;
+  id: string;
+  errors: FieldErrors<FormValues>;
+  register: UseFormRegister<FormValues>;
+  watch: UseFormWatch<FormValues>;
+  setValue: UseFormSetValue<FormValues>;
 }
