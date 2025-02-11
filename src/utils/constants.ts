@@ -79,7 +79,8 @@ export const PanDetailsScreenText = {
 
 export const ConfirmKycScreenText = {
   title: 'Confirm your details',
-  subTitle: '',
+  subTitle:
+    'We request this to confirm and verify your details for a smooth and hassle-free process.',
   headerText: 'Confirm KYC ',
 };
 
@@ -226,7 +227,7 @@ export const StepperData = [
   {
     pageName: 'Confirm Kyc',
     route: '/confirm-kyc/',
-    headings: GstDetailsScreenText,
+    headings: ConfirmKycScreenText,
   },
 ];
 

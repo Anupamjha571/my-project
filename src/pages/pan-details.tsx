@@ -34,7 +34,6 @@ const PanDetails = () => {
     <>
       {!isDesktopView ? (
         <div className="block sm:hidden">
-          {' '}
           <AuthMain
             img={PanScreenSvg}
             eclipiseSvg={WelcomeEclipiseSvg}
