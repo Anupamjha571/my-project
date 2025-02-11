@@ -96,6 +96,7 @@ export const GstDetailsForm = [
       minLength: { value: 15, message: 'GST number must have 15 characters' },
       maxLength: { value: 15, message: 'GST number must have 15 characters' },
     },
+    span: 'one',
   },
   {
     label: 'I don’t have a GST number',
@@ -106,6 +107,7 @@ export const GstDetailsForm = [
     form: {
       required: false,
     },
+    span: 'one',
   },
 ];
 export const NameDetailsForm = [
