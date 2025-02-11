@@ -289,4 +289,4 @@ export const BusinessDetailsConstants = [
   // },
 ];
 
-export const OnBoardingCardBtnClass = 'absolute right-8 w-64 bottom-[8%]';
+export const OnBoardingCardBtnClass = 'absolute right-8 !w-64 bottom-[8%]';

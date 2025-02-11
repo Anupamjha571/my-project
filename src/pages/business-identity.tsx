@@ -37,7 +37,7 @@ const BusinessIdentity = () => {
         handleSubmit={handleSubmit}
         watch={watch}
         submitHandler={submitHandler}
-        btnClass={`${btnClass} bottom-[10%]`}
+        btnClass={`${btnClass} bottom-[12%]`}
       />
     </div>
   );
