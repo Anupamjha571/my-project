@@ -6,24 +6,7 @@ import useWindowDimesions from '@/hooks/useWindowDimensions';
 import PanScreenSvg from '@/public/PanScreen.svg';
 import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
 import { AuthMain } from '@/templates/AuthMain';
-import { ConfirmKycScreenText } from '@/utils/constants';
-
-const dummyCardDetails = [
-  {
-    title: ' GST Details',
-    subHeading1: 'GST Number',
-    subText1: '27AAECS1234F1Z5',
-    subHeading2: 'Name as per PAN',
-    subText2: 'Kredmint',
-  },
-  {
-    title: ' Pan Details',
-    subHeading1: 'Your PAN Number',
-    subText1: '27AAECS1234F1Z5',
-    subHeading2: 'Name as per PAN',
-    subText2: 'Kredmint',
-  },
-];
+import { ConfirmKycScreenText, dummyCardDetails } from '@/utils/constants';
 
 const ConfirmKyc = () => {
   const { isDesktopView } = useWindowDimesions();
@@ -66,10 +49,6 @@ const ConfirmKyc = () => {
               subText2={card.subText2}
             />
           ))}
-          <div className="flex gap-4 p-4">
-            <Button btnName={'Edit Details'} btnType={'secondary'} />
-            <Button btnName={'Confirm Details'} btnType={'primary'} />
-          </div>
         </>
       )}
     </>

@@ -1,6 +1,6 @@
 import { useRouter } from 'next/router';
 import React from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 
 import FormWrapper from '@/components/formWrapper';
 import useWindowDimesions from '@/hooks/useWindowDimensions';
@@ -11,6 +11,8 @@ import {
   GstDetailsForm,
   GstDetailsScreenText,
   OnBoardingCardBtnClass,
+  PanDetailsForm,
+  PanDetailsScreenText,
 } from '@/utils/constants';
 
 const BusinessIdentity = () => {
@@ -19,6 +21,7 @@ const BusinessIdentity = () => {
     register,
     handleSubmit,
     formState: { errors },
+    control,
     watch,
   } = useForm();
   const { isDesktopView } = useWindowDimesions();
@@ -26,22 +29,27 @@ const BusinessIdentity = () => {
   const submitHandler = async (data: any) => {
     await router.push('/business-details');
   };
-  const handleCheckboxChange = () => {
-    router.push('/pan-details');
+
+  const handleClick = () => {
+    console.log('click');
   };
 
+  const checked = useWatch({ control, name: 'gstCheckbox' });
+
   const FormSection = ({ btnClass }) => (
-    <div className="mt-8">
+    <div className="mt-8 w-1/2">
       <FormWrapper
-        btnText={GstDetailsScreenText.btnText}
-        form={GstDetailsForm}
+        btnText={
+          checked ? PanDetailsScreenText.btnText : GstDetailsScreenText.btnText
+        }
+        form={checked ? PanDetailsForm : GstDetailsForm}
         errors={errors}
         register={register}
         handleSubmit={handleSubmit}
         watch={watch}
         submitHandler={submitHandler}
-        onCheckboxChange={handleCheckboxChange}
         btnClass={`${btnClass} bottom-[12%]`}
+        onClick={handleClick}
       />
     </div>
   );
@@ -54,7 +62,11 @@ const BusinessIdentity = () => {
             eclipiseSvg={WelcomeEclipiseSvg}
             title={GstDetailsScreenText.title}
             subTitle={GstDetailsScreenText.subTitle}
-            headerText={GstDetailsScreenText.headerText}
+            headerText={
+              checked
+                ? PanDetailsScreenText.headerText
+                : GstDetailsScreenText.headerText
+            }
           >
             <FormSection btnClass={undefined} />
             <div className="mt-2 flex items-center justify-center gap-2">

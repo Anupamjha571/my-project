@@ -21,9 +21,9 @@ const FormWrapper = (props) => {
     submitHandler,
     forgotPass,
     btnText,
-    onCheckboxChange,
     setValue,
     btnClass,
+    onclick,
     btnDivClass,
   } = props;
 
@@ -75,7 +75,6 @@ const FormWrapper = (props) => {
                 disable={disable}
                 onPaste={onPaste}
                 watch={watch}
-                onCheckboxChange={onCheckboxChange}
               />
             );
           }
@@ -122,7 +121,12 @@ const FormWrapper = (props) => {
           </p>
         ) : null}
         <div className="mt-5"></div>
-        <Button btnName={btnText} btnType={'primary'} className={btnClass} />
+        <Button
+          btnName={btnText}
+          btnType={'primary'}
+          className={btnClass}
+          onClick={onclick}
+        />
       </div>
     </form>
   );
