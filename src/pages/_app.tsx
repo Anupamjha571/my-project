@@ -9,6 +9,7 @@ import { useEffect, useMemo } from 'react';
 import { Toaster } from 'react-hot-toast';
 import { QueryClient, QueryClientProvider } from 'react-query';
 
+import { SidebarDataProvider } from '@/context/SidebarDataContext';
 import useWindowDimesions from '@/hooks/useWindowDimensions';
 import MainForDesktop from '@/templates/MainForDesktop';
 import { StepperData } from '@/utils/constants';
@@ -38,7 +39,9 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
   const getOnBoardingLayout =
     (Component as NextPageWithLayout).getLayout ??
     ((page) => (
-      <MainForDesktop title={isStepperRoute?.headings}>{page}</MainForDesktop>
+      <SidebarDataProvider workflowId={'67ac471deadff94935217195'}>
+        <MainForDesktop title={isStepperRoute?.headings}>{page}</MainForDesktop>
+      </SidebarDataProvider>
     ));
 
   return (

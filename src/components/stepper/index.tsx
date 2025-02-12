@@ -2,11 +2,13 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import React from 'react';
 
+import { useSidebarData } from '@/context/SidebarDataContext';
 import LockSvg from '@/public/lock.svg';
 import { StepperData } from '@/utils/constants';
 
 const Stepper = () => {
   const pathname = usePathname();
+  const { sidebarData, loading } = useSidebarData();
   const currentIndex = StepperData.findIndex((ele) => ele.route === pathname);
 
   return (
