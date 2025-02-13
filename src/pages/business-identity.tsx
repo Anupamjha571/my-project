@@ -1,16 +1,14 @@
+/* eslint-disable no-nested-ternary */
 import { useRouter } from 'next/router';
-import React from 'react';
+import React, { useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 
+import ConfirmDirectorDetails from '@/components/ConfirmDirectorDetails';
 import FormWrapper from '@/components/formWrapper';
 import useWindowDimesions from '@/hooks/useWindowDimensions';
-import BusinessSvg from '@/public/business-img.svg';
-import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
-import { AuthMain } from '@/templates/AuthMain';
 import {
   GstDetailsForm,
   GstDetailsScreenText,
-  OnBoardingCardBtnClass,
   PanDetailsForm,
   PanDetailsScreenText,
 } from '@/utils/constants';
@@ -23,15 +21,20 @@ const BusinessIdentity = () => {
     formState: { errors },
     control,
     watch,
-  } = useForm();
+  } = useForm({
+    defaultValues: {
+      gstNumber: '',
+      gstCheckbox: false,
+      panNumber: '',
+    },
+  });
   const { isDesktopView } = useWindowDimesions();
+  const [isconfirmKyc, setIsConfirmKyc] = useState(false);
 
   const submitHandler = async (data: any) => {
-    await router.push('/business-details');
-  };
+    setIsConfirmKyc(true);
 
-  const handleClick = () => {
-    console.log('click');
+    // await router.push('/business-details');
   };
 
   const checked = useWatch({ control, name: 'gstCheckbox' });
@@ -49,13 +52,12 @@ const BusinessIdentity = () => {
         watch={watch}
         submitHandler={submitHandler}
         btnClass={`${btnClass} bottom-[12%]`}
-        onClick={handleClick}
       />
     </div>
   );
   return (
     <>
-      {!isDesktopView ? (
+      {/* {!isDesktopView ? (
         <div className="block sm:hidden">
           <AuthMain
             img={BusinessSvg}
@@ -76,9 +78,12 @@ const BusinessIdentity = () => {
             </div>
           </AuthMain>
         </div>
+      ) : isconfirmKyc ? (
+        <ConfirmKyc />
       ) : (
         <FormSection btnClass={OnBoardingCardBtnClass} />
-      )}
+      )} */}
+      <ConfirmDirectorDetails />
     </>
   );
 };

@@ -108,6 +108,18 @@ export const dummyCardDetails = [
   },
 ];
 
+export const confirmDirectorDetails = [
+  {
+    title: ' Director No.1',
+    subHeading1: 'GST Number',
+    subText1: '27AAECS1234F1Z5',
+    subHeading2: 'Name as per PAN',
+    subText2: 'Kredmint',
+    subHeading3: 'Address',
+    subText3: '12B, Regal Tower Connaught Place, New Delhi 110001',
+  },
+];
+
 export const GstDetailsForm = [
   {
     label: 'GST Number',
@@ -165,7 +177,7 @@ export const PanDetailsForm = [
       'I confirm the above pan belongs to me. I authorize the lender/lending partners on KredMint app to pull my records from CKYCR, run credit checks on my behalf, obtain my report and share the report with other lending partners.',
     type: 'number',
     inputType: 'checkbox',
-    id: 'panNumber',
+    id: 'confirmPanOwnership',
     // form: {
     //   required: 'Please check the box',
     // },
@@ -175,7 +187,7 @@ export const PanDetailsForm = [
       ' By continuing, I agree to CIBIL Terms and Conditions and authorise Kredmint Technologies to run CIBIL check for my profile.',
     type: 'number',
     inputType: 'checkbox',
-    id: 'panNumber',
+    id: 'agreeCIBILCheck',
     placeholder: 'GST number',
     // form: {
     //   required: 'Please check the box',
@@ -356,7 +368,7 @@ export const DirectorDetailsConstants = [
     label: 'Director PAN',
     type: 'text',
     inputType: 'text',
-    id: 'panNumber',
+    id: 'DirectorPanNumber',
     placeholder: 'Director PAN',
     form: {
       required: 'PAN number is required',

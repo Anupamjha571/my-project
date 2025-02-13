@@ -90,7 +90,6 @@ export const Input = ({
   watch,
 }: FormFieldProps) => {
   const value = watch(id);
-  // console.log(value);
 
   return (
     <div className={`mb-5 self-start  ${getColSpanValue(span)}`}>
@@ -113,8 +112,8 @@ export const Input = ({
             type={type}
             disabled={disable}
             placeholder={`${placeholder}   ${form?.required ? '*' : ''}`}
-            id={id}
-            maxLength={max}
+            // id={id}
+            // maxLength={max}
             autoFocus
             onPaste={onPaste}
             onWheel={(e: React.ChangeEvent<HTMLInputElement>) =>
@@ -122,6 +121,7 @@ export const Input = ({
             }
             {...register(id, {
               ...form,
+
               validate: (value: string) => {
                 return (
                   value === '' ||
