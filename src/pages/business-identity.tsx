@@ -3,12 +3,16 @@ import { useRouter } from 'next/router';
 import React, { useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 
-import ConfirmDirectorDetails from '@/components/ConfirmDirectorDetails';
+import ConfirmKyc from '@/components/confirmKyc';
 import FormWrapper from '@/components/formWrapper';
 import useWindowDimesions from '@/hooks/useWindowDimensions';
+import BusinessSvg from '@/public/business-img.svg';
+import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
+import { AuthMain } from '@/templates/AuthMain';
 import {
   GstDetailsForm,
   GstDetailsScreenText,
+  OnBoardingCardBtnClass,
   PanDetailsForm,
   PanDetailsScreenText,
 } from '@/utils/constants';
@@ -36,6 +40,9 @@ const BusinessIdentity = () => {
 
     // await router.push('/business-details');
   };
+  const OnSubmitHandler = async (data: any) => {
+    await router.push('/business-details');
+  };
 
   const checked = useWatch({ control, name: 'gstCheckbox' });
 
@@ -57,7 +64,7 @@ const BusinessIdentity = () => {
   );
   return (
     <>
-      {/* {!isDesktopView ? (
+      {!isDesktopView ? (
         <div className="block sm:hidden">
           <AuthMain
             img={BusinessSvg}
@@ -79,11 +86,11 @@ const BusinessIdentity = () => {
           </AuthMain>
         </div>
       ) : isconfirmKyc ? (
-        <ConfirmKyc />
+        <ConfirmKyc handleClick={OnSubmitHandler} />
       ) : (
         <FormSection btnClass={OnBoardingCardBtnClass} />
-      )} */}
-      <ConfirmDirectorDetails />
+      )}
+      {/* <ConfirmDirectorDetails /> */}
     </>
   );
 };

@@ -8,7 +8,7 @@ import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
 import { AuthMain } from '@/templates/AuthMain';
 import { ConfirmKycScreenText, dummyCardDetails } from '@/utils/constants';
 
-const ConfirmKyc = () => {
+const ConfirmKyc = ({ handleClick }) => {
   const { isDesktopView } = useWindowDimesions();
   return (
     <>
@@ -33,7 +33,11 @@ const ConfirmKyc = () => {
             ))}
             <div className="flex gap-4 p-4">
               <Button btnName={'Edit Details'} btnType={'secondary'} />
-              <Button btnName={'Confirm Details'} btnType={'primary'} />
+              <Button
+                btnName={'Confirm Details'}
+                btnType={'primary'}
+                onClick={handleClick}
+              />
             </div>
           </AuthMain>
         </div>
@@ -50,7 +54,11 @@ const ConfirmKyc = () => {
             />
           ))}
           <div className="float-end flex w-1/2">
-            <Button btnName={'Confirm Details'} btnType={'primary'} />
+            <Button
+              btnName={'Confirm Details'}
+              btnType={'primary'}
+              onClick={handleClick}
+            />
           </div>
         </>
       )}
