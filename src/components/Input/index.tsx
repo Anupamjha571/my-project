@@ -112,8 +112,8 @@ export const Input = ({
             type={type}
             disabled={disable}
             placeholder={`${placeholder}   ${form?.required ? '*' : ''}`}
-            // id={id}
-            // maxLength={max}
+            id={id}
+            maxLength={max}
             autoFocus
             onPaste={onPaste}
             onWheel={(e: React.ChangeEvent<HTMLInputElement>) =>
