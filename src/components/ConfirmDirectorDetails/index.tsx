@@ -44,20 +44,28 @@ const ConfirmDirectorDetails = () => {
         </div>
       ) : (
         <>
-          <p>Saved directors</p>
-          {confirmDirectorDetails.map((card, index) => (
-            <DirectorCardDetails
-              key={index}
-              title={card.title}
-              subHeading1={card.subHeading1}
-              subText1={card.subText1}
-              subHeading2={card.subHeading2}
-              subText2={card.subText2}
-              subHeading3={card.subHeading3}
-              subText3={card.subText3}
-            />
-          ))}
-          <div className="float-end flex w-1/2">
+          <div className="w-2/3">
+            <p>Saved directors</p>
+            {confirmDirectorDetails.map((card, index) => (
+              <DirectorCardDetails
+                key={index}
+                title={card.title}
+                subHeading1={card.subHeading1}
+                subText1={card.subText1}
+                subHeading2={card.subHeading2}
+                subText2={card.subText2}
+                subHeading3={card.subHeading3}
+                subText3={card.subText3}
+              />
+            ))}
+
+            {/* <Button
+              btnName={'Add more (Optional) +'}
+              btnType={'secondary'}
+              className="!w-1/2 !text-xs"
+            /> */}
+          </div>
+          <div className="float-end mt-4 flex w-1/2">
             <Button btnName={'Confirm Details'} btnType={'primary'} />
           </div>
         </>
