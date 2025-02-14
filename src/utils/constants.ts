@@ -251,6 +251,13 @@ export const DirectorDetailsScreenText = {
   headerText: 'Director Details',
   btnText: 'Proceed',
 };
+export const BankDetailsScreenText = {
+  title: 'Provide bank statements',
+  subTitle:
+    'We use this to verify financial information and support your application process.',
+  headerText: 'Director Details',
+  btnText: 'Proceed',
+};
 
 export const StepperData = [
   { pageName: 'GST Number', route: '/', headings: GstDetailsScreenText },
@@ -269,7 +276,11 @@ export const StepperData = [
     route: '/director-details/',
     headings: DirectorDetailsScreenText,
   },
-  { pageName: 'Bank Details', route: '/bank-details/' },
+  {
+    pageName: 'Bank Details',
+    route: '/bank-details/',
+    headings: BankDetailsScreenText,
+  },
   { pageName: 'ITR Details', route: '/itr-details/' },
   { pageName: 'GST Details', route: '/gst-details/' },
   // {
