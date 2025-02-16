@@ -2,18 +2,17 @@
 import React from 'react';
 import { useForm } from 'react-hook-form';
 
-import FormWrapper from '@/components/formWrapper';
+import Button from '@/components/Button';
+import ButtonForUpload from '@/components/ButtonForUpload';
 import TextInfo from '@/components/textInfo';
+import ToggleBtn from '@/components/ToggleButton';
 import useWindowDimesions from '@/hooks/useWindowDimensions';
 import BusinessSvg from '@/public/business-img.svg';
 import LockScreen from '@/public/lockScreen.svg';
+import UploadSvg from '@/public/upload.svg';
 import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
 import { AuthMain } from '@/templates/AuthMain';
-import {
-  BankDetailsScreenText,
-  DirectorDetailsConstants,
-  OnBoardingCardBtnClass,
-} from '@/utils/constants';
+import { BankDetailsScreenText } from '@/utils/constants';
 
 const BankDetails = () => {
   const { isDesktopView } = useWindowDimesions();
@@ -53,18 +52,22 @@ const BankDetails = () => {
             img={LockScreen}
             alt="LockScreen"
             text="Your credentials are 100% safe and secure."
+            classNName="m"
           />
-          <FormWrapper
-            btnText={'Proceed'}
-            form={DirectorDetailsConstants}
-            errors={errors}
-            register={register}
-            handleSubmit={handleSubmit}
-            watch={watch}
-            submitHandler={submitHandler}
-            setValue={setValue}
-            btnClass={OnBoardingCardBtnClass}
-            btnDivClass={'h-[7vh]'}
+          <ToggleBtn
+            className="mb-6 mt-10"
+            toggleText1="Netbanking"
+            toggleText2="Upload bank statment"
+          />
+          <ButtonForUpload
+            btnName={'Fetch bank statement'}
+            btnImg={UploadSvg}
+            btnClass="ml-2 rounded-sm"
+          />
+          <Button
+            className="float-end mt-5 !w-1/3"
+            btnName={'Confirm & Proceed'}
+            btnType={'secondary'}
           />
         </>
       )}

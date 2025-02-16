@@ -4,6 +4,8 @@ import React from 'react';
 
 import GstSvg from '@/public/gst.svg';
 import LeftSvg from '@/public/left-arrow.svg';
+import SecureSvg from '@/public/secure.svg';
+import { SeecureText } from '@/utils/constants';
 import type { OnBoardingCardProps } from '@/utils/interfaceConstants';
 
 const OnBoardingCard: React.FC<OnBoardingCardProps> = ({
@@ -30,7 +32,7 @@ const OnBoardingCard: React.FC<OnBoardingCardProps> = ({
         </div>
         {children}
       </div>
-      {/* <div className="absolute inset-x-0 bottom-0 z-50 rounded-b-lg">
+      <div className="absolute inset-x-0 bottom-0 z-50 rounded-b-lg">
         <label
           className="flex items-center justify-center gap-2 bg-blue-c3 py-4 text-xs font-normal"
           style={{ backgroundColor: '#F0F7FF' }}
@@ -38,7 +40,7 @@ const OnBoardingCard: React.FC<OnBoardingCardProps> = ({
           <Image src={SecureSvg} alt="SecureSvg" />
           {SeecureText}
         </label>
-      </div> */}
+      </div>
     </div>
   );
 };

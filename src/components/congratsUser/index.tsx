@@ -8,7 +8,7 @@ import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
 import { AuthMain } from '@/templates/AuthMain';
 import { CongratsUserScreenText } from '@/utils/constants';
 
-const CongratsUser = () => {
+const CongratsUser = ({ handleClick }) => {
   const { isDesktopView } = useWindowDimesions();
   const FormSection = () => (
     <div className="mt-8">
@@ -23,7 +23,11 @@ const CongratsUser = () => {
         }
       />
       <div className="float-end mt-3 w-1/3">
-        <Button btnName={'Proceed to dashboard'} btnType={'primary'} />
+        <Button
+          btnName={'Proceed to dashboard'}
+          btnType={'primary'}
+          handleClick={handleClick}
+        />
       </div>
     </div>
   );
@@ -49,7 +53,11 @@ const CongratsUser = () => {
               }
             />
             <div className=" mt-3">
-              <Button btnName={'Continue to home'} btnType={'primary'} />
+              <Button
+                btnName={'Proceed to dashboard'}
+                btnType={'primary'}
+                handleClick={handleClick}
+              />
             </div>
           </AuthMain>
         </div>
