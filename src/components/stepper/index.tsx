@@ -11,6 +11,12 @@ const Stepper = () => {
   const { sidebarData, loading } = useSidebarData();
   const currentIndex = StepperData.findIndex((ele) => ele.route === pathname);
 
+  const data = sidebarData?.pageInfoDtoList
+    ?.map(({ pageId }) => StepperData[pageId])
+    .filter(Boolean); // Removes undefined mappings
+
+  console.log(data);
+
   return (
     <div className="flex justify-center p-4 xl:pt-7">
       {StepperData.map((ele, i) => (
