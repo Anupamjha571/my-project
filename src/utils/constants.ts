@@ -138,7 +138,7 @@ export const PanDetailsForm = [
     },
   },
   {
-    label: `I confirm that the PAN belongs to me and authorize KredMint's lending partners to access CKYCR records, conduct credit checks, and share the report.`,
+    label: `I confirm that the PAN belongs to me and authorize K₹EDMINT's lending partners to access CKYCR records, conduct credit checks, and share the report.`,
     type: 'checkbox',
     inputType: 'checkbox',
     span: 'one',
