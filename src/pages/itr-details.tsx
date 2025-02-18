@@ -69,6 +69,7 @@ const ItrDetails = () => {
               btnText={'Confirm & Proceed'}
               form={ItrDetailsConstants}
               errors={errors}
+              btnType="secondary"
               register={register}
               handleSubmit={handleSubmit}
               watch={watch}
@@ -82,6 +83,7 @@ const ItrDetails = () => {
             btnName={'Fetch details'}
             btnImg={UploadSvg}
             btnClass="ml-2 rounded-sm"
+            btnType={'primary'}
           />
         </>
       )}

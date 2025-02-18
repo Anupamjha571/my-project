@@ -85,6 +85,7 @@ const GstDetails = () => {
             btnName={'Fetch details'}
             btnImg={UploadSvg}
             btnClass="ml-2 rounded-sm"
+            btnType="primary"
           />
         </>
       )}

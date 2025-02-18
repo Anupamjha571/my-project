@@ -1,9 +1,11 @@
 import React from 'react';
 
 import Button from '@/components/Button';
+import ButtonForUpload from '@/components/ButtonForUpload';
 import DirectorCardDetails from '@/components/DirectorDetailsCard';
 import useWindowDimesions from '@/hooks/useWindowDimensions';
 import PanScreenSvg from '@/public/PanScreen.svg';
+import PlusIcon from '@/public/PlusIcon.svg';
 import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
 import { AuthMain } from '@/templates/AuthMain';
 import {
@@ -58,12 +60,12 @@ const ConfirmDirectorDetails = () => {
                 subText3={card.subText3}
               />
             ))}
-
-            {/* <Button
-              btnName={'Add more (Optional) +'}
-              btnType={'secondary'}
-              className="!w-1/2 !text-xs"
-            /> */}
+            <ButtonForUpload
+              btnName={'Add more (Optional)'}
+              btnType="secondary"
+              btnImg={PlusIcon}
+              className="mt-4"
+            />
           </div>
           <div className="float-end mt-4 flex w-1/2">
             <Button btnName={'Confirm Details'} btnType={'primary'} />

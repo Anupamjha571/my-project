@@ -63,6 +63,7 @@ const BankDetails = () => {
             btnName={'Fetch bank statement'}
             btnImg={UploadSvg}
             btnClass="ml-2 rounded-sm"
+            btnType={'primary'}
           />
           <Button
             className="float-end mt-5 !w-1/3"
