@@ -39,11 +39,33 @@ const BankDetails = () => {
             subTitle={BankDetailsScreenText.subTitle}
             headerText={BankDetailsScreenText.headerText}
           >
-            <div className="mt-2 flex items-center justify-center gap-2">
+            <TextInfo
+              img={LockScreen}
+              alt="LockScreen"
+              text="Your credentials are 100% safe and secure."
+              classNName="m"
+            />
+            {/* <ToggleBtn
+              className="mb-6 mt-10"
+              toggleText1="Netbanking"
+              toggleText2="Upload bank statment"
+            /> */}
+            <ButtonForUpload
+              btnName={'Fetch bank statement'}
+              btnImg={UploadSvg}
+              btnClass="ml-2 rounded-sm"
+              btnType={'primary'}
+            />
+            <Button
+              className="float-end mt-5 !w-1/3"
+              btnName={'Confirm & Proceed'}
+              btnType={'secondary'}
+            />
+            {/* <div className="mt-2 flex items-center justify-center gap-2">
               <p className="text-xs font-normal text-[#244CA1]">
                 Skip this step
               </p>
-            </div>
+            </div> */}
           </AuthMain>
         </div>
       ) : (

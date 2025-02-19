@@ -79,7 +79,7 @@ const DocumentRequired = () => {
       </div>
 
       <div className="mt-2 flex items-center justify-center gap-2">
-        <Image src={vector} alt="" />
+        <Image src={vector} alt="vector" />
         <p className="text-xs font-normal">{SeecureText}</p>
       </div>
     </AuthMain>

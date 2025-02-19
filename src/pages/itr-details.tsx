@@ -43,11 +43,44 @@ const ItrDetails = () => {
             subTitle={ItrDetailsScreenText.subTitle}
             headerText={ItrDetailsScreenText.headerText}
           >
-            <div className="mt-2 flex items-center justify-center gap-2">
+            <TextInfo
+              img={LockScreen}
+              alt="LockScreen"
+              text="We will auto fetch the ITR details in username & password "
+              classNName="m"
+            />
+            <ToggleBtn
+              mainClass="!w-600px"
+              className="mb-6 mt-10"
+              toggleText1="Username & Password"
+              toggleText2="Upload ITR statment"
+            />
+            <div className="mt-8 w-1/2">
+              <FormWrapper
+                btnText={'Finish'}
+                form={ItrDetailsConstants}
+                errors={errors}
+                btnType="primary"
+                register={register}
+                handleSubmit={handleSubmit}
+                watch={watch}
+                submitHandler={submitHandler}
+                setValue={setValue}
+                btnClass={OnBoardingCardBtnClass}
+                btnDivClass={'h-[7vh]'}
+              />
+            </div>
+            <ButtonForUpload
+              btnName={'Fetch details'}
+              btnImg={UploadSvg}
+              btnClass="ml-2 rounded-sm"
+              btnType={'primary'}
+            />
+            {/* <div className="mt-2 flex items-center justify-center gap-2">
               <p className="text-xs font-normal text-[#244CA1]">
                 Skip this step
               </p>
-            </div>
+            </div> */}
           </AuthMain>
         </div>
       ) : (
