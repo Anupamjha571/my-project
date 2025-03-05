@@ -1,26 +1,34 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import React from 'react';
+import React, { useMemo } from 'react';
 
 import { useSidebarData } from '@/context/SidebarDataContext';
 import LockSvg from '@/public/lock.svg';
-import { StepperData } from '@/utils/constants';
+import { formatKey } from '@/utils/helper';
 
 const Stepper = () => {
   const pathname = usePathname();
   const { sidebarData, loading } = useSidebarData();
-  const currentIndex = StepperData.findIndex((ele) => ele.route === pathname);
 
-  const data = sidebarData?.pageInfoDtoList
-    ?.map(({ pageId }) => StepperData[pageId])
-    .filter(Boolean); // Removes undefined mappings
+  const sortedData = useMemo(
+    () =>
+      [...(sidebarData?.pageInfoDtoList || [])].sort(
+        (a, b) => (a?.sequence || 0) - (b?.sequence || 0)
+      ),
+    [sidebarData]
+  );
 
-  console.log(data);
+  const currentIndex = sortedData.findIndex((ele) => ele.route === pathname);
 
   return (
     <div className="flex justify-center p-4 xl:pt-7">
-      {StepperData.map((ele, i) => (
-        <div key={i} className="flex flex-row items-center gap-2">
+      {sortedData.map((ele, i) => (
+        <Link
+          key={i}
+          className="flex flex-row items-center gap-2"
+          href={ele?.route}
+        >
           {i <= currentIndex ? (
             <div className="flex size-7 items-center justify-center rounded-[50px] bg-green-100 text-sm font-bold text-green-10">
               {i + 1}
@@ -34,17 +42,17 @@ const Stepper = () => {
               i <= currentIndex ? 'text-green-10' : 'text-black-1000'
             }`}
           >
-            {ele.pageName}
+            {formatKey(ele?.pageType)}
           </span>
 
-          {i !== StepperData.length - 1 && (
+          {i !== sortedData.length - 1 && (
             <div
               className={`mr-3 w-10 border border-solid xl:w-16 ${
                 i <= currentIndex ? 'border-green-c1' : 'border-gray-c3'
               }`}
             ></div>
           )}
-        </div>
+        </Link>
       ))}
     </div>
   );

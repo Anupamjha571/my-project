@@ -541,3 +541,10 @@ export const getColSpanValue = (span: string) => {
   const value = SpanValues.filter((v) => span === v.key);
   return value.length > 0 ? value?.[0].value : '';
 };
+
+export function formatKey(key: string) {
+  return key
+    ?.toLowerCase()
+    .replace(/_/g, ' ') // Replace underscores with spaces
+    .replace(/\b\w/g, (char) => char.toUpperCase()); // Capitalize first letter of each word
+}

@@ -23,7 +23,7 @@ export const SidebarDataProvider: React.FC<SidebarDataProviderProps> = ({
   workflowId,
 }) => {
   const [sidebarData, setSidebarData] = useState<any[]>([]);
-  const [errorGetReq, loading, sendGetReq] = useNewHttp();
+  const [_, loading, sendGetReq] = useNewHttp();
 
   async function getRes(data: any) {
     setSidebarData(data);
@@ -43,7 +43,7 @@ export const SidebarDataProvider: React.FC<SidebarDataProviderProps> = ({
       }
     };
 
-    if (workflowId && sidebarData.length === 0) {
+    if (workflowId && sidebarData?.length === 0) {
       fetchSidebarData();
     }
   }, [workflowId, sidebarData.length]);
