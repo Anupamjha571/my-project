@@ -7,6 +7,7 @@ import type { MainForDesktopProps } from '@/utils/interfaceConstants';
 const MainForDesktop: React.FC<MainForDesktopProps> = ({ children, title }) => (
   <div className="flex h-screen flex-col bg-gray-c2">
     <Header />
+
     <OnBoardingCard
       heading={title?.headerText || ''}
       subHeading={title?.subTitle || ''}
