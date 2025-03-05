@@ -246,6 +246,27 @@ export const DirectorDetailsScreenText = {
   headerText: 'Director Details',
   btnText: 'Proceed',
 };
+export const BankDetailsScreenText = {
+  title: 'Provide bank statements',
+  subTitle:
+    'We use this to verify financial information and support your application process.',
+  headerText: 'Bank Details',
+  btnText: 'Confirm & Proceed',
+};
+export const GstInfoScreenText = {
+  title: 'Provide GST statement',
+  subTitle:
+    'We ask this to verify financial information for your application process.',
+  headerText: 'GST Details',
+  btnText: 'Confirm & Proceed',
+};
+export const ItrDetailsScreenText = {
+  title: 'Provide ITR statement',
+  subTitle:
+    'We ask this to verify financial information and support your application process.',
+  headerText: 'ITR Details',
+  btnText: 'Confirm & Proceed',
+};
 
 export const StepperData = [
   { pageName: 'GST Number', route: '/', headings: GstDetailsScreenText },
@@ -264,19 +285,26 @@ export const StepperData = [
     route: '/director-details/',
     headings: DirectorDetailsScreenText,
   },
-  { pageName: 'Bank Details', route: '/bank-details/' },
-  { pageName: 'ITR Details', route: '/itr-details/' },
-  { pageName: 'GST Details', route: '/gst-details/' },
+  {
+    pageName: 'Bank Details',
+    route: '/bank-details/',
+    headings: BankDetailsScreenText,
+  },
+  {
+    pageName: 'ITR Details',
+    route: '/itr-details/',
+    headings: ItrDetailsScreenText,
+  },
+  {
+    pageName: 'GST Details',
+    route: '/gst-details/',
+    headings: GstInfoScreenText,
+  },
   // {
   //   pageName: 'Confirm Kyc',
   //   route: '/confirm-kyc/',
   //   headings: ConfirmKycScreenText,
   // },
-  {
-    pageName: 'Congratulations User',
-    route: '/congrats-user/',
-    headings: CongratsUserScreenText,
-  },
 ];
 
 export const SeecureText = `Your data is 100% safe and secure.`;
@@ -467,6 +495,49 @@ export const DirectorDetailsConstants = [
       required: 'DOB is required',
     },
     span: 'two',
+  },
+];
+export const ItrDetailsConstants = [
+  {
+    label: 'Username',
+    type: 'text',
+    inputType: 'text',
+    id: 'userName',
+    placeholder: 'User Name',
+    // form: {
+    //   required: 'User Name',
+    //   minLength: { value: 10, message: 'PAN number must have 10 characters' },
+    //   maxLength: { value: 10, message: 'PAN number must have 10 characters' },
+    // },
+    span: 'one',
+  },
+  {
+    label: 'Password',
+    type: 'text',
+    inputType: 'text',
+    id: 'itrPass',
+    span: 'one',
+    placeholder: 'Password',
+    // form: {
+    //   required: 'PAN number is required',
+    //   minLength: { value: 10, message: 'PAN number must have 10 characters' },
+    //   maxLength: { value: 10, message: 'PAN number must have 10 characters' },
+    // },
+  },
+];
+export const GstInfoConstants = [
+  {
+    label: '',
+    type: 'text',
+    inputType: 'text',
+    id: 'gstEmail',
+    placeholder: 'User Name',
+    // form: {
+    //   required: 'User Name',
+    //   minLength: { value: 10, message: 'PAN number must have 10 characters' },
+    //   maxLength: { value: 10, message: 'PAN number must have 10 characters' },
+    // },
+    span: 'one',
   },
 ];
 

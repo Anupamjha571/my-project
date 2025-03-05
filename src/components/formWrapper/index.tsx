@@ -15,6 +15,7 @@ const FormWrapper = (props) => {
     register,
     errors,
     disable,
+    btnType,
     onPaste,
     watch,
     handleSubmit,
@@ -120,7 +121,7 @@ const FormWrapper = (props) => {
           </p>
         ) : null}
         <div className="mt-5"></div>
-        <Button btnName={btnText} btnType={'primary'} className={btnClass} />
+        <Button btnName={btnText} btnType={btnType} className={btnClass} />
       </div>
     </form>
   );
