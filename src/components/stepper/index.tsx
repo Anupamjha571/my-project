@@ -1,7 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
+import { useCookies } from 'react-cookie';
 
 import { useSidebarData } from '@/context/SidebarDataContext';
 import LockSvg from '@/public/lock.svg';
@@ -9,6 +10,7 @@ import { formatKey } from '@/utils/helper';
 
 const Stepper = () => {
   const pathname = usePathname();
+  const [_, setCookie] = useCookies(['pageId']);
   const { sidebarData, loading } = useSidebarData();
 
   const sortedData = useMemo(
@@ -20,6 +22,16 @@ const Stepper = () => {
   );
 
   const currentIndex = sortedData.findIndex((ele) => ele.route === pathname);
+
+  const pageId = useMemo(
+    () => sortedData.find((ele) => ele.route === pathname)?.pageId || '',
+
+    [sortedData, pathname]
+  );
+
+  useEffect(() => {
+    setCookie('pageId', pageId, { path: '/' });
+  }, [pageId]);
 
   return (
     <div className="flex justify-center p-4 xl:pt-7">

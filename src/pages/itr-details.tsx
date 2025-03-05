@@ -91,12 +91,6 @@ const ItrDetails = () => {
             text="We will auto fetch the ITR details in username & password "
             classNName="m"
           />
-          <ToggleBtn
-            mainClass="!w-600px"
-            className="mb-6 mt-10"
-            toggleText1="Username & Password"
-            toggleText2="Upload ITR statment"
-          />
           <div className="mt-8 w-1/2">
             <FormWrapper
               btnText={'Confirm & Proceed'}
