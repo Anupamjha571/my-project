@@ -71,7 +71,7 @@ const ItrDetails = () => {
               />
             </div>
             <ButtonForUpload
-              btnName={'Fetch details'}
+              btnName={'Fetch details '}
               btnImg={UploadSvg}
               btnClass="ml-2 rounded-sm"
               btnType={'primary'}
