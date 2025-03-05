@@ -90,6 +90,7 @@ export const Input = ({
   watch,
 }: FormFieldProps) => {
   const value = watch(id);
+
   return (
     <div className={`mb-5 self-start ${getColSpanValue(span)}`}>
       <div
@@ -120,6 +121,7 @@ export const Input = ({
             }
             {...register(id, {
               ...form,
+
               validate: (value: string) => {
                 return (
                   value === '' ||
@@ -168,11 +170,6 @@ export const Checkbox = ({
             errorFields ? 'border-[#FF0000]' : ''
           }`}
           {...register(id, { ...form })}
-          onChange={(e) => {
-            if (onCheckboxChange) {
-              onCheckboxChange(e);
-            }
-          }}
         />
 
         <label

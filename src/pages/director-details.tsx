@@ -1,6 +1,8 @@
-import React from 'react';
+/* eslint-disable no-nested-ternary */
+import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 
+import ConfirmDirectorDetails from '@/components/ConfirmDirectorDetails';
 import FormWrapper from '@/components/formWrapper';
 import useWindowDimesions from '@/hooks/useWindowDimensions';
 import BusinessSvg from '@/public/business-img.svg';
@@ -14,6 +16,8 @@ import {
 
 const DirectorDetails = () => {
   const { isDesktopView } = useWindowDimesions();
+  const [isConfirmDirectorDetails, setIsConfirmDirectorDetails] =
+    useState(false);
   const {
     register,
     handleSubmit,
@@ -22,6 +26,7 @@ const DirectorDetails = () => {
     setValue,
   } = useForm();
   const submitHandler = async (data: any) => {
+    setIsConfirmDirectorDetails(true);
     console.log(data);
   };
 
@@ -43,6 +48,8 @@ const DirectorDetails = () => {
             </div>
           </AuthMain>
         </div>
+      ) : isConfirmDirectorDetails ? (
+        <ConfirmDirectorDetails />
       ) : (
         <div>
           <FormWrapper

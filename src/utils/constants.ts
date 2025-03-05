@@ -75,6 +75,7 @@ export const PanDetailsScreenText = {
   title: 'Provide your PAN number',
   subTitle: 'We ask this to authenticate key individuals involved.',
   headerText: 'PAN Details',
+  btnText: 'Proceed',
 };
 
 export const ConfirmKycScreenText = {
@@ -83,6 +84,41 @@ export const ConfirmKycScreenText = {
     'We request this to confirm and verify your details for a smooth and hassle-free process.',
   headerText: 'Confirm KYC ',
 };
+export const CongratsUserScreenText = {
+  title: 'Congratulations, User!',
+  subTitle: 'Your documents have been successfully submitted.',
+  headerText: 'Congratulations, User!',
+  btnText: 'Proceed',
+};
+
+export const dummyCardDetails = [
+  {
+    title: ' GST Details',
+    subHeading1: 'GST Number',
+    subText1: '27AAECS1234F1Z5',
+    subHeading2: 'Name as per PAN',
+    subText2: 'Kredmint',
+  },
+  {
+    title: ' Pan Details',
+    subHeading1: 'Your PAN Number',
+    subText1: '27AAECS1234F1Z5',
+    subHeading2: 'Name as per PAN',
+    subText2: 'Kredmint',
+  },
+];
+
+export const confirmDirectorDetails = [
+  {
+    title: ' Director No.1',
+    subHeading1: 'GST Number',
+    subText1: '27AAECS1234F1Z5',
+    subHeading2: 'Name as per PAN',
+    subText2: 'Kredmint',
+    subHeading3: 'Address',
+    subText3: '12B, Regal Tower Connaught Place, New Delhi 110001',
+  },
+];
 
 export const GstDetailsForm = [
   {
@@ -218,11 +254,11 @@ export const StepperData = [
     route: '/business-details/',
     headings: BusinessDetailsScreenText,
   },
-  {
-    pageName: 'Pan Details',
-    route: '/pan-details/',
-    headings: PanDetailScreenText,
-  },
+  // {
+  //   pageName: 'Pan Details',
+  //   route: '/pan-details/',
+  //   headings: PanDetailScreenText,
+  // },
   {
     pageName: 'Director Details',
     route: '/director-details/',
@@ -231,10 +267,15 @@ export const StepperData = [
   { pageName: 'Bank Details', route: '/bank-details/' },
   { pageName: 'ITR Details', route: '/itr-details/' },
   { pageName: 'GST Details', route: '/gst-details/' },
+  // {
+  //   pageName: 'Confirm Kyc',
+  //   route: '/confirm-kyc/',
+  //   headings: ConfirmKycScreenText,
+  // },
   {
-    pageName: 'Confirm Kyc',
-    route: '/confirm-kyc/',
-    headings: ConfirmKycScreenText,
+    pageName: 'Congratulations User',
+    route: '/congrats-user/',
+    headings: CongratsUserScreenText,
   },
 ];
 
@@ -322,7 +363,7 @@ export const DirectorDetailsConstants = [
     label: 'Director PAN',
     type: 'text',
     inputType: 'text',
-    id: 'panNumber',
+    id: 'DirectorPanNumber',
     placeholder: 'Director PAN',
     form: {
       required: 'PAN number is required',
