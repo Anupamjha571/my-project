@@ -92,7 +92,7 @@ export const Input = ({
   const value = watch(id);
 
   return (
-    <div className={`mb-5 self-start  ${getColSpanValue(span)}`}>
+    <div className={`mb-5 self-start ${getColSpanValue(span)}`}>
       <div
         className={`relative flex w-full rounded-lg border border-solid bg-white-0 text-base leading-5 text-black-1000 outline-none ${
           errorFields ? 'border-[#FF0000]' : 'border-gray-100'
@@ -146,6 +146,8 @@ export const Checkbox = ({
   form,
   errorFields,
   disable,
+  onCheckboxChange,
+  span,
 }: {
   id: string;
   label: string;
@@ -154,9 +156,11 @@ export const Checkbox = ({
   form: any;
   errorFields?: boolean;
   disable?: boolean;
+  onCheckboxChange?: any;
+  span: string;
 }) => {
   return (
-    <div className="mb-5">
+    <div className={`mb-5 ${getColSpanValue(span)}`}>
       <div className="flex">
         <input
           type="checkbox"

@@ -1,9 +1,11 @@
 import { useRouter } from 'next/router';
 import { useState } from 'react';
+
 import { callFlutterHandlers } from '@/utils/helper';
 
 const useNewHttp = () => {
   const [errorMessage, setErrorMessage] = useState(null);
+  const [loader, setloader] = useState(true);
   const router = useRouter();
 
   const sendHttpRequest = async (
@@ -52,9 +54,11 @@ const useNewHttp = () => {
       }
     } catch (e) {
       setErrorMessage(e);
+    } finally {
+      setloader(false);
     }
   };
-  return [errorMessage, sendHttpRequest];
+  return [errorMessage, loader, sendHttpRequest];
 };
 
 export default useNewHttp;

@@ -166,6 +166,7 @@ export const PanDetailsForm = [
     inputType: 'text',
     id: 'panNumber',
     placeholder: '10 digit PAN number',
+    span: 'one',
     form: {
       required: 'PAN number is required',
       minLength: { value: 10, message: 'PAN number must have 10 characters' },
@@ -173,25 +174,19 @@ export const PanDetailsForm = [
     },
   },
   {
-    label:
-      'I confirm the above pan belongs to me. I authorize the lender/lending partners on KredMint app to pull my records from CKYCR, run credit checks on my behalf, obtain my report and share the report with other lending partners.',
-    type: 'number',
+    label: `I confirm that the PAN belongs to me and authorize K₹EDMINT's lending partners to access CKYCR records, conduct credit checks, and share the report.`,
+    type: 'checkbox',
     inputType: 'checkbox',
-    id: 'confirmPanOwnership',
-    // form: {
-    //   required: 'Please check the box',
-    // },
+    span: 'one',
+    id: 'checkbox1',
   },
   {
     label:
       ' By continuing, I agree to CIBIL Terms and Conditions and authorise Kredmint Technologies to run CIBIL check for my profile.',
-    type: 'number',
+    type: 'checkbox',
     inputType: 'checkbox',
-    id: 'agreeCIBILCheck',
-    placeholder: 'GST number',
-    // form: {
-    //   required: 'Please check the box',
-    // },
+    span: 'one',
+    id: 'checkbox2',
   },
 ];
 export const EmailPageForm = [
