@@ -81,7 +81,7 @@ const FormWrapper = (props) => {
 
           if (item?.inputType === 'radio') {
             return (
-              <div key={index} className={`${getColSpanValue(item.span)}`}>
+              <div key={index} className={`mb-5 ${getColSpanValue(item.span)}`}>
                 <ToggleButton
                   {...item}
                   errors={errors}

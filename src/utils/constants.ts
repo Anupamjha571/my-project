@@ -159,6 +159,75 @@ export const NameDetailsForm = [
   },
 ];
 
+export const AddressConstants = [
+  {
+    label: 'Address Line 1',
+    type: 'text',
+    inputType: 'text',
+    id: 'addressLine1',
+    placeholder: 'Address Line 1',
+    form: {
+      required: 'Address line 1 is required',
+    },
+    span: 'two',
+  },
+  {
+    label: 'Address Line 2',
+    type: 'text',
+    inputType: 'text',
+    id: 'addressLine2',
+    placeholder: 'Address Line 2',
+    form: {
+      required: false,
+    },
+    span: 'two',
+  },
+  {
+    label: 'Address Line 3',
+    type: 'text',
+    inputType: 'text',
+    id: 'addressLine3',
+    placeholder: 'Address Line 3',
+    form: {
+      required: false,
+    },
+    span: 'two',
+  },
+  {
+    label: 'Pincode',
+    type: 'number',
+    inputType: 'text',
+    id: 'pincode',
+    placeholder: 'Pincode',
+    form: {
+      required: 'pincode is required',
+    },
+    span: 'two',
+  },
+  {
+    label: 'City',
+    type: 'text',
+    inputType: 'text',
+    id: 'city',
+    placeholder: 'City',
+    form: {
+      required: 'city is required',
+    },
+    span: 'two',
+  },
+  {
+    label: 'State',
+    type: 'text',
+    inputType: 'text',
+    id: 'state',
+    placeholder: 'State',
+    form: {
+      required: 'state is required',
+    },
+    span: 'two',
+  },
+];
+
 export const PanDetailsForm = [
   {
     label: 'PAN number',
@@ -378,16 +447,6 @@ export const DirectorDetailsConstants = [
     span: 'one',
   },
   {
-    label: 'Director basic information',
-    inputType: 'heading',
-    span: 'two',
-  },
-  {
-    label: 'Director address details',
-    inputType: 'heading',
-    span: 'two',
-  },
-  {
     label: 'Director PAN',
     type: 'text',
     inputType: 'text',
@@ -397,17 +456,6 @@ export const DirectorDetailsConstants = [
       required: 'PAN number is required',
       minLength: { value: 10, message: 'PAN number must have 10 characters' },
       maxLength: { value: 10, message: 'PAN number must have 10 characters' },
-    },
-    span: 'two',
-  },
-  {
-    label: 'Address Line 1',
-    type: 'text',
-    inputType: 'text',
-    id: 'addressLine1',
-    placeholder: 'Address Line 1',
-    form: {
-      required: 'Address line 1 is required',
     },
     span: 'two',
   },
@@ -423,17 +471,6 @@ export const DirectorDetailsConstants = [
     span: 'two',
   },
   {
-    label: 'Address Line 2',
-    type: 'text',
-    inputType: 'text',
-    id: 'addressLine2',
-    placeholder: 'Address Line 2',
-    form: {
-      required: false,
-    },
-    span: 'two',
-  },
-  {
     label: 'Director Email',
     type: 'text',
     inputType: 'text',
@@ -441,17 +478,6 @@ export const DirectorDetailsConstants = [
     placeholder: 'Director email',
     form: {
       required: 'Email is required',
-    },
-    span: 'two',
-  },
-  {
-    label: 'Address Line 3',
-    type: 'text',
-    inputType: 'text',
-    id: 'addressLine3',
-    placeholder: 'Address Line 3',
-    form: {
-      required: false,
     },
     span: 'two',
   },
@@ -474,19 +500,9 @@ export const DirectorDetailsConstants = [
       },
     },
   },
+  ...AddressConstants,
   {
-    label: 'Pincode',
-    type: 'number',
-    inputType: 'text',
-    id: 'pincode',
-    placeholder: 'Pincode',
-    form: {
-      required: 'pincode is required',
-    },
-    span: 'two',
-  },
-  {
-    label: 'Aadhar Card',
+    label: 'Date of birth',
     type: 'date',
     inputType: 'date',
     id: 'dob',

@@ -15,6 +15,7 @@ import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
 import { AuthMain } from '@/templates/AuthMain';
 import { PAGE_CONSTANTS } from '@/utils/APIConstant';
 import {
+  DirectorDetailsConstants,
   DirectorDetailsScreenText,
   OnBoardingCardBtnClass,
 } from '@/utils/constants';
@@ -29,6 +30,8 @@ const DirectorDetails = () => {
   const [isConfirmDirectorDetails, setIsConfirmDirectorDetails] =
     useState(false);
   const [formModal, setFormModal] = useState(true);
+  const [directors, setDirectors] = useState([]);
+
   const {
     register,
     handleSubmit,
@@ -36,8 +39,11 @@ const DirectorDetails = () => {
     watch,
     setValue,
   } = useForm();
+
   const submitHandler = async (data: any) => {
     setIsConfirmDirectorDetails(true);
+    console.log(data);
+    setDirectors([...directors, data]);
     setFormModal(false);
   };
 
@@ -98,7 +104,7 @@ const DirectorDetails = () => {
             <div className="mt-5">
               <FormWrapper
                 btnText={'Proceed'}
-                form={fieldsConstants}
+                form={DirectorDetailsConstants}
                 errors={errors}
                 register={register}
                 handleSubmit={handleSubmit}
@@ -117,7 +123,11 @@ const DirectorDetails = () => {
           </AuthMain>
         </div>
       ) : isConfirmDirectorDetails ? (
-        <ConfirmDirectorDetails />
+        <>
+          {directors?.map((ele, i) => (
+            <ConfirmDirectorDetails key={i} />
+          ))}
+        </>
       ) : (
         <div className="z-[799]">
           {formModal ? (
@@ -137,7 +147,7 @@ const DirectorDetails = () => {
                   </div>
                   <FormWrapper
                     btnText={'Save'}
-                    form={fieldsConstants}
+                    form={DirectorDetailsConstants}
                     errors={errors}
                     register={register}
                     handleSubmit={handleSubmit}

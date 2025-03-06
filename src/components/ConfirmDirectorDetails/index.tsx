@@ -1,7 +1,6 @@
 import React from 'react';
 
 import Button from '@/components/Button';
-import ButtonForUpload from '@/components/ButtonForUpload';
 import DirectorCardDetails from '@/components/DirectorDetailsCard';
 import useWindowDimesions from '@/hooks/useWindowDimensions';
 import PanScreenSvg from '@/public/PanScreen.svg';
@@ -60,11 +59,11 @@ const ConfirmDirectorDetails = () => {
                 subText3={card.subText3}
               />
             ))}
-            <ButtonForUpload
+            <Button
               btnName={'Add more (Optional)'}
-              btnType="secondary"
+              btnType={'primary'}
               btnImg={PlusIcon}
-              className="mt-4"
+              className="mt-4 rounded-lg"
             />
           </div>
           <div className="float-end mt-4 flex w-1/2">
