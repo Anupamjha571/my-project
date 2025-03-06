@@ -1,14 +1,17 @@
 /* eslint-disable no-nested-ternary */
 import { useRouter } from 'next/router';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useCookies } from 'react-cookie';
 import { useForm, useWatch } from 'react-hook-form';
 
 import ConfirmKyc from '@/components/confirmKyc';
 import FormWrapper from '@/components/formWrapper';
+import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimesions from '@/hooks/useWindowDimensions';
 import BusinessSvg from '@/public/business-img.svg';
 import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
 import { AuthMain } from '@/templates/AuthMain';
+import { PAGE_CONSTANTS } from '@/utils/APIConstant';
 import {
   GstDetailsForm,
   GstDetailsScreenText,
@@ -18,6 +21,7 @@ import {
 } from '@/utils/constants';
 
 const BusinessIdentity = () => {
+  const [cookies] = useCookies('pageId');
   const router = useRouter();
   const {
     register,
@@ -34,18 +38,50 @@ const BusinessIdentity = () => {
   });
   const { isDesktopView } = useWindowDimesions();
   const [isconfirmKyc, setIsConfirmKyc] = useState(false);
+  const [_, pageDataLoading, setPageDataGetReq] = useNewHttp();
+  const [pageId, setPageId] = useState('');
+  const [pageData, setPageData] = useState<any[]>([]);
+
+  useEffect(() => {
+    setPageId(cookies?.pageId);
+  }, [cookies?.pageId]);
+
+  async function getPageDataRes(data: any) {
+    setPageData(data);
+  }
+
+  useEffect(() => {
+    const fetchPageData = async () => {
+      try {
+        await setPageDataGetReq?.(
+          `${PAGE_CONSTANTS}${pageId}`,
+          'GET',
+          null,
+          getPageDataRes
+        );
+      } catch (error) {
+        console.error('Error fetching sidebar data:', error);
+      }
+    };
+
+    if (pageId && pageData?.length === 0) {
+      fetchPageData();
+    }
+  }, [pageId, pageData.length]);
 
   const submitHandler = async (data: any) => {
     setIsConfirmKyc(true);
   };
   const OnSubmitHandler = async (data: any) => {
-    await router.push('/business-details');
+    console.log(data);
+
+    // await router.push('/business-details');
   };
 
   const checked = useWatch({ control, name: 'gstCheckbox' });
 
   const FormSection = ({ btnClass }) => (
-    <div className="mt-8 w-1/2">
+    <div className="mt-8">
       <FormWrapper
         btnText={
           checked ? PanDetailsScreenText.btnText : GstDetailsScreenText.btnText

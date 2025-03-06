@@ -36,7 +36,7 @@ const FormWrapper = (props) => {
         }
       }}
     >
-      <div className="grid w-full grid-cols-6 gap-x-4">
+      <div className="grid w-full grid-cols-1 gap-x-4 sm:grid-cols-6">
         {form?.map((item, index: number) => {
           const errorById = !!errors[item.id];
 
