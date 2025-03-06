@@ -313,7 +313,7 @@ export const DirectorDetailsScreenText = {
   title: 'Provide director details',
   subTitle: 'We ask this to authenticate key individuals involved.',
   headerText: 'Director Details',
-  btnText: 'Proceed',
+  btnText: 'Save',
 };
 export const BankDetailsScreenText = {
   title: 'Provide bank statements',

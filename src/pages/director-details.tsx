@@ -103,7 +103,7 @@ const DirectorDetails = () => {
           >
             <div className="mt-5">
               <FormWrapper
-                btnText={'Proceed'}
+                btnText={DirectorDetailsScreenText.btnText}
                 form={DirectorDetailsConstants}
                 errors={errors}
                 register={register}
@@ -146,7 +146,7 @@ const DirectorDetails = () => {
                     <Image src={GstSvg} alt="GstSvg" />
                   </div>
                   <FormWrapper
-                    btnText={'Save'}
+                    btnText={DirectorDetailsScreenText.btnText}
                     form={DirectorDetailsConstants}
                     errors={errors}
                     register={register}
