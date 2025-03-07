@@ -80,6 +80,16 @@ const DirectorDetails = () => {
 
   const directorAddHandeler = () => setFormModal(!formModal);
 
+  const directorEditHandeler = (data: any) => {
+    reset(data);
+    directorAddHandeler();
+  };
+
+  const onDeleteHandeler = (index: number) => {
+    const filteredData = [...directors]?.filter((_, i) => i !== index);
+    setDirectors([...filteredData]);
+  };
+
   return (
     <>
       {!isDesktopView ? (
@@ -149,6 +159,8 @@ const DirectorDetails = () => {
               <ConfirmDirectorDetails
                 data={directors}
                 addMoreDirector={directorAddHandeler}
+                onEdit={directorEditHandeler}
+                onDelete={onDeleteHandeler}
               />
             </>
           )}

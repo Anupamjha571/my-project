@@ -9,7 +9,12 @@ import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
 import { AuthMain } from '@/templates/AuthMain';
 import { ConfirmKycScreenText } from '@/utils/constants';
 
-const ConfirmDirectorDetails = ({ data, addMoreDirector }) => {
+const ConfirmDirectorDetails = ({
+  data,
+  addMoreDirector,
+  onEdit,
+  onDelete,
+}) => {
   const { isDesktopView } = useWindowDimesions();
   return (
     <>
@@ -23,7 +28,13 @@ const ConfirmDirectorDetails = ({ data, addMoreDirector }) => {
             headerText={ConfirmKycScreenText.headerText}
           >
             {data?.map((card, index) => (
-              <DirectorCardDetails key={index} index={index} data={card} />
+              <DirectorCardDetails
+                key={index}
+                index={index}
+                data={card}
+                onEdit={onEdit}
+                onDelete={onDelete}
+              />
             ))}
             <div className="flex gap-4 p-4">
               <Button btnName={'Edit Details'} btnType={'secondary'} />
@@ -39,7 +50,13 @@ const ConfirmDirectorDetails = ({ data, addMoreDirector }) => {
             </p>
             <div className="grid grid-cols-2 gap-8">
               {data?.map((card, index: number) => (
-                <DirectorCardDetails key={index} index={index} data={card} />
+                <DirectorCardDetails
+                  key={index}
+                  index={index}
+                  data={card}
+                  onEdit={onEdit}
+                  onDelete={onDelete}
+                />
               ))}
             </div>
             <Button
