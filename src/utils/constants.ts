@@ -110,7 +110,7 @@ export const dummyCardDetails = [
 
 export const confirmDirectorDetails = [
   {
-    title: ' Director No.1',
+    title: 'Director No.1',
     subHeading1: 'GST Number',
     subText1: '27AAECS1234F1Z5',
     subHeading2: 'Name as per PAN',

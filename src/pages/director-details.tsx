@@ -26,10 +26,9 @@ const DirectorDetails = () => {
   const [pageId, setPageId] = useState('');
   const [pageData, setPageData] = useState<any[]>([]);
   const [_, pageDataLoading, setPageDataGetReq] = useNewHttp();
-  const [fieldsConstants, setFieldsConstants] = useState<any[]>([]);
   const [isConfirmDirectorDetails, setIsConfirmDirectorDetails] =
     useState(false);
-  const [formModal, setFormModal] = useState(true);
+  const [formModal, setFormModal] = useState(false);
   const [directors, setDirectors] = useState([]);
 
   const {
@@ -42,7 +41,6 @@ const DirectorDetails = () => {
 
   const submitHandler = async (data: any) => {
     setIsConfirmDirectorDetails(true);
-    console.log(data);
     setDirectors([...directors, data]);
     setFormModal(false);
   };
@@ -75,20 +73,10 @@ const DirectorDetails = () => {
   }, [pageId, pageData.length]);
 
   useEffect(() => {
-    if (!pageData?.fields?.length) return;
+    if (!directors?.length) setFormModal(true);
+  }, [directors]);
 
-    setFieldsConstants(
-      pageData?.fields?.map(({ label, type, fieldId }) => ({
-        label,
-        type,
-        inputType: type,
-        id: fieldId,
-        placeholder: label,
-        form: { required: true },
-        span: 'two',
-      }))
-    );
-  }, [pageData]);
+  const directorAddHandeler = () => setFormModal(!formModal);
 
   return (
     <>
@@ -122,12 +110,6 @@ const DirectorDetails = () => {
             </div>
           </AuthMain>
         </div>
-      ) : isConfirmDirectorDetails ? (
-        <>
-          {directors?.map((ele, i) => (
-            <ConfirmDirectorDetails key={i} />
-          ))}
-        </>
       ) : (
         <div className="z-[799]">
           {formModal ? (
@@ -160,7 +142,14 @@ const DirectorDetails = () => {
                 </div>
               </div>
             </DirectorDetailsModal>
-          ) : null}
+          ) : (
+            <>
+              <ConfirmDirectorDetails
+                data={directors}
+                addMoreDirector={directorAddHandeler}
+              />
+            </>
+          )}
         </div>
       )}
     </>

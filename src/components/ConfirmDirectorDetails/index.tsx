@@ -7,12 +7,9 @@ import PanScreenSvg from '@/public/PanScreen.svg';
 import PlusIcon from '@/public/PlusIcon.svg';
 import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
 import { AuthMain } from '@/templates/AuthMain';
-import {
-  confirmDirectorDetails,
-  ConfirmKycScreenText,
-} from '@/utils/constants';
+import { ConfirmKycScreenText } from '@/utils/constants';
 
-const ConfirmDirectorDetails = () => {
+const ConfirmDirectorDetails = ({ data, addMoreDirector }) => {
   const { isDesktopView } = useWindowDimesions();
   return (
     <>
@@ -25,17 +22,8 @@ const ConfirmDirectorDetails = () => {
             subTitle={ConfirmKycScreenText.subTitle}
             headerText={ConfirmKycScreenText.headerText}
           >
-            {confirmDirectorDetails.map((card, index) => (
-              <DirectorCardDetails
-                key={index}
-                title={card.title}
-                subHeading1={card.subHeading1}
-                subText1={card.subText1}
-                subHeading2={card.subHeading2}
-                subText2={card.subText2}
-                subHeading3={undefined}
-                subText3={undefined}
-              />
+            {data?.map((card, index) => (
+              <DirectorCardDetails key={index} index={index} data={card} />
             ))}
             <div className="flex gap-4 p-4">
               <Button btnName={'Edit Details'} btnType={'secondary'} />
@@ -47,23 +35,15 @@ const ConfirmDirectorDetails = () => {
         <>
           <div className="w-2/3">
             <p>Saved directors</p>
-            {confirmDirectorDetails.map((card, index) => (
-              <DirectorCardDetails
-                key={index}
-                title={card.title}
-                subHeading1={card.subHeading1}
-                subText1={card.subText1}
-                subHeading2={card.subHeading2}
-                subText2={card.subText2}
-                subHeading3={card.subHeading3}
-                subText3={card.subText3}
-              />
+            {data?.map((card, index) => (
+              <DirectorCardDetails key={index} index={index} data={card} />
             ))}
             <Button
               btnName={'Add more (Optional)'}
               btnType={'primary'}
               btnImg={PlusIcon}
-              className="mt-4 rounded-lg"
+              className="mt-4 flex items-center justify-center rounded-lg"
+              onClick={addMoreDirector}
             />
           </div>
           <div className="float-end mt-4 flex w-1/2">
