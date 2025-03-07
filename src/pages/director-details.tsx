@@ -37,12 +37,14 @@ const DirectorDetails = () => {
     formState: { errors },
     watch,
     setValue,
+    reset,
   } = useForm();
 
   const submitHandler = async (data: any) => {
     setIsConfirmDirectorDetails(true);
     setDirectors([...directors, data]);
     setFormModal(false);
+    reset({});
   };
 
   async function getPageDataRes(data: any) {
@@ -119,10 +121,10 @@ const DirectorDetails = () => {
                   <div className="mb-5 flex items-center justify-between gap-24">
                     <div className="flex flex-col gap-2">
                       <h1 className="text-2xl font-medium text-black-1000">
-                        {'GST Details'}
+                        {'Director Details'}
                       </h1>
                       <h4 className="text-sm font-normal text-black-c1">
-                        {'Provide your gst number'}
+                        {'Provide your director details'}
                       </h4>
                     </div>
                     <Image src={GstSvg} alt="GstSvg" />

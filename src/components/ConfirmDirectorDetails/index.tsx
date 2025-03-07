@@ -33,16 +33,20 @@ const ConfirmDirectorDetails = ({ data, addMoreDirector }) => {
         </div>
       ) : (
         <>
-          <div className="w-2/3">
-            <p>Saved directors</p>
-            {data?.map((card, index) => (
-              <DirectorCardDetails key={index} index={index} data={card} />
-            ))}
+          <div className="w-full">
+            <p className="mb-3 text-lg font-medium text-black-1000">
+              Saved directors
+            </p>
+            <div className="grid grid-cols-2 gap-8">
+              {data?.map((card, index: number) => (
+                <DirectorCardDetails key={index} index={index} data={card} />
+              ))}
+            </div>
             <Button
               btnName={'Add more (Optional)'}
-              btnType={'primary'}
+              btnType={'secondary'}
               btnImg={PlusIcon}
-              className="mt-4 flex items-center justify-center rounded-lg"
+              className="mt-4 flex w-64 items-center justify-center rounded-lg border-blue-100 text-blue-100"
               onClick={addMoreDirector}
             />
           </div>

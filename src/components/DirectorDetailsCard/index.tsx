@@ -4,7 +4,7 @@ import React from 'react';
 import elipsis from '@/public/ellipsis.svg';
 
 const DirectorCardDetails = ({ index, data }) => (
-  <div className="mt-4 rounded-lg border border-[#D3E8FE] p-3">
+  <div className="rounded-lg border border-[#D3E8FE] p-3">
     <div className="flex flex-col gap-3">
       <div className="flex justify-between">
         <div className="text-sm font-medium text-black-1000">{`Director No. ${
