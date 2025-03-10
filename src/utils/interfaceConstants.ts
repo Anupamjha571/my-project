@@ -59,3 +59,19 @@ export interface ToggleButtonProps {
   watch: UseFormWatch<FormValues>;
   setValue: UseFormSetValue<FormValues>;
 }
+
+export interface FieldsConstantFromApi {
+  fieldId: string;
+  mandatory: boolean;
+  type: string;
+  cloneable: boolean;
+  label: string;
+  placeholder: string;
+  sequence: number;
+  regex: string;
+  defaultValue: string;
+  editable: boolean;
+  underwritingField: boolean;
+  globalField: boolean;
+  option?: { label: string; value: string }[];
+}

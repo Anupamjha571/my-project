@@ -4,3 +4,4 @@ const LEAD_SERVICE = `${process.env.NEXT_PUBLIC_LEAD}/lead`;
 export const WORKFLOW_NAMES = `${MASTER_CONFIG}workflow/old/`;
 export const PAGE_CONSTANTS = `${MASTER_CONFIG}page/`;
 export const USER_PROFILE_SAVE = `${LEAD_SERVICE}/userProfileStage/save`;
+export const GET_PAGE = `${LEAD_SERVICE}/userProfileStage/page`;
