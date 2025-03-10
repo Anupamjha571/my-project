@@ -27,7 +27,7 @@ const ConfirmDirectorDetails = ({
             subTitle={ConfirmKycScreenText.subTitle}
             headerText={ConfirmKycScreenText.headerText}
           >
-            {data?.map((card, index) => (
+            {data?.map((card, index: number) => (
               <DirectorCardDetails
                 key={index}
                 index={index}
