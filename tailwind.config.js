@@ -19,6 +19,7 @@ module.exports = {
     minWidth: {
       90: '90px',
       full: '100%',
+      half: '50%',
     },
     extend: {
       colors: {

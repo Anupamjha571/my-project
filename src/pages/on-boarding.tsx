@@ -11,7 +11,7 @@ import useNewHttp from '@/hooks/useNewHttp';
 import MainForDesktop from '@/templates/MainForDesktop';
 import { GET_PAGE, USER_PROFILE_SAVE } from '@/utils/APIConstant';
 import { OnBoardingCardBtnClass } from '@/utils/constants';
-import { fetchWithAuth } from '@/utils/helper';
+import { fetchWithAuth, formatObBoardingBody } from '@/utils/helper';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 import { attachParams } from '@/utils/urlHelper';
 
@@ -64,12 +64,21 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
       options: option,
     }));
 
+    const values = apiFields.reduce((acc, { fieldId, value }) => {
+      acc[fieldId] = value;
+      return acc;
+    }, {});
+
+    reset(values);
     setFields(newArr);
   }, [data?.payload?.page?.fields]);
 
+  useEffect(() => {
+    setCookie('prevPgId', data?.payload?.prvPageId, { path: '/' });
+  }, [data?.payload?.prvPageId]);
+
   async function getPostRes(data: any) {
     if (data?.payload?.nextPageId) {
-      setCookie('prevPgId', data?.payload?.prvPageId, { path: '/' });
       await router.replace({
         pathname: `/on-boarding`,
         query: { pageId: data?.payload?.nextPageId },
@@ -77,13 +86,15 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
       reset();
       toast.success('Details Submitted Successfully');
     }
+    if (data?.errorMessage) toast.error(data?.errorMessage);
   }
 
   const submitHandler = (data) => {
     if (loader) return;
+    const updatedObject = formatObBoardingBody(data, fields);
     const body = {
-      data,
-      pageId: '67ce901284388f11fa583f86',
+      data: updatedObject,
+      pageId: router?.query?.pageId,
     };
 
     sendPostRequest?.(`${USER_PROFILE_SAVE}user007`, 'POST', body, getPostRes);

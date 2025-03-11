@@ -121,14 +121,7 @@ export const Input = ({
             }
             {...register(id, {
               ...form,
-
-              validate: (value: string) => {
-                return (
-                  value === '' ||
-                  value?.trim() !== '' ||
-                  'This field is required'
-                );
-              },
+              validate: (value: string) => {},
             })}
           />
         </div>

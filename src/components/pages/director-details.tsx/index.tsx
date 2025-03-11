@@ -42,7 +42,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
 
     if (!apiFields?.length) return;
 
-    const newArr = apiFields.map(({ label, type, fieldId }) => ({
+    const newArr = apiFields.map(({ label, type, fieldId, option }) => ({
       label,
       type,
       inputType: type,
@@ -50,6 +50,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
       placeholder: label,
       form: { required: `${label} is required` },
       span: 'two',
+      options: option,
     }));
 
     setFields(newArr);
