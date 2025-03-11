@@ -45,11 +45,7 @@ const OnBoardingCard: React.FC<OnBoardingCardProps> = ({
         </div>
         {children}
       </div>
-      <div
-        className={`absolute inset-x-0 bottom-0 rounded-b-lg ${
-          router.pathname !== '/director-details' ? 'z-50' : ''
-        }`}
-      >
+      <div className={`absolute inset-x-0 bottom-0 z-10 rounded-b-lg`}>
         <label
           className="flex items-center justify-center gap-2 bg-blue-c3 py-4 text-xs font-normal"
           style={{ backgroundColor: '#F0F7FF' }}
