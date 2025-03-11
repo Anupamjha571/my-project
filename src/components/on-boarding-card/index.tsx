@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { useRouter } from 'next/router';
 import React from 'react';
+import { useCookies } from 'react-cookie';
 
 import GstSvg from '@/public/gst.svg';
 import LeftSvg from '@/public/left-arrow.svg';
@@ -14,12 +15,18 @@ const OnBoardingCard: React.FC<OnBoardingCardProps> = ({
   children,
 }) => {
   const router = useRouter();
+  const [cookies] = useCookies(['prevPgId']);
   return (
     <div className="relative m-auto my-8 w-2/4">
       <div className="h-[75vh] overflow-y-auto rounded-t-lg bg-white-0 p-8 pb-16">
         <button
           className="flex gap-2 text-xs font-normal"
-          onClick={() => router.back()}
+          onClick={async () =>
+            router.replace({
+              pathname: `/on-boarding`,
+              query: { pageId: cookies?.prevPgId },
+            })
+          }
         >
           <Image src={LeftSvg} alt="LeftSvg" /> <span>Go Back</span>
         </button>

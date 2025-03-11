@@ -1,6 +1,7 @@
 import type { GetServerSidePropsContext } from 'next';
 import { useRouter } from 'next/router';
 import React, { useEffect, useMemo, useState } from 'react';
+import { useCookies } from 'react-cookie';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
 
@@ -11,27 +12,12 @@ import MainForDesktop from '@/templates/MainForDesktop';
 import { GET_PAGE, USER_PROFILE_SAVE } from '@/utils/APIConstant';
 import { OnBoardingCardBtnClass } from '@/utils/constants';
 import { fetchWithAuth } from '@/utils/helper';
-import type { FieldsConstantFromApi } from '@/utils/interfaceConstants';
+import type { OnBoardingProps } from '@/utils/interfaceConstants';
 import { attachParams } from '@/utils/urlHelper';
 
-interface OnBoardingProps {
-  data: {
-    payload: {
-      page: {
-        heading: {
-          title: string;
-          subTitle: string;
-        };
-        fields: FieldsConstantFromApi[];
-        name: string;
-      };
-    };
-  };
-}
-
 const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
-  console.log(data?.payload);
   const router = useRouter();
+  const [_, setCookie] = useCookies(['prevPgId']);
   const [fields, setFields] = useState([]);
   const [errorSendReq, loader, sendPostRequest] = useNewHttp();
   const {
@@ -53,8 +39,8 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 
   const renderComponent = () => {
     switch (data?.payload?.page?.name) {
-      case 'PROMOTER':
-        return <DirectorDetails />;
+      case 'PROMOTER_DETAIL':
+        return <DirectorDetails data={data} />;
       case 'GST':
         return '';
       default:
@@ -67,7 +53,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 
     if (!apiFields?.length) return;
 
-    const newArr = apiFields.map(({ label, type, fieldId }) => ({
+    const newArr = apiFields.map(({ label, type, fieldId, option }) => ({
       label,
       type,
       inputType: type,
@@ -75,6 +61,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
       placeholder: label,
       form: { required: `${label} is required` },
       span: 'two',
+      options: option,
     }));
 
     setFields(newArr);
@@ -82,6 +69,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 
   async function getPostRes(data: any) {
     if (data?.payload?.nextPageId) {
+      setCookie('prevPgId', data?.payload?.prvPageId, { path: '/' });
       await router.replace({
         pathname: `/on-boarding`,
         query: { pageId: data?.payload?.nextPageId },

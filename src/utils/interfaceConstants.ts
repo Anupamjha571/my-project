@@ -76,3 +76,18 @@ export interface FieldsConstantFromApi {
   globalField: boolean;
   option?: { label: string; value: string }[];
 }
+
+export interface OnBoardingProps {
+  data: {
+    payload: {
+      page: {
+        heading: {
+          title: string;
+          subTitle: string;
+        };
+        fields: FieldsConstantFromApi[];
+        name: string;
+      };
+    };
+  };
+}

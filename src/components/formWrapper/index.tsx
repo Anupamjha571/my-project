@@ -82,7 +82,10 @@ const FormWrapper = (props) => {
 
           if (item?.inputType === 'radio') {
             return (
-              <div key={index} className={`mb-5 ${getColSpanValue(item.span)}`}>
+              <div
+                key={index}
+                className={`mb-5 ${getColSpanValue(item?.span)}`}
+              >
                 <ToggleButton
                   {...item}
                   errors={errors}
@@ -91,6 +94,48 @@ const FormWrapper = (props) => {
                   watch={watch}
                   setValue={setValue}
                 />
+              </div>
+            );
+          }
+
+          if (item?.inputType === 'select') {
+            return (
+              <div
+                key={index}
+                className={`mb-5 ${getColSpanValue(item?.span)}`}
+              >
+                <select
+                  className={`w-full rounded-lg border  border-solid bg-white-0 p-3 text-xs leading-5 text-black-c1 outline-none ${
+                    errorById ? 'border-[#FF0000]' : 'border-gray-100'
+                  }`}
+                  id={item?.id}
+                  {...register(item?.id, {
+                    required: item?.form?.required
+                      ? item?.form?.required
+                      : false,
+                    validate: (value) => {
+                      if (item?.form?.required && !value) {
+                        return item?.form?.required;
+                      }
+                      return true;
+                    },
+                  })}
+                >
+                  <option key={index} value="">
+                    Select {item?.label}
+                    {item?.form?.required && (
+                      <span className="text-red-100"> *</span>
+                    )}
+                  </option>
+                  {item?.options?.map((option, index) => (
+                    <option key={index} value={option?.value}>
+                      {option?.name}
+                    </option>
+                  ))}
+                </select>
+                <div className="mt-1 text-xxs text-red-100">
+                  {errors?.[item?.id]?.message}
+                </div>
               </div>
             );
           }
