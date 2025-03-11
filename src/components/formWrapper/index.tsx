@@ -105,7 +105,7 @@ const FormWrapper = (props) => {
                 className={`mb-5 ${getColSpanValue(item?.span)}`}
               >
                 <select
-                  className={`w-full rounded-lg border  border-solid bg-white-0 p-3 text-xs leading-5 text-black-c1 outline-none ${
+                  className={`w-full rounded-lg border  border-solid bg-white-0 p-3 text-xs leading-5 text-black-1000 outline-none ${
                     errorById ? 'border-[#FF0000]' : 'border-gray-100'
                   }`}
                   id={item?.id}
