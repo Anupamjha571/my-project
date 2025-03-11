@@ -48,6 +48,7 @@ export interface MainForDesktopProps extends WithChildren {
     headerText: string;
     subTitle: string;
   };
+  loader: boolean;
 }
 
 export interface ToggleButtonProps {

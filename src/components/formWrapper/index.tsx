@@ -25,6 +25,7 @@ const FormWrapper = (props) => {
     setValue,
     btnClass,
     btnDivClass,
+    loader,
   } = props;
 
   return (
@@ -121,7 +122,12 @@ const FormWrapper = (props) => {
           </p>
         ) : null}
         <div className="mt-5"></div>
-        <Button btnName={btnText} btnType={btnType} className={btnClass} />
+        <Button
+          btnName={btnText}
+          btnType={btnType}
+          className={btnClass}
+          loader={loader}
+        />
       </div>
     </form>
   );

@@ -15,7 +15,7 @@ const OnBoardingCard: React.FC<OnBoardingCardProps> = ({
 }) => {
   const router = useRouter();
   return (
-    <div className="relative m-auto my-8">
+    <div className="relative m-auto my-8 w-2/4">
       <div className="h-[75vh] overflow-y-auto rounded-t-lg bg-white-0 p-8 pb-16">
         <button
           className="flex gap-2 text-xs font-normal"
