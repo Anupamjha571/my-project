@@ -16,17 +16,23 @@ const OnBoardingCard: React.FC<OnBoardingCardProps> = ({
 }) => {
   const router = useRouter();
   const [cookies] = useCookies(['prevPgId']);
+
+  const onBackHandeler = async () => {
+    if (typeof cookies?.prevPgId === 'undefined') return;
+    router.replace({
+      pathname: `/on-boarding`,
+      query: { pageId: cookies?.prevPgId },
+    });
+  };
+
   return (
     <div className="relative m-auto my-8 min-w-half">
       <div className="h-[75vh] overflow-y-auto rounded-t-lg bg-white-0 p-8 pb-16">
         <button
-          className="flex gap-2 text-xs font-normal"
-          onClick={async () =>
-            router.replace({
-              pathname: `/on-boarding`,
-              query: { pageId: cookies?.prevPgId },
-            })
-          }
+          className={`flex gap-2 text-xs font-normal ${
+            typeof cookies?.prevPgId === 'undefined' ? 'opacity-35' : ''
+          }`}
+          onClick={onBackHandeler}
         >
           <Image src={LeftSvg} alt="LeftSvg" /> <span>Go Back</span>
         </button>

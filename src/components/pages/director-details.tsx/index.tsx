@@ -1,6 +1,7 @@
 /* eslint-disable no-nested-ternary */
 import Image from 'next/image';
 import React, { useEffect, useMemo, useState } from 'react';
+import { useCookies } from 'react-cookie';
 import { useForm } from 'react-hook-form';
 
 import ConfirmDirectorDetails from '@/components/ConfirmDirectorDetails';
@@ -14,6 +15,7 @@ import {
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 
 const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
+  const [_, setCookie, removeCookie] = useCookies(['prevPgId']);
   const [isConfirmDirectorDetails, setIsConfirmDirectorDetails] =
     useState(false);
   const [formModal, setFormModal] = useState(false);
@@ -55,6 +57,12 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
 
     setFields(newArr);
   }, [data?.payload?.page?.fields]);
+
+  useEffect(() => {
+    if (data?.payload?.prvPageId)
+      setCookie('prevPgId', data?.payload?.prvPageId, { path: '/' });
+    else removeCookie('prevPgId', { path: '/' });
+  }, [data?.payload?.prvPageId]);
 
   useEffect(() => {
     if (!directors?.length) setFormModal(true);

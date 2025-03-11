@@ -17,7 +17,7 @@ import { attachParams } from '@/utils/urlHelper';
 
 const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   const router = useRouter();
-  const [_, setCookie] = useCookies(['prevPgId']);
+  const [_, setCookie, removeCookie] = useCookies(['prevPgId']);
   const [fields, setFields] = useState([]);
   const [errorSendReq, loader, sendPostRequest] = useNewHttp();
   const {
@@ -74,7 +74,9 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   }, [data?.payload?.page?.fields]);
 
   useEffect(() => {
-    setCookie('prevPgId', data?.payload?.prvPageId, { path: '/' });
+    if (data?.payload?.prvPageId)
+      setCookie('prevPgId', data?.payload?.prvPageId, { path: '/' });
+    else removeCookie('prevPgId', { path: '/' });
   }, [data?.payload?.prvPageId]);
 
   async function getPostRes(data: any) {
