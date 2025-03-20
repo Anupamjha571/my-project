@@ -29,6 +29,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
     watch,
     setValue,
     reset,
+    setFocus,
   } = useForm();
 
   const headings = useMemo(
@@ -115,6 +116,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
                 setValue={setValue}
                 btnClass={OnBoardingCardBtnClass}
                 btnDivClass={'h-[7vh]'}
+                setFocus={setFocus}
               />
             </div>
           </div>

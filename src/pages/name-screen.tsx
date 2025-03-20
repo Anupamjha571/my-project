@@ -16,6 +16,7 @@ const NameDetails = () => {
     handleSubmit,
     formState: { errors },
     watch,
+    setFocus,
   } = useForm();
   return (
     <AuthMain
@@ -53,6 +54,7 @@ const NameDetails = () => {
           register={register}
           handleSubmit={handleSubmit}
           watch={watch}
+          setFocus={setFocus}
         />
       </div>
       {/* <div className="mt-2 flex items-center justify-center gap-2">

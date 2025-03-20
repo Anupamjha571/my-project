@@ -28,6 +28,7 @@ const GstDetails = () => {
     formState: { errors },
     watch,
     setValue,
+    setFocus,
   } = useForm();
   const submitHandler = async (data: any) => {
     setIsGstStmt(true);
@@ -75,6 +76,7 @@ const GstDetails = () => {
                   setValue={setValue}
                   btnClass={OnBoardingCardBtnClass}
                   btnDivClass={'h-[7vh]'}
+                  setFocus={setFocus}
                 />
                 {/* <p>Your email has been automatically fetched.</p> */}
               </div>
@@ -110,6 +112,7 @@ const GstDetails = () => {
               setValue={setValue}
               btnClass={OnBoardingCardBtnClass}
               btnDivClass={'h-[7vh]'}
+              setFocus={setFocus}
             />
             {/* <p>Your email has been automatically fetched.</p> */}
           </div>

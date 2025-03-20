@@ -26,6 +26,7 @@ const FormWrapper = (props) => {
     btnClass,
     btnDivClass,
     loader,
+    setFocus,
   } = props;
 
   return (
@@ -34,6 +35,8 @@ const FormWrapper = (props) => {
         e.preventDefault();
         if (Object.keys(errors).length === 0) {
           handleSubmit(submitHandler)(e);
+        } else if (Object.keys(errors).length > 0) {
+          setFocus(Object.keys(errors)?.[0]);
         }
       }}
     >

@@ -18,6 +18,7 @@ export const LoginScreenText = {
         required: 'Phone number is required',
         maxLength: 10,
       },
+      span: 'one',
     },
   ],
 };
@@ -268,6 +269,7 @@ export const EmailPageForm = [
     form: {
       required: 'Email is required',
     },
+    span: 'one',
   },
   {
     label: 'Password',

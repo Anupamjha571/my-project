@@ -21,11 +21,7 @@ export const LoginInput = ({
 }: FormFieldProps) => {
   const value = watch(id);
   return (
-    <div
-      className={`mb-5 self-start ${
-        span === 'two' ? 'col-span-2' : 'col-span-1'
-      }`}
-    >
+    <div className={`mb-5 self-start ${getColSpanValue(span)}`}>
       <div
         className={`relative flex w-full rounded-lg border border-solid bg-white-0 text-base leading-5 text-black-1000 outline-none ${
           errorFields ? 'border-[#FF0000]' : 'border-gray-100'
@@ -45,12 +41,15 @@ export const LoginInput = ({
             disabled={disable}
             placeholder={`+91   ${placeholder}`}
             id={id}
-            maxLength={max}
+            max={max}
             autoFocus
             onPaste={onPaste}
             onWheel={(e: React.ChangeEvent<HTMLInputElement>) =>
               e.target.blur()
             }
+            onInput={(e) => {
+              e.currentTarget.value = e.currentTarget.value.slice(0, 10); // Prevents extra input
+            }}
             {...register(id, {
               ...form,
               validate: (value: string) => {

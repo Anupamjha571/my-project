@@ -27,6 +27,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     watch,
     setValue,
     reset,
+    setFocus,
   } = useForm();
 
   const headings = useMemo(
@@ -117,6 +118,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
             watch={watch}
             submitHandler={submitHandler}
             setValue={setValue}
+            setFocus={setFocus}
             btnClass={`${OnBoardingCardBtnClass} bottom-[11%]`}
             btnDivClass={'h-[7vh]'}
             btnType={'primary'}

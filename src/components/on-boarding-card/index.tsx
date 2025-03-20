@@ -36,7 +36,7 @@ const OnBoardingCard: React.FC<OnBoardingCardProps> = ({
         >
           <Image src={LeftSvg} alt="LeftSvg" /> <span>Go Back</span>
         </button>
-        <div className="mt-10 flex items-center justify-between gap-24">
+        <div className="mt-10 flex justify-between gap-24">
           <div className="flex flex-col gap-2">
             <h1 className="text-2xl font-medium text-black-1000">{heading}</h1>
             <h4 className="text-sm font-normal text-black-c1">{subHeading}</h4>

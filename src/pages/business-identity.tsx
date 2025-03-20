@@ -29,6 +29,7 @@ const BusinessIdentity = () => {
     formState: { errors },
     control,
     watch,
+    setFocus,
   } = useForm({
     defaultValues: {
       gstNumber: '',
@@ -93,6 +94,7 @@ const BusinessIdentity = () => {
         watch={watch}
         submitHandler={submitHandler}
         btnClass={`${btnClass} bottom-[12%]`}
+        setFocus={setFocus}
       />
     </div>
   );

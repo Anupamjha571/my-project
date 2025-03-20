@@ -27,6 +27,7 @@ const ItrDetails = () => {
     formState: { errors },
     watch,
     setValue,
+    setFocus,
   } = useForm();
   const submitHandler = async (data: any) => {
     console.log(data);
@@ -68,6 +69,7 @@ const ItrDetails = () => {
                 setValue={setValue}
                 btnClass={OnBoardingCardBtnClass}
                 btnDivClass={'h-[7vh]'}
+                setFocus={setFocus}
               />
             </div>
             <ButtonForUpload
@@ -104,6 +106,7 @@ const ItrDetails = () => {
               setValue={setValue}
               btnClass={OnBoardingCardBtnClass}
               btnDivClass={'h-[7vh]'}
+              setFocus={setFocus}
             />
           </div>
           <ButtonForUpload

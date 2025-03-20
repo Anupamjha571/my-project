@@ -1,4 +1,5 @@
 import { useRouter } from 'next/router';
+import { useEffect } from 'react';
 import { useCookies } from 'react-cookie';
 import { useForm } from 'react-hook-form';
 
@@ -17,7 +18,12 @@ const Login = () => {
     handleSubmit,
     formState: { errors },
     watch,
+    setFocus,
   } = useForm();
+
+  useEffect(() => {
+    setFocus('phoneNumber');
+  }, []);
 
   const submitHandler = async (data: any) => {
     setCookie('mobile', data.phoneNumber, { path: '/' });
@@ -51,6 +57,7 @@ const Login = () => {
         register={register}
         handleSubmit={handleSubmit}
         watch={watch}
+        setFocus={setFocus}
         submitHandler={submitHandler}
       />
       <div className="mt-4 flex flex-col justify-between gap-4">
