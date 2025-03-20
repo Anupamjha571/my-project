@@ -5,7 +5,7 @@ import { LoginScreenText } from '@/utils/constants';
 import { getColSpanValue } from '@/utils/helper';
 
 import Button from '../Button';
-import { Checkbox, Input, LoginInput } from '../Input';
+import { Checkbox, FileInput, Input, LoginInput } from '../Input';
 import ToggleButton from '../ToggleBtn';
 
 const FormWrapper = (props) => {
@@ -68,6 +68,21 @@ const FormWrapper = (props) => {
           if (item?.inputType === 'checkbox') {
             return (
               <Checkbox
+                key={index}
+                register={register}
+                {...item}
+                errors={errors}
+                errorFields={errorById}
+                disable={disable}
+                onPaste={onPaste}
+                watch={watch}
+              />
+            );
+          }
+
+          if (item?.inputType === 'file') {
+            return (
+              <FileInput
                 key={index}
                 register={register}
                 {...item}
