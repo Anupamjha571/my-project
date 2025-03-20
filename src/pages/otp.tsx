@@ -14,18 +14,19 @@ import WelcomeSvg from '@/public/welcome.svg';
 import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
 import WhatsappSvg from '@/public/whatsapp.svg';
 import { AuthMain } from '@/templates/AuthMain';
-import { SEND_OTP, VERIFY_OTP } from '@/utils/APIConstant';
+import { CHECK_ACCOUNT, SEND_OTP, VERIFY_OTP } from '@/utils/APIConstant';
 import { OtpScreenText } from '@/utils/constants';
 
 const Index = () => {
   const router = useRouter();
-  const [cookies] = useCookies(['mobile']);
+  const [cookies, setCookie] = useCookies(['mobile', 'accountId']);
   const [mobileNum, setMobileNum] = useState('');
   const [timeLeft, setTimeLeft] = useState(60);
   const { register, handleSubmit, setValue, setFocus, getValues, watch } =
     useForm();
   const [_, loading, sendPostReq] = useNewHttp();
   const [error, loader, sendOtpReq] = useNewHttp();
+  const [errorMsg, loadingAccReq, sendCheckAccountReq] = useNewHttp();
 
   const watchedFields = watch(['pin[0]', 'pin[1]', 'pin[2]', 'pin[3]']);
 
@@ -45,9 +46,23 @@ const Index = () => {
     return () => clearInterval(timer);
   }, [timeLeft]);
 
+  async function getAccRes(data: any) {
+    if (data?.payload?.name) {
+      await router.push('/');
+    } else {
+      await router.push('/name-screen');
+    }
+  }
+
   async function getOtpRes(data: any) {
     if (data?.payload) {
-      await router.push('/name-screen');
+      sendCheckAccountReq?.(
+        `${CHECK_ACCOUNT}?accountId=${data?.payload?.accountId}`,
+        'GET',
+        null,
+        getAccRes
+      );
+      setCookie('accountId', data?.payload?.accountId, { path: '/' });
       toast.success('OTP verified successfully');
     } else if (data?.errorMessage) toast.error(data?.errorMessage);
   }
@@ -129,13 +144,15 @@ const Index = () => {
       headerText={OtpScreenText.headerText}
     >
       <div className="relative">
-        {(loading || loader) && (
+        {(loading || loader || loadingAccReq) && (
           <div className="absolute left-2/4 top-2/4">
             <Loader />
           </div>
         )}
 
-        <div className={`${(loading || loader) && 'opacity-45'}`}>
+        <div
+          className={`${(loading || loader || loadingAccReq) && 'opacity-45'}`}
+        >
           <div className="flex flex-col gap-12">
             <div className=" flex items-center gap-3">
               <Image
