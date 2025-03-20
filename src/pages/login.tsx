@@ -26,7 +26,13 @@ const Login = () => {
   }, []);
 
   const submitHandler = async (data: any) => {
+    const body = {
+      username: data.phoneNumber,
+      medium: 'SMS',
+      meta: {},
+    };
     setCookie('mobile', data.phoneNumber, { path: '/' });
+
     await router.push('/otp');
   };
 
