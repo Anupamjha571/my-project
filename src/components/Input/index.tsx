@@ -41,7 +41,7 @@ export const LoginInput = ({
             disabled={disable}
             placeholder={`+91   ${placeholder}`}
             id={id}
-            max={max}
+            // max={max}
             autoFocus
             onPaste={onPaste}
             onWheel={(e: React.ChangeEvent<HTMLInputElement>) =>

@@ -157,6 +157,7 @@ export const NameDetailsForm = [
     form: {
       required: 'Full number is required',
     },
+    span: 'one',
   },
 ];
 
@@ -280,6 +281,7 @@ export const EmailPageForm = [
     form: {
       required: 'Password is required',
     },
+    span: 'one',
   },
 ];
 

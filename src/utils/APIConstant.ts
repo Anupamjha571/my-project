@@ -7,3 +7,4 @@ export const PAGE_CONSTANTS = `${MASTER_CONFIG}page/`;
 export const USER_PROFILE_SAVE = `${LEAD_SERVICE}/userProfileStage/submit?userProfileId=`;
 export const GET_PAGE = `${LEAD_SERVICE}/userProfileStage/page`;
 export const SEND_OTP = `${AUTH_SERVICE}/sendOTP`;
+export const VERIFY_OTP = `${AUTH_SERVICE}/login`;
