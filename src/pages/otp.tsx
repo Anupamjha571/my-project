@@ -71,7 +71,7 @@ const Index = () => {
     const body = {
       username: mobileNum,
       password: data,
-      grantType: data,
+      grantType: 'OTP',
       meta: '',
     };
     sendOtpReq?.(VERIFY_OTP, 'POST', body, getOtpRes);
