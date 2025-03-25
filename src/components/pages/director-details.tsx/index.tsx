@@ -70,9 +70,6 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
       ?.flat();
 
     setFields(newArr);
-
-    if (!data?.payload?.page?.staticPageRes?.length) return;
-    setDirectors(data?.payload?.page?.staticPageRes);
   }, [data?.payload?.page]);
 
   useEffect(() => {
@@ -84,6 +81,13 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   useEffect(() => {
     if (!directors?.length) setFormModal(true);
   }, [directors]);
+
+  useEffect(() => {
+    if (!data?.payload?.staticPageRes?.length) return;
+
+    setDirectors(data?.payload?.staticPageRes);
+    setFormModal(false);
+  }, [data?.payload?.staticPageRes]);
 
   const submitHandler = async (data: any) => {
     setIsConfirmDirectorDetails(true);
