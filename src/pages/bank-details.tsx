@@ -34,6 +34,36 @@ const BankDetails = () => {
     console.log(data);
   };
 
+  const commonElements = () => {
+    return (
+      <>
+        <TextInfo
+          img={LockScreen}
+          alt="LockScreen"
+          text={BankDetailsScreenText.securityText}
+          classNName="m"
+        />
+        <ToggleBtn
+          className="mb-6 mt-10"
+          toggleText={toggleData}
+          onChange={setToggleValue}
+          value={toggleValue}
+          mainClass={'!w-64'}
+        />
+        {!toggleValue ? (
+          <ButtonForUpload
+            btnName={'Fetch bank statement'}
+            btnImg={UploadSvg}
+            btnClass="ml-2 rounded-sm"
+            btnType={'primary'}
+          />
+        ) : (
+          ''
+        )}
+      </>
+    );
+  };
+
   console.log(toggleValue);
 
   return (
@@ -47,61 +77,17 @@ const BankDetails = () => {
             subTitle={BankDetailsScreenText.subTitle}
             headerText={BankDetailsScreenText.headerText}
           >
-            <TextInfo
-              img={LockScreen}
-              alt="LockScreen"
-              text={BankDetailsScreenText.securityText}
-              classNName="m"
-            />
-            <ToggleBtn
-              className="mb-6 mt-10"
-              toggleText={toggleData}
-              mainClass={'!w-64'}
-              onChange={setToggleValue}
-              value={toggleValue}
-            />
-
-            <div className="mt-4">
-              <ButtonForUpload
-                btnName={'Fetch bank statement'}
-                btnImg={UploadSvg}
-                btnClass="ml-2 rounded-sm"
-                btnType={'primary'}
-              />
-            </div>
+            {commonElements()}
             <Button
               className="float-end mt-5 !w-1/2"
               btnName={'Confirm & Proceed'}
               btnType={'secondary'}
             />
-            {/* <div className="mt-2 flex items-center justify-center gap-2">
-              <p className="text-xs font-normal text-[#244CA1]">
-                Skip this step
-              </p>
-            </div> */}
           </AuthMain>
         </div>
       ) : (
         <>
-          <TextInfo
-            img={LockScreen}
-            alt="LockScreen"
-            text={BankDetailsScreenText.securityText}
-            classNName="m"
-          />
-          <ToggleBtn
-            className="mb-6 mt-10"
-            toggleText={toggleData}
-            onChange={setToggleValue}
-            value={toggleValue}
-            mainClass={'!w-64'}
-          />
-          <ButtonForUpload
-            btnName={'Fetch bank statement'}
-            btnImg={UploadSvg}
-            btnClass="ml-2 rounded-sm"
-            btnType={'primary'}
-          />
+          {commonElements()}
           <Button
             className="float-end mt-5 !w-1/3"
             btnName={'Confirm & Proceed'}
