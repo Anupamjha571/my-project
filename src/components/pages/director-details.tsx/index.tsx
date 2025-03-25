@@ -1,21 +1,28 @@
 /* eslint-disable no-nested-ternary */
 import Image from 'next/image';
+import { useRouter } from 'next/router';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useCookies } from 'react-cookie';
 import { useForm } from 'react-hook-form';
+import toast from 'react-hot-toast';
 
 import ConfirmDirectorDetails from '@/components/ConfirmDirectorDetails';
 import DirectorDetailsModal from '@/components/director-details-modal';
 import FormWrapper from '@/components/formWrapper';
+import useNewHttp from '@/hooks/useNewHttp';
 import GstSvg from '@/public/gst.svg';
+import { USER_PROFILE_SAVE } from '@/utils/APIConstant';
 import {
+  AddressConstants,
   DirectorDetailsScreenText,
   OnBoardingCardBtnClass,
 } from '@/utils/constants';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 
 const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
+  const router = useRouter();
   const [_, setCookie, removeCookie] = useCookies(['prevPgId']);
+  const [errorSendReq, loader, sendPostRequest] = useNewHttp();
   const [isConfirmDirectorDetails, setIsConfirmDirectorDetails] =
     useState(false);
   const [formModal, setFormModal] = useState(false);
@@ -45,19 +52,28 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
 
     if (!apiFields?.length) return;
 
-    const newArr = apiFields.map(({ label, type, fieldId, option }) => ({
-      label,
-      type,
-      inputType: type,
-      id: fieldId,
-      placeholder: label,
-      form: { required: `${label} is required` },
-      span: 'two',
-      options: option,
-    }));
+    const newArr = apiFields
+      ?.map(({ label, type, fieldId, option }) =>
+        type === 'address'
+          ? AddressConstants
+          : {
+              label,
+              type,
+              inputType: type,
+              id: fieldId,
+              placeholder: label,
+              form: { required: `${label} is required` },
+              span: 'two',
+              options: option,
+            }
+      )
+      ?.flat();
 
     setFields(newArr);
-  }, [data?.payload?.page?.fields]);
+
+    if (!data?.payload?.page?.staticPageRes?.length) return;
+    setDirectors(data?.payload?.page?.staticPageRes);
+  }, [data?.payload?.page]);
 
   useEffect(() => {
     if (data?.payload?.prvPageId)
@@ -86,6 +102,31 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   const onDeleteHandeler = (index: number) => {
     const filteredData = [...directors]?.filter((_, i) => i !== index);
     setDirectors([...filteredData]);
+  };
+
+  async function getPostRes(data: any) {
+    if (data?.payload?.nextPageId) {
+      await router.replace({
+        pathname: `/on-boarding`,
+        query: { pageId: data?.payload?.nextPageId },
+      });
+      reset();
+      toast.success('Details Submitted Successfully');
+    }
+    if (data?.errorMessage) toast.error(data?.errorMessage);
+  }
+
+  console.log(data?.payload?.page);
+
+  const onSaveHandeler = (submitData) => {
+    // if (loader) return;
+    const body = {
+      staticPageRes: directors,
+      data: null,
+      pageId: data?.payload?.page?.id,
+    };
+
+    sendPostRequest?.(`${USER_PROFILE_SAVE}UP-4`, 'POST', body, getPostRes);
   };
 
   return (
@@ -128,6 +169,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
             addMoreDirector={directorAddHandeler}
             onEdit={directorEditHandeler}
             onDelete={onDeleteHandeler}
+            onSave={onSaveHandeler}
           />
         </>
       )}

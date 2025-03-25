@@ -10,10 +10,14 @@ import DirectorDetails from '@/components/pages/director-details.tsx';
 import useNewHttp from '@/hooks/useNewHttp';
 import MainForDesktop from '@/templates/MainForDesktop';
 import { GET_PAGE, USER_PROFILE_SAVE } from '@/utils/APIConstant';
-import { OnBoardingCardBtnClass } from '@/utils/constants';
+import { AddressConstants, OnBoardingCardBtnClass } from '@/utils/constants';
 import { fetchWithAuth, formatObBoardingBody } from '@/utils/helper';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 import { attachParams } from '@/utils/urlHelper';
+
+import BankDetails from './bank-details';
+import GstDetails from './gst-details';
+import ItrDetails from './itr-details';
 
 const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   const router = useRouter();
@@ -38,12 +42,18 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     [data]
   );
 
+  console.log(data?.payload);
+
   const renderComponent = () => {
-    switch (data?.payload?.page?.name) {
-      case 'PROMOTER_DETAIL':
+    switch (data?.payload?.page?.category || data?.payload?.page?.name) {
+      case 'promoter':
         return <DirectorDetails data={data} />;
-      case 'GST':
-        return '';
+      case 'Bank Statement':
+        return <BankDetails data={data} />;
+      case 'Itr Statement':
+        return <ItrDetails data={data} />;
+      case 'Gst Details':
+        return <GstDetails data={data} />;
       default:
         return '';
     }
@@ -54,16 +64,22 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 
     if (!apiFields?.length) return;
 
-    const newArr = apiFields.map(({ label, type, fieldId, option }) => ({
-      label,
-      type,
-      inputType: type,
-      id: fieldId,
-      placeholder: label,
-      form: { required: `${label} is required` },
-      span: 'two',
-      options: option,
-    }));
+    const newArr = apiFields
+      ?.map(({ label, type, fieldId, option }) =>
+        type === 'address'
+          ? AddressConstants
+          : {
+              label,
+              type,
+              inputType: type,
+              id: fieldId,
+              placeholder: label,
+              form: { required: `${label} is required` },
+              span: 'two',
+              options: option,
+            }
+      )
+      ?.flat();
 
     const values = apiFields.reduce((acc, { fieldId, value }) => {
       acc[fieldId] = value;
@@ -92,15 +108,15 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     if (data?.errorMessage) toast.error(data?.errorMessage);
   }
 
-  const submitHandler = (data) => {
+  const submitHandler = (submitData) => {
     if (loader) return;
-    const updatedObject = formatObBoardingBody(data, fields);
+    const updatedObject = formatObBoardingBody(submitData, fields);
     const body = {
       data: updatedObject,
-      pageId: router?.query?.pageId,
+      pageId: data?.payload?.page?.id,
     };
 
-    sendPostRequest?.(`${USER_PROFILE_SAVE}user007`, 'POST', body, getPostRes);
+    sendPostRequest?.(`${USER_PROFILE_SAVE}UP-4`, 'POST', body, getPostRes);
   };
 
   return (
@@ -134,7 +150,7 @@ export default Onboarding;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const url = attachParams(GET_PAGE, {
-    userProfileId: 'user007',
+    userProfileId: 'UP-4',
     pageId: context.query?.pageId,
   });
 
