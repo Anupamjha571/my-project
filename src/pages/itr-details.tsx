@@ -58,7 +58,7 @@ const ItrDetails = () => {
             />
             <div className="mt-8 w-1/2">
               <FormWrapper
-                btnText={'Finish'}
+                btnText={'Confirm & Proceed'}
                 form={ItrDetailsConstants}
                 errors={errors}
                 btnType="primary"

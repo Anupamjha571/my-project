@@ -66,7 +66,7 @@ const GstDetails = () => {
 
               <div className="mt-8 w-1/2">
                 <FormWrapper
-                  btnText={'Confirm & Proceed'}
+                  btnText={'Finish'}
                   form={GstInfoConstants}
                   errors={errors}
                   register={register}
@@ -102,7 +102,7 @@ const GstDetails = () => {
 
           <div className="mt-8 w-1/2">
             <FormWrapper
-              btnText={'Confirm & Proceed'}
+              btnText={'Finish'}
               form={GstInfoConstants}
               errors={errors}
               register={register}

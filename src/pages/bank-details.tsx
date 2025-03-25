@@ -45,19 +45,23 @@ const BankDetails = () => {
               text="Your credentials are 100% safe and secure."
               classNName="m"
             />
-            {/* <ToggleBtn
+            <ToggleBtn
               className="mb-6 mt-10"
               toggleText1="Netbanking"
               toggleText2="Upload bank statment"
-            /> */}
-            <ButtonForUpload
-              btnName={'Fetch bank statement'}
-              btnImg={UploadSvg}
-              btnClass="ml-2 rounded-sm"
-              btnType={'primary'}
+              mainClass={'!w-64'}
             />
+
+            <div className="mt-4">
+              <ButtonForUpload
+                btnName={'Fetch bank statement'}
+                btnImg={UploadSvg}
+                btnClass="ml-2 rounded-sm"
+                btnType={'primary'}
+              />
+            </div>
             <Button
-              className="float-end mt-5 !w-1/3"
+              className="float-end mt-5 !w-1/2"
               btnName={'Confirm & Proceed'}
               btnType={'secondary'}
             />
@@ -80,6 +84,7 @@ const BankDetails = () => {
             className="mb-6 mt-10"
             toggleText1="Netbanking"
             toggleText2="Upload bank statment"
+            mainClass={'!w-64'}
           />
           <ButtonForUpload
             btnName={'Fetch bank statement'}
