@@ -60,11 +60,11 @@ const GstDetails = () => {
               <TextInfo
                 img={LockScreen}
                 alt="LockScreen"
-                text="We will send a link to your email address. "
+                text={GstInfoScreenText.securityText}
                 classNName={undefined}
               />
 
-              <div className="mt-8 w-1/2">
+              <div className="mt-8">
                 <FormWrapper
                   btnText={'Finish'}
                   form={GstInfoConstants}
@@ -96,7 +96,7 @@ const GstDetails = () => {
           <TextInfo
             img={LockScreen}
             alt="LockScreen"
-            text="We will send a link to your email address. "
+            text={GstInfoScreenText.securityText}
             classNName={undefined}
           />
 

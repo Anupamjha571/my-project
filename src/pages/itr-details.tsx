@@ -47,7 +47,7 @@ const ItrDetails = () => {
             <TextInfo
               img={LockScreen}
               alt="LockScreen"
-              text="We will auto fetch the ITR details in username & password "
+              text={ItrDetailsScreenText.securityText}
               classNName="m"
             />
             <ToggleBtn
@@ -90,7 +90,7 @@ const ItrDetails = () => {
           <TextInfo
             img={LockScreen}
             alt="LockScreen"
-            text="We will auto fetch the ITR details in username & password "
+            text={ItrDetailsScreenText.securityText}
             classNName="m"
           />
           <div className="mt-8 w-1/2">

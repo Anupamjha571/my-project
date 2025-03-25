@@ -42,7 +42,7 @@ const BankDetails = () => {
             <TextInfo
               img={LockScreen}
               alt="LockScreen"
-              text="Your credentials are 100% safe and secure."
+              text={BankDetailsScreenText.securityText}
               classNName="m"
             />
             <ToggleBtn
@@ -77,7 +77,7 @@ const BankDetails = () => {
           <TextInfo
             img={LockScreen}
             alt="LockScreen"
-            text="Your credentials are 100% safe and secure."
+            text={BankDetailsScreenText.securityText}
             classNName="m"
           />
           <ToggleBtn
