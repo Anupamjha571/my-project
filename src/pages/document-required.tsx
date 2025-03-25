@@ -9,11 +9,7 @@ import userIcon from '@/public/user.svg';
 import vector from '@/public/Vector.svg';
 import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
 import { AuthMain } from '@/templates/AuthMain';
-import {
-  DocumentReqScreenText,
-  SeecureText,
-  SeecureText,
-} from '@/utils/constants';
+import { DocumentReqScreenText, SeecureText } from '@/utils/constants';
 
 const DocumentRequired = () => {
   return (
