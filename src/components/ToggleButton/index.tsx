@@ -42,8 +42,8 @@ const ToggleBtn: React.FC<ToggleBtnProps> = ({
 
         {/* Toggle Knob */}
         <div
-          className={`absolute top-1 h-8 w-24 rounded-md bg-white-0 shadow-md transition-all duration-300 ${
-            value ? 'left-2/4' : 'left-1'
+          className={`absolute top-1 h-8 rounded-md bg-white-0 shadow-md transition-all duration-300 ${
+            value ? 'left-[40%] w-36' : 'left-1 w-24'
           } ${knobClass}`}
         ></div>
       </div>
