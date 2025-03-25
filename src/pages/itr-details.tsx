@@ -5,7 +5,6 @@ import { useForm } from 'react-hook-form';
 import ButtonForUpload from '@/components/ButtonForUpload';
 import FormWrapper from '@/components/formWrapper';
 import TextInfo from '@/components/textInfo';
-import ToggleBtn from '@/components/ToggleButton';
 import useWindowDimesions from '@/hooks/useWindowDimensions';
 import BusinessSvg from '@/public/business-img.svg';
 import LockScreen from '@/public/lockScreen.svg';
@@ -50,13 +49,7 @@ const ItrDetails = () => {
               text={ItrDetailsScreenText.securityText}
               classNName="m"
             />
-            <ToggleBtn
-              mainClass="!w-600px"
-              className="mb-6 mt-10"
-              toggleText1="Username & Password"
-              toggleText2="Upload ITR statment"
-            />
-            <div className="mt-8 w-1/2">
+            <div className="mt-8">
               <FormWrapper
                 btnText={'Confirm & Proceed'}
                 form={ItrDetailsConstants}
@@ -68,7 +61,7 @@ const ItrDetails = () => {
                 submitHandler={submitHandler}
                 setValue={setValue}
                 btnClass={OnBoardingCardBtnClass}
-                btnDivClass={'h-[7vh]'}
+                btnDivClass={'h-[1vh]'}
                 setFocus={setFocus}
               />
             </div>

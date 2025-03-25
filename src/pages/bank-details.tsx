@@ -1,5 +1,5 @@
 /* eslint-disable no-nested-ternary */
-import React from 'react';
+import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 
 import Button from '@/components/Button';
@@ -16,6 +16,11 @@ import { BankDetailsScreenText } from '@/utils/constants';
 
 const BankDetails = () => {
   const { isDesktopView } = useWindowDimesions();
+  const [toggleData, setToggleData] = useState([
+    'Netbanking',
+    'Upload bank statment',
+  ]);
+  const [toggleValue, setToggleValue] = useState(false);
 
   const {
     register,
@@ -24,9 +29,12 @@ const BankDetails = () => {
     watch,
     setValue,
   } = useForm();
+
   const submitHandler = async (data: any) => {
     console.log(data);
   };
+
+  console.log(toggleValue);
 
   return (
     <>
@@ -47,9 +55,10 @@ const BankDetails = () => {
             />
             <ToggleBtn
               className="mb-6 mt-10"
-              toggleText1="Netbanking"
-              toggleText2="Upload bank statment"
+              toggleText={toggleData}
               mainClass={'!w-64'}
+              onChange={setToggleValue}
+              value={toggleValue}
             />
 
             <div className="mt-4">
@@ -82,8 +91,9 @@ const BankDetails = () => {
           />
           <ToggleBtn
             className="mb-6 mt-10"
-            toggleText1="Netbanking"
-            toggleText2="Upload bank statment"
+            toggleText={toggleData}
+            onChange={setToggleValue}
+            value={toggleValue}
             mainClass={'!w-64'}
           />
           <ButtonForUpload
