@@ -1,5 +1,3 @@
-import { routes } from './constants';
-
 export const attachParams = (baseUrl: string, params: object) => {
   const url = new URL(baseUrl);
   url.search = new URLSearchParams(params).toString();
@@ -18,12 +16,12 @@ export const debounce = (func) => {
   };
 };
 
-export const getPath = (id: string) => {
-  const obj = routes.filter((val) => {
-    return val.pageType === id;
-  });
-  return obj[0]?.path || '/';
-};
+// export const getPath = (id: string) => {
+//   const obj = routes.filter((val) => {
+//     return val.pageType === id;
+//   });
+//   return obj[0]?.path || '/';
+// };
 
 export function getCurrentURL() {
   if (typeof window !== 'undefined') {

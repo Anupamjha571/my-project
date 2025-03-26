@@ -3,8 +3,7 @@ import moment from 'moment';
 import type { GetServerSidePropsContext } from 'next';
 import Router from 'next/router';
 
-import { SpanValues, StatusConstants } from './constants';
-import { getPath } from './urlHelper';
+import { SpanValues } from './constants';
 
 export const capitalize = (str: string) => {
   const arr = str?.split(' ');
@@ -180,12 +179,6 @@ export function areConsecutiveDays(date1: number, date2: number) {
   return diffInMS === millisecondsInDay;
 }
 
-export const getStatusColorFromConstant = (status: string) => {
-  const statusColor = StatusConstants.filter((ele) => {
-    return ele.label === status;
-  });
-  return statusColor[0]?.value || '';
-};
 export const redirectToExternalWebsite = (data) => {
   window.location.href = data?.payload?.data?.lenderStepUrl;
 };
@@ -307,59 +300,59 @@ export async function fetchWithAuth(
   };
 }
 
-export async function stepApifetchWithAuth(context: GetServerSidePropsContext) {
-  // Function to parse the cookie string
-  const parseCookies = (cookieString: string) => {
-    return cookieString
-      .split(';')
-      .map((cookie) => cookie.trim())
-      .reduce((acc, cookie) => {
-        const [key, value] = cookie.split('=');
-        acc[key] = value;
-        return acc;
-      }, {});
-  };
+// export async function stepApifetchWithAuth(context: GetServerSidePropsContext) {
+//   // Function to parse the cookie string
+//   const parseCookies = (cookieString: string) => {
+//     return cookieString
+//       .split(';')
+//       .map((cookie) => cookie.trim())
+//       .reduce((acc, cookie) => {
+//         const [key, value] = cookie.split('=');
+//         acc[key] = value;
+//         return acc;
+//       }, {});
+//   };
 
-  // Parse the cookies from the request header
-  const cookies = parseCookies(context.req.headers.cookie || '');
+//   // Parse the cookies from the request header
+//   const cookies = parseCookies(context.req.headers.cookie || '');
 
-  // Extract the id value
-  const id = cookies?.id || null;
+//   // Extract the id value
+//   const id = cookies?.id || null;
 
-  const res = await fetch(
-    `${process.env.NEXT_PUBLIC_ACCOUNT}/account/v2/step?userId=${id}`,
-    {
-      method: 'GET',
-      headers: {
-        Authorization: `Bearer ${context.req.cookies.token}`,
-      },
-    }
-  );
+//   const res = await fetch(
+//     `${process.env.NEXT_PUBLIC_ACCOUNT}/account/v2/step?userId=${id}`,
+//     {
+//       method: 'GET',
+//       headers: {
+//         Authorization: `Bearer ${context.req.cookies.token}`,
+//       },
+//     }
+//   );
 
-  if (res.status === 401 && !context.req) {
-    // If it's a client-side redirect
-    Router.replace('/login');
-    return { props: {} }; // Return empty props to prevent flickering
-  }
-  if (res.status === 401) {
-    // If it's a server-side redirect
-    return {
-      redirect: {
-        destination: '/login',
-        permanent: false,
-      },
-    };
-  }
+//   if (res.status === 401 && !context.req) {
+//     // If it's a client-side redirect
+//     Router.replace('/login');
+//     return { props: {} }; // Return empty props to prevent flickering
+//   }
+//   if (res.status === 401) {
+//     // If it's a server-side redirect
+//     return {
+//       redirect: {
+//         destination: '/login',
+//         permanent: false,
+//       },
+//     };
+//   }
 
-  const data = await res.json();
-  const route = getPath(data?.payload?.data?.pageType);
-  return {
-    redirect: {
-      destination: route,
-      permanent: true,
-    },
-  };
-}
+//   const data = await res.json();
+//   const route = getPath(data?.payload?.data?.pageType);
+//   return {
+//     redirect: {
+//       destination: route,
+//       permanent: true,
+//     },
+//   };
+// }
 
 export const flattenObject = (obj, parentKey = '', res = {}) => {
   for (let key in obj) {
