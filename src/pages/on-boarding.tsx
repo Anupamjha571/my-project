@@ -1,0 +1,160 @@
+import type { GetServerSidePropsContext } from 'next';
+import { useRouter } from 'next/router';
+import React, { useEffect, useMemo, useState } from 'react';
+import { useCookies } from 'react-cookie';
+import { useForm } from 'react-hook-form';
+import toast from 'react-hot-toast';
+
+import FormWrapper from '@/components/formWrapper';
+import DirectorDetails from '@/components/pages/director-details.tsx';
+import useNewHttp from '@/hooks/useNewHttp';
+import MainForDesktop from '@/templates/MainForDesktop';
+import { GET_PAGE, USER_PROFILE_SAVE } from '@/utils/APIConstant';
+import { AddressConstants, OnBoardingCardBtnClass } from '@/utils/constants';
+import { fetchWithAuth, formatObBoardingBody } from '@/utils/helper';
+import type { OnBoardingProps } from '@/utils/interfaceConstants';
+import { attachParams } from '@/utils/urlHelper';
+
+import BankDetails from './bank-details';
+import GstDetails from './gst-details';
+import ItrDetails from './itr-details';
+
+const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
+  const router = useRouter();
+  const [_, setCookie, removeCookie] = useCookies(['prevPgId']);
+  const [fields, setFields] = useState([]);
+  const [errorSendReq, loader, sendPostRequest] = useNewHttp();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    watch,
+    setValue,
+    reset,
+    setFocus,
+  } = useForm();
+
+  const headings = useMemo(
+    () => ({
+      headerText: data?.payload?.page?.heading?.title,
+      subTitle: data?.payload?.page?.heading?.subTitle,
+    }),
+    [data]
+  );
+
+  console.log(data?.payload);
+
+  const renderComponent = () => {
+    switch (data?.payload?.page?.category || data?.payload?.page?.name) {
+      case 'promoter':
+        return <DirectorDetails data={data} />;
+      case 'Bank Statement':
+        return <BankDetails data={data} />;
+      case 'Itr Statement':
+        return <ItrDetails data={data} />;
+      case 'Gst Details':
+        return <GstDetails data={data} />;
+      default:
+        return '';
+    }
+  };
+
+  useEffect(() => {
+    const apiFields = data?.payload?.page?.fields;
+
+    if (!apiFields?.length) return;
+
+    const newArr = apiFields
+      ?.map(({ label, type, fieldId, option }) =>
+        type === 'address'
+          ? AddressConstants
+          : {
+              label,
+              type,
+              inputType: type,
+              id: fieldId,
+              placeholder: label,
+              form: { required: `${label} is required` },
+              span: 'two',
+              options: option,
+            }
+      )
+      ?.flat();
+
+    const values = apiFields.reduce((acc, { fieldId, value }) => {
+      acc[fieldId] = value;
+      return acc;
+    }, {});
+
+    reset(values);
+    setFields(newArr);
+  }, [data?.payload?.page?.fields]);
+
+  useEffect(() => {
+    if (data?.payload?.prvPageId)
+      setCookie('prevPgId', data?.payload?.prvPageId, { path: '/' });
+    else removeCookie('prevPgId', { path: '/' });
+  }, [data?.payload?.prvPageId]);
+
+  async function getPostRes(data: any) {
+    if (data?.payload?.nextPageId) {
+      await router.replace({
+        pathname: `/on-boarding`,
+        query: { pageId: data?.payload?.nextPageId },
+      });
+      reset();
+      toast.success('Details Submitted Successfully');
+    }
+    if (data?.errorMessage) toast.error(data?.errorMessage);
+  }
+
+  const submitHandler = (submitData) => {
+    if (loader) return;
+    const updatedObject = formatObBoardingBody(submitData, fields);
+    const body = {
+      data: updatedObject,
+      pageId: data?.payload?.page?.id,
+    };
+
+    sendPostRequest?.(`${USER_PROFILE_SAVE}UP-4`, 'POST', body, getPostRes);
+  };
+
+  return (
+    <MainForDesktop title={headings} loader={Boolean(loader)}>
+      {renderComponent() ? (
+        renderComponent()
+      ) : (
+        <div className="mt-5">
+          <FormWrapper
+            btnText={'Proceed'}
+            form={fields}
+            errors={errors}
+            register={register}
+            handleSubmit={handleSubmit}
+            watch={watch}
+            submitHandler={submitHandler}
+            setValue={setValue}
+            setFocus={setFocus}
+            btnClass={`${OnBoardingCardBtnClass} bottom-[11%]`}
+            btnDivClass={'h-[7vh]'}
+            btnType={'primary'}
+            loader={Boolean(loader)}
+          />
+        </div>
+      )}
+    </MainForDesktop>
+  );
+};
+
+export default Onboarding;
+
+export async function getServerSideProps(context: GetServerSidePropsContext) {
+  const url = attachParams(GET_PAGE, {
+    userProfileId: 'UP-4',
+    pageId: context.query?.pageId,
+  });
+
+  const data = await fetchWithAuth(url.href, '', context);
+
+  return data;
+}

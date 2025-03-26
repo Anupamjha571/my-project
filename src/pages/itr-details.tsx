@@ -5,7 +5,6 @@ import { useForm } from 'react-hook-form';
 import ButtonForUpload from '@/components/ButtonForUpload';
 import FormWrapper from '@/components/formWrapper';
 import TextInfo from '@/components/textInfo';
-import ToggleBtn from '@/components/ToggleButton';
 import useWindowDimesions from '@/hooks/useWindowDimensions';
 import BusinessSvg from '@/public/business-img.svg';
 import LockScreen from '@/public/lockScreen.svg';
@@ -27,6 +26,7 @@ const ItrDetails = () => {
     formState: { errors },
     watch,
     setValue,
+    setFocus,
   } = useForm();
   const submitHandler = async (data: any) => {
     console.log(data);
@@ -46,18 +46,12 @@ const ItrDetails = () => {
             <TextInfo
               img={LockScreen}
               alt="LockScreen"
-              text="We will auto fetch the ITR details in username & password "
+              text={ItrDetailsScreenText.securityText}
               classNName="m"
             />
-            <ToggleBtn
-              mainClass="!w-600px"
-              className="mb-6 mt-10"
-              toggleText1="Username & Password"
-              toggleText2="Upload ITR statment"
-            />
-            <div className="mt-8 w-1/2">
+            <div className="mt-8">
               <FormWrapper
-                btnText={'Finish'}
+                btnText={'Confirm & Proceed'}
                 form={ItrDetailsConstants}
                 errors={errors}
                 btnType="primary"
@@ -67,7 +61,8 @@ const ItrDetails = () => {
                 submitHandler={submitHandler}
                 setValue={setValue}
                 btnClass={OnBoardingCardBtnClass}
-                btnDivClass={'h-[7vh]'}
+                btnDivClass={'h-[1vh]'}
+                setFocus={setFocus}
               />
             </div>
             <ButtonForUpload
@@ -88,7 +83,7 @@ const ItrDetails = () => {
           <TextInfo
             img={LockScreen}
             alt="LockScreen"
-            text="We will auto fetch the ITR details in username & password "
+            text={ItrDetailsScreenText.securityText}
             classNName="m"
           />
           <div className="mt-8 w-1/2">
@@ -104,6 +99,7 @@ const ItrDetails = () => {
               setValue={setValue}
               btnClass={OnBoardingCardBtnClass}
               btnDivClass={'h-[7vh]'}
+              setFocus={setFocus}
             />
           </div>
           <ButtonForUpload

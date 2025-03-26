@@ -13,6 +13,7 @@ const ConfirmDirectorDetails = ({
   data,
   addMoreDirector,
   onEdit,
+  onSave,
   onDelete,
 }) => {
   const { isDesktopView } = useWindowDimesions();
@@ -68,7 +69,11 @@ const ConfirmDirectorDetails = ({
             />
           </div>
           <div className="float-end mt-4 flex w-1/2">
-            <Button btnName={'Confirm Details'} btnType={'primary'} />
+            <Button
+              btnName={'Confirm Details'}
+              btnType={'primary'}
+              onClick={onSave}
+            />
           </div>
         </>
       )}

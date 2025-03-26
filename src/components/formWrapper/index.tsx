@@ -5,7 +5,7 @@ import { LoginScreenText } from '@/utils/constants';
 import { getColSpanValue } from '@/utils/helper';
 
 import Button from '../Button';
-import { Checkbox, Input, LoginInput } from '../Input';
+import { Checkbox, FileInput, Input, LoginInput } from '../Input';
 import ToggleButton from '../ToggleBtn';
 
 const FormWrapper = (props) => {
@@ -25,6 +25,8 @@ const FormWrapper = (props) => {
     setValue,
     btnClass,
     btnDivClass,
+    loader,
+    setFocus,
   } = props;
 
   return (
@@ -33,6 +35,8 @@ const FormWrapper = (props) => {
         e.preventDefault();
         if (Object.keys(errors).length === 0) {
           handleSubmit(submitHandler)(e);
+        } else if (Object.keys(errors).length > 0) {
+          setFocus(Object.keys(errors)?.[0]);
         }
       }}
     >
@@ -79,9 +83,27 @@ const FormWrapper = (props) => {
             );
           }
 
+          if (item?.inputType === 'file') {
+            return (
+              <FileInput
+                key={index}
+                register={register}
+                {...item}
+                errors={errors}
+                errorFields={errorById}
+                disable={disable}
+                onPaste={onPaste}
+                watch={watch}
+              />
+            );
+          }
+
           if (item?.inputType === 'radio') {
             return (
-              <div key={index} className={`mb-5 ${getColSpanValue(item.span)}`}>
+              <div
+                key={index}
+                className={`mb-5 ${getColSpanValue(item?.span)}`}
+              >
                 <ToggleButton
                   {...item}
                   errors={errors}
@@ -90,6 +112,48 @@ const FormWrapper = (props) => {
                   watch={watch}
                   setValue={setValue}
                 />
+              </div>
+            );
+          }
+
+          if (item?.inputType === 'select') {
+            return (
+              <div
+                key={index}
+                className={`mb-5 ${getColSpanValue(item?.span)}`}
+              >
+                <select
+                  className={`w-full rounded-lg border  border-solid bg-white-0 p-3 text-xs leading-5 text-black-1000 outline-none ${
+                    errorById ? 'border-[#FF0000]' : 'border-gray-100'
+                  }`}
+                  id={item?.id}
+                  {...register(item?.id, {
+                    required: item?.form?.required
+                      ? item?.form?.required
+                      : false,
+                    validate: (value) => {
+                      if (item?.form?.required && !value) {
+                        return item?.form?.required;
+                      }
+                      return true;
+                    },
+                  })}
+                >
+                  <option key={index} value="">
+                    Select {item?.label}
+                    {item?.form?.required && (
+                      <span className="text-red-100"> *</span>
+                    )}
+                  </option>
+                  {item?.options?.map((option, index) => (
+                    <option key={index} value={option?.value}>
+                      {option?.name}
+                    </option>
+                  ))}
+                </select>
+                <div className="mt-1 text-xxs text-red-100">
+                  {errors?.[item?.id]?.message}
+                </div>
               </div>
             );
           }
@@ -121,7 +185,12 @@ const FormWrapper = (props) => {
           </p>
         ) : null}
         <div className="mt-5"></div>
-        <Button btnName={btnText} btnType={btnType} className={btnClass} />
+        <Button
+          btnName={btnText}
+          btnType={btnType}
+          className={btnClass}
+          loader={loader}
+        />
       </div>
     </form>
   );

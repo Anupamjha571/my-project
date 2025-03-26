@@ -48,6 +48,7 @@ export interface MainForDesktopProps extends WithChildren {
     headerText: string;
     subTitle: string;
   };
+  loader: boolean;
 }
 
 export interface ToggleButtonProps {
@@ -58,4 +59,36 @@ export interface ToggleButtonProps {
   register: UseFormRegister<FormValues>;
   watch: UseFormWatch<FormValues>;
   setValue: UseFormSetValue<FormValues>;
+}
+
+export interface FieldsConstantFromApi {
+  fieldId: string;
+  mandatory: boolean;
+  type: string;
+  cloneable: boolean;
+  label: string;
+  placeholder: string;
+  sequence: number;
+  regex: string;
+  defaultValue: string;
+  editable: boolean;
+  underwritingField: boolean;
+  globalField: boolean;
+  option?: { label: string; value: string }[];
+}
+
+export interface OnBoardingProps {
+  data: {
+    payload: {
+      page: {
+        heading: {
+          title: string;
+          subTitle: string;
+        };
+        fields: FieldsConstantFromApi[];
+        name: string;
+      };
+      prvPageId: string;
+    };
+  };
 }

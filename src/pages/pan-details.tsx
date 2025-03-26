@@ -14,6 +14,7 @@ const PanDetails = () => {
     handleSubmit,
     formState: { errors },
     watch,
+    setFocus,
   } = useForm();
 
   const FormSection = () => (
@@ -25,6 +26,7 @@ const PanDetails = () => {
         register={register}
         handleSubmit={handleSubmit}
         watch={watch}
+        setFocus={setFocus}
       />
     </div>
   );

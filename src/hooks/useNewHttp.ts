@@ -5,7 +5,7 @@ import { callFlutterHandlers } from '@/utils/helper';
 
 const useNewHttp = () => {
   const [errorMessage, setErrorMessage] = useState(null);
-  const [loader, setloader] = useState(true);
+  const [loader, setloader] = useState(false);
   const router = useRouter();
 
   const sendHttpRequest = async (
@@ -20,6 +20,7 @@ const useNewHttp = () => {
     cbWay: any = true
   ) => {
     const newBody = isUrlEncoded ? body : body ? JSON?.stringify(body) : null;
+    setloader(true);
     try {
       setErrorMessage(null);
       const response = await fetch(url.replace(/\+/g, '%2B'), {

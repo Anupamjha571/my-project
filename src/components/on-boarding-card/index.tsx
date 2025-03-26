@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { useRouter } from 'next/router';
 import React from 'react';
+import { useCookies } from 'react-cookie';
 
 import GstSvg from '@/public/gst.svg';
 import LeftSvg from '@/public/left-arrow.svg';
@@ -14,16 +15,28 @@ const OnBoardingCard: React.FC<OnBoardingCardProps> = ({
   children,
 }) => {
   const router = useRouter();
+  const [cookies] = useCookies(['prevPgId']);
+
+  const onBackHandeler = async () => {
+    if (typeof cookies?.prevPgId === 'undefined') return;
+    router.replace({
+      pathname: `/on-boarding`,
+      query: { pageId: cookies?.prevPgId },
+    });
+  };
+
   return (
-    <div className="relative m-auto my-8">
-      <div className="h-[75vh] overflow-y-auto rounded-t-lg bg-white-0 p-8">
+    <div className="relative m-auto my-8 min-w-half">
+      <div className="h-[75vh] overflow-y-auto rounded-t-lg bg-white-0 p-8 pb-16">
         <button
-          className="flex gap-2 text-xs font-normal"
-          onClick={() => router.back()}
+          className={`flex gap-2 text-xs font-normal ${
+            typeof cookies?.prevPgId === 'undefined' ? 'opacity-35' : ''
+          }`}
+          onClick={onBackHandeler}
         >
           <Image src={LeftSvg} alt="LeftSvg" /> <span>Go Back</span>
         </button>
-        <div className="mt-10 flex items-center justify-between gap-24">
+        <div className="mt-10 flex justify-between gap-24">
           <div className="flex flex-col gap-2">
             <h1 className="text-2xl font-medium text-black-1000">{heading}</h1>
             <h4 className="text-sm font-normal text-black-c1">{subHeading}</h4>
@@ -32,11 +45,7 @@ const OnBoardingCard: React.FC<OnBoardingCardProps> = ({
         </div>
         {children}
       </div>
-      <div
-        className={`absolute inset-x-0 bottom-0 rounded-b-lg ${
-          router.pathname !== '/director-details' ? 'z-50' : ''
-        }`}
-      >
+      <div className={`absolute inset-x-0 bottom-0 z-10 rounded-b-lg`}>
         <label
           className="flex items-center justify-center gap-2 bg-blue-c3 py-4 text-xs font-normal"
           style={{ backgroundColor: '#F0F7FF' }}

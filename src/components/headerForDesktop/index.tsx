@@ -6,7 +6,6 @@ import KredmintLogo from '@/public/kredmint-logo.svg';
 import ProfileLogo from '@/public/profile.svg';
 
 import NeedHelp from '../need-help';
-import Stepper from '../stepper';
 
 const Header = () => {
   const router = useRouter();
@@ -26,7 +25,7 @@ const Header = () => {
           </div>
         </div>
       </div>
-      <Stepper />
+      {/* <Stepper /> */}
     </div>
   );
 };

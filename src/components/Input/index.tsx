@@ -1,6 +1,7 @@
 import Image from 'next/image';
 
 import RightSvg from '@/public/right.svg';
+import FileUploadSvg from '@/public/upload-icon.svg';
 import { getColSpanValue } from '@/utils/helper';
 import type { FormFieldProps } from '@/utils/interfaceConstants';
 
@@ -20,11 +21,7 @@ export const LoginInput = ({
 }: FormFieldProps) => {
   const value = watch(id);
   return (
-    <div
-      className={`mb-5 self-start ${
-        span === 'two' ? 'col-span-2' : 'col-span-1'
-      }`}
-    >
+    <div className={`mb-5 self-start ${getColSpanValue(span)}`}>
       <div
         className={`relative flex w-full rounded-lg border border-solid bg-white-0 text-base leading-5 text-black-1000 outline-none ${
           errorFields ? 'border-[#FF0000]' : 'border-gray-100'
@@ -44,12 +41,15 @@ export const LoginInput = ({
             disabled={disable}
             placeholder={`+91   ${placeholder}`}
             id={id}
-            maxLength={max}
+            // max={max}
             autoFocus
             onPaste={onPaste}
             onWheel={(e: React.ChangeEvent<HTMLInputElement>) =>
               e.target.blur()
             }
+            onInput={(e) => {
+              e.currentTarget.value = e.currentTarget.value.slice(0, 10); // Prevents extra input
+            }}
             {...register(id, {
               ...form,
               validate: (value: string) => {
@@ -121,14 +121,7 @@ export const Input = ({
             }
             {...register(id, {
               ...form,
-
-              validate: (value: string) => {
-                return (
-                  value === '' ||
-                  value?.trim() !== '' ||
-                  'This field is required'
-                );
-              },
+              validate: (value: string) => {},
             })}
           />
         </div>
@@ -182,6 +175,50 @@ export const Checkbox = ({
         </label>
       </div>
       <div className="mt-1 text-xxs text-red-100">{errors?.[id]?.message}</div>
+    </div>
+  );
+};
+
+export const FileInput = ({
+  accept = 'application/pdf',
+  id,
+  placeholder,
+  docType,
+  errors,
+  onFileChange,
+  key,
+  name,
+  isUploaded,
+  fileDeleteHandeler,
+  loader,
+  fileId,
+}: any) => {
+  const fileNameClass = `text-base truncate ${name && 'px-1'}`;
+  return (
+    <div key={key} className={`mb-5`}>
+      <label htmlFor={id} className="cursor-pointer">
+        <div className="flex items-center gap-2 rounded-lg border border-solid  border-blue-100 p-2 text-xxs font-medium text-blue-100">
+          <Image src={FileUploadSvg} alt="FileUploadSvg" className="size-3" />
+          <div className={fileNameClass}>{name || placeholder}</div>
+        </div>
+      </label>
+
+      {/* Hidden File Input */}
+      <input
+        type="file"
+        id={id}
+        name="file"
+        accept={accept}
+        placeholder={placeholder}
+        hidden
+        disabled={!!name || isUploaded}
+        onChange={(e) => onFileChange(e, docType, id)}
+      />
+
+      {/* Error Message */}
+      <div className="mt-2 pt-1 text-xs text-red-100">
+        {errors?.[id]?.message}
+      </div>
     </div>
   );
 };

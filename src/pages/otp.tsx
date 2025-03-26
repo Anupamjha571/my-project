@@ -3,23 +3,30 @@ import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
 import { useForm } from 'react-hook-form';
+import toast from 'react-hot-toast';
 
 import Button from '@/components/Button';
+import Loader from '@/components/loader';
+import useNewHttp from '@/hooks/useNewHttp';
 import BackArrow from '@/public/BackArrow.svg';
 import SMSSVG from '@/public/sms.svg';
 import WelcomeSvg from '@/public/welcome.svg';
 import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
 import WhatsappSvg from '@/public/whatsapp.svg';
 import { AuthMain } from '@/templates/AuthMain';
+import { CHECK_ACCOUNT, SEND_OTP, VERIFY_OTP } from '@/utils/APIConstant';
 import { OtpScreenText } from '@/utils/constants';
 
 const Index = () => {
   const router = useRouter();
-  const [cookies] = useCookies(['mobile']);
+  const [cookies, setCookie] = useCookies(['mobile', 'accountId']);
   const [mobileNum, setMobileNum] = useState('');
   const [timeLeft, setTimeLeft] = useState(60);
   const { register, handleSubmit, setValue, setFocus, getValues, watch } =
     useForm();
+  const [_, loading, sendPostReq] = useNewHttp();
+  const [error, loader, sendOtpReq] = useNewHttp();
+  const [errorMsg, loadingAccReq, sendCheckAccountReq] = useNewHttp();
 
   const watchedFields = watch(['pin[0]', 'pin[1]', 'pin[2]', 'pin[3]']);
 
@@ -39,19 +46,55 @@ const Index = () => {
     return () => clearInterval(timer);
   }, [timeLeft]);
 
-  const onSubmit = async (data) => {};
+  async function getAccRes(data: any) {
+    if (data?.payload?.name) {
+      await router.push('/');
+    } else {
+      await router.push('/name-screen');
+    }
+  }
 
-  // useEffect(() => {
-  //   console.log(watchedFields);
-  // }, [watchedFields]);
+  async function getOtpRes(data: any) {
+    if (data?.payload) {
+      sendCheckAccountReq?.(
+        `${CHECK_ACCOUNT}?accountId=${data?.payload?.accountId}`,
+        'GET',
+        null,
+        getAccRes
+      );
+      setCookie('accountId', data?.payload?.accountId, { path: '/' });
+      toast.success('OTP verified successfully');
+    } else if (data?.errorMessage) toast.error(data?.errorMessage);
+  }
+
+  const onSubmit = async (data: string) => {
+    const body = {
+      username: mobileNum,
+      password: data,
+      grantType: 'OTP',
+      meta: '',
+    };
+    sendOtpReq?.(VERIFY_OTP, 'POST', body, getOtpRes);
+  };
+
+  const otp = watchedFields.join('');
+  useEffect(() => {
+    if (otp.length === 4) {
+      onSubmit(otp);
+    }
+  }, [otp]);
+
+  useEffect(() => {
+    setTimeout(() => {
+      setFocus('pin[0]');
+    }, 0);
+  }, []);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement>,
     index: number
   ) => {
-    const { value, id } = e.target;
-    console.log(id);
-
+    const { value } = e.target;
     if (!/^[a-zA-Z0-9]?$/.test(value)) {
       e.target.value = '';
       setValue(`pin.${index}`, '');
@@ -77,6 +120,21 @@ const Index = () => {
     }
   };
 
+  async function getRes(data: { payload: string }) {
+    if (data?.payload === 'Success') {
+      toast.success('OTP send successfully');
+    }
+  }
+
+  const resendOtp = (medium: String) => {
+    const body = {
+      username: mobileNum,
+      medium,
+      meta: {},
+    };
+    sendPostReq?.(SEND_OTP, 'POST', body, getRes);
+  };
+
   return (
     <AuthMain
       img={WelcomeSvg}
@@ -85,65 +143,81 @@ const Index = () => {
       subTitle={OtpScreenText.subTitle}
       headerText={OtpScreenText.headerText}
     >
-      <div className="flex flex-col gap-12">
-        <div className=" flex items-center gap-3">
-          <Image
-            src={BackArrow}
-            alt="BackIcon"
-            className="hidden cursor-pointer sm:block"
-            onClick={() => router.back()}
-          />
-          <p className=" hidden text-base font-medium sm:block">Go back </p>
-        </div>
+      <div className="relative">
+        {(loading || loader || loadingAccReq) && (
+          <div className="absolute left-2/4 top-2/4">
+            <Loader />
+          </div>
+        )}
 
-        <p className=" hidden text-base font-medium sm:block">
-          Enter the 4 digit OTP you received on{' '}
-        </p>
-      </div>
-      <p className="mt-2 text-sm font-normal">
-        +91 {mobileNum}{' '}
-        <span
-          className="text-blue-100 underline"
-          onClick={async () => router.push('/login')}
+        <div
+          className={`${(loading || loader || loadingAccReq) && 'opacity-45'}`}
         >
-          {' '}
-          Edit
-        </span>{' '}
-      </p>
-      <div className="mt-6"></div>
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <div className="mt-6 flex items-center justify-start gap-3">
-          {[0, 1, 2, 3].map((i) => (
-            <input
-              key={i}
-              type="number"
-              id={`pin[${i}]`}
-              maxLength={1}
-              {...register(`pin[${i}]`, { required: true })}
-              onChange={(e) => handleChange(e, i)}
-              onKeyDown={(e) => handleKeyDown(e, i)}
-              placeholder="-"
-              className="size-11 rounded-lg border border-solid border-gray-0 text-center text-base outline-[#8CB4FB]"
-            />
-          ))}
+          <div className="flex flex-col gap-12">
+            <div className=" flex items-center gap-3">
+              <Image
+                src={BackArrow}
+                alt="BackIcon"
+                className="hidden cursor-pointer sm:block"
+                onClick={() => router.back()}
+              />
+              <p className=" hidden text-base font-medium sm:block">Go back </p>
+            </div>
+
+            <p className=" hidden text-base font-medium sm:block">
+              Enter the 4 digit OTP you received on{' '}
+            </p>
+          </div>
+          <p className="mt-2 text-sm font-normal">
+            +91 {mobileNum}{' '}
+            <span
+              className="text-blue-100 underline"
+              onClick={async () => router.push('/login')}
+            >
+              {' '}
+              Edit
+            </span>{' '}
+          </p>
+          <div className="mt-6"></div>
+          <form onSubmit={handleSubmit(onSubmit)}>
+            <div className="mt-6 flex items-center justify-start gap-3">
+              {[0, 1, 2, 3].map((i) => (
+                <input
+                  key={i}
+                  type="number"
+                  id={`pin[${i}]`}
+                  maxLength={1}
+                  autoFocus
+                  {...register(`pin[${i}]`, { required: true })}
+                  onChange={(e) => handleChange(e, i)}
+                  onKeyDown={(e) => handleKeyDown(e, i)}
+                  placeholder="-"
+                  className="size-11 rounded-lg border border-solid border-gray-0 text-center text-base outline-[#8CB4FB]"
+                />
+              ))}
+            </div>
+            <p className="mt-14 text-xs font-normal opacity-80 sm:mt-48">
+              Didn&apos;t receive the OTP? Retry in <b>{timeLeft}</b> seconds
+              via:
+            </p>
+            <div className="mt-4 flex w-[84%] items-center justify-between gap-4">
+              <Button
+                btnImg={SMSSVG}
+                btnName={OtpScreenText.sms}
+                onClick={() => resendOtp('SMS')}
+                className="flex items-center gap-1 border-yellow-10 bg-yellow-10 text-xs font-normal text-yellow-c1"
+              />
+              <p className="text-xs font-normal opacity-60">OR</p>
+              <Button
+                btnImg={WhatsappSvg}
+                onClick={() => resendOtp('WHATSAPP')}
+                btnName={OtpScreenText.whatsApp}
+                className="flex items-center gap-1 border-green-0 bg-green-0 text-xs font-normal text-green-10"
+              />
+            </div>
+          </form>
         </div>
-        <p className="mt-14 text-xs font-normal opacity-80 sm:mt-48">
-          Didn&apos;t receive the OTP? Retry in <b>{timeLeft}</b> seconds via:
-        </p>
-        <div className="mt-4 flex w-[84%] items-center justify-between gap-4">
-          <Button
-            btnImg={SMSSVG}
-            btnName={OtpScreenText.sms}
-            className="flex items-center gap-1 border-yellow-10 bg-yellow-10 text-xs font-normal text-yellow-c1"
-          />
-          <p className="text-xs font-normal opacity-60">OR</p>
-          <Button
-            btnImg={WhatsappSvg}
-            btnName={OtpScreenText.whatsApp}
-            className="flex items-center gap-1 border-green-0 bg-green-0 text-xs font-normal text-green-10"
-          />
-        </div>
-      </form>
+      </div>
     </AuthMain>
   );
 };

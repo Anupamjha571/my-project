@@ -18,6 +18,7 @@ export const LoginScreenText = {
         required: 'Phone number is required',
         maxLength: 10,
       },
+      span: 'one',
     },
   ],
 };
@@ -65,6 +66,7 @@ export const GstDetailsScreenText = {
   headerText: 'Gst Details',
   btnText: 'Proceed',
 };
+
 export const NameScreenText = {
   title: 'Let’s start with your name',
   subTitle: 'Enter your name as per your PAN card',
@@ -84,6 +86,7 @@ export const ConfirmKycScreenText = {
     'We request this to confirm and verify your details for a smooth and hassle-free process.',
   headerText: 'Confirm KYC ',
 };
+
 export const CongratsUserScreenText = {
   title: 'Congratulations, User!',
   subTitle: 'Your documents have been successfully submitted.',
@@ -146,6 +149,7 @@ export const GstDetailsForm = [
     span: 'one',
   },
 ];
+
 export const NameDetailsForm = [
   {
     label: 'Full Name',
@@ -156,6 +160,7 @@ export const NameDetailsForm = [
     form: {
       required: 'Full number is required',
     },
+    span: 'one',
   },
 ];
 
@@ -258,6 +263,7 @@ export const PanDetailsForm = [
     id: 'checkbox2',
   },
 ];
+
 export const EmailPageForm = [
   {
     label: 'Email',
@@ -268,6 +274,7 @@ export const EmailPageForm = [
     form: {
       required: 'Email is required',
     },
+    span: 'one',
   },
   {
     label: 'Password',
@@ -278,6 +285,7 @@ export const EmailPageForm = [
     form: {
       required: 'Password is required',
     },
+    span: 'one',
   },
 ];
 
@@ -302,6 +310,7 @@ export const BusinessDetailsScreenText = {
   headerText: 'Business Details',
   btnText: 'Proceed',
 };
+
 export const PanDetailScreenText = {
   title: 'Provide your business PAN number',
   subTitle: 'We ask this to authenticate key individuals involved.',
@@ -315,26 +324,32 @@ export const DirectorDetailsScreenText = {
   headerText: 'Director Details',
   btnText: 'Save',
 };
+
 export const BankDetailsScreenText = {
   title: 'Provide bank statements',
   subTitle:
     'We use this to verify financial information and support your application process.',
   headerText: 'Bank Details',
   btnText: 'Confirm & Proceed',
+  securityText: 'Your credentials are 100% safe and secure.',
 };
+
 export const GstInfoScreenText = {
   title: 'Provide GST statement',
   subTitle:
     'We ask this to verify financial information for your application process.',
   headerText: 'GST Details',
   btnText: 'Confirm & Proceed',
+  securityText: 'We will send a link to your email address.',
 };
+
 export const ItrDetailsScreenText = {
   title: 'Provide ITR statement',
   subTitle:
     'We ask this to verify financial information and support your application process.',
   headerText: 'ITR Details',
   btnText: 'Confirm & Proceed',
+  securityText: 'We will auto fetch the ITR details in username & password.',
 };
 
 export const StepperData = [
@@ -519,7 +534,7 @@ export const ItrDetailsConstants = [
     type: 'text',
     inputType: 'text',
     id: 'userName',
-    placeholder: 'User Name',
+    placeholder: 'Username',
     // form: {
     //   required: 'User Name',
     //   minLength: { value: 10, message: 'PAN number must have 10 characters' },
@@ -547,7 +562,7 @@ export const GstInfoConstants = [
     type: 'text',
     inputType: 'text',
     id: 'gstEmail',
-    placeholder: 'User Name',
+    placeholder: 'Username',
     // form: {
     //   required: 'User Name',
     //   minLength: { value: 10, message: 'PAN number must have 10 characters' },

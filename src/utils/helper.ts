@@ -548,3 +548,12 @@ export function formatKey(key: string) {
     .replace(/_/g, ' ') // Replace underscores with spaces
     .replace(/\b\w/g, (char) => char.toUpperCase()); // Capitalize first letter of each word
 }
+
+export const formatObBoardingBody = (data, fields) => {
+  const res = Object.entries(data || {}).reduce((acc, [key, value]) => {
+    const field = fields?.find((item) => item?.id === key);
+    acc[key] = field?.type === 'number' ? Number(value) : value;
+    return acc;
+  }, {});
+  return res;
+};

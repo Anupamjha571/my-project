@@ -28,6 +28,7 @@ const GstDetails = () => {
     formState: { errors },
     watch,
     setValue,
+    setFocus,
   } = useForm();
   const submitHandler = async (data: any) => {
     setIsGstStmt(true);
@@ -59,13 +60,13 @@ const GstDetails = () => {
               <TextInfo
                 img={LockScreen}
                 alt="LockScreen"
-                text="We will send a link to your email address. "
+                text={GstInfoScreenText.securityText}
                 classNName={undefined}
               />
 
-              <div className="mt-8 w-1/2">
+              <div className="mt-8">
                 <FormWrapper
-                  btnText={'Confirm & Proceed'}
+                  btnText={'Finish'}
                   form={GstInfoConstants}
                   errors={errors}
                   register={register}
@@ -75,6 +76,7 @@ const GstDetails = () => {
                   setValue={setValue}
                   btnClass={OnBoardingCardBtnClass}
                   btnDivClass={'h-[7vh]'}
+                  setFocus={setFocus}
                 />
                 {/* <p>Your email has been automatically fetched.</p> */}
               </div>
@@ -94,13 +96,13 @@ const GstDetails = () => {
           <TextInfo
             img={LockScreen}
             alt="LockScreen"
-            text="We will send a link to your email address. "
+            text={GstInfoScreenText.securityText}
             classNName={undefined}
           />
 
           <div className="mt-8 w-1/2">
             <FormWrapper
-              btnText={'Confirm & Proceed'}
+              btnText={'Finish'}
               form={GstInfoConstants}
               errors={errors}
               register={register}
@@ -110,6 +112,7 @@ const GstDetails = () => {
               setValue={setValue}
               btnClass={OnBoardingCardBtnClass}
               btnDivClass={'h-[7vh]'}
+              setFocus={setFocus}
             />
             {/* <p>Your email has been automatically fetched.</p> */}
           </div>
