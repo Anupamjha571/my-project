@@ -579,3 +579,19 @@ export const SpanValues = [
   { key: 'two', value: 'col-span-3' },
   { key: 'three', value: 'col-span-2' },
 ];
+
+export const BankStatements = [
+  {
+    label: 'Bank Statement',
+    type: 'file',
+    inputType: 'file',
+    id: 'dob',
+    placeholder: 'Bank Statement',
+    docType: 'Bank_Statement',
+    form: {
+      required: 'Statement is required',
+    },
+    span: 'three',
+    files: [],
+  },
+];

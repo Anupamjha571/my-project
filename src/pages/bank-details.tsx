@@ -2,8 +2,8 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 
-import Button from '@/components/Button';
 import ButtonForUpload from '@/components/ButtonForUpload';
+import FormWrapper from '@/components/formWrapper';
 import TextInfo from '@/components/textInfo';
 import ToggleBtn from '@/components/ToggleButton';
 import useWindowDimesions from '@/hooks/useWindowDimensions';
@@ -12,9 +12,13 @@ import LockScreen from '@/public/lockScreen.svg';
 import UploadSvg from '@/public/upload.svg';
 import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
 import { AuthMain } from '@/templates/AuthMain';
-import { BankDetailsScreenText } from '@/utils/constants';
+import {
+  BankDetailsScreenText,
+  BankStatements,
+  OnBoardingCardBtnClass,
+} from '@/utils/constants';
 
-const BankDetails = () => {
+const BankDetails = ({ data }) => {
   const { isDesktopView } = useWindowDimesions();
   const [toggleData, setToggleData] = useState([
     'Netbanking',
@@ -28,10 +32,15 @@ const BankDetails = () => {
     formState: { errors },
     watch,
     setValue,
+    setFocus,
   } = useForm();
 
   const submitHandler = async (data: any) => {
     console.log(data);
+  };
+
+  const onFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    console.log(e.target.files[0]);
   };
 
   const commonElements = () => {
@@ -58,13 +67,24 @@ const BankDetails = () => {
             btnType={'primary'}
           />
         ) : (
-          ''
+          <FormWrapper
+            btnText={'Proceed'}
+            form={BankStatements}
+            errors={errors}
+            register={register}
+            handleSubmit={handleSubmit}
+            watch={watch}
+            submitHandler={submitHandler}
+            setValue={setValue}
+            btnClass={`${OnBoardingCardBtnClass} bottom-[11%]`}
+            // btnDivClass={'h-[7vh]'}
+            setFocus={setFocus}
+            onFileChange={onFileChange}
+          />
         )}
       </>
     );
   };
-
-  console.log(toggleValue);
 
   return (
     <>
@@ -78,22 +98,10 @@ const BankDetails = () => {
             headerText={BankDetailsScreenText.headerText}
           >
             {commonElements()}
-            <Button
-              className="float-end mt-5 !w-1/2"
-              btnName={'Confirm & Proceed'}
-              btnType={'secondary'}
-            />
           </AuthMain>
         </div>
       ) : (
-        <>
-          {commonElements()}
-          <Button
-            className="float-end mt-5 !w-1/3"
-            btnName={'Confirm & Proceed'}
-            btnType={'secondary'}
-          />
-        </>
+        <>{commonElements()}</>
       )}
     </>
   );

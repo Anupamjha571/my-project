@@ -189,13 +189,14 @@ export const FileInput = ({
   key,
   name,
   isUploaded,
+  span,
   fileDeleteHandeler,
   loader,
   fileId,
 }: any) => {
   const fileNameClass = `text-base truncate ${name && 'px-1'}`;
   return (
-    <div key={key} className={`mb-5`}>
+    <div key={key} className={`mb-5 self-start ${getColSpanValue(span)}`}>
       <label htmlFor={id} className="cursor-pointer">
         <div className="flex items-center gap-2 rounded-lg border border-solid  border-blue-100 p-2 text-xxs font-medium text-blue-100">
           <Image src={FileUploadSvg} alt="FileUploadSvg" className="size-3" />
