@@ -39,6 +39,7 @@ const BankDetails = ({ data }) => {
     'Upload bank statment',
   ]);
   const [toggleValue, setToggleValue] = useState(false);
+  const [form, setForm] = useState(BankStatements);
   const [errorSendReq, loader, sendPostRequest] = useNewHttp();
   const [errorNetBankingReq, loaderNetBanking, sendNetBankingReq] =
     useNewHttp();
@@ -109,6 +110,18 @@ const BankDetails = ({ data }) => {
           toast.error('You are not authorized');
         }
         const jsonRes = await res.json();
+
+        const newArr = [...form]?.map((ele) => {
+          const newFile = jsonRes;
+
+          if (!Array.isArray(ele.files)) {
+            ele.files = [];
+          }
+
+          ele.files.push(newFile);
+          return ele;
+        });
+        setForm([...newArr]);
       } catch (e) {}
     }
   };

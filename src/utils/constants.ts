@@ -582,11 +582,11 @@ export const SpanValues = [
 
 export const BankStatements = [
   {
-    label: 'Bank Statement',
+    label: 'Upload Files(s)',
     type: 'file',
     inputType: 'file',
     id: 'dob',
-    placeholder: 'Bank Statement',
+    placeholder: 'Upload Files(s)',
     docType: 'Bank_Statement',
     form: {
       required: 'Statement is required',
