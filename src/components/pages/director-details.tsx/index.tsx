@@ -112,7 +112,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
     if (data?.payload?.nextPageId) {
       await router.replace({
         pathname: `/on-boarding`,
-        query: { pageId: data?.payload?.nextPageId },
+        query: { pageId: '' },
       });
       reset();
       toast.success('Details Submitted Successfully');
