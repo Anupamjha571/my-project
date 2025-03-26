@@ -19,7 +19,12 @@ import { OtpScreenText } from '@/utils/constants';
 
 const Index = () => {
   const router = useRouter();
-  const [cookies, setCookie] = useCookies(['mobile', 'accountId']);
+  const [cookies, setCookie] = useCookies([
+    'mobile',
+    'accountId',
+    'token',
+    'userId',
+  ]);
   const [mobileNum, setMobileNum] = useState('');
   const [timeLeft, setTimeLeft] = useState(60);
   const { register, handleSubmit, setValue, setFocus, getValues, watch } =
@@ -62,7 +67,9 @@ const Index = () => {
         null,
         getAccRes
       );
+      setCookie('userId', data?.payload?.userProfiles?.[0], { path: '/' });
       setCookie('accountId', data?.payload?.accountId, { path: '/' });
+      setCookie('token', data?.payload?.token, { path: '/' });
       toast.success('OTP verified successfully');
     } else if (data?.errorMessage) toast.error(data?.errorMessage);
   }

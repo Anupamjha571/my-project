@@ -108,6 +108,10 @@ export default Login;
 // export async function getServerSideProps(context: GetServerSidePropsContext) {
 //   const tokenCookie = context.req;
 //   console.log(tokenCookie);
+
+//   const cookies = .parse(context.req.headers.cookie || '');
+//   const token = cookies.token;
+
 //   return {
 //     redirect: {
 //       destination: '/login',

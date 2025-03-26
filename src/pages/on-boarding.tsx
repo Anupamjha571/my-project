@@ -21,7 +21,7 @@ import ItrDetails from './itr-details';
 
 const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   const router = useRouter();
-  const [_, setCookie, removeCookie] = useCookies(['prevPgId']);
+  const [cookies, setCookie, removeCookie] = useCookies(['prevPgId', 'userId']);
   const [fields, setFields] = useState([]);
   const [errorSendReq, loader, sendPostRequest] = useNewHttp();
   const {
@@ -42,15 +42,13 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     [data]
   );
 
-  console.log(data?.payload);
-
   const renderComponent = () => {
     switch (data?.payload?.page?.category || data?.payload?.page?.name) {
       case 'promoter':
         return <DirectorDetails data={data} />;
       case 'Bank Statement':
         return <BankDetails data={data} />;
-      case 'Itr Statement':
+      case 'ITR Details':
         return <ItrDetails data={data} />;
       case 'Gst Details':
         return <GstDetails data={data} />;
@@ -116,7 +114,12 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
       pageId: data?.payload?.page?.id,
     };
 
-    sendPostRequest?.(`${USER_PROFILE_SAVE}UP-4`, 'POST', body, getPostRes);
+    sendPostRequest?.(
+      `${USER_PROFILE_SAVE}${cookies?.userId}`,
+      'POST',
+      body,
+      getPostRes
+    );
   };
 
   return (
@@ -150,7 +153,7 @@ export default Onboarding;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const url = attachParams(GET_PAGE, {
-    userProfileId: 'UP-4',
+    userProfileId: 'USR-2610',
     pageId: context.query?.pageId,
   });
 
