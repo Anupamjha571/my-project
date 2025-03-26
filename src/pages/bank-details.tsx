@@ -55,6 +55,11 @@ const BankDetails = ({ data }) => {
   } = useForm();
 
   async function getPostRes(data: any) {
+    const newArr = [...form]?.map((ele) => {
+      ele.files = [];
+      return ele;
+    });
+    setForm([...newArr]);
     if (data?.payload?.nextPageId) {
       await router.replace({
         pathname: `/on-boarding`,
@@ -67,9 +72,8 @@ const BankDetails = ({ data }) => {
   }
 
   const submitHandler = async (submitData: any) => {
-    console.log({ submitData });
-
     const body = {
+      documents: form?.[0]?.files?.length ? form?.[0]?.files : [],
       staticPageRes: submitData,
       data: null,
       pageId: data?.payload?.page?.id,
@@ -112,7 +116,13 @@ const BankDetails = ({ data }) => {
         const jsonRes = await res.json();
 
         const newArr = [...form]?.map((ele) => {
-          const newFile = jsonRes;
+          const newFile = {
+            userId: cookies.userId,
+            id: jsonRes?.payload?.id,
+            name: jsonRes?.payload?.name,
+            url: jsonRes?.payload?.url,
+            relativeUrl: jsonRes?.payload?.relativeUrl,
+          };
 
           if (!Array.isArray(ele.files)) {
             ele.files = [];
@@ -179,6 +189,7 @@ const BankDetails = ({ data }) => {
             // btnDivClass={'h-[7vh]'}
             setFocus={setFocus}
             onFileChange={onFileChange}
+            btnType={'primary'}
           />
         )}
       </>

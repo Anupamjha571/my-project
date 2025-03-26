@@ -544,8 +544,8 @@ export const ItrDetailsConstants = [
   },
   {
     label: 'Password',
-    type: 'text',
-    inputType: 'text',
+    type: 'password',
+    inputType: 'password',
     id: 'itrPass',
     span: 'one',
     placeholder: 'Password',
@@ -559,10 +559,10 @@ export const ItrDetailsConstants = [
 export const GstInfoConstants = [
   {
     label: '',
-    type: 'text',
-    inputType: 'text',
+    type: 'email',
+    inputType: 'email',
     id: 'gstEmail',
-    placeholder: 'Username',
+    placeholder: 'Email',
     // form: {
     //   required: 'User Name',
     //   minLength: { value: 10, message: 'PAN number must have 10 characters' },

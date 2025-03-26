@@ -197,8 +197,6 @@ export const FileInput = ({
   fileId,
   files,
 }: any) => {
-  console.log({ files });
-
   const fileNameClass = `text-base truncate ${name && 'px-1'}`;
   return (
     <div className={`col-span-3 mb-5 self-start`}>
@@ -210,7 +208,7 @@ export const FileInput = ({
           <div className="flex gap-3">
             <Image src={FileIconSvg} alt="FileIconSvg" />
             <span className="truncate text-xxs font-normal text-black-1000">
-              {ele?.payload?.name}
+              {ele?.name}
             </span>
           </div>
           <Image

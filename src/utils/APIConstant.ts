@@ -14,3 +14,5 @@ export const VERIFY_OTP = `${AUTH_SERVICE}/login`;
 export const CHECK_ACCOUNT = `${AUTH_SERVICE}/account`;
 export const NET_BANKING = `${process.env.NEXT_PUBLIC_UNDERWRITING_V1}/underwriting/bank-statement?userId=`;
 export const DOC_UPLOAD_URL = `${process.env.NEXT_PUBLIC_USER_V1}/user/document/upload`;
+export const SUBMIT_ITR_FORM = `${process.env.NEXT_PUBLIC_UNDERWRITING_V1}/underwriting/scoreme/report`;
+export const GST_ANALYSIS = `${process.env.NEXT_PUBLIC_UNDERWRITING_V1}/underwriting/scoreme`;
