@@ -25,9 +25,10 @@ import {
   BankStatements,
   OnBoardingCardBtnClass,
 } from '@/utils/constants';
+import type { OnBoardingProps } from '@/utils/interfaceConstants';
 import { attachParams } from '@/utils/urlHelper';
 
-const BankDetails = ({ data }) => {
+const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
   const router = useRouter();
   const [cookies] = useCookies(['userId']);
   const { isDesktopView } = useWindowDimesions();

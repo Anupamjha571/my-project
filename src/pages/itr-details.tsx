@@ -22,8 +22,9 @@ import {
   ItrDetailsScreenText,
   OnBoardingCardBtnClass,
 } from '@/utils/constants';
+import type { OnBoardingProps } from '@/utils/interfaceConstants';
 
-const ItrDetails = ({ data }) => {
+const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
   const router = useRouter();
   const [cookies] = useCookies(['userId']);
   const { isDesktopView } = useWindowDimesions();
