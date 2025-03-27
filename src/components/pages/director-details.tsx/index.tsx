@@ -14,6 +14,7 @@ import GstSvg from '@/public/gst.svg';
 import { USER_PROFILE_SAVE } from '@/utils/APIConstant';
 import {
   AddressConstants,
+  BankAccountConstants,
   DirectorDetailsScreenText,
   OnBoardingCardBtnClass,
 } from '@/utils/constants';
@@ -52,22 +53,25 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
 
     if (!apiFields?.length) return;
 
-    const newArr = apiFields
-      ?.map(({ label, type, fieldId, option }) =>
-        type === 'address'
-          ? AddressConstants
-          : {
-              label,
-              type,
-              inputType: type,
-              id: fieldId,
-              placeholder: label,
-              form: { required: `${label} is required` },
-              span: 'two',
-              options: option,
-            }
-      )
-      ?.flat();
+    const newArr = apiFields?.flatMap(({ label, type, fieldId, option }) => {
+      switch (type) {
+        case 'address':
+          return AddressConstants;
+        case 'bank':
+          return BankAccountConstants;
+        default:
+          return {
+            label,
+            type,
+            inputType: type,
+            id: fieldId,
+            placeholder: label,
+            form: { required: `${label} is required` },
+            span: type === 'radio' ? 'one' : 'two',
+            options: option,
+          };
+      }
+    });
 
     setFields(newArr);
   }, [data?.payload?.page]);

@@ -604,3 +604,55 @@ export const BankStatements = [
     files: [],
   },
 ];
+
+export const BankAccountConstants = [
+  {
+    label: 'Account Number',
+    type: 'number',
+    id: 'accountNumber',
+    placeholder: 'Enter your account number',
+    form: {
+      required: 'account number is required',
+      maxLength: {
+        value: 20,
+        message: 'maximum length cannot be more than 20',
+      },
+    },
+  },
+  {
+    label: 'IFSC code',
+    type: 'text',
+    id: 'ifsc',
+    placeholder: 'Enter your IFSC code',
+    form: {
+      required: 'IFSC code is required',
+      maxLength: {
+        value: 11,
+        message: 'maximum length cannot be more than 11',
+      },
+    },
+  },
+  {
+    label: 'Bank Name',
+    type: 'text',
+    id: 'bankName',
+    placeholder: 'Enter your bank name',
+    disable: false,
+    form: {
+      required: 'bank name is required',
+      maxLength: {
+        value: 50,
+        message: 'maximum length cannot be more than 50',
+      },
+    },
+  },
+  {
+    label: 'Customer Name',
+    type: 'text',
+    id: 'accountHolderName',
+    placeholder: 'Enter your name',
+    form: {
+      required: 'Name is required',
+    },
+  },
+];

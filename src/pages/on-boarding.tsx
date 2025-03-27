@@ -16,6 +16,7 @@ import MainForDesktop from '@/templates/MainForDesktop';
 import { GET_PAGE, USER_PROFILE_SAVE } from '@/utils/APIConstant';
 import {
   AddressConstants,
+  BankAccountConstants,
   OnBoardingCardBtnClass,
   OnBoardingDetailsScreenText,
 } from '@/utils/constants';
@@ -73,22 +74,25 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 
     if (!apiFields?.length) return;
 
-    const newArr = apiFields
-      ?.map(({ label, type, fieldId, option }) =>
-        type === 'address'
-          ? AddressConstants
-          : {
-              label,
-              type,
-              inputType: type,
-              id: fieldId,
-              placeholder: label,
-              form: { required: `${label} is required` },
-              span: 'two',
-              options: option,
-            }
-      )
-      ?.flat();
+    const newArr = apiFields?.flatMap(({ label, type, fieldId, option }) => {
+      switch (type) {
+        case 'address':
+          return AddressConstants;
+        case 'bank':
+          return BankAccountConstants;
+        default:
+          return {
+            label,
+            type,
+            inputType: type,
+            id: fieldId,
+            placeholder: label,
+            form: { required: `${label} is required` },
+            span: type === 'radio' ? 'one' : 'two',
+            options: option,
+          };
+      }
+    });
 
     const values = apiFields.reduce((acc, { fieldId, value }) => {
       acc[fieldId] = value;
