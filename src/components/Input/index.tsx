@@ -1,5 +1,7 @@
 import Image from 'next/image';
 
+import DeleteIconSvg from '@/public/delete-icon.svg';
+import FileIconSvg from '@/public/file-icon.svg';
 import RightSvg from '@/public/right.svg';
 import FileUploadSvg from '@/public/upload-icon.svg';
 import { getColSpanValue } from '@/utils/helper';
@@ -189,35 +191,60 @@ export const FileInput = ({
   key,
   name,
   isUploaded,
+  span,
   fileDeleteHandeler,
   loader,
   fileId,
+  files,
 }: any) => {
   const fileNameClass = `text-base truncate ${name && 'px-1'}`;
   return (
-    <div key={key} className={`mb-5`}>
-      <label htmlFor={id} className="cursor-pointer">
-        <div className="flex items-center gap-2 rounded-lg border border-solid  border-blue-100 p-2 text-xxs font-medium text-blue-100">
-          <Image src={FileUploadSvg} alt="FileUploadSvg" className="size-3" />
-          <div className={fileNameClass}>{name || placeholder}</div>
+    <div className={`col-span-3 mb-5 self-start`}>
+      {files?.map((ele, i) => (
+        <div
+          key={i}
+          className={`mb-3 flex items-center justify-between gap-3 rounded-lg border border-solid border-[#E6E6E6] px-3 py-4`}
+        >
+          <div className="flex gap-3">
+            <Image src={FileIconSvg} alt="FileIconSvg" />
+            <span className="truncate text-xxs font-normal text-black-1000">
+              {ele?.name}
+            </span>
+          </div>
+          <Image
+            src={DeleteIconSvg}
+            alt="DeleteIconSvg"
+            className="cursor-pointer"
+          />
         </div>
-      </label>
+      ))}
+      <div
+        key={key}
+        className={`mb-5 self-start ${getColSpanValue(span)} w-48`}
+      >
+        <label htmlFor={id} className="cursor-pointer">
+          <div className="flex items-center gap-2 rounded-lg border border-solid  border-blue-100 p-2 text-xxs font-medium text-blue-100">
+            <Image src={FileUploadSvg} alt="FileUploadSvg" className="size-3" />
+            <div className={fileNameClass}>{name || placeholder}</div>
+          </div>
+        </label>
 
-      {/* Hidden File Input */}
-      <input
-        type="file"
-        id={id}
-        name="file"
-        accept={accept}
-        placeholder={placeholder}
-        hidden
-        disabled={!!name || isUploaded}
-        onChange={(e) => onFileChange(e, docType, id)}
-      />
+        {/* Hidden File Input */}
+        <input
+          type="file"
+          id={id}
+          name="file"
+          accept={accept}
+          placeholder={placeholder}
+          hidden
+          disabled={!!name || isUploaded}
+          onChange={(e) => onFileChange(e, docType, id)}
+        />
 
-      {/* Error Message */}
-      <div className="mt-2 pt-1 text-xs text-red-100">
-        {errors?.[id]?.message}
+        {/* Error Message */}
+        <div className="mt-2 pt-1 text-xs text-red-100">
+          {errors?.[id]?.message}
+        </div>
       </div>
     </div>
   );

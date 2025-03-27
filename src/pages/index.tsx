@@ -1,13 +1,7 @@
 import React from 'react';
 
-import BusinessIdentity from './business-identity';
-
 const Home = () => {
-  return (
-    <div>
-      <BusinessIdentity />
-    </div>
-  );
+  return <div></div>;
 };
 
 export default Home;

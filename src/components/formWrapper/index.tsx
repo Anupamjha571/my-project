@@ -27,6 +27,7 @@ const FormWrapper = (props) => {
     btnDivClass,
     loader,
     setFocus,
+    onFileChange,
   } = props;
 
   return (
@@ -94,6 +95,7 @@ const FormWrapper = (props) => {
                 disable={disable}
                 onPaste={onPaste}
                 watch={watch}
+                onFileChange={onFileChange}
               />
             );
           }

@@ -544,8 +544,8 @@ export const ItrDetailsConstants = [
   },
   {
     label: 'Password',
-    type: 'text',
-    inputType: 'text',
+    type: 'password',
+    inputType: 'password',
     id: 'itrPass',
     span: 'one',
     placeholder: 'Password',
@@ -559,10 +559,10 @@ export const ItrDetailsConstants = [
 export const GstInfoConstants = [
   {
     label: '',
-    type: 'text',
-    inputType: 'text',
+    type: 'email',
+    inputType: 'email',
     id: 'gstEmail',
-    placeholder: 'Username',
+    placeholder: 'Email',
     // form: {
     //   required: 'User Name',
     //   minLength: { value: 10, message: 'PAN number must have 10 characters' },
@@ -578,4 +578,20 @@ export const SpanValues = [
   { key: 'one', value: 'col-span-6' },
   { key: 'two', value: 'col-span-3' },
   { key: 'three', value: 'col-span-2' },
+];
+
+export const BankStatements = [
+  {
+    label: 'Upload Files(s)',
+    type: 'file',
+    inputType: 'file',
+    id: 'dob',
+    placeholder: 'Upload Files(s)',
+    docType: 'Bank_Statement',
+    form: {
+      required: 'Statement is required',
+    },
+    span: 'three',
+    files: [],
+  },
 ];

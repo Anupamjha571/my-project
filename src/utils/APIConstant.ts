@@ -2,6 +2,9 @@ const MASTER_CONFIG = `${process.env.NEXT_PUBLIC_MASTER_CONFIG}/`;
 const LEAD_SERVICE = `${process.env.NEXT_PUBLIC_LEAD}/lead`;
 const AUTH_SERVICE = `${process.env.NEXT_PUBLIC_AUTH}/auth`;
 
+export const BASIC_TOKEN =
+  'Basic UXFwd2RaNlZiVGtOcG0wRmtYc2NDekd5ZDY6VzRwcW9YUndKN2RzeUczejh3dWd5OEJERDd2SHZy';
+
 export const WORKFLOW_NAMES = `${MASTER_CONFIG}workflow/old/`;
 export const PAGE_CONSTANTS = `${MASTER_CONFIG}page/`;
 export const USER_PROFILE_SAVE = `${LEAD_SERVICE}/userProfileStage/submit?userProfileId=`;
@@ -9,3 +12,7 @@ export const GET_PAGE = `${LEAD_SERVICE}/userProfileStage/page`;
 export const SEND_OTP = `${AUTH_SERVICE}/sendOTP`;
 export const VERIFY_OTP = `${AUTH_SERVICE}/login`;
 export const CHECK_ACCOUNT = `${AUTH_SERVICE}/account`;
+export const NET_BANKING = `${process.env.NEXT_PUBLIC_UNDERWRITING_V1}/underwriting/bank-statement?userId=`;
+export const DOC_UPLOAD_URL = `${process.env.NEXT_PUBLIC_USER_V1}/user/document/upload`;
+export const SUBMIT_ITR_FORM = `${process.env.NEXT_PUBLIC_UNDERWRITING_V1}/underwriting/scoreme/report`;
+export const GST_ANALYSIS = `${process.env.NEXT_PUBLIC_UNDERWRITING_V1}/underwriting/scoreme`;
