@@ -53,7 +53,10 @@ const Index = () => {
 
   async function getAccRes(data: any) {
     if (data?.payload?.name) {
-      await router.push('/on-boarding');
+      await router.push({
+        pathname: `/on-boarding`,
+        query: { pageId: '' },
+      });
     } else {
       await router.push('/name-screen');
     }

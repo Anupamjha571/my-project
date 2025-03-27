@@ -34,7 +34,11 @@ const NameDetails = () => {
     };
 
     await sendPostReq?.(CHECK_ACCOUNT, 'PATCH', body, async (res) => {
-      if (res?.payload) await router.push('/name-screen');
+      if (res?.payload)
+        await router.push({
+          pathname: `/on-boarding`,
+          query: { pageId: '' },
+        });
       else if (res?.errorMessage) toast.error(res?.errorMessage);
     });
   };
