@@ -26,7 +26,7 @@ const CongratsUser = ({ handleClick }) => {
         <Button
           btnName={'Proceed to dashboard'}
           btnType={'primary'}
-          handleClick={handleClick}
+          onClick={handleClick}
         />
       </div>
     </div>
@@ -56,7 +56,7 @@ const CongratsUser = ({ handleClick }) => {
               <Button
                 btnName={'Proceed to dashboard'}
                 btnType={'primary'}
-                handleClick={handleClick}
+                onClick={handleClick}
               />
             </div>
           </AuthMain>
