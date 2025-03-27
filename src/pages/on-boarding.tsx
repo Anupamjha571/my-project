@@ -27,6 +27,7 @@ import { attachParams } from '@/utils/urlHelper';
 import BankDetails from './bank-details';
 import GstDetails from './gst-details';
 import ItrDetails from './itr-details';
+import ReviewScreen from './review-screen';
 
 const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   const router = useRouter();
@@ -53,17 +54,18 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   );
 
   const renderComponent = () => {
-    if (data?.payload?.page?.category === 'promoter') {
-      return <DirectorDetails data={data} />;
-    }
-
-    switch (data?.payload?.page?.name) {
+    // switch (data?.payload?.page?.name) {
+    switch ('Review') {
+      case 'promoter':
+        return <DirectorDetails data={data} />;
       case 'Bank Statement':
         return <BankDetails data={data} />;
       case 'ITR Details':
         return <ItrDetails data={data} />;
       case 'Gst Details':
         return <GstDetails data={data} />;
+      case 'Review':
+        return <ReviewScreen data={data} />;
       default:
         return '';
     }
