@@ -334,6 +334,15 @@ export const BankDetailsScreenText = {
   securityText: 'Your credentials are 100% safe and secure.',
 };
 
+export const OnBoardingDetailsScreenText = {
+  title: 'Onboarding Details',
+  subTitle:
+    'We use this to verify financial information and support your application process.',
+  headerText: 'Onboarding Details',
+  btnText: 'Confirm & Proceed',
+  securityText: 'Your credentials are 100% safe and secure.',
+};
+
 export const GstInfoScreenText = {
   title: 'Provide GST statement',
   subTitle:

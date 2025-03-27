@@ -8,9 +8,17 @@ import toast from 'react-hot-toast';
 import FormWrapper from '@/components/formWrapper';
 import DirectorDetails from '@/components/pages/director-details.tsx';
 import useNewHttp from '@/hooks/useNewHttp';
+import useWindowDimesions from '@/hooks/useWindowDimensions';
+import BusinessSvg from '@/public/business-img.svg';
+import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
+import { AuthMain } from '@/templates/AuthMain';
 import MainForDesktop from '@/templates/MainForDesktop';
 import { GET_PAGE, USER_PROFILE_SAVE } from '@/utils/APIConstant';
-import { AddressConstants, OnBoardingCardBtnClass } from '@/utils/constants';
+import {
+  AddressConstants,
+  OnBoardingCardBtnClass,
+  OnBoardingDetailsScreenText,
+} from '@/utils/constants';
 import { fetchWithAuth, formatObBoardingBody } from '@/utils/helper';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 import { attachParams } from '@/utils/urlHelper';
@@ -21,6 +29,7 @@ import ItrDetails from './itr-details';
 
 const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   const router = useRouter();
+  const { isDesktopView } = useWindowDimesions();
   const [cookies, setCookie, removeCookie] = useCookies(['prevPgId', 'userId']);
   const [fields, setFields] = useState([]);
   const [errorSendReq, loader, sendPostRequest] = useNewHttp();
@@ -125,29 +134,65 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   };
 
   return (
-    <MainForDesktop title={headings} loader={Boolean(loader)}>
-      {renderComponent() ? (
-        renderComponent()
+    <>
+      {isDesktopView ? (
+        <MainForDesktop title={headings} loader={Boolean(loader)}>
+          {renderComponent() ? (
+            renderComponent()
+          ) : (
+            <div className="mt-5">
+              <FormWrapper
+                btnText={'Proceed'}
+                form={fields}
+                errors={errors}
+                register={register}
+                handleSubmit={handleSubmit}
+                watch={watch}
+                submitHandler={submitHandler}
+                setValue={setValue}
+                setFocus={setFocus}
+                btnClass={`${OnBoardingCardBtnClass} bottom-[11%]`}
+                btnDivClass={'h-[7vh]'}
+                btnType={'primary'}
+                loader={Boolean(loader)}
+              />
+            </div>
+          )}
+        </MainForDesktop>
       ) : (
-        <div className="mt-5">
-          <FormWrapper
-            btnText={'Proceed'}
-            form={fields}
-            errors={errors}
-            register={register}
-            handleSubmit={handleSubmit}
-            watch={watch}
-            submitHandler={submitHandler}
-            setValue={setValue}
-            setFocus={setFocus}
-            btnClass={`${OnBoardingCardBtnClass} bottom-[11%]`}
-            btnDivClass={'h-[7vh]'}
-            btnType={'primary'}
-            loader={Boolean(loader)}
-          />
-        </div>
+        <>
+          <AuthMain
+            img={BusinessSvg}
+            eclipiseSvg={WelcomeEclipiseSvg}
+            title={OnBoardingDetailsScreenText.title}
+            subTitle={OnBoardingDetailsScreenText.subTitle}
+            headerText={OnBoardingDetailsScreenText.headerText}
+          >
+            {renderComponent() ? (
+              renderComponent()
+            ) : (
+              <div className="mt-5">
+                <FormWrapper
+                  btnText={'Proceed'}
+                  form={fields}
+                  errors={errors}
+                  register={register}
+                  handleSubmit={handleSubmit}
+                  watch={watch}
+                  submitHandler={submitHandler}
+                  setValue={setValue}
+                  setFocus={setFocus}
+                  btnClass={`${OnBoardingCardBtnClass} bottom-[11%]`}
+                  btnDivClass={'h-[7vh]'}
+                  btnType={'primary'}
+                  loader={Boolean(loader)}
+                />
+              </div>
+            )}
+          </AuthMain>
+        </>
       )}
-    </MainForDesktop>
+    </>
   );
 };
 

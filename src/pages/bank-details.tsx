@@ -11,11 +11,8 @@ import TextInfo from '@/components/textInfo';
 import ToggleBtn from '@/components/ToggleButton';
 import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimesions from '@/hooks/useWindowDimensions';
-import BusinessSvg from '@/public/business-img.svg';
 import LockScreen from '@/public/lockScreen.svg';
 import UploadSvg from '@/public/upload.svg';
-import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
-import { AuthMain } from '@/templates/AuthMain';
 import {
   BASIC_TOKEN,
   DOC_UPLOAD_URL,
@@ -200,15 +197,15 @@ const BankDetails = ({ data }) => {
     <>
       {!isDesktopView ? (
         <div className="block sm:hidden">
-          <AuthMain
+          {/* <AuthMain
             img={BusinessSvg}
             eclipiseSvg={WelcomeEclipiseSvg}
             title={BankDetailsScreenText.title}
             subTitle={BankDetailsScreenText.subTitle}
             headerText={BankDetailsScreenText.headerText}
-          >
-            {commonElements()}
-          </AuthMain>
+          > */}
+          {commonElements()}
+          {/* </AuthMain> */}
         </div>
       ) : (
         <>{commonElements()}</>

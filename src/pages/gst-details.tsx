@@ -10,11 +10,8 @@ import FormWrapper from '@/components/formWrapper';
 import TextInfo from '@/components/textInfo';
 import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimesions from '@/hooks/useWindowDimensions';
-import BusinessSvg from '@/public/business-img.svg';
 import LockScreen from '@/public/lockScreen.svg';
 import UploadSvg from '@/public/upload.svg';
-import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
-import { AuthMain } from '@/templates/AuthMain';
 import {
   BASIC_TOKEN,
   GST_ANALYSIS,
@@ -114,49 +111,49 @@ const GstDetails = () => {
     <>
       {!isDesktopView ? (
         <div className="block sm:hidden">
-          <AuthMain
+          {/* <AuthMain
             img={BusinessSvg}
             eclipiseSvg={WelcomeEclipiseSvg}
             title={GstInfoScreenText.title}
             subTitle={GstInfoScreenText.subTitle}
             headerText={GstInfoScreenText.headerText}
-          >
-            {/* <div className="mt-2 flex items-center justify-center gap-2">
+          > */}
+          {/* <div className="mt-2 flex items-center justify-center gap-2">
                 <p className="text-xs font-normal text-[#244CA1]">
                   Skip this step
                 </p>
               </div> */}
-            <TextInfo
-              img={LockScreen}
-              alt="LockScreen"
-              text={GstInfoScreenText.securityText}
-              classNName={undefined}
-            />
+          <TextInfo
+            img={LockScreen}
+            alt="LockScreen"
+            text={GstInfoScreenText.securityText}
+            classNName={undefined}
+          />
 
-            <div className="mt-8">
-              <FormWrapper
-                btnText={'Finish'}
-                form={GstInfoConstants}
-                errors={errors}
-                register={register}
-                handleSubmit={handleSubmit}
-                watch={watch}
-                submitHandler={submitHandler}
-                setValue={setValue}
-                btnClass={OnBoardingCardBtnClass}
-                btnDivClass={'h-[7vh]'}
-                setFocus={setFocus}
-              />
-              {/* <p>Your email has been automatically fetched.</p> */}
-            </div>
-            <ButtonForUpload
-              btnName={'Fetch details'}
-              btnImg={UploadSvg}
-              btnClass="ml-2 rounded-sm"
-              btnType="primary"
-              onClick={onFetchGstSubmit}
+          <div className="mt-8">
+            <FormWrapper
+              btnText={'Finish'}
+              form={GstInfoConstants}
+              errors={errors}
+              register={register}
+              handleSubmit={handleSubmit}
+              watch={watch}
+              submitHandler={submitHandler}
+              setValue={setValue}
+              btnClass={OnBoardingCardBtnClass}
+              btnDivClass={'h-[7vh]'}
+              setFocus={setFocus}
             />
-          </AuthMain>
+            {/* <p>Your email has been automatically fetched.</p> */}
+          </div>
+          <ButtonForUpload
+            btnName={'Fetch details'}
+            btnImg={UploadSvg}
+            btnClass="ml-2 rounded-sm"
+            btnType="primary"
+            onClick={onFetchGstSubmit}
+          />
+          {/* </AuthMain> */}
         </div>
       ) : (
         <>

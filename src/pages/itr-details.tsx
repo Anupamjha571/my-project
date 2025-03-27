@@ -10,11 +10,8 @@ import FormWrapper from '@/components/formWrapper';
 import TextInfo from '@/components/textInfo';
 import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimesions from '@/hooks/useWindowDimensions';
-import BusinessSvg from '@/public/business-img.svg';
 import LockScreen from '@/public/lockScreen.svg';
 import UploadSvg from '@/public/upload.svg';
-import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
-import { AuthMain } from '@/templates/AuthMain';
 import {
   BASIC_TOKEN,
   SUBMIT_ITR_FORM,
@@ -98,48 +95,48 @@ const ItrDetails = ({ data }) => {
     <>
       {!isDesktopView ? (
         <div className="block sm:hidden">
-          <AuthMain
+          {/* <AuthMain
             img={BusinessSvg}
             eclipiseSvg={WelcomeEclipiseSvg}
             title={ItrDetailsScreenText.title}
             subTitle={ItrDetailsScreenText.subTitle}
             headerText={ItrDetailsScreenText.headerText}
-          >
-            <TextInfo
-              img={LockScreen}
-              alt="LockScreen"
-              text={ItrDetailsScreenText.securityText}
-              classNName="m"
+          > */}
+          <TextInfo
+            img={LockScreen}
+            alt="LockScreen"
+            text={ItrDetailsScreenText.securityText}
+            classNName="m"
+          />
+          <div className="mt-8">
+            <FormWrapper
+              btnText={'Confirm & Proceed'}
+              form={ItrDetailsConstants}
+              errors={errors}
+              btnType="primary"
+              register={register}
+              handleSubmit={handleSubmit}
+              watch={watch}
+              submitHandler={submitHandler}
+              setValue={setValue}
+              btnClass={OnBoardingCardBtnClass}
+              btnDivClass={'h-[1vh]'}
+              setFocus={setFocus}
             />
-            <div className="mt-8">
-              <FormWrapper
-                btnText={'Confirm & Proceed'}
-                form={ItrDetailsConstants}
-                errors={errors}
-                btnType="primary"
-                register={register}
-                handleSubmit={handleSubmit}
-                watch={watch}
-                submitHandler={submitHandler}
-                setValue={setValue}
-                btnClass={OnBoardingCardBtnClass}
-                btnDivClass={'h-[1vh]'}
-                setFocus={setFocus}
-              />
-            </div>
-            <ButtonForUpload
-              btnName={'Fetch details '}
-              btnImg={UploadSvg}
-              btnClass="ml-2 rounded-sm"
-              btnType={'primary'}
-              onClick={onFetchItrSubmit}
-            />
-            {/* <div className="mt-2 flex items-center justify-center gap-2">
+          </div>
+          <ButtonForUpload
+            btnName={'Fetch details '}
+            btnImg={UploadSvg}
+            btnClass="ml-2 rounded-sm"
+            btnType={'primary'}
+            onClick={onFetchItrSubmit}
+          />
+          {/* <div className="mt-2 flex items-center justify-center gap-2">
               <p className="text-xs font-normal text-[#244CA1]">
                 Skip this step
               </p>
             </div> */}
-          </AuthMain>
+          {/* </AuthMain> */}
         </div>
       ) : (
         <>
