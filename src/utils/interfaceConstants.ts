@@ -87,6 +87,7 @@ export interface OnBoardingProps {
         };
         fields: FieldsConstantFromApi[];
         name: string;
+        category: string;
       };
       prvPageId: string;
     };

@@ -54,15 +54,14 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   );
 
   const renderComponent = () => {
-    // switch (data?.payload?.page?.name) {
-    switch ('Review') {
-      case 'promoter':
+    switch (data?.payload?.page?.category) {
+      case 'Promoter':
         return <DirectorDetails data={data} />;
-      case 'Bank Statement':
+      case 'BankStatement':
         return <BankDetails data={data} />;
-      case 'ITR Details':
+      case 'Itr':
         return <ItrDetails data={data} />;
-      case 'Gst Details':
+      case 'Gst':
         return <GstDetails data={data} />;
       case 'Review':
         return <ReviewScreen data={data} />;
