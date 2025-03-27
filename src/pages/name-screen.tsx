@@ -34,7 +34,7 @@ const NameDetails = () => {
     };
 
     await sendPostReq?.(CHECK_ACCOUNT, 'PATCH', body, async (res) => {
-      if (res?.payload) router.push('/');
+      if (res?.payload) await router.push('/name-screen');
       else if (res?.errorMessage) toast.error(res?.errorMessage);
     });
   };
