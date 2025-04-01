@@ -59,6 +59,7 @@ const GstDetails = () => {
       staticPageRes: data,
       data: null,
       pageId: data?.payload?.page?.id,
+      pageCategory: data?.payload?.page?.category,
     };
 
     sendPostRequest?.(

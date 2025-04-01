@@ -64,7 +64,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
       case 'Gst':
         return <GstDetails data={data} />;
       case 'Review':
-        return <ReviewScreen data={data} />;
+        return <ReviewScreen />;
       default:
         return '';
     }
@@ -128,6 +128,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     const body = {
       data: updatedObject,
       pageId: data?.payload?.page?.id,
+      pageCategory: data?.payload?.page?.category,
     };
 
     sendPostRequest?.(

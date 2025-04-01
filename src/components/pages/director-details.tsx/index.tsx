@@ -124,17 +124,16 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
     if (data?.errorMessage) toast.error(data?.errorMessage);
   }
 
-  console.log(data?.payload?.page);
-
   const onSaveHandeler = (submitData) => {
     // if (loader) return;
     const body = {
       staticPageRes: directors,
       data: null,
       pageId: data?.payload?.page?.id,
+      pageCategory: data?.payload?.page?.category,
     };
 
-    sendPostRequest?.(`${USER_PROFILE_SAVE}UP-4`, 'POST', body, getPostRes);
+    sendPostRequest?.(`${USER_PROFILE_SAVE}USR-2610`, 'POST', body, getPostRes);
   };
 
   return (
