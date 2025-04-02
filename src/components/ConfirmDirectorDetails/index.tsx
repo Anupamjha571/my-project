@@ -3,11 +3,7 @@ import React from 'react';
 import Button from '@/components/Button';
 import DirectorCardDetails from '@/components/DirectorDetailsCard';
 import useWindowDimesions from '@/hooks/useWindowDimensions';
-import PanScreenSvg from '@/public/PanScreen.svg';
 import PlusIcon from '@/public/PlusIcon.svg';
-import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
-import { AuthMain } from '@/templates/AuthMain';
-import { ConfirmKycScreenText } from '@/utils/constants';
 
 const ConfirmDirectorDetails = ({
   data,
@@ -21,13 +17,7 @@ const ConfirmDirectorDetails = ({
     <>
       {!isDesktopView ? (
         <div className="block sm:hidden">
-          <AuthMain
-            img={PanScreenSvg}
-            eclipiseSvg={WelcomeEclipiseSvg}
-            title={ConfirmKycScreenText.title}
-            subTitle={ConfirmKycScreenText.subTitle}
-            headerText={ConfirmKycScreenText.headerText}
-          >
+          <div className="mt-4 flex flex-col gap-4">
             {data?.map((card, index: number) => (
               <DirectorCardDetails
                 key={index}
@@ -37,11 +27,15 @@ const ConfirmDirectorDetails = ({
                 onDelete={onDelete}
               />
             ))}
-            <div className="flex gap-4 p-4">
-              <Button btnName={'Edit Details'} btnType={'secondary'} />
-              <Button btnName={'Confirm Details'} btnType={'primary'} />
-            </div>
-          </AuthMain>
+          </div>
+          <div className="flex gap-4 p-4">
+            <Button
+              btnName={'Add More'}
+              btnType={'secondary'}
+              onClick={addMoreDirector}
+            />
+            <Button btnName={'Confirm Details'} btnType={'primary'} />
+          </div>
         </div>
       ) : (
         <>
