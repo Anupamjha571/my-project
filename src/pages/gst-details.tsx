@@ -22,8 +22,9 @@ import {
   GstInfoScreenText,
   OnBoardingCardBtnClass,
 } from '@/utils/constants';
+import type { OnBoardingProps } from '@/utils/interfaceConstants';
 
-const GstDetails = () => {
+const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
   const [cookies] = useCookies(['userId']);
   const router = useRouter();
   const { isDesktopView } = useWindowDimesions();
@@ -53,10 +54,10 @@ const GstDetails = () => {
     if (data?.errorMessage) toast.error(data?.errorMessage);
   }
 
-  const submitHandler = async (data: any) => {
+  const submitHandler = async (submitData: any) => {
     setIsGstStmt(true);
     const body = {
-      staticPageRes: data,
+      staticPageRes: submitData,
       data: null,
       pageId: data?.payload?.page?.id,
       pageCategory: data?.payload?.page?.category,
