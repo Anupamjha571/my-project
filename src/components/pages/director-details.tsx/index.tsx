@@ -22,7 +22,7 @@ import type { OnBoardingProps } from '@/utils/interfaceConstants';
 
 const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   const router = useRouter();
-  const [_, setCookie, removeCookie] = useCookies(['prevPgId']);
+  const [cookies, setCookie, removeCookie] = useCookies(['prevPgId', 'userId']);
   const [errorSendReq, loader, sendPostRequest] = useNewHttp();
   const [isConfirmDirectorDetails, setIsConfirmDirectorDetails] =
     useState(false);
@@ -133,7 +133,12 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
       pageCategory: data?.payload?.page?.category,
     };
 
-    sendPostRequest?.(`${USER_PROFILE_SAVE}USR-2610`, 'POST', body, getPostRes);
+    sendPostRequest?.(
+      `${USER_PROFILE_SAVE}${cookies?.userId}`,
+      'POST',
+      body,
+      getPostRes
+    );
   };
 
   return (
