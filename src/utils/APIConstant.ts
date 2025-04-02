@@ -16,3 +16,4 @@ export const NET_BANKING = `${process.env.NEXT_PUBLIC_UNDERWRITING_V1}/underwrit
 export const DOC_UPLOAD_URL = `${process.env.NEXT_PUBLIC_USER_V1}/user/document/upload`;
 export const SUBMIT_ITR_FORM = `${process.env.NEXT_PUBLIC_UNDERWRITING_V1}/underwriting/scoreme/report`;
 export const GST_ANALYSIS = `${process.env.NEXT_PUBLIC_UNDERWRITING_V1}/underwriting/scoreme`;
+export const UPDATE_LOI_STATUS = `${process.env.NEXT_PUBLIC_USER_V1}/user/loi`;
