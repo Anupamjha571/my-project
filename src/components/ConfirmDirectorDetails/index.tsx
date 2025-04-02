@@ -58,7 +58,7 @@ const ConfirmDirectorDetails = ({
               btnName={'Add more (Optional)'}
               btnType={'secondary'}
               btnImg={PlusIcon}
-              className="mt-4 flex w-64 items-center justify-center rounded-lg border-blue-100 text-blue-100"
+              className="mt-4 flex !w-64 items-center justify-center !rounded-lg border-blue-100 text-blue-100"
               onClick={addMoreDirector}
             />
           </div>
