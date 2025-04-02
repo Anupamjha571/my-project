@@ -69,12 +69,9 @@ const GstDetails = () => {
       getPostRes
     );
   };
-  const OnSubmitHandler = async (submitData: any) => {
-    console.log('submit');
-  };
 
   function getGstRes(submitData: any) {
-    OnSubmitHandler(submitData);
+    submitHandler(submitData);
   }
 
   const onFetchGstSubmit = async (e) => {
@@ -93,7 +90,7 @@ const GstDetails = () => {
       userId: cookies?.userId,
       request: {
         type: 'EMAIL',
-        // gstin: [userDetails?.businessDetails?.businessGSTIN],
+        gstin: ['09AAJCK6298G1ZX'], // For Now Kredmint Gst Hardcoded
         email: [allFields?.gstEmail],
       },
     };

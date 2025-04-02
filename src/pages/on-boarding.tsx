@@ -116,7 +116,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
         pathname: `/on-boarding`,
         query: { pageId: '' },
       });
-      reset();
+      reset({});
       toast.success('Details Submitted Successfully');
     }
     if (data?.errorMessage) toast.error(data?.errorMessage);
