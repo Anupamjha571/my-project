@@ -76,7 +76,7 @@ const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
     const body = {
       type: 'ITR_REPORT',
       reportType: 'ITR',
-      userId: localStorage.getItem('id'),
+      userId: cookies?.userId,
       request: {
         type: 'ITR_REPORT',
         username: allFields?.userName,
