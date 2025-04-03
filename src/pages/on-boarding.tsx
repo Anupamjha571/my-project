@@ -8,6 +8,7 @@ import toast from 'react-hot-toast';
 import FormWrapper from '@/components/formWrapper';
 import DirectorDetails from '@/components/pages/director-details.tsx';
 import LoiSummary from '@/components/pages/loi-summary';
+import MandateSign from '@/components/pages/mandate-sign';
 import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimesions from '@/hooks/useWindowDimensions';
 import BusinessSvg from '@/public/business-img.svg';
@@ -55,6 +56,8 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   );
 
   const renderComponent = () => {
+    console.log(data?.payload);
+
     switch (data?.payload?.page?.category) {
       case 'Promoter':
         return <DirectorDetails data={data} />;
@@ -68,6 +71,8 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
         return <ReviewScreen />;
       case 'LoiSummary':
         return <LoiSummary data={data} />;
+      case 'MandateSignUrl':
+        return <MandateSign data={data} />;
       default:
         return '';
     }
