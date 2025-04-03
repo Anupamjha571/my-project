@@ -56,8 +56,6 @@ const MandateSign: React.FC<OnBoardingCardProps> = ({ data }) => {
           },
           BASIC_TOKEN
         );
-        // router.push('/submitted');
-        // sendGetRequest(stepURL, "GET", null, getData);
       }
     };
     window.addEventListener('message', messageFunction);
