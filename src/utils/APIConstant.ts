@@ -23,3 +23,5 @@ export const UPDATE_LOI_STATUS = `${process.env.NEXT_PUBLIC_USER_V1}/user/loi`;
 export const UPDATE_ENACH = `${process.env.NEXT_PUBLIC_USER_V1}/user/mandate?userId=`;
 export const UPDATE_ESIGN = `${process.env.NEXT_PUBLIC_USER_V1}/user/esign?userId=`;
 export const UPDATE_KFS_ESIGN = `${process.env.NEXT_PUBLIC_USER_V1}/user/kfs/esignStatus?userId=`;
+export const VERIFY_BANK = `${process.env.NEXT_PUBLIC_USER_V1}/user/kyc/bank`;
+export const UPDATE_BANK = `${process.env.NEXT_PUBLIC_USER_V1}/account/bank`;

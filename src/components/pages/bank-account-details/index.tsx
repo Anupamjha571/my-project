@@ -1,0 +1,155 @@
+import { useRouter } from 'next/router';
+import React, { useCallback, useEffect, useState } from 'react';
+import { useCookies } from 'react-cookie';
+import { useForm } from 'react-hook-form';
+import toast from 'react-hot-toast';
+
+import FormWrapper from '@/components/formWrapper';
+import useNewHttp from '@/hooks/useNewHttp';
+import {
+  BASIC_TOKEN,
+  UPDATE_BANK,
+  USER_PROFILE_SAVE,
+  VERIFY_BANK,
+} from '@/utils/APIConstant';
+import {
+  BankAccountConstants,
+  OnBoardingCardBtnClass,
+} from '@/utils/constants';
+import { attachParams } from '@/utils/urlHelper';
+
+const BankAccountDetails = () => {
+  const router = useRouter();
+  const [cookies] = useCookies(['userId']);
+  const [errorSendReq, loader, sendPostRequest] = useNewHttp();
+  const [form, setForm] = useState(BankAccountConstants);
+  const [successMsg, setSuccessMsg] = useState('');
+  const [errorGetVerify, loadingGetVerify, sendGetRequestVerify] = useNewHttp();
+  const [errorSaveBank, loadingSaveBank, sendSavePostRequest] = useNewHttp();
+  const [errorSubmitData, loadingSubmitData, sendSubmitRequest] = useNewHttp();
+
+  useEffect(() => {
+    const newForm = [...form]?.map((ele) => ({ ...ele, span: 'one' }));
+    setForm(newForm);
+  }, []);
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    watch,
+    setValue,
+    reset,
+    setFocus,
+  } = useForm();
+  const values = watch();
+
+  const verifyBank = async (
+    apiData: PromiseLike<{ payload: any }> | { payload: any }
+  ) => {
+    const { payload } = await apiData;
+    if (payload?.accountStatus === 'VALID') {
+      setSuccessMsg('Account verified successfully');
+    } else {
+      setSuccessMsg('Account verification failed, try again');
+    }
+  };
+
+  const handleVerification = () => {
+    if (Object.entries(values).filter(([k, v]) => !!v)?.length === 0) {
+      toast.error('Fill required details');
+      return;
+    }
+
+    const verifyBankUrl = attachParams(VERIFY_BANK, {
+      name: values?.accountHolderName,
+      accountNumber: values?.accountNumber,
+      ifsc: values?.ifsc,
+    });
+
+    setSuccessMsg('Verifying...');
+    sendGetRequestVerify?.(
+      verifyBankUrl.href,
+      'GET',
+      null,
+      verifyBank,
+      null,
+      BASIC_TOKEN
+    );
+  };
+
+  async function getPostRes(apiRes: any) {
+    if (apiRes?.payload?.nextPageId) {
+      await router.replace({
+        pathname: `/on-boarding`,
+        query: { pageId: '' },
+      });
+      reset({});
+      toast.success('Details Submitted Successfully');
+    }
+    if (apiRes?.errorMessage) toast.error(apiRes?.errorMessage);
+  }
+
+  const submitResponse = async (apiData: any) => {
+    const data = await apiData;
+    if (data?.errorMessage === 'accountNumber already exists') {
+      setSuccessMsg('Account number already exists');
+    }
+
+    const body = {
+      data: null,
+      pageId: data?.payload?.page?.id,
+      pageCategory: data?.payload?.page?.category,
+      staticPageRes: apiData,
+    };
+
+    sendSubmitRequest?.(
+      `${USER_PROFILE_SAVE}${cookies?.userId}`,
+      'POST',
+      body,
+      getPostRes
+    );
+  };
+
+  const submitHandler = useCallback((submitData: any) => {
+    if (loader || loadingGetVerify) return;
+
+    if (!successMsg?.includes('success')) {
+      toast.error('Verify your bank account');
+      return;
+    }
+    const updateBankBody = {
+      ...values,
+      userId: cookies?.userId,
+    };
+
+    sendSavePostRequest?.(UPDATE_BANK, 'POST', updateBankBody, submitResponse);
+  }, []);
+
+  return (
+    <div className="mt-5">
+      <FormWrapper
+        btnText={'Proceed'}
+        form={form}
+        errors={errors}
+        register={register}
+        handleSubmit={handleSubmit}
+        watch={watch}
+        submitHandler={submitHandler}
+        setValue={setValue}
+        setFocus={setFocus}
+        btnClass={`${OnBoardingCardBtnClass} bottom-[11%]`}
+        btnDivClass={'h-[7vh]'}
+        btnType={'primary'}
+        loader={Boolean(
+          loader || loadingGetVerify || loadingSaveBank || loadingSubmitData
+        )}
+        verifyBank={true}
+        successMsg={successMsg}
+        handleVerification={handleVerification}
+      />
+    </div>
+  );
+};
+
+export default BankAccountDetails;

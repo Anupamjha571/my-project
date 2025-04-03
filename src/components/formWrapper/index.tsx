@@ -28,6 +28,9 @@ const FormWrapper = (props) => {
     loader,
     setFocus,
     onFileChange,
+    successMsg,
+    verifyBank,
+    handleVerification,
   } = props;
 
   return (
@@ -174,6 +177,29 @@ const FormWrapper = (props) => {
           );
         })}
       </div>
+
+      {verifyBank ? (
+        <p
+          className="inline-block cursor-pointer text-left text-xs text-blue-900 underline"
+          onClick={handleVerification}
+        >
+          Verify bank details
+        </p>
+      ) : (
+        ''
+      )}
+      {successMsg ? (
+        <div
+          className={`mt-1 text-xs ${
+            successMsg?.includes('success') ? 'text-green-600' : 'text-red-100'
+          }`}
+        >
+          {successMsg}
+        </div>
+      ) : (
+        ''
+      )}
+
       {forgotPass && <p className="text-blue-100">Forgot Password?</p>}
       <div className={`flex h-[18vh] flex-col justify-end ${btnDivClass}`}>
         {pathname === '/login/' ? (

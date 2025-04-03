@@ -612,10 +612,10 @@ export const BankAccountConstants = [
     id: 'accountNumber',
     placeholder: 'Enter your account number',
     form: {
-      required: 'account number is required',
+      required: 'Account number is required',
       maxLength: {
         value: 20,
-        message: 'maximum length cannot be more than 20',
+        message: 'Maximum length cannot be more than 20',
       },
     },
   },
@@ -628,7 +628,7 @@ export const BankAccountConstants = [
       required: 'IFSC code is required',
       maxLength: {
         value: 11,
-        message: 'maximum length cannot be more than 11',
+        message: 'Maximum length cannot be more than 11',
       },
     },
   },
@@ -639,10 +639,10 @@ export const BankAccountConstants = [
     placeholder: 'Enter your bank name',
     disable: false,
     form: {
-      required: 'bank name is required',
+      required: 'Bank name is required',
       maxLength: {
         value: 50,
-        message: 'maximum length cannot be more than 50',
+        message: 'Maximum length cannot be more than 50',
       },
     },
   },

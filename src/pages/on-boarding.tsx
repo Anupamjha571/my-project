@@ -6,6 +6,7 @@ import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
 
 import FormWrapper from '@/components/formWrapper';
+import BankAccountDetails from '@/components/pages/bank-account-details';
 import DirectorDetails from '@/components/pages/director-details.tsx';
 import ESign from '@/components/pages/e-sign';
 import KfsSign from '@/components/pages/kfs-sign';
@@ -77,6 +78,8 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
         return <KfsSign data={data} />;
       case 'LaEsignUrl':
         return <ESign data={data} />;
+      case 'BankDetail':
+        return <BankAccountDetails data={data} />;
       case 'MandateSignUrl':
         return <MandateSign data={data} />;
       default:
