@@ -75,7 +75,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
         return <LoiSummary data={data} />;
       case 'KfsEsignUrl':
         return <KfsSign data={data} />;
-      case 'EsignUrl':
+      case 'LaEsignUrl':
         return <ESign data={data} />;
       case 'MandateSignUrl':
         return <MandateSign data={data} />;
