@@ -67,7 +67,7 @@ const MandateSign: React.FC<OnBoardingCardProps> = ({ data }) => {
   return (
     <div className="mt-4">
       <iframe
-        src={`${data?.payload?.enachPageUrl}`}
+        src={`${data?.payload?.enachPageUrl || ''}`}
         className="min-h-screen w-full"
       ></iframe>
     </div>
