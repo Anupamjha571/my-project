@@ -21,3 +21,5 @@ export const SUBMIT_ITR_FORM = `${process.env.NEXT_PUBLIC_UNDERWRITING_V1}/under
 export const GST_ANALYSIS = `${process.env.NEXT_PUBLIC_UNDERWRITING_V1}/underwriting/scoreme`;
 export const UPDATE_LOI_STATUS = `${process.env.NEXT_PUBLIC_USER_V1}/user/loi`;
 export const UPDATE_ENACH = `${process.env.NEXT_PUBLIC_USER_V1}/user/mandate?userId=`;
+export const UPDATE_ESIGN = `${process.env.NEXT_PUBLIC_USER_V1}/user/esign?userId=`;
+export const UPDATE_KFS_ESIGN = `${process.env.NEXT_PUBLIC_USER_V1}/user/kfs/esignStatus?userId=`;

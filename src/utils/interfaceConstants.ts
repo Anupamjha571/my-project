@@ -90,6 +90,8 @@ export interface OnBoardingProps {
         category: string;
         id: string;
       };
+      esignUrl: string;
+      enachPageUrl: string;
       prvPageId: string;
     };
   };

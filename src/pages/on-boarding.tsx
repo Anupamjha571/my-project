@@ -1,12 +1,14 @@
 import type { GetServerSidePropsContext } from 'next';
 import { useRouter } from 'next/router';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useCookies } from 'react-cookie';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
 
 import FormWrapper from '@/components/formWrapper';
 import DirectorDetails from '@/components/pages/director-details.tsx';
+import ESign from '@/components/pages/e-sign';
+import KfsSign from '@/components/pages/kfs-sign';
 import LoiSummary from '@/components/pages/loi-summary';
 import MandateSign from '@/components/pages/mandate-sign';
 import useNewHttp from '@/hooks/useNewHttp';
@@ -71,6 +73,10 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
         return <ReviewScreen />;
       case 'LoiSummary':
         return <LoiSummary data={data} />;
+      case 'KfsEsignUrl':
+        return <KfsSign data={data} />;
+      case 'EsignUrl':
+        return <ESign data={data} />;
       case 'MandateSignUrl':
         return <MandateSign data={data} />;
       default:
@@ -118,8 +124,8 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     else removeCookie('prevPgId', { path: '/' });
   }, [data?.payload?.prvPageId]);
 
-  async function getPostRes(data: any) {
-    if (data?.payload?.nextPageId) {
+  async function getPostRes(apiRes: any) {
+    if (apiRes?.payload?.nextPageId) {
       await router.replace({
         pathname: `/on-boarding`,
         query: { pageId: '' },
@@ -127,25 +133,28 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
       reset({});
       toast.success('Details Submitted Successfully');
     }
-    if (data?.errorMessage) toast.error(data?.errorMessage);
+    if (apiRes?.errorMessage) toast.error(apiRes?.errorMessage);
   }
 
-  const submitHandler = (submitData) => {
-    if (loader) return;
-    const updatedObject = formatObBoardingBody(submitData, fields);
-    const body = {
-      data: updatedObject,
-      pageId: data?.payload?.page?.id,
-      pageCategory: data?.payload?.page?.category,
-    };
+  const submitHandler = useCallback(
+    (submitData: any) => {
+      if (loader) return;
+      const updatedObject = formatObBoardingBody(submitData, fields);
+      const body = {
+        data: updatedObject,
+        pageId: data?.payload?.page?.id,
+        pageCategory: data?.payload?.page?.category,
+      };
 
-    sendPostRequest?.(
-      `${USER_PROFILE_SAVE}${cookies?.userId}`,
-      'POST',
-      body,
-      getPostRes
-    );
-  };
+      sendPostRequest?.(
+        `${USER_PROFILE_SAVE}${cookies?.userId}`,
+        'POST',
+        body,
+        getPostRes
+      );
+    },
+    [loader, fields, data, cookies, sendPostRequest, getPostRes]
+  );
 
   return (
     <>
