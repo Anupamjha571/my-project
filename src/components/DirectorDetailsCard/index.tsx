@@ -79,7 +79,7 @@ const DirectorCard: React.FC<DirectorCardProps> = ({
                   Address
                 </div>
                 <div className="text-xs font-medium text-black-1000">
-                  {`${data?.addressLine1} ${data?.addressLine2} ${data?.addressLine3} ${data?.pincode} ${data?.city} ${data?.state} `}
+                  {/* {`${data?.addressLine1} ${data?.addressLine2} ${data?.addressLine3} ${data?.pincode} ${data?.city} ${data?.state} `} */}
                 </div>
               </div>
             </div>
