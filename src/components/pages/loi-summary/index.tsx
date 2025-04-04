@@ -11,10 +11,10 @@ import {
   USER_PROFILE_SAVE,
 } from '@/utils/APIConstant';
 import { formatObBoardingBody } from '@/utils/helper';
-import type { OnBoardingCardProps } from '@/utils/interfaceConstants';
+import type { OnBoardingProps } from '@/utils/interfaceConstants';
 import { attachParams } from '@/utils/urlHelper';
 
-const LoiSummary: React.FC<OnBoardingCardProps> = ({ data }) => {
+const LoiSummary: React.FC<OnBoardingProps> = ({ data }) => {
   const router = useRouter();
   const [cookies] = useCookies(['userId']);
   const [loanData, setLoanData] = useState({});

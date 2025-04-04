@@ -4,9 +4,9 @@ import { useCookies } from 'react-cookie';
 
 import useNewHttp from '@/hooks/useNewHttp';
 import { BASIC_TOKEN, bn, did, UPDATE_ESIGN } from '@/utils/APIConstant';
-import type { OnBoardingCardProps } from '@/utils/interfaceConstants';
+import type { OnBoardingProps } from '@/utils/interfaceConstants';
 
-const KfsSign: React.FC<OnBoardingCardProps> = ({ data }) => {
+const KfsSign: React.FC<OnBoardingProps> = ({ data }) => {
   const router = useRouter();
   const [cookies] = useCookies(['prevPgId', 'userId']);
   const [loadingPatch, errorPatch, sendPatchRequest] = useNewHttp();

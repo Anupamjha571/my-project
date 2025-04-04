@@ -12,6 +12,7 @@ import ESign from '@/components/pages/e-sign';
 import KfsSign from '@/components/pages/kfs-sign';
 import LoiSummary from '@/components/pages/loi-summary';
 import MandateSign from '@/components/pages/mandate-sign';
+import ProcessingFees from '@/components/pages/processing-fees';
 import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimesions from '@/hooks/useWindowDimensions';
 import BusinessSvg from '@/public/business-img.svg';
@@ -79,9 +80,11 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
       case 'LaEsignUrl':
         return <ESign data={data} />;
       case 'BankDetail':
-        return <BankAccountDetails data={data} />;
+        return <BankAccountDetails />;
       case 'MandateSignUrl':
         return <MandateSign data={data} />;
+      case 'ProccessingFee':
+        return <ProcessingFees data={data} />;
       default:
         return '';
     }
