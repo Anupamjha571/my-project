@@ -10,7 +10,6 @@ import {
   UPDATE_LOI_STATUS,
   USER_PROFILE_SAVE,
 } from '@/utils/APIConstant';
-import { formatObBoardingBody } from '@/utils/helper';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 import { attachParams } from '@/utils/urlHelper';
 
@@ -103,16 +102,6 @@ const LoiSummary: React.FC<OnBoardingProps> = ({ data }) => {
       null,
       BASIC_TOKEN
     );
-  };
-
-  const submitHandler = (submitData) => {
-    if (loader) return;
-    const updatedObject = formatObBoardingBody(submitData, fields);
-    const body = {
-      data: updatedObject,
-      pageId: data?.payload?.page?.id,
-      pageCategory: data?.payload?.page?.category,
-    };
   };
 
   return (

@@ -93,6 +93,25 @@ export interface OnBoardingProps {
       esignUrl: string;
       enachPageUrl: string;
       prvPageId: string;
+      loiSummary: {
+        financialPartnerName: string;
+        borrowerName: string;
+        loanAmount: number;
+        tenure: number;
+        interestRate: number;
+        processingFee: number;
+        apr: number;
+        durationType: string;
+        penalInterest: number;
+        primarySecurity: string;
+        guaranteePersonal: string;
+        securityCheques: string;
+        businessCovenants: string;
+        paymentDurationOptions: string[];
+        businessType: string;
+        businessCategory: string;
+        liabilityInterestDays: number;
+      };
     };
   };
 }
