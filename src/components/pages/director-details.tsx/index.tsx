@@ -156,12 +156,12 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   };
 
   const onModalClosehandeler = async () => {
-    if (!directors.length) directorAddHandeler();
-    else
-      await router.replace({
+    if (!directors.length)
+      await router.push({
         pathname: `/on-boarding`,
         query: { pageId: cookies?.prevPgId },
       });
+    else directorAddHandeler();
   };
 
   return (
@@ -173,7 +173,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
       )}
 
       <div className={`z-[799] ${loader && 'opacity-35'}`}>
-        {true ? (
+        {formModal ? (
           <DirectorDetailsModal>
             <div className="relative m-auto overflow-y-auto">
               <div className="rounded-t-xl bg-white-0">
