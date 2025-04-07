@@ -11,6 +11,12 @@ const useNewHttp = () => {
   const [cookies] = useCookies(CookieNames);
   const router = useRouter();
 
+  function formatBody(body, isUrlEncoded: boolean | undefined) {
+    if (isUrlEncoded) return body;
+    if (body) return JSON.stringify(body);
+    return null;
+  }
+
   const sendHttpRequest = async (
     url: string,
     method: string,
@@ -22,7 +28,7 @@ const useNewHttp = () => {
     isUrlEncoded?: boolean,
     cbWay: any = true
   ) => {
-    const newBody = isUrlEncoded ? body : body ? JSON?.stringify(body) : null;
+    const newBody = formatBody(body, isUrlEncoded);
     setloader(true);
     try {
       setErrorMessage(null);
