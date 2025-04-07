@@ -1,7 +1,13 @@
 import React from 'react';
 
+import GstDetails from './gst-details';
+
 const Home = () => {
-  return <div></div>;
+  return (
+    <div>
+      <GstDetails />
+    </div>
+  );
 };
 
 export default Home;

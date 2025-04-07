@@ -7,6 +7,7 @@ import toast from 'react-hot-toast';
 
 import ButtonForUpload from '@/components/ButtonForUpload';
 import FormWrapper from '@/components/formWrapper';
+import Loader from '@/components/loader';
 import TextInfo from '@/components/textInfo';
 import ToggleBtn from '@/components/ToggleButton';
 import useNewHttp from '@/hooks/useNewHttp';
@@ -36,6 +37,7 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
     'Netbanking',
     'Upload bank statment',
   ]);
+  const [fileUploadLoader, setFileUploadLoader] = useState(false);
   const [toggleValue, setToggleValue] = useState(false);
   const [form, setForm] = useState(BankStatements);
   const [errorSendReq, loader, sendPostRequest] = useNewHttp();
@@ -91,6 +93,7 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
     formData.append('file', e?.target?.files[0]);
     formData.append('docType', 'BANK_STATEMENT');
     if (e?.target?.files[0]) {
+      setFileUploadLoader(true);
       const docUploadUrl = attachParams(DOC_UPLOAD_URL, {
         userId: cookies?.userId,
       });
@@ -131,7 +134,10 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
           return ele;
         });
         setForm([...newArr]);
-      } catch (e) {}
+      } catch (e) {
+      } finally {
+        setFileUploadLoader(false);
+      }
     }
   };
 
@@ -199,24 +205,33 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
     );
   };
 
+  const loading = loader || loaderNetBanking || fileUploadLoader;
+
   return (
-    <>
-      {!isDesktopView ? (
-        <div className="block sm:hidden">
-          {/* <AuthMain
+    <div className="relative">
+      {loading && (
+        <div className="absolute left-2/4 top-1/3">
+          <Loader />
+        </div>
+      )}
+      <div className={`${loading && 'opacity-40'}`}>
+        {!isDesktopView ? (
+          <div className="block sm:hidden">
+            {/* <AuthMain
             img={BusinessSvg}
             eclipiseSvg={WelcomeEclipiseSvg}
             title={BankDetailsScreenText.title}
             subTitle={BankDetailsScreenText.subTitle}
             headerText={BankDetailsScreenText.headerText}
           > */}
-          {commonElements()}
-          {/* </AuthMain> */}
-        </div>
-      ) : (
-        <>{commonElements()}</>
-      )}
-    </>
+            {commonElements()}
+            {/* </AuthMain> */}
+          </div>
+        ) : (
+          <>{commonElements()}</>
+        )}
+      </div>
+    </div>
   );
 };
 

@@ -31,6 +31,7 @@ const FormWrapper = (props) => {
     successMsg,
     verifyBank,
     handleVerification,
+    hidebtn,
   } = props;
 
   return (
@@ -213,12 +214,14 @@ const FormWrapper = (props) => {
           </p>
         ) : null}
         <div className="mt-5"></div>
-        <Button
-          btnName={btnText}
-          btnType={btnType}
-          className={btnClass}
-          loader={loader}
-        />
+        {!hidebtn && (
+          <Button
+            btnName={btnText}
+            btnType={btnType}
+            className={btnClass}
+            loader={loader}
+          />
+        )}
       </div>
     </form>
   );

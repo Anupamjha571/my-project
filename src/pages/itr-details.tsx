@@ -7,6 +7,7 @@ import toast from 'react-hot-toast';
 
 import ButtonForUpload from '@/components/ButtonForUpload';
 import FormWrapper from '@/components/formWrapper';
+import Loader from '@/components/loader';
 import TextInfo from '@/components/textInfo';
 import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimesions from '@/hooks/useWindowDimensions';
@@ -93,87 +94,85 @@ const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
     );
   };
 
+  const loading = loaderFetchItr || loader;
+
   return (
-    <>
-      {!isDesktopView ? (
-        <div className="block sm:hidden">
-          {/* <AuthMain
-            img={BusinessSvg}
-            eclipiseSvg={WelcomeEclipiseSvg}
-            title={ItrDetailsScreenText.title}
-            subTitle={ItrDetailsScreenText.subTitle}
-            headerText={ItrDetailsScreenText.headerText}
-          > */}
-          <TextInfo
-            img={LockScreen}
-            alt="LockScreen"
-            text={ItrDetailsScreenText.securityText}
-            classNName="m"
-          />
-          <div className="mt-8">
-            <FormWrapper
-              btnText={'Confirm & Proceed'}
-              form={ItrDetailsConstants}
-              errors={errors}
-              btnType="primary"
-              register={register}
-              handleSubmit={handleSubmit}
-              watch={watch}
-              submitHandler={submitHandler}
-              setValue={setValue}
-              btnClass={OnBoardingCardBtnClass}
-              btnDivClass={'h-[1vh]'}
-              setFocus={setFocus}
-            />
-          </div>
-          <ButtonForUpload
-            btnName={'Fetch details '}
-            btnImg={UploadSvg}
-            btnClass="ml-2 rounded-sm"
-            btnType={'primary'}
-            onClick={onFetchItrSubmit}
-          />
-          {/* <div className="mt-2 flex items-center justify-center gap-2">
-              <p className="text-xs font-normal text-[#244CA1]">
-                Skip this step
-              </p>
-            </div> */}
-          {/* </AuthMain> */}
+    <div className="relative">
+      {loading && (
+        <div className="absolute left-2/4 top-1/3">
+          <Loader />
         </div>
-      ) : (
-        <>
-          <TextInfo
-            img={LockScreen}
-            alt="LockScreen"
-            text={ItrDetailsScreenText.securityText}
-            classNName="m"
-          />
-          <div className="mt-8 w-1/2">
-            <FormWrapper
-              btnText={'Confirm & Proceed'}
-              form={ItrDetailsConstants}
-              errors={errors}
-              btnType="secondary"
-              register={register}
-              handleSubmit={handleSubmit}
-              watch={watch}
-              submitHandler={submitHandler}
-              setValue={setValue}
-              btnClass={OnBoardingCardBtnClass}
-              btnDivClass={'h-[7vh]'}
-              setFocus={setFocus}
+      )}
+      <div className={`${loading && 'opacity-40'}`}>
+        {!isDesktopView ? (
+          <div className="block sm:hidden">
+            <TextInfo
+              img={LockScreen}
+              alt="LockScreen"
+              text={ItrDetailsScreenText.securityText}
+              classNName="m"
+            />
+            <div className="mt-8">
+              <FormWrapper
+                btnText={'Confirm & Proceed'}
+                form={ItrDetailsConstants}
+                errors={errors}
+                btnType="primary"
+                register={register}
+                handleSubmit={handleSubmit}
+                watch={watch}
+                submitHandler={submitHandler}
+                setValue={setValue}
+                btnClass={OnBoardingCardBtnClass}
+                btnDivClass={'h-[1vh]'}
+                setFocus={setFocus}
+                hidebtn={true}
+              />
+            </div>
+            <ButtonForUpload
+              btnName={'Fetch details '}
+              btnImg={UploadSvg}
+              btnClass="ml-2 rounded-sm"
+              btnType={'primary'}
+              onClick={onFetchItrSubmit}
             />
           </div>
-          <ButtonForUpload
-            btnName={'Fetch details'}
-            btnImg={UploadSvg}
-            btnClass="ml-2 rounded-sm"
-            btnType={'primary'}
-            onClick={onFetchItrSubmit}
-          />
-        </>
-      )}
-    </>
+        ) : (
+          <>
+            <TextInfo
+              img={LockScreen}
+              alt="LockScreen"
+              text={ItrDetailsScreenText.securityText}
+              classNName="m"
+            />
+            <div className="mt-8 w-1/2">
+              <FormWrapper
+                btnText={'Confirm & Proceed'}
+                form={ItrDetailsConstants}
+                errors={errors}
+                btnType="secondary"
+                register={register}
+                handleSubmit={handleSubmit}
+                watch={watch}
+                submitHandler={submitHandler}
+                setValue={setValue}
+                btnClass={OnBoardingCardBtnClass}
+                btnDivClass={'h-[7vh]'}
+                setFocus={setFocus}
+                hidebtn={true}
+              />
+            </div>
+            <ButtonForUpload
+              btnName={'Fetch details'}
+              btnImg={UploadSvg}
+              btnClass="ml-2 rounded-sm"
+              btnType={'primary'}
+              onClick={onFetchItrSubmit}
+            />
+          </>
+        )}
+      </div>
+    </div>
   );
 };
 
