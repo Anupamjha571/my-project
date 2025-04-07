@@ -14,13 +14,14 @@ import {
 } from '@/utils/APIConstant';
 import {
   BankAccountConstants,
+  CookieNames,
   OnBoardingCardBtnClass,
 } from '@/utils/constants';
 import { attachParams } from '@/utils/urlHelper';
 
 const BankAccountDetails = () => {
   const router = useRouter();
-  const [cookies] = useCookies(['userId']);
+  const [cookies] = useCookies(CookieNames);
   const [errorSendReq, loader, sendPostRequest] = useNewHttp();
   const [form, setForm] = useState(BankAccountConstants);
   const [successMsg, setSuccessMsg] = useState('');

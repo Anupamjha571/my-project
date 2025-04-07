@@ -19,6 +19,7 @@ import {
   USER_PROFILE_SAVE,
 } from '@/utils/APIConstant';
 import {
+  CookieNames,
   GstInfoConstants,
   GstInfoScreenText,
   OnBoardingCardBtnClass,
@@ -26,7 +27,7 @@ import {
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 
 const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
-  const [cookies] = useCookies(['userId']);
+  const [cookies] = useCookies(CookieNames);
   const router = useRouter();
   const { isDesktopView } = useWindowDimesions();
   const [isgstStmt, setIsGstStmt] = useState(false);

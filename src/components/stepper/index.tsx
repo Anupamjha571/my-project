@@ -6,11 +6,12 @@ import { useCookies } from 'react-cookie';
 
 import { useSidebarData } from '@/context/SidebarDataContext';
 import LockSvg from '@/public/lock.svg';
+import { CookieNames } from '@/utils/constants';
 import { formatKey } from '@/utils/helper';
 
 const Stepper = () => {
   const pathname = usePathname();
-  const [_, setCookie] = useCookies(['pageId']);
+  const [_, setCookie] = useCookies(CookieNames);
   const { sidebarData, loading } = useSidebarData();
 
   const sortedData = useMemo(

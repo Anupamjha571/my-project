@@ -2,12 +2,13 @@ import { useRouter } from 'next/router';
 import { useState } from 'react';
 import { useCookies } from 'react-cookie';
 
+import { CookieNames } from '@/utils/constants';
 import { callFlutterHandlers } from '@/utils/helper';
 
 const useNewHttp = () => {
   const [errorMessage, setErrorMessage] = useState(null);
   const [loader, setloader] = useState(false);
-  const [cookies] = useCookies(['token']);
+  const [cookies] = useCookies(CookieNames);
   const router = useRouter();
 
   const sendHttpRequest = async (

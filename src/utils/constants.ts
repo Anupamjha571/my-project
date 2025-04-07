@@ -1,3 +1,12 @@
+export const CookieNames = [
+  'pageId',
+  'prevPgId',
+  'userId',
+  'token',
+  'mobile',
+  'accountId',
+];
+
 export const LoginScreenText = {
   title: 'Welcome to Kredmint',
   subTitle: 'Enter your mobile number to continue',

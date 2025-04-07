@@ -13,11 +13,15 @@ import NameSvg from '@/public/Name.svg';
 import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
 import { AuthMain } from '@/templates/AuthMain';
 import { CHECK_ACCOUNT } from '@/utils/APIConstant';
-import { NameDetailsForm, NameScreenText } from '@/utils/constants';
+import {
+  CookieNames,
+  NameDetailsForm,
+  NameScreenText,
+} from '@/utils/constants';
 
 const NameDetails = () => {
   const router = useRouter();
-  const [cookies] = useCookies(['accountId']);
+  const [cookies] = useCookies(CookieNames);
   const {
     register,
     handleSubmit,

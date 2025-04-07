@@ -13,6 +13,7 @@ import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
 import { AuthMain } from '@/templates/AuthMain';
 import { PAGE_CONSTANTS } from '@/utils/APIConstant';
 import {
+  CookieNames,
   GstDetailsForm,
   GstDetailsScreenText,
   OnBoardingCardBtnClass,
@@ -21,7 +22,7 @@ import {
 } from '@/utils/constants';
 
 const BusinessIdentity = () => {
-  const [cookies] = useCookies('pageId');
+  const [cookies] = useCookies(CookieNames);
   const router = useRouter();
   const {
     register,

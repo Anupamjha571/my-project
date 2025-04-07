@@ -23,6 +23,7 @@ import { GET_PAGE, USER_PROFILE_SAVE } from '@/utils/APIConstant';
 import {
   AddressConstants,
   BankAccountConstants,
+  CookieNames,
   OnBoardingCardBtnClass,
   OnBoardingDetailsScreenText,
 } from '@/utils/constants';
@@ -38,7 +39,7 @@ import ReviewScreen from './review-screen';
 const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   const router = useRouter();
   const { isDesktopView } = useWindowDimesions();
-  const [cookies, setCookie, removeCookie] = useCookies(['prevPgId', 'userId']);
+  const [cookies, setCookie, removeCookie] = useCookies(CookieNames);
   const [fields, setFields] = useState([]);
   const [errorSendReq, loader, sendPostRequest] = useNewHttp();
   const {

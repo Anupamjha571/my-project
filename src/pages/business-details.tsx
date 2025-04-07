@@ -11,13 +11,14 @@ import { AuthMain } from '@/templates/AuthMain';
 import { PAGE_CONSTANTS, USER_PROFILE_SAVE } from '@/utils/APIConstant';
 import {
   BusinessDetailsScreenText,
+  CookieNames,
   OnBoardingCardBtnClass,
 } from '@/utils/constants';
 import { attachParams } from '@/utils/urlHelper';
 
 const BuisnessDetails = () => {
   const { isDesktopView } = useWindowDimesions();
-  const [cookies] = useCookies('pageId');
+  const [cookies] = useCookies(CookieNames);
   const [_, pageDataLoading, setPageDataGetReq] = useNewHttp();
 
   const [pageId, setPageId] = useState('');

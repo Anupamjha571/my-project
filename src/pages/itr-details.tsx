@@ -19,6 +19,7 @@ import {
   USER_PROFILE_SAVE,
 } from '@/utils/APIConstant';
 import {
+  CookieNames,
   ItrDetailsConstants,
   ItrDetailsScreenText,
   OnBoardingCardBtnClass,
@@ -27,7 +28,7 @@ import type { OnBoardingProps } from '@/utils/interfaceConstants';
 
 const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
   const router = useRouter();
-  const [cookies] = useCookies(['userId']);
+  const [cookies] = useCookies(CookieNames);
   const { isDesktopView } = useWindowDimesions();
   const [errorfetchItr, loaderFetchItr, sendFetchItrReq] = useNewHttp();
   const [errorSendReq, loader, sendPostRequest] = useNewHttp();

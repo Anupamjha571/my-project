@@ -16,6 +16,7 @@ import { USER_PROFILE_SAVE } from '@/utils/APIConstant';
 import {
   AddressConstants,
   BankAccountConstants,
+  CookieNames,
   DirectorDetailsScreenText,
   OnBoardingCardBtnClass,
 } from '@/utils/constants';
@@ -23,7 +24,7 @@ import type { OnBoardingProps } from '@/utils/interfaceConstants';
 
 const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   const router = useRouter();
-  const [cookies, setCookie, removeCookie] = useCookies(['prevPgId', 'userId']);
+  const [cookies, setCookie, removeCookie] = useCookies(CookieNames);
   const [errorSendReq, loader, sendPostRequest] = useNewHttp();
   const [isConfirmDirectorDetails, setIsConfirmDirectorDetails] =
     useState(false);

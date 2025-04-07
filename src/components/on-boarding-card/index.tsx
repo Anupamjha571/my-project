@@ -6,7 +6,7 @@ import { useCookies } from 'react-cookie';
 import GstSvg from '@/public/gst.svg';
 import LeftSvg from '@/public/left-arrow.svg';
 import SecureSvg from '@/public/secure.svg';
-import { SeecureText } from '@/utils/constants';
+import { CookieNames, SeecureText } from '@/utils/constants';
 import type { OnBoardingCardProps } from '@/utils/interfaceConstants';
 
 const OnBoardingCard: React.FC<OnBoardingCardProps> = ({
@@ -15,7 +15,7 @@ const OnBoardingCard: React.FC<OnBoardingCardProps> = ({
   children,
 }) => {
   const router = useRouter();
-  const [cookies] = useCookies(['prevPgId']);
+  const [cookies] = useCookies(CookieNames);
 
   const onBackHandeler = async () => {
     if (typeof cookies?.prevPgId === 'undefined') return;

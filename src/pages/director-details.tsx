@@ -15,13 +15,14 @@ import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
 import { AuthMain } from '@/templates/AuthMain';
 import { PAGE_CONSTANTS } from '@/utils/APIConstant';
 import {
+  CookieNames,
   DirectorDetailsConstants,
   DirectorDetailsScreenText,
   OnBoardingCardBtnClass,
 } from '@/utils/constants';
 
 const DirectorDetails = () => {
-  const [cookies] = useCookies('pageId');
+  const [cookies] = useCookies(CookieNames);
   const { isDesktopView } = useWindowDimesions();
   const [pageId, setPageId] = useState('');
   const [pageData, setPageData] = useState<any[]>([]);

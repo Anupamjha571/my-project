@@ -10,12 +10,13 @@ import {
   UPDATE_LOI_STATUS,
   USER_PROFILE_SAVE,
 } from '@/utils/APIConstant';
+import { CookieNames } from '@/utils/constants';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 import { attachParams } from '@/utils/urlHelper';
 
 const LoiSummary: React.FC<OnBoardingProps> = ({ data }) => {
   const router = useRouter();
-  const [cookies] = useCookies(['userId']);
+  const [cookies] = useCookies(CookieNames);
   const [loanData, setLoanData] = useState({});
   const [checkbox, setCheckbox] = useState(false);
   const [_, loading, setGetLoiPath] = useNewHttp();

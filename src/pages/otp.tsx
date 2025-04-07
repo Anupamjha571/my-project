@@ -15,16 +15,11 @@ import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
 import WhatsappSvg from '@/public/whatsapp.svg';
 import { AuthMain } from '@/templates/AuthMain';
 import { CHECK_ACCOUNT, SEND_OTP, VERIFY_OTP } from '@/utils/APIConstant';
-import { OtpScreenText } from '@/utils/constants';
+import { CookieNames, OtpScreenText } from '@/utils/constants';
 
 const Index = () => {
   const router = useRouter();
-  const [cookies, setCookie] = useCookies([
-    'mobile',
-    'accountId',
-    'token',
-    'userId',
-  ]);
+  const [cookies, setCookie] = useCookies(CookieNames);
   const [mobileNum, setMobileNum] = useState('');
   const [timeLeft, setTimeLeft] = useState(60);
   const { register, handleSubmit, setValue, setFocus, getValues, watch } =

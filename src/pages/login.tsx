@@ -12,11 +12,11 @@ import WelcomeSvg from '@/public/welcome.svg';
 import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
 import { AuthMain } from '@/templates/AuthMain';
 import { SEND_OTP } from '@/utils/APIConstant';
-import { LoginScreenText } from '@/utils/constants';
+import { CookieNames, LoginScreenText } from '@/utils/constants';
 
 const Login = () => {
   const router = useRouter();
-  const [cookies, setCookie] = useCookies(['mobile']);
+  const [cookies, setCookie] = useCookies(CookieNames);
   const [_, loading, sendPostReq] = useNewHttp();
   const {
     register,

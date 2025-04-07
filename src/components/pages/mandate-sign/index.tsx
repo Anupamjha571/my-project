@@ -4,11 +4,12 @@ import { useCookies } from 'react-cookie';
 
 import useNewHttp from '@/hooks/useNewHttp';
 import { BASIC_TOKEN, bn, did, UPDATE_ENACH } from '@/utils/APIConstant';
+import { CookieNames } from '@/utils/constants';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 
 const MandateSign: React.FC<OnBoardingProps> = ({ data }) => {
   const router = useRouter();
-  const [cookies] = useCookies(['prevPgId', 'userId']);
+  const [cookies] = useCookies(CookieNames);
   const [loadingPatch, errorPatch, sendPatchRequest] = useNewHttp();
 
   async function getPatchData(patchData) {

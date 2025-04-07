@@ -24,6 +24,7 @@ import { FileUploadApi } from '@/utils/apiUtils';
 import {
   BankDetailsScreenText,
   BankStatements,
+  CookieNames,
   OnBoardingCardBtnClass,
 } from '@/utils/constants';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
@@ -31,7 +32,7 @@ import { attachParams } from '@/utils/urlHelper';
 
 const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
   const router = useRouter();
-  const [cookies] = useCookies(['userId']);
+  const [cookies] = useCookies(CookieNames);
   const { isDesktopView } = useWindowDimesions();
   const [toggleData, setToggleData] = useState([
     'Netbanking',
