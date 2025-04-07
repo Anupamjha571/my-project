@@ -229,8 +229,16 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 export default Onboarding;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
+  const cookieHeader = context.req.headers.cookie || '';
+  const cookies = Object.fromEntries(
+    cookieHeader
+      ?.split(';')
+      ?.map((cookie) => cookie.trim().split('='))
+      ?.map(([key, ...val]) => [key, decodeURIComponent(val.join('='))])
+  );
+
   const url = attachParams(GET_PAGE, {
-    userProfileId: 'USR-2610',
+    userProfileId: cookies?.userId,
     pageId: context.query?.pageId,
   });
 
