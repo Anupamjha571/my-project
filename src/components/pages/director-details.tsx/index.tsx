@@ -9,6 +9,7 @@ import toast from 'react-hot-toast';
 import ConfirmDirectorDetails from '@/components/ConfirmDirectorDetails';
 import DirectorDetailsModal from '@/components/director-details-modal';
 import FormWrapper from '@/components/formWrapper';
+import Loader from '@/components/loader';
 import useNewHttp from '@/hooks/useNewHttp';
 import GstSvg from '@/public/gst.svg';
 import { USER_PROFILE_SAVE } from '@/utils/APIConstant';
@@ -142,49 +143,57 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   };
 
   return (
-    <div className="z-[799]">
-      {formModal ? (
-        <DirectorDetailsModal>
-          <div className="relative m-auto overflow-y-auto">
-            <div className="rounded-t-lg bg-white-0">
-              <div className="mb-5 flex items-center justify-between gap-24">
-                <div className="flex flex-col gap-2">
-                  <h1 className="text-2xl font-medium text-black-1000">
-                    {headings?.headerText}
-                  </h1>
-                  <h4 className="text-sm font-normal text-black-c1">
-                    {headings?.subTitle}
-                  </h4>
-                </div>
-                <Image src={GstSvg} alt="GstSvg" />
-              </div>
-              <FormWrapper
-                btnText={DirectorDetailsScreenText.btnText}
-                form={fields}
-                errors={errors}
-                register={register}
-                handleSubmit={handleSubmit}
-                watch={watch}
-                submitHandler={submitHandler}
-                setValue={setValue}
-                btnClass={OnBoardingCardBtnClass}
-                btnDivClass={'h-[7vh]'}
-                setFocus={setFocus}
-              />
-            </div>
-          </div>
-        </DirectorDetailsModal>
-      ) : (
-        <>
-          <ConfirmDirectorDetails
-            data={directors}
-            addMoreDirector={directorAddHandeler}
-            onEdit={directorEditHandeler}
-            onDelete={onDeleteHandeler}
-            onSave={onSaveHandeler}
-          />
-        </>
+    <div className="relative">
+      {true && (
+        <div>
+          <Loader />
+        </div>
       )}
+
+      <div className={`z-[799] ${true && 'opacity-35'}`}>
+        {formModal ? (
+          <DirectorDetailsModal>
+            <div className="relative m-auto overflow-y-auto">
+              <div className="rounded-t-lg bg-white-0">
+                <div className="mb-5 flex items-center justify-between gap-24">
+                  <div className="flex flex-col gap-2">
+                    <h1 className="text-2xl font-medium text-black-1000">
+                      {headings?.headerText}
+                    </h1>
+                    <h4 className="text-sm font-normal text-black-c1">
+                      {headings?.subTitle}
+                    </h4>
+                  </div>
+                  <Image src={GstSvg} alt="GstSvg" />
+                </div>
+                <FormWrapper
+                  btnText={DirectorDetailsScreenText.btnText}
+                  form={fields}
+                  errors={errors}
+                  register={register}
+                  handleSubmit={handleSubmit}
+                  watch={watch}
+                  submitHandler={submitHandler}
+                  setValue={setValue}
+                  btnClass={OnBoardingCardBtnClass}
+                  btnDivClass={'h-[7vh]'}
+                  setFocus={setFocus}
+                />
+              </div>
+            </div>
+          </DirectorDetailsModal>
+        ) : (
+          <>
+            <ConfirmDirectorDetails
+              data={directors}
+              addMoreDirector={directorAddHandeler}
+              onEdit={directorEditHandeler}
+              onDelete={onDeleteHandeler}
+              onSave={onSaveHandeler}
+            />
+          </>
+        )}
+      </div>
     </div>
   );
 };

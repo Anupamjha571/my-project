@@ -53,7 +53,7 @@ const DirectorCard: React.FC<DirectorCardProps> = ({
           </div>
         </div>
 
-        <div className="rounded-md border border-[#F0F8FF] bg-[#F0F8FF] p-4">
+        <div className="rounded-md border border-white-400 bg-white-400 p-4">
           <div className="flex flex-col gap-5">
             <div className="flex justify-between">
               <div className="flex flex-col justify-between">

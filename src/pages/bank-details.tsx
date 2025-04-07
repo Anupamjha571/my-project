@@ -135,8 +135,12 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
     }
   };
 
-  async function getNetBankingRes(netData: any) {
-    submitHandler(netData);
+  async function getNetBankingRes(netBankingData: any) {
+    if (netBankingData?.payload?.success === false) {
+      toast.error(netBankingData?.payload?.errorMsg);
+      return;
+    }
+    submitHandler(netBankingData);
   }
 
   const fetchHandeler = () => {

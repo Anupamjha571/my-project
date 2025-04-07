@@ -32,7 +32,7 @@ const Login = () => {
 
   async function getRes(data: { payload: string }) {
     if (data?.payload === 'Success') {
-      await router.push('/otp');
+      await router.replace('/otp');
     }
     if (data?.errorMessage) toast.error(data?.errorMessage);
   }

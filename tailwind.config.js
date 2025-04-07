@@ -46,6 +46,7 @@ module.exports = {
           100: '#F8F8F8',
           200: '#EEEEEE',
           300: '#FAFAFA',
+          400: '#F0F8FF',
         },
         red: {
           100: '#E21616',
