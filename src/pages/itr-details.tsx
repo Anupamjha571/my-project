@@ -66,6 +66,10 @@ const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
   };
 
   async function getItrRes(res: any) {
+    if (res?.errorMessage) {
+      toast.error(res.errorMessage);
+      return;
+    }
     submitHandler(res);
   }
 
