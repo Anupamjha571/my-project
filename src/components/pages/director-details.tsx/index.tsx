@@ -11,7 +11,7 @@ import DirectorDetailsModal from '@/components/director-details-modal';
 import FormWrapper from '@/components/formWrapper';
 import Loader from '@/components/loader';
 import useNewHttp from '@/hooks/useNewHttp';
-import GstSvg from '@/public/gst.svg';
+import CrossIcon from '@/public/cross-icon.svg';
 import { USER_PROFILE_SAVE } from '@/utils/APIConstant';
 import {
   CookieNames,
@@ -155,6 +155,15 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
     );
   };
 
+  const onModalClosehandeler = async () => {
+    if (!directors.length) directorAddHandeler();
+    else
+      await router.replace({
+        pathname: `/on-boarding`,
+        query: { pageId: cookies?.prevPgId },
+      });
+  };
+
   return (
     <div className="relative">
       {loader && (
@@ -164,11 +173,11 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
       )}
 
       <div className={`z-[799] ${loader && 'opacity-35'}`}>
-        {formModal ? (
+        {true ? (
           <DirectorDetailsModal>
             <div className="relative m-auto overflow-y-auto">
-              <div className="rounded-t-lg bg-white-0">
-                <div className="mb-5 flex items-center justify-between gap-24">
+              <div className="rounded-t-xl bg-white-0">
+                <div className="mb-5 flex items-start justify-between gap-24">
                   <div className="flex flex-col gap-2">
                     <h1 className="text-2xl font-medium text-black-1000">
                       {headings?.headerText}
@@ -177,7 +186,12 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
                       {headings?.subTitle}
                     </h4>
                   </div>
-                  <Image src={GstSvg} alt="GstSvg" />
+                  <Image
+                    src={CrossIcon}
+                    alt="CrossIcon"
+                    className="cursor-pointer"
+                    onClick={onModalClosehandeler}
+                  />
                 </div>
                 <FormWrapper
                   btnText={DirectorDetailsScreenText.btnText}

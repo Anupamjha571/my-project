@@ -3,7 +3,7 @@ import React from 'react';
 const DirectorDetailsModal = (props) => {
   return (
     <>
-      <div className="fixed inset-0 z-50 flex w-full items-center justify-center overflow-y-auto overflow-x-hidden rounded-lg outline-none focus:outline-none">
+      <div className="fixed inset-0 z-50 flex w-full items-center justify-center overflow-y-auto overflow-x-hidden rounded-xl outline-none focus:outline-none">
         <div
           className={`zoom-in mx-auto my-6 h-4/6  w-full max-w-3xl ${props.screenSize} overflow-y-auto rounded	bg-white-0`}
         >
