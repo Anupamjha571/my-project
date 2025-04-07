@@ -1,4 +1,5 @@
 /* eslint-disable prefer-const */
+import type { IncomingMessage } from 'http';
 import moment from 'moment';
 import type { GetServerSidePropsContext } from 'next';
 import Router from 'next/router';
@@ -237,39 +238,33 @@ export const getLastTwoFinancialYears = () => {
   ];
 };
 
-// async function pincode() {
-//   try {
-//     const response = await fetch(
-//       `https://maps.googleapis.com/maps/api/geocode/json?address=${details?.pincode}&key=AIzaSyC5dquFJ9uVZVR-qyxXfVN2NvOgCTqTZl0`
-//     );
-//     const data = await response.json();
-//     const { results } = data;
-//     if (results && results.length > 0) {
-//       const addressComponents = results[0].address_components;
-//       const cityData = addressComponents.find((component) =>
-//         component.types.includes('administrative_area_level_3')
-//       );
-//       const stateData = addressComponents.find((component) =>
-//         component.types.includes('administrative_area_level_1')
-//       );
-//       console.log({ addressComponents, cityData, stateData });
-//       // if (cityData) {
-//       //   console.log(cityData);
-//       // }
-//       // if (stateData) {
-//       //   console.log(state);
-//       // }
-//     }
-//   } catch (error) {
-//     console.error('Error fetching data:', error);
-//   }
-// }
+export function parseCookies(req: IncomingMessage): Record<string, string> {
+  const cookieHeader = req.headers.cookie || '';
+  return Object.fromEntries(
+    cookieHeader
+      .split(';')
+      .map((cookie) => cookie.trim().split('='))
+      .map(([key, ...val]) => [key, decodeURIComponent(val.join('='))])
+  );
+}
 
 export async function fetchWithAuth(
   endpoint: string,
   token: string | undefined,
   context: GetServerSidePropsContext
 ) {
+  const cookies = parseCookies(context.req);
+  const userLoginToken = cookies.token || null;
+
+  if (!userLoginToken) {
+    return {
+      redirect: {
+        destination: '/login',
+        permanent: false,
+      },
+    };
+  }
+
   const res = await fetch(endpoint, {
     method: 'GET',
     headers: {
@@ -299,60 +294,6 @@ export async function fetchWithAuth(
     },
   };
 }
-
-// export async function stepApifetchWithAuth(context: GetServerSidePropsContext) {
-//   // Function to parse the cookie string
-//   const parseCookies = (cookieString: string) => {
-//     return cookieString
-//       .split(';')
-//       .map((cookie) => cookie.trim())
-//       .reduce((acc, cookie) => {
-//         const [key, value] = cookie.split('=');
-//         acc[key] = value;
-//         return acc;
-//       }, {});
-//   };
-
-//   // Parse the cookies from the request header
-//   const cookies = parseCookies(context.req.headers.cookie || '');
-
-//   // Extract the id value
-//   const id = cookies?.id || null;
-
-//   const res = await fetch(
-//     `${process.env.NEXT_PUBLIC_ACCOUNT}/account/v2/step?userId=${id}`,
-//     {
-//       method: 'GET',
-//       headers: {
-//         Authorization: `Bearer ${context.req.cookies.token}`,
-//       },
-//     }
-//   );
-
-//   if (res.status === 401 && !context.req) {
-//     // If it's a client-side redirect
-//     Router.replace('/login');
-//     return { props: {} }; // Return empty props to prevent flickering
-//   }
-//   if (res.status === 401) {
-//     // If it's a server-side redirect
-//     return {
-//       redirect: {
-//         destination: '/login',
-//         permanent: false,
-//       },
-//     };
-//   }
-
-//   const data = await res.json();
-//   const route = getPath(data?.payload?.data?.pageType);
-//   return {
-//     redirect: {
-//       destination: route,
-//       permanent: true,
-//     },
-//   };
-// }
 
 export const flattenObject = (obj, parentKey = '', res = {}) => {
   for (let key in obj) {

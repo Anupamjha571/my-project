@@ -27,7 +27,11 @@ import {
   OnBoardingCardBtnClass,
   OnBoardingDetailsScreenText,
 } from '@/utils/constants';
-import { fetchWithAuth, formatObBoardingBody } from '@/utils/helper';
+import {
+  fetchWithAuth,
+  formatObBoardingBody,
+  parseCookies,
+} from '@/utils/helper';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 import { attachParams } from '@/utils/urlHelper';
 
@@ -229,13 +233,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 export default Onboarding;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
-  const cookieHeader = context.req.headers.cookie || '';
-  const cookies = Object.fromEntries(
-    cookieHeader
-      ?.split(';')
-      ?.map((cookie) => cookie.trim().split('='))
-      ?.map(([key, ...val]) => [key, decodeURIComponent(val.join('='))])
-  );
+  const cookies = parseCookies(context.req);
 
   const url = attachParams(GET_PAGE, {
     userProfileId: cookies?.userId,
