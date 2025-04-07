@@ -25,8 +25,6 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   const router = useRouter();
   const [cookies, setCookie, removeCookie] = useCookies(CookieNames);
   const [errorSendReq, loader, sendPostRequest] = useNewHttp();
-  const [isConfirmDirectorDetails, setIsConfirmDirectorDetails] =
-    useState(false);
   const [formModal, setFormModal] = useState(false);
   const [directors, setDirectors] = useState([]);
   const [fields, setFields] = useState(DirectorDetailsConstants);
@@ -67,7 +65,6 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   }, [data?.payload?.staticPageRes]);
 
   const submitHandler = async (data: any) => {
-    setIsConfirmDirectorDetails(true);
     setDirectors([...directors, data]);
     setFormModal(false);
     reset({});
@@ -98,6 +95,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   }
 
   const onSaveHandeler = () => {
+    if (loader) return;
     const newBody = [...directors]?.map((ele) => ({
       aadharNumber: ele?.aadharNumber,
       dob: ele?.dob,
@@ -116,8 +114,6 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
         pincode: ele?.pincode,
       },
     }));
-
-    if (loader) return;
     const body = {
       staticPageRes: newBody,
       data: null,
