@@ -108,6 +108,7 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
             bn: '1',
             os: 'webos',
             dt: 'browser',
+            version: 2.0,
           },
           formData
         );

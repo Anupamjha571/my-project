@@ -68,6 +68,7 @@ const Index = () => {
       setCookie('userId', data?.payload?.userProfiles?.[0], { path: '/' });
       setCookie('accountId', data?.payload?.accountId, { path: '/' });
       setCookie('token', data?.payload?.token, { path: '/' });
+      setCookie('refreshToken', data?.payload?.refreshToken, { path: '/' });
       toast.success('OTP verified successfully');
     } else if (data?.errorMessage) toast.error(data?.errorMessage);
   }

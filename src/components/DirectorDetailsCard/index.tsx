@@ -60,16 +60,16 @@ const DirectorCard: React.FC<DirectorCardProps> = ({
                 <div className="text-xs font-normal text-black-1000">
                   PAN Number
                 </div>
-                <div className="text-xs font-medium text-black-1000">
-                  {data?.DirectorPanNumber}
+                <div className="text-xs font-bold text-black-1000">
+                  {data?.pan}
                 </div>
               </div>
               <div className="flex flex-col">
                 <div className="text-xs font-normal text-black-1000">
                   Name as per PAN
                 </div>
-                <div className="text-xs font-medium text-black-1000">
-                  {data?.directorName}
+                <div className="text-xs font-bold text-black-1000">
+                  {data?.name}
                 </div>
               </div>
             </div>
@@ -78,8 +78,8 @@ const DirectorCard: React.FC<DirectorCardProps> = ({
                 <div className="text-xs font-normal text-black-1000">
                   Address
                 </div>
-                <div className="text-xs font-medium text-black-1000">
-                  {/* {`${data?.addressLine1} ${data?.addressLine2} ${data?.addressLine3} ${data?.pincode} ${data?.city} ${data?.state} `} */}
+                <div className="text-xs font-bold text-black-1000">
+                  {`${data?.addressLine1} ${data?.addressLine2} ${data?.addressLine3} ${data?.pincode} ${data?.city} ${data?.state} `}
                 </div>
               </div>
             </div>

@@ -2,8 +2,9 @@ import { useRouter } from 'next/router';
 import { useState } from 'react';
 import { useCookies } from 'react-cookie';
 
+import { REFRESH_TOKEN } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
-import { callFlutterHandlers } from '@/utils/helper';
+import { RefreshAuthToken } from '@/utils/helper';
 
 const useNewHttp = () => {
   const [errorMessage, setErrorMessage] = useState(null);
@@ -38,17 +39,16 @@ const useNewHttp = () => {
         headers: {
           Authorization: token || `Bearer ${cookies?.token}`,
           'content-type': contentType || 'application/json',
+          version: 2.0,
           ...customHeaders,
         },
       });
       if (response.status === 401) {
-        localStorage.clear();
-        router.replace('/login');
-        if (window.flutter_inappwebview) {
-          callFlutterHandlers({
-            logout: true,
-          });
-        }
+        await RefreshAuthToken(
+          cookies?.token,
+          cookies?.refreshToken,
+          REFRESH_TOKEN
+        );
       }
 
       if (!response.ok) {

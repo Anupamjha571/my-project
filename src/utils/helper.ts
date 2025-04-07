@@ -4,6 +4,7 @@ import moment from 'moment';
 import type { GetServerSidePropsContext } from 'next';
 import Router from 'next/router';
 
+import { REFRESH_TOKEN } from './APIConstant';
 import { SpanValues } from './constants';
 
 export const capitalize = (str: string) => {
@@ -248,6 +249,37 @@ export function parseCookies(req: IncomingMessage): Record<string, string> {
   );
 }
 
+export async function RefreshAuthToken(
+  token: string | undefined,
+  refreshToken: string | undefined,
+  endpoint: string
+): Promise<any> {
+  if (!token || !refreshToken) {
+    throw new Error('Missing token or refreshToken');
+  }
+
+  const refreshTokenBody = {
+    token,
+    refreshToken,
+  };
+
+  const response = await fetch(endpoint, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(refreshTokenBody),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Token refresh failed: ${response.statusText}`);
+  }
+  const data = await response.json();
+  console.log({ refreshTokenData: data });
+
+  return data;
+}
+
 export async function fetchWithAuth(
   endpoint: string,
   token: string | undefined,
@@ -278,13 +310,11 @@ export async function fetchWithAuth(
     return { props: {} }; // Return empty props to prevent flickering
   }
   if (res.status === 401) {
-    // If it's a server-side redirect
-    return {
-      redirect: {
-        destination: '/login',
-        permanent: false,
-      },
-    };
+    await RefreshAuthToken(
+      cookies?.token,
+      cookies?.refreshToken,
+      REFRESH_TOKEN
+    );
   }
 
   const data = await res.json();

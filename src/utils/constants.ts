@@ -5,6 +5,7 @@ export const CookieNames = [
   'token',
   'mobile',
   'accountId',
+  'refreshToken',
 ];
 
 export const LoginScreenText = {
@@ -473,7 +474,7 @@ export const DirectorDetailsConstants = [
     label: 'Your residence is - ',
     type: 'password',
     inputType: 'radio',
-    id: 'residenceType',
+    id: 'residence',
     form: {
       required: 'Residence type is required',
     },
@@ -483,7 +484,7 @@ export const DirectorDetailsConstants = [
     label: 'Director PAN',
     type: 'text',
     inputType: 'text',
-    id: 'DirectorPanNumber',
+    id: 'pan',
     placeholder: 'Director PAN',
     form: {
       required: 'PAN number is required',
@@ -496,10 +497,21 @@ export const DirectorDetailsConstants = [
     label: 'Director Name',
     type: 'text',
     inputType: 'text',
-    id: 'directorName',
-    placeholder: 'Director name',
+    id: 'name',
+    placeholder: 'Director Name',
     form: {
       required: 'Name is required',
+    },
+    span: 'two',
+  },
+  {
+    label: 'Director Mobile',
+    type: 'number',
+    inputType: 'number',
+    id: 'mobile',
+    placeholder: 'Director Mobile',
+    form: {
+      required: 'Mobile is required',
     },
     span: 'two',
   },
@@ -507,8 +519,8 @@ export const DirectorDetailsConstants = [
     label: 'Director Email',
     type: 'text',
     inputType: 'text',
-    id: 'directorEmail',
-    placeholder: 'Director email',
+    id: 'email',
+    placeholder: 'Director Email',
     form: {
       required: 'Email is required',
     },
@@ -518,8 +530,8 @@ export const DirectorDetailsConstants = [
     label: 'Aadhar Card',
     type: 'text',
     inputType: 'text',
-    id: 'aadharCard',
-    placeholder: 'Aadhar card',
+    id: 'aadharNumber',
+    placeholder: 'Aadhar Card',
     span: 'two',
     form: {
       required: 'Aadhar number is required',
@@ -533,7 +545,6 @@ export const DirectorDetailsConstants = [
       },
     },
   },
-  ...AddressConstants,
   {
     label: 'Date of birth',
     type: 'date',
@@ -545,6 +556,21 @@ export const DirectorDetailsConstants = [
     },
     span: 'two',
   },
+  {
+    label: 'Gender',
+    type: 'select',
+    inputType: 'select',
+    id: 'gender',
+    placeholder: 'Gender',
+    form: { required: `Gender is required` },
+    span: 'two',
+    options: [
+      { name: 'Male', value: 'MALE' },
+      { name: 'Female', value: 'FEMALE' },
+      { name: 'Other', value: 'OTHER' },
+    ],
+  },
+  ...AddressConstants,
 ];
 export const ItrDetailsConstants = [
   {

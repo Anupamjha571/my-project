@@ -14,9 +14,8 @@ import useNewHttp from '@/hooks/useNewHttp';
 import GstSvg from '@/public/gst.svg';
 import { USER_PROFILE_SAVE } from '@/utils/APIConstant';
 import {
-  AddressConstants,
-  BankAccountConstants,
   CookieNames,
+  DirectorDetailsConstants,
   DirectorDetailsScreenText,
   OnBoardingCardBtnClass,
 } from '@/utils/constants';
@@ -30,7 +29,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
     useState(false);
   const [formModal, setFormModal] = useState(false);
   const [directors, setDirectors] = useState([]);
-  const [fields, setFields] = useState([]);
+  const [fields, setFields] = useState(DirectorDetailsConstants);
 
   const {
     register,
@@ -49,34 +48,6 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
     }),
     [data]
   );
-
-  useEffect(() => {
-    const apiFields = data?.payload?.page?.fields;
-
-    if (!apiFields?.length) return;
-
-    const newArr = apiFields?.flatMap(({ label, type, fieldId, option }) => {
-      switch (type) {
-        case 'address':
-          return AddressConstants;
-        case 'bank':
-          return BankAccountConstants;
-        default:
-          return {
-            label,
-            type,
-            inputType: type,
-            id: fieldId,
-            placeholder: label,
-            form: { required: `${label} is required` },
-            span: type === 'radio' ? 'one' : 'two',
-            options: option,
-          };
-      }
-    });
-
-    setFields(newArr);
-  }, [data?.payload?.page]);
 
   useEffect(() => {
     if (data?.payload?.prvPageId)
@@ -126,10 +97,29 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
     if (data?.errorMessage) toast.error(data?.errorMessage);
   }
 
-  const onSaveHandeler = (submitData) => {
-    // if (loader) return;
+  const onSaveHandeler = () => {
+    const newBody = [...directors]?.map((ele) => ({
+      aadharNumber: ele?.aadharNumber,
+      dob: ele?.dob,
+      email: ele?.email,
+      gender: ele?.gender,
+      mobile: ele?.mobile,
+      name: ele?.name,
+      pan: ele?.pan,
+      residence: ele?.residence,
+      address: {
+        addressLine1: ele?.addressLine1,
+        addressLine2: ele?.addressLine2,
+        addressLine3: ele?.addressLine3,
+        city: ele?.city,
+        state: ele?.state,
+        pincode: ele?.pincode,
+      },
+    }));
+
+    if (loader) return;
     const body = {
-      staticPageRes: directors,
+      staticPageRes: newBody,
       data: null,
       pageId: data?.payload?.page?.id,
       pageCategory: data?.payload?.page?.category,
@@ -145,13 +135,13 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
 
   return (
     <div className="relative">
-      {true && (
+      {loader && (
         <div>
           <Loader />
         </div>
       )}
 
-      <div className={`z-[799] ${true && 'opacity-35'}`}>
+      <div className={`z-[799] ${loader && 'opacity-35'}`}>
         {formModal ? (
           <DirectorDetailsModal>
             <div className="relative m-auto overflow-y-auto">
