@@ -5,11 +5,7 @@ import toast from 'react-hot-toast';
 
 import Button from '@/components/Button';
 import useNewHttp from '@/hooks/useNewHttp';
-import {
-  BASIC_TOKEN,
-  UPDATE_LOI_STATUS,
-  USER_PROFILE_SAVE,
-} from '@/utils/APIConstant';
+import { UPDATE_LOI_STATUS, USER_PROFILE_SAVE } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 import { attachParams } from '@/utils/urlHelper';
@@ -95,14 +91,7 @@ const LoiSummary: React.FC<OnBoardingProps> = ({ data }) => {
         getPostRes
       );
     }
-    setGetLoiPath?.(
-      updateUrl.href,
-      'PATCH',
-      null,
-      getLoiData,
-      null,
-      BASIC_TOKEN
-    );
+    setGetLoiPath?.(updateUrl.href, 'PATCH', null, getLoiData);
   };
 
   return (

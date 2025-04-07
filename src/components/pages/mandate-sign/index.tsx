@@ -3,7 +3,7 @@ import React, { useEffect } from 'react';
 import { useCookies } from 'react-cookie';
 
 import useNewHttp from '@/hooks/useNewHttp';
-import { BASIC_TOKEN, bn, did, UPDATE_ENACH } from '@/utils/APIConstant';
+import { bn, did, UPDATE_ENACH } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 
@@ -54,8 +54,7 @@ const MandateSign: React.FC<OnBoardingProps> = ({ data }) => {
           {
             did,
             bn,
-          },
-          BASIC_TOKEN
+          }
         );
       }
     };

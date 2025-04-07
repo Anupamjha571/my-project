@@ -15,7 +15,6 @@ import useWindowDimesions from '@/hooks/useWindowDimensions';
 import LockScreen from '@/public/lockScreen.svg';
 import UploadSvg from '@/public/upload.svg';
 import {
-  BASIC_TOKEN,
   DOC_UPLOAD_URL,
   NET_BANKING,
   USER_PROFILE_SAVE,
@@ -103,7 +102,7 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
           docUploadUrl.href,
           'POST',
           {
-            Authorization: BASIC_TOKEN,
+            Authorization: `Bearer ${cookies?.token}`,
             did: '05080095516537368704280141537360914412301668593416629',
             bn: '1',
             os: 'webos',
@@ -159,9 +158,7 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
       `${NET_BANKING}${cookies?.userId}`,
       'GET',
       null,
-      getNetBankingRes,
-      null,
-      BASIC_TOKEN
+      getNetBankingRes
     );
   };
 

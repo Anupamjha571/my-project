@@ -13,11 +13,7 @@ import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimesions from '@/hooks/useWindowDimensions';
 import LockScreen from '@/public/lockScreen.svg';
 import UploadSvg from '@/public/upload.svg';
-import {
-  BASIC_TOKEN,
-  GST_ANALYSIS,
-  USER_PROFILE_SAVE,
-} from '@/utils/APIConstant';
+import { GST_ANALYSIS, USER_PROFILE_SAVE } from '@/utils/APIConstant';
 import {
   CookieNames,
   GstInfoConstants,
@@ -98,14 +94,7 @@ const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
       },
     };
 
-    sendFetchGstReq(
-      `${GST_ANALYSIS}/report`,
-      'POST',
-      body,
-      getGstRes,
-      null,
-      BASIC_TOKEN
-    );
+    sendFetchGstReq(`${GST_ANALYSIS}/report`, 'POST', body, getGstRes);
   };
   const loading = loadingFetchGst || loader;
 

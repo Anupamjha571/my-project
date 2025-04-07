@@ -13,11 +13,7 @@ import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimesions from '@/hooks/useWindowDimensions';
 import LockScreen from '@/public/lockScreen.svg';
 import UploadSvg from '@/public/upload.svg';
-import {
-  BASIC_TOKEN,
-  SUBMIT_ITR_FORM,
-  USER_PROFILE_SAVE,
-} from '@/utils/APIConstant';
+import { SUBMIT_ITR_FORM, USER_PROFILE_SAVE } from '@/utils/APIConstant';
 import {
   CookieNames,
   ItrDetailsConstants,
@@ -85,14 +81,7 @@ const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
         password: allFields?.itrPass,
       },
     };
-    sendFetchItrReq?.(
-      SUBMIT_ITR_FORM,
-      'POST',
-      body,
-      getItrRes,
-      null,
-      BASIC_TOKEN
-    );
+    sendFetchItrReq?.(SUBMIT_ITR_FORM, 'POST', body, getItrRes);
   };
 
   const loading = loaderFetchItr || loader;

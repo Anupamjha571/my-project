@@ -7,7 +7,6 @@ import toast from 'react-hot-toast';
 import FormWrapper from '@/components/formWrapper';
 import useNewHttp from '@/hooks/useNewHttp';
 import {
-  BASIC_TOKEN,
   UPDATE_BANK,
   USER_PROFILE_SAVE,
   VERIFY_BANK,
@@ -69,14 +68,7 @@ const BankAccountDetails = () => {
     });
 
     setSuccessMsg('Verifying...');
-    sendGetRequestVerify?.(
-      verifyBankUrl.href,
-      'GET',
-      null,
-      verifyBank,
-      null,
-      BASIC_TOKEN
-    );
+    sendGetRequestVerify?.(verifyBankUrl.href, 'GET', null, verifyBank);
   };
 
   async function getPostRes(apiRes: any) {

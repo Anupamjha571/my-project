@@ -3,7 +3,7 @@ import toast from 'react-hot-toast';
 
 import Button from '@/components/Button';
 import useNewHttp from '@/hooks/useNewHttp';
-import { BASIC_TOKEN, PAYMENTS_API } from '@/utils/APIConstant';
+import { PAYMENTS_API } from '@/utils/APIConstant';
 import { formatCurrency, LoadScript } from '@/utils/helper';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 
@@ -55,7 +55,7 @@ const ProcessingFees: React.FC<OnBoardingProps> = ({ data }) => {
       pgData,
       null,
       null,
-      BASIC_TOKEN,
+      null,
       null,
       false,
       false
