@@ -486,6 +486,7 @@ export const DirectorDetailsConstants = [
     inputType: 'text',
     id: 'pan',
     placeholder: 'Director PAN',
+    max: 10,
     form: {
       required: 'PAN number is required',
       minLength: { value: 10, message: 'PAN number must have 10 characters' },
@@ -509,6 +510,7 @@ export const DirectorDetailsConstants = [
     type: 'number',
     inputType: 'number',
     id: 'mobile',
+    max: 10,
     placeholder: 'Director Mobile',
     form: {
       required: 'Mobile is required',
@@ -531,6 +533,7 @@ export const DirectorDetailsConstants = [
     type: 'text',
     inputType: 'text',
     id: 'aadharNumber',
+    max: 16,
     placeholder: 'Aadhar Card',
     span: 'two',
     form: {
