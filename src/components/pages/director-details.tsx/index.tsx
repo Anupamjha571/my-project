@@ -65,6 +65,15 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   }, [data?.payload?.staticPageRes]);
 
   const submitHandler = async (data: any) => {
+    const alReadyRegisteredPan = directors.some(
+      (ele) => ele?.pan === data?.pan
+    );
+
+    if (alReadyRegisteredPan) {
+      toast.error('Director with same PAN already registered.');
+      return;
+    }
+
     setDirectors([...directors, data]);
     setFormModal(false);
     reset({});
@@ -73,7 +82,24 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   const directorAddHandeler = () => setFormModal(!formModal);
 
   const directorEditHandeler = (data: any) => {
-    reset(data);
+    const newData = {
+      aadharNumber: data?.aadharNumber,
+      dob: data?.dob,
+      email: data?.email,
+      gender: data?.gender,
+      mobile: data?.mobile,
+      name: data?.name,
+      pan: data?.pan,
+      residence: data?.address?.residence,
+      addressLine1: data?.address?.addressLine1,
+      addressLine2: data?.address?.addressLine2,
+      addressLine3: data?.address?.addressLine3,
+      city: data?.address?.city,
+      state: data?.address?.state,
+      pincode: data?.address?.pincode,
+    };
+
+    reset(newData);
     directorAddHandeler();
   };
 
