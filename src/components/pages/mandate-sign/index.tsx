@@ -2,6 +2,7 @@ import { useRouter } from 'next/router';
 import React, { useEffect } from 'react';
 import { useCookies } from 'react-cookie';
 
+import Loader from '@/components/loader';
 import useNewHttp from '@/hooks/useNewHttp';
 import { bn, did, UPDATE_ENACH } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
@@ -65,11 +66,18 @@ const MandateSign: React.FC<OnBoardingProps> = ({ data }) => {
   }, []);
 
   return (
-    <div className="mt-4">
-      <iframe
-        src={`${data?.payload?.enachPageUrl || ''}`}
-        className="min-h-screen w-full"
-      ></iframe>
+    <div className="relative">
+      {loadingPatch && (
+        <div className="absolute left-2/4 top-1/3">
+          <Loader />
+        </div>
+      )}
+      <div className={`mt-4 ${loadingPatch && 'opacity-35'}`}>
+        <iframe
+          src={`${data?.payload?.enachPageUrl || ''}`}
+          className="min-h-screen w-full"
+        ></iframe>
+      </div>
     </div>
   );
 };
