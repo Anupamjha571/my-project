@@ -19,7 +19,7 @@ const DirectorCard: React.FC<DirectorCardProps> = ({
   const [showTooltip, setShowTooltip] = useState(false);
 
   return (
-    <div className="relative rounded-lg border border-[#D3E8FE] p-3">
+    <div className="relative w-96 rounded-lg border border-[#D3E8FE] p-3">
       <div className="flex flex-col gap-3">
         <div className="flex justify-between">
           <div className="text-sm font-medium text-black-1000">
