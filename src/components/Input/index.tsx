@@ -1,5 +1,6 @@
 import Image from 'next/image';
 
+import useWindowDimesions from '@/hooks/useWindowDimensions';
 import DeleteIconSvg from '@/public/delete-icon.svg';
 import FileIconSvg from '@/public/file-icon.svg';
 import RightSvg from '@/public/right.svg';
@@ -92,9 +93,14 @@ export const Input = ({
   watch,
 }: FormFieldProps) => {
   const value = watch(id);
+  const { isDesktopView } = useWindowDimesions();
 
   return (
-    <div className={`mb-5 self-start ${getColSpanValue(span)}`}>
+    <div
+      className={`mb-5 self-start ${
+        isDesktopView ? getColSpanValue(span) : 'col-span-6'
+      }`}
+    >
       <div
         className={`relative flex w-full rounded-lg border border-solid bg-white-0 text-base leading-5 text-black-1000 outline-none ${
           errorFields ? 'border-[#FF0000]' : 'border-gray-100'

@@ -1,6 +1,7 @@
 import { usePathname } from 'next/navigation';
 import React from 'react';
 
+import useWindowDimesions from '@/hooks/useWindowDimensions';
 import { LoginScreenText } from '@/utils/constants';
 import { getColSpanValue } from '@/utils/helper';
 
@@ -9,6 +10,7 @@ import { Checkbox, FileInput, Input, LoginInput } from '../Input';
 import ToggleButton from '../ToggleBtn';
 
 const FormWrapper = (props) => {
+  const { isDesktopView } = useWindowDimesions();
   const pathname = usePathname();
   const {
     form,
@@ -126,7 +128,9 @@ const FormWrapper = (props) => {
             return (
               <div
                 key={item?.id || index}
-                className={`mb-5 ${getColSpanValue(item?.span)}`}
+                className={`mb-5 ${
+                  isDesktopView ? getColSpanValue(item?.span) : 'col-span-6'
+                }`}
               >
                 <select
                   className={`w-full rounded-lg border border-solid bg-white-0 p-3 text-xs leading-5 text-black-1000 outline-none ${

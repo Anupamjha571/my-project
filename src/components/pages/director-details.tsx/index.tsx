@@ -167,7 +167,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   return (
     <div className="relative">
       {loader && (
-        <div>
+        <div className="absolute left-2/4 top-1/3">
           <Loader />
         </div>
       )}
@@ -205,6 +205,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
                   btnClass={OnBoardingCardBtnClass}
                   btnDivClass={'h-[7vh]'}
                   setFocus={setFocus}
+                  btnType={'primary'}
                 />
               </div>
             </div>
