@@ -147,12 +147,12 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
       pan: ele?.pan,
       residence: ele?.residence,
       address: {
-        addressLine1: ele?.addressLine1,
-        addressLine2: ele?.addressLine2,
-        addressLine3: ele?.addressLine3,
-        city: ele?.city,
-        state: ele?.state,
-        pincode: ele?.pincode,
+        addressLine1: ele?.addressLine1 || ele?.address?.addressLine1,
+        addressLine2: ele?.addressLine2 || ele?.address?.addressLine1,
+        addressLine3: ele?.addressLine3 || ele?.address?.addressLine1,
+        city: ele?.city || ele?.address?.city,
+        state: ele?.state || ele?.address?.state,
+        pincode: ele?.pincode || ele?.address?.pincode,
       },
     }));
     const body = {
