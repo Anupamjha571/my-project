@@ -34,7 +34,11 @@ const ConfirmDirectorDetails = ({
               btnType={'secondary'}
               onClick={addMoreDirector}
             />
-            <Button btnName={'Confirm Details'} btnType={'primary'} />
+            <Button
+              btnName={'Confirm Details'}
+              btnType={'primary'}
+              onClick={onSave}
+            />
           </div>
         </div>
       ) : (
