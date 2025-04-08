@@ -27,3 +27,5 @@ export const VERIFY_BANK = `${process.env.NEXT_PUBLIC_USER_V1}/user/kyc/bank`;
 export const UPDATE_BANK = `${process.env.NEXT_PUBLIC_USER_V1}/account/bank`;
 export const PAYMENTS_API = `${process.env.NEXT_PUBLIC_ACCOUNT_V1}/account/payment/v1/pay`;
 export const REFRESH_TOKEN = `${AUTH_SERVICE}/refreshToken`;
+
+export const PIN_CODE = `${process.env.NEXT_PUBLIC_LEAD_V1}/master/pincode/`;

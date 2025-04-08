@@ -12,7 +12,7 @@ import FormWrapper from '@/components/formWrapper';
 import Loader from '@/components/loader';
 import useNewHttp from '@/hooks/useNewHttp';
 import CrossIcon from '@/public/cross-icon.svg';
-import { USER_PROFILE_SAVE } from '@/utils/APIConstant';
+import { PIN_CODE, USER_PROFILE_SAVE } from '@/utils/APIConstant';
 import {
   CookieNames,
   DirectorDetailsConstants,
@@ -28,6 +28,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   const [formModal, setFormModal] = useState(false);
   const [directors, setDirectors] = useState([]);
   const [fields, setFields] = useState(DirectorDetailsConstants);
+  const [errorGetPincode, loading, sendGetPincodeReq] = useNewHttp();
 
   const {
     register,
@@ -38,6 +39,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
     reset,
     setFocus,
   } = useForm();
+  const filedValues = watch();
 
   const headings = useMemo(
     () => ({
@@ -166,6 +168,28 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
       });
     else directorAddHandeler();
   };
+
+  const getPincodeRes = async (data) => {
+    const apiData = await data;
+    reset({
+      ...filedValues,
+      city: apiData?.payload?.division,
+      state: apiData?.payload?.state,
+    });
+  };
+
+  useEffect(() => {
+    if (filedValues?.pincode?.length === 6) {
+      console.log(PIN_CODE);
+
+      sendGetPincodeReq?.(
+        `${PIN_CODE}${filedValues?.pincode}`,
+        'GET',
+        null,
+        getPincodeRes
+      );
+    }
+  }, [filedValues?.pincode]);
 
   return (
     <div className="relative">

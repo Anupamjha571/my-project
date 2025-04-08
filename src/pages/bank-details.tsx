@@ -143,12 +143,16 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
   };
 
   async function getNetBankingRes(netBankingData: any) {
-    if (netBankingData?.payload?.success === true) {
-      window.open(data?.payload?.redirectUrl, '_blank');
+    if (netBankingData?.errorMessage) {
+      toast.error(netBankingData?.errorMessage);
+      return;
     }
     if (netBankingData?.payload?.success === false) {
       toast.error(netBankingData?.payload?.errorMsg);
       return;
+    }
+    if (netBankingData?.payload?.success === true) {
+      window.open(data?.payload?.redirectUrl, '_blank');
     }
     submitHandler(netBankingData);
   }
