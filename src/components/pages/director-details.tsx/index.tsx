@@ -73,8 +73,11 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
       toast.error('Director with same PAN already registered.');
       return;
     }
-
-    setDirectors([...directors, data]);
+    const newDirector = {
+      id: Date.now(),
+      ...data,
+    };
+    setDirectors([...directors, newDirector]);
     setFormModal(false);
     reset({});
   };
