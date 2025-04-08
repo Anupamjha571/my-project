@@ -67,19 +67,27 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   }, [data?.payload?.staticPageRes]);
 
   const submitHandler = async (data: any) => {
-    const alReadyRegisteredPan = directors.some(
-      (ele) => ele?.pan === data?.pan
-    );
+    const isIdPresent = directors.some((ele) => ele?.id === data?.id);
 
-    if (alReadyRegisteredPan) {
-      toast.error('Director with same PAN already registered.');
-      return;
+    if (isIdPresent) {
+      setDirectors((prev) =>
+        prev.map((ele) => (ele?.id === data?.id ? { ...data } : ele))
+      );
+    } else {
+      const isPanDuplicate = directors.some((ele) => ele?.pan === data?.pan);
+
+      if (isPanDuplicate) {
+        toast.error('Director with same PAN already registered.');
+        return;
+      }
+
+      const newDirector = {
+        id: Date.now(),
+        ...data,
+      };
+      setDirectors((prev) => [...prev, newDirector]);
     }
-    const newDirector = {
-      id: Date.now(),
-      ...data,
-    };
-    setDirectors([...directors, newDirector]);
+
     setFormModal(false);
     reset({});
   };
@@ -88,6 +96,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
 
   const directorEditHandeler = (data: any) => {
     const newData = {
+      id: data?.id,
       aadharNumber: data?.aadharNumber,
       dob: data?.dob,
       email: data?.email,
@@ -96,12 +105,12 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
       name: data?.name,
       pan: data?.pan,
       residence: data?.address?.residence,
-      addressLine1: data?.address?.addressLine1,
-      addressLine2: data?.address?.addressLine2,
-      addressLine3: data?.address?.addressLine3,
-      city: data?.address?.city,
-      state: data?.address?.state,
-      pincode: data?.address?.pincode,
+      addressLine1: data?.address?.addressLine1 || data?.addressLine1,
+      addressLine2: data?.address?.addressLine2 || data?.addressLine2,
+      addressLine3: data?.address?.addressLine3 || data?.addressLine3,
+      city: data?.address?.city || data?.city,
+      state: data?.address?.state || data?.state,
+      pincode: data?.address?.pincode || data?.pincode,
     };
 
     reset(newData);
@@ -128,6 +137,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   const onSaveHandeler = () => {
     if (loader) return;
     const newBody = [...directors]?.map((ele) => ({
+      id: ele?.id,
       aadharNumber: ele?.aadharNumber,
       dob: ele?.dob,
       email: ele?.email,

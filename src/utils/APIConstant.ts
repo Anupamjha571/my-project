@@ -1,6 +1,7 @@
 const MASTER_CONFIG = `${process.env.NEXT_PUBLIC_MASTER_CONFIG}/`;
 const LEAD_SERVICE = `${process.env.NEXT_PUBLIC_LEAD}/lead`;
 const AUTH_SERVICE = `${process.env.NEXT_PUBLIC_AUTH}/auth`;
+const MASTER_CONFIG_V1 = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}`;
 
 export const did = '05080095516537368704280141537360914412301670571511763';
 export const bn = '123';
@@ -28,4 +29,4 @@ export const UPDATE_BANK = `${process.env.NEXT_PUBLIC_USER_V1}/account/bank`;
 export const PAYMENTS_API = `${process.env.NEXT_PUBLIC_ACCOUNT_V1}/account/payment/v1/pay`;
 export const REFRESH_TOKEN = `${AUTH_SERVICE}/refreshToken`;
 
-export const PIN_CODE = `${process.env.NEXT_PUBLIC_LEAD_V1}/master/pincode/`;
+export const PIN_CODE = `${MASTER_CONFIG_V1}/pincode/`;
