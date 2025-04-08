@@ -242,7 +242,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
                   btnClass={OnBoardingCardBtnClass}
                   btnDivClass={'h-[7vh]'}
                   setFocus={setFocus}
-                  btnType={'primary'}
+                  btnType={DirectorDetailsScreenText.btnType}
                 />
               </div>
             </div>

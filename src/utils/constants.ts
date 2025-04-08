@@ -333,6 +333,7 @@ export const DirectorDetailsScreenText = {
   subTitle: 'We ask this to authenticate key individuals involved.',
   headerText: 'Director Details',
   btnText: 'Save',
+  btnType: 'primary',
 };
 
 export const BankDetailsScreenText = {
