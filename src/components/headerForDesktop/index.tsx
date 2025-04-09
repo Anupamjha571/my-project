@@ -1,14 +1,26 @@
 import Image from 'next/image';
 import { useRouter } from 'next/router';
-import React from 'react';
+import React, { useState } from 'react';
 
 import KredmintLogo from '@/public/kredmint-logo.svg';
 import ProfileLogo from '@/public/profile.svg';
 
 import NeedHelp from '../need-help';
+import { useCookies } from 'react-cookie';
+import { CookieNames } from '@/utils/constants';
 
 const Header = () => {
   const router = useRouter();
+  const [_, setCookie, removeCookie] = useCookies(CookieNames);
+  const [showTooltip, setShowTooltip] = useState(false);
+
+  const onLogoutHandeler = async () => {
+    CookieNames.forEach((cookie) => {
+      removeCookie(cookie, { path: '/' });
+    });
+    await router.replace('/login');
+  };
+
   return (
     <div className="bg-white-0 px-7 py-3 xl:px-11">
       <div className="flex justify-between">
@@ -20,9 +32,24 @@ const Header = () => {
         />
         <div className="flex items-center gap-3">
           <NeedHelp />
-          <div className="flex size-10 items-center justify-center rounded-[50px] bg-gray-c4">
+          <div
+            className="flex size-10 items-center justify-center rounded-[50px] bg-gray-c4 cursor-pointer"
+            onMouseEnter={() => setShowTooltip(true)}
+            onClick={() => setShowTooltip(!showTooltip)}
+          >
             <Image src={ProfileLogo} alt="ProfileLogo" />
           </div>
+
+          {showTooltip && (
+            <div className="absolute right-4 top-14 z-10 flex flex-col gap-2 rounded-lg border border-gray-300 bg-white-0 p-2 shadow-md">
+              <button
+                className="flex items-center gap-2 rounded px-3 py-1 text-sm text-gray-700 hover:bg-gray-100"
+                onClick={onLogoutHandeler}
+              >
+                Logout
+              </button>
+            </div>
+          )}
         </div>
       </div>
       {/* <Stepper /> */}
