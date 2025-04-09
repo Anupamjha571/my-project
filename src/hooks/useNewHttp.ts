@@ -39,7 +39,7 @@ const useNewHttp = () => {
         headers: {
           Authorization: token || `Bearer ${cookies?.token}`,
           'content-type': contentType || 'application/json',
-          Version: '2.0',
+          // Version: '2.0',
           ...customHeaders,
         },
       });
