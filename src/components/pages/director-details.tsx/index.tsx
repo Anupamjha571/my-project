@@ -50,7 +50,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   );
 
   useEffect(() => {
-    if (data?.payload?.prvPageId)
+    if (data?.payload?.prvPageId && data?.payload?.prePageEnable)
       setCookie('prevPgId', data?.payload?.prvPageId, { path: '/' });
     else removeCookie('prevPgId', { path: '/' });
   }, [data?.payload?.prvPageId]);
