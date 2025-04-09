@@ -30,6 +30,8 @@ const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
   const [errorFetchGst, loadingFetchGst, sendFetchGstReq] = useNewHttp();
   const [errorSendReq, loader, sendPostRequest] = useNewHttp();
 
+  const loading = loadingFetchGst || loader;
+
   const {
     register,
     handleSubmit,
@@ -74,6 +76,7 @@ const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
   }
 
   const onFetchGstSubmit = async (e) => {
+    if (loading) return;
     e.preventDefault();
     const allFields = watch();
 
@@ -96,7 +99,6 @@ const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
 
     sendFetchGstReq(`${GST_ANALYSIS}/report`, 'POST', body, getGstRes);
   };
-  const loading = loadingFetchGst || loader;
 
   return (
     <div className="relative">
@@ -126,7 +128,8 @@ const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
                 submitHandler={submitHandler}
                 setValue={setValue}
                 btnClass={OnBoardingCardBtnClass}
-                btnDivClass={'h-[7vh]'}
+                hidebtn={true}
+                btnDivClass={'h-[0vh]'}
                 setFocus={setFocus}
               />
               {/* <p>Your email has been automatically fetched.</p> */}
@@ -159,8 +162,9 @@ const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
                 submitHandler={submitHandler}
                 setValue={setValue}
                 btnClass={OnBoardingCardBtnClass}
-                btnDivClass={'h-[7vh]'}
+                btnDivClass={'h-[0vh]'}
                 setFocus={setFocus}
+                hidebtn={true}
               />
               {/* <p>Your email has been automatically fetched.</p> */}
             </div>
