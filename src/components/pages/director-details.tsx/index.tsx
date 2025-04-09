@@ -202,7 +202,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   }, [filedValues?.pincode]);
 
   return (
-    <div className="relative">
+    <div className="relative overflow-y-auto">
       {loader && (
         <div className="absolute left-2/4 top-1/3">
           <Loader />
