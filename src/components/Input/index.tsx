@@ -221,6 +221,7 @@ export const FileInput = ({
             src={DeleteIconSvg}
             alt="DeleteIconSvg"
             className="cursor-pointer"
+            onClick={() => fileDeleteHandeler(ele?.id)}
           />
         </div>
       ))}

@@ -34,6 +34,7 @@ const FormWrapper = (props) => {
     verifyBank,
     handleVerification,
     hidebtn,
+    fileDeleteHandeler,
   } = props;
 
   return (
@@ -102,6 +103,7 @@ const FormWrapper = (props) => {
                 onPaste={onPaste}
                 watch={watch}
                 onFileChange={onFileChange}
+                fileDeleteHandeler={fileDeleteHandeler}
               />
             );
           }

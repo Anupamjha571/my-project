@@ -15,6 +15,7 @@ import useWindowDimesions from '@/hooks/useWindowDimensions';
 import LockScreen from '@/public/lockScreen.svg';
 import UploadSvg from '@/public/upload.svg';
 import {
+  DELETE_DOC_URL,
   DOC_UPLOAD_URL,
   NET_BANKING,
   USER_PROFILE_SAVE,
@@ -43,6 +44,10 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
   const [errorSendReq, loader, sendPostRequest] = useNewHttp();
   const [errorNetBankingReq, loaderNetBanking, sendNetBankingReq] =
     useNewHttp();
+  const [errorDeleteReq, loadingDeleteReq, sendDeleteReq] = useNewHttp();
+
+  const loading =
+    loader || loaderNetBanking || fileUploadLoader || loadingDeleteReq;
 
   const {
     register,
@@ -78,6 +83,7 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
       data: null,
       pageId: data?.payload?.page?.id,
       pageCategory: data?.payload?.page?.category,
+      refId: submitData?.payload?.refId || null,
     };
 
     sendPostRequest?.(
@@ -92,7 +98,17 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
     const formData = new FormData();
     formData.append('file', e?.target?.files[0]);
     formData.append('docType', 'BANK_STATEMENT');
-    if (e?.target?.files[0]) {
+
+    const file = e.target.files?.[0];
+    const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5 MB
+
+    if (file && file.size > MAX_FILE_SIZE) {
+      toast.error('File size should not exceed 50 MB');
+      e.target.value = '';
+      return;
+    }
+
+    if (file && file.size < MAX_FILE_SIZE) {
       setFileUploadLoader(true);
       const docUploadUrl = attachParams(DOC_UPLOAD_URL, {
         userId: cookies?.userId,
@@ -115,6 +131,7 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
         const res = await rawRes;
         if (res.status === 401) {
           toast.error('You are not authorized');
+          router.replace('/login');
         }
         const jsonRes = await res.json();
 
@@ -145,25 +162,67 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
   async function getNetBankingRes(netBankingData: any) {
     if (netBankingData?.errorMessage) {
       toast.error(netBankingData?.errorMessage);
+      setFileUploadLoader(false);
       return;
     }
     if (netBankingData?.payload?.success === false) {
       toast.error(netBankingData?.payload?.errorMsg);
+      setFileUploadLoader(false);
       return;
     }
     if (netBankingData?.payload?.success === true) {
-      window.open(data?.payload?.redirectUrl, '_blank');
+      const newWindow = window.open(
+        netBankingData?.payload?.redirectUrl,
+        '_blank'
+      );
+
+      const checkWindowClosed = setInterval(() => {
+        if (newWindow?.closed) {
+          clearInterval(checkWindowClosed);
+          setFileUploadLoader(false);
+        }
+      }, 500);
     }
     submitHandler(netBankingData);
   }
 
   const fetchHandeler = () => {
+    if (loading) return;
+    setFileUploadLoader(true);
     sendNetBankingReq?.(
       `${NET_BANKING}${cookies?.userId}`,
       'GET',
       null,
       getNetBankingRes
     );
+  };
+
+  const fileDeleteHandeler = (documentId: string) => {
+    setFileUploadLoader(true);
+
+    const getUrl = attachParams(DELETE_DOC_URL, {
+      id: documentId,
+      uid: cookies?.userId,
+    });
+    async function getRes() {
+      const newArr = [...form].map((ele) => {
+        const newFiles = ele.files?.map((item) => {
+          if (item.id === documentId) {
+            return { ...item, deleted: true };
+          }
+          return item;
+        });
+        ele.name = '';
+        ele.fileId = '';
+        ele.relativeUrl = '';
+        ele.files = newFiles?.filter((item) => !item.deleted);
+        return ele;
+      });
+
+      setForm([...newArr]);
+      setFileUploadLoader(false);
+    }
+    sendDeleteReq?.(getUrl.href, 'DELETE', null, getRes);
   };
 
   const commonElements = () => {
@@ -204,14 +263,13 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
             // btnDivClass={'h-[7vh]'}
             setFocus={setFocus}
             onFileChange={onFileChange}
+            fileDeleteHandeler={fileDeleteHandeler}
             btnType={'primary'}
           />
         )}
       </>
     );
   };
-
-  const loading = loader || loaderNetBanking || fileUploadLoader;
 
   return (
     <div className="relative">
