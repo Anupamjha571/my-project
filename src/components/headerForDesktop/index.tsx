@@ -9,6 +9,8 @@ import NeedHelp from '../need-help';
 import { useCookies } from 'react-cookie';
 import { CookieNames } from '@/utils/constants';
 
+import LogoutSvg from '@/public/logout.svg';
+
 const Header = () => {
   const router = useRouter();
   const [_, setCookie, removeCookie] = useCookies(CookieNames);
@@ -46,6 +48,7 @@ const Header = () => {
                 className="flex items-center gap-2 rounded px-3 py-1 text-sm text-gray-700 hover:bg-gray-100"
                 onClick={onLogoutHandeler}
               >
+                <Image src={LogoutSvg} alt="LogoutSvg" />
                 Logout
               </button>
             </div>
