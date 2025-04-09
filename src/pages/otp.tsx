@@ -14,7 +14,7 @@ import WelcomeSvg from '@/public/welcome.svg';
 import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
 import WhatsappSvg from '@/public/whatsapp.svg';
 import { AuthMain } from '@/templates/AuthMain';
-import { CHECK_ACCOUNT, SEND_OTP, VERIFY_OTP } from '@/utils/APIConstant';
+import { CHECK_ACCOUNT, SEND_OTP } from '@/utils/APIConstant';
 import { CookieNames, OtpScreenText } from '@/utils/constants';
 
 const Index = () => {
@@ -58,29 +58,51 @@ const Index = () => {
   }
 
   async function getOtpRes(data: any) {
-    if (data?.payload) {
+    if (data?.accountId) {
       sendCheckAccountReq?.(
-        `${CHECK_ACCOUNT}?accountId=${data?.payload?.accountId}`,
+        `${CHECK_ACCOUNT}?accountId=${data?.accountId}`,
         'GET',
         null,
-        getAccRes
+        getAccRes,
+        null,
+        `Bearer ${data?.access_token}` // For V1 API's
       );
-      setCookie('userId', data?.payload?.userProfiles?.[0], { path: '/' });
-      setCookie('accountId', data?.payload?.accountId, { path: '/' });
-      setCookie('token', data?.payload?.token, { path: '/' });
-      setCookie('refreshToken', data?.payload?.refreshToken, { path: '/' });
+
+      // setCookie('userId', data?.payload?.userProfiles?.[0], { path: '/' });
+      // setCookie('accountId', data?.payload?.accountId, { path: '/' });
+      // setCookie('token', data?.payload?.token, { path: '/' });
+      // setCookie('refreshToken', data?.payload?.refreshToken, { path: '/' });
+
+      setCookie('userId', data?.profiles?.[0]?.id, { path: '/' });
+      setCookie('accountId', data?.accountId, { path: '/' });
+      setCookie('token', data?.access_token, { path: '/' });
+      setCookie('refreshToken', data?.refreshToken, { path: '/' });
+
       toast.success('OTP verified successfully');
     } else if (data?.errorMessage) toast.error(data?.errorMessage);
   }
 
   const onSubmit = async (data: string) => {
+    // const body = {
+    //   username: mobileNum,
+    //   password: data,
+    //   grantType: 'OTP',
+    //   meta: '',
+    // };
+
     const body = {
-      username: mobileNum,
-      password: data,
-      grantType: 'OTP',
-      meta: '',
+      grant_type: 'password',
+      username: `${mobileNum}`,
+      password: `${data}`,
     };
-    sendOtpReq?.(VERIFY_OTP, 'POST', body, getOtpRes);
+
+    sendOtpReq?.(
+      '/api/auth/otp',
+      // `${process.env.NEXT_PUBLIC_AUTH_V1}/oauth/token`,
+      'POST',
+      body,
+      getOtpRes
+    );
   };
 
   const otp = watchedFields.join('');

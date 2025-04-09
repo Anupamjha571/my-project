@@ -2,14 +2,16 @@ export default async function handler(req, res) {
   if (req.method === 'POST') {
     try {
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_AUTH}/auth/otp?mobile=${req.query.mobile}&partnerId=${req.query.partnerId}&productType=${req.query.productType}`,
+        `${process.env.NEXT_PUBLIC_AUTH_V1}/auth/otp?mobile=${
+          req.query.mobile
+        }&partnerId=${req.query.partnerId || ''}&productType=${
+          req.query.productType || ''
+        }`,
         {
           method: 'POST',
           body: JSON.stringify(req.body),
           headers: {
-            Authorization:
-              req.headers.authorization ||
-              'Basic b2F1dGhfY2xpZW50X2lkOnNlY3JldC1hcHA=',
+            Authorization: 'Basic b2F1dGhfY2xpZW50X2lkOnNlY3JldC1hcHA=',
             'content-type': 'application/json',
           },
         }
@@ -17,10 +19,10 @@ export default async function handler(req, res) {
 
       if (response.ok) {
         const data = await response.json();
-        res.status(200).json(data); // Send the response from the external API back to the client
+        res.status(200).json(data);
       } else {
         const errorData = await response.text();
-        res.status(response.status).send(errorData);
+        res.status(response.status).json(errorData);
       }
     } catch (error) {
       res.status(500).send('Internal Server Error');

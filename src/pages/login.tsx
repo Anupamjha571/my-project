@@ -11,11 +11,13 @@ import useNewHttp from '@/hooks/useNewHttp';
 import WelcomeSvg from '@/public/welcome.svg';
 import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
 import { AuthMain } from '@/templates/AuthMain';
-import { SEND_OTP } from '@/utils/APIConstant';
 import { CookieNames, LoginScreenText } from '@/utils/constants';
+import { getCurrentURL } from '@/utils/urlHelper';
+// import { SEND_OTP } from '@/utils/APIConstant';
 
 const Login = () => {
   const router = useRouter();
+  const hostUrl = getCurrentURL();
   const [cookies, setCookie] = useCookies(CookieNames);
   const [_, loading, sendPostReq] = useNewHttp();
   const {
@@ -31,7 +33,8 @@ const Login = () => {
   }, []);
 
   async function getRes(data: { payload: string }) {
-    if (data?.payload === 'Success') {
+    // if (data?.payload === 'Success') {
+    if (data?.payload) {
       await router.replace('/otp');
     }
     if (data?.errorMessage) toast.error(data?.errorMessage);
@@ -43,7 +46,13 @@ const Login = () => {
       medium: 'SMS',
       meta: {},
     };
-    sendPostReq?.(SEND_OTP, 'POST', body, getRes);
+    sendPostReq?.(
+      // SEND_OTP,
+      `${hostUrl}/api/auth/login/?mobile=${data.phoneNumber}`,
+      'POST',
+      body,
+      getRes
+    );
     setCookie('mobile', data.phoneNumber, { path: '/' });
   };
 
