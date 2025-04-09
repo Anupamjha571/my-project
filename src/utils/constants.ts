@@ -582,7 +582,7 @@ export const ItrDetailsConstants = [
     type: 'text',
     inputType: 'text',
     id: 'userName',
-    placeholder: 'Username',
+    placeholder: 'PAN Number',
     // form: {
     //   required: 'User Name',
     //   minLength: { value: 10, message: 'PAN number must have 10 characters' },

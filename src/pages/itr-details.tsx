@@ -29,6 +29,8 @@ const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
   const [errorfetchItr, loaderFetchItr, sendFetchItrReq] = useNewHttp();
   const [errorSendReq, loader, sendPostRequest] = useNewHttp();
 
+  const loading = loaderFetchItr || loader;
+
   const {
     register,
     handleSubmit,
@@ -36,6 +38,8 @@ const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
     watch,
     setValue,
     setFocus,
+    setError,
+    clearErrors,
   } = useForm();
 
   async function getPostRes(data: any) {
@@ -66,15 +70,35 @@ const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
   };
 
   async function getItrRes(res: any) {
-    if (res?.errorMessage) {
-      toast.error(res.errorMessage);
+    if (!res?.payload?.success) {
+      toast.error(res?.payload?.msg);
       return;
     }
     submitHandler(res);
   }
 
   const onFetchItrSubmit = async () => {
+    if (loading) return;
     const allFields = watch();
+
+    const requiredFields = [
+      { key: 'userName', label: 'Pan number' },
+      { key: 'itrPass', label: 'Password' },
+    ];
+
+    for (const field of requiredFields) {
+      const value = allFields?.[field.key]?.trim();
+      if (!value) {
+        setError(field.key, {
+          type: 'custom',
+          message: `${field.label} is required`,
+        });
+        return;
+      } else {
+        clearErrors(field.key);
+      }
+    }
+
     const body = {
       type: 'ITR_REPORT',
       reportType: 'ITR',
@@ -87,8 +111,6 @@ const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
     };
     sendFetchItrReq?.(SUBMIT_ITR_FORM, 'POST', body, getItrRes);
   };
-
-  const loading = loaderFetchItr || loader;
 
   return (
     <div className="relative">

@@ -15,9 +15,11 @@ export const USER_PROFILE_SAVE = `${LEAD_SERVICE}/userProfileStage/submit?userPr
 export const GET_PAGE = `${LEAD_SERVICE}/userProfileStage/page`;
 export const SEND_OTP = `${AUTH_SERVICE}/sendOTP`;
 export const VERIFY_OTP = `${AUTH_SERVICE}/login`;
-export const CHECK_ACCOUNT = `${AUTH_SERVICE}/account`;
+export const CHECK_ACCOUNT_V2 = `${process.env.NEXT_PUBLIC_AUTH}/account`;
+export const CHECK_ACCOUNT = `${process.env.NEXT_PUBLIC_AUTH_V1}/account`;
 export const NET_BANKING = `${process.env.NEXT_PUBLIC_UNDERWRITING_V1}/underwriting/bank-statement?userId=`;
 export const DOC_UPLOAD_URL = `${process.env.NEXT_PUBLIC_USER_V1}/user/document/upload`;
+export const DELETE_DOC_URL = `${process.env.NEXT_PUBLIC_USER_V1}/user/document`;
 export const SUBMIT_ITR_FORM = `${process.env.NEXT_PUBLIC_UNDERWRITING_V1}/underwriting/scoreme/report`;
 export const GST_ANALYSIS = `${process.env.NEXT_PUBLIC_UNDERWRITING_V1}/underwriting/scoreme`;
 export const UPDATE_LOI_STATUS = `${process.env.NEXT_PUBLIC_USER_V1}/user/loi`;

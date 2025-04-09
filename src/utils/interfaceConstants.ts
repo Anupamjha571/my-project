@@ -93,6 +93,7 @@ export interface OnBoardingProps {
       esignUrl: string;
       enachPageUrl: string;
       prvPageId: string;
+      prePageEnable: boolean;
       loiSummary: {
         financialPartnerName: string;
         borrowerName: string;
