@@ -61,6 +61,7 @@ const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
       data: null,
       pageId: data?.payload?.page?.id,
       pageCategory: data?.payload?.page?.category,
+      refId: submitData?.payload?.refId,
     };
 
     sendPostRequest?.(
@@ -72,6 +73,10 @@ const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
   };
 
   function getGstRes(submitData: any) {
+    if (!submitData?.payload?.success) {
+      toast.error(submitData?.payload?.msg);
+      return;
+    }
     submitHandler(submitData);
   }
 
