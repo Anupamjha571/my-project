@@ -39,7 +39,7 @@ const ESign: React.FC<OnBoardingProps> = ({ data }) => {
             message: event.data.message,
             txnId: event.data.txn_id,
           },
-          documentId: localStorage.getItem('documentId'),
+          documentId: data?.payload?.esignUrl?.split('/')[5],
         };
         sendPatchRequest?.(
           UPDATE_ESIGN + cookies?.userId,

@@ -31,7 +31,7 @@ const MandateSign: React.FC<OnBoardingProps> = ({ data }) => {
         txn_id: string;
       };
     }) => {
-      // const urlFromQueryParam = router.query?.URL?.split('/')[5];
+      const urlFromQueryParam = data?.payload?.enachPageUrl?.split('/')[5];
       if (event.data.digio_doc_id) {
         const body = {
           sid: event.data?.sid,
@@ -44,7 +44,7 @@ const MandateSign: React.FC<OnBoardingProps> = ({ data }) => {
             message: event.data.message,
             txnId: event.data.txn_id,
           },
-          // documentId: urlFromQueryParam,
+          documentId: urlFromQueryParam,
         };
 
         sendPatchRequest?.(
