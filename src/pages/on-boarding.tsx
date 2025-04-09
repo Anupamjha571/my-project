@@ -1,6 +1,12 @@
 import type { GetServerSidePropsContext } from 'next';
 import { useRouter } from 'next/router';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { useCookies } from 'react-cookie';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
@@ -19,7 +25,7 @@ import BusinessSvg from '@/public/business-img.svg';
 import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
 import { AuthMain } from '@/templates/AuthMain';
 import MainForDesktop from '@/templates/MainForDesktop';
-import { GET_PAGE, USER_PROFILE_SAVE } from '@/utils/APIConstant';
+import { GET_PAGE, PIN_CODE, USER_PROFILE_SAVE } from '@/utils/APIConstant';
 import {
   AddressConstants,
   BankAccountConstants,
@@ -42,10 +48,14 @@ import ReviewScreen from './review-screen';
 
 const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   const router = useRouter();
+  const pinCodeRef = useRef('');
+  const initialPinRef = useRef('');
   const { isDesktopView } = useWindowDimesions();
   const [cookies, setCookie, removeCookie] = useCookies(CookieNames);
   const [fields, setFields] = useState([]);
   const [errorSendReq, loader, sendPostRequest] = useNewHttp();
+  const [errorGetPincode, loadingPinCode, sendGetPincodeReq] = useNewHttp();
+
   const {
     register,
     handleSubmit,
@@ -55,6 +65,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     reset,
     setFocus,
   } = useForm();
+  const filedValues = watch();
 
   const headings = useMemo(
     () => ({
@@ -133,7 +144,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   }, [data?.payload?.page?.fields]);
 
   useEffect(() => {
-    if (data?.payload?.prvPageId)
+    if (data?.payload?.prvPageId && data?.payload?.prePageEnable)
       setCookie('prevPgId', data?.payload?.prvPageId, { path: '/' });
     else removeCookie('prevPgId', { path: '/' });
   }, [data?.payload?.prvPageId]);
@@ -170,6 +181,46 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     [loader, fields, data, cookies, sendPostRequest, getPostRes]
   );
 
+  useEffect(() => {
+    // Store initial pincode only once (e.g., during update mode)
+    if (!initialPinRef.current) {
+      const initialPin = Object.entries(filedValues).find(([key]) =>
+        key.includes('pincode')
+      )?.[1];
+
+      if (initialPin) {
+        initialPinRef.current = initialPin;
+      }
+    }
+
+    const entries = Object.entries(filedValues);
+
+    for (const [key, value] of entries) {
+      if (key.includes('pincode') && String(value)?.length === 6) {
+        // Skip if value is same as initial prefilled one
+        if (value === initialPinRef.current || pinCodeRef.current === value)
+          return;
+
+        pinCodeRef.current = value;
+
+        sendGetPincodeReq?.(`${PIN_CODE}${value}`, 'GET', null, (apiData) => {
+          const updatedValues = { ...filedValues };
+
+          Object.keys(filedValues).forEach((k) => {
+            if (k.includes('city')) {
+              updatedValues[k] = apiData?.payload?.division;
+            } else if (k.includes('state')) {
+              updatedValues[k] = apiData?.payload?.state;
+            }
+          });
+
+          reset(updatedValues);
+        });
+
+        break;
+      }
+    }
+  }, [filedValues]);
   return (
     <>
       {isDesktopView ? (
