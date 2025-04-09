@@ -695,3 +695,14 @@ export const BankAccountConstants = [
     },
   },
 ];
+
+export const ReviewScreenText = {
+  heading: `What's Next:`,
+  textList1:
+    'Our team is now reviewing your application to ensure everything is correct.',
+  textList2: 'Your application will be processed within 12 hours.',
+  textList3:
+    'You can check the status of your application anytime in “Loan” tab in the app.',
+  btnName: 'Proceed to dashboard',
+  btnType: 'primary',
+};
