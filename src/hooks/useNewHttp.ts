@@ -9,7 +9,7 @@ import { RefreshAuthToken } from '@/utils/helper';
 const useNewHttp = () => {
   const [errorMessage, setErrorMessage] = useState(null);
   const [loader, setloader] = useState(false);
-  const [cookies] = useCookies(CookieNames);
+  const [cookies, setCookie, removeCookie] = useCookies(CookieNames);
   const router = useRouter();
 
   function formatBody(body, isUrlEncoded: boolean | undefined) {
@@ -44,6 +44,11 @@ const useNewHttp = () => {
         },
       });
       if (response.status === 401) {
+        CookieNames.forEach((cookie) => {
+          removeCookie(cookie, { path: '/' });
+        });
+        await router.replace('/login');
+
         await RefreshAuthToken(
           cookies?.token,
           cookies?.refreshToken,
