@@ -38,6 +38,8 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
     setValue,
     reset,
     setFocus,
+    setError,
+    clearErrors,
   } = useForm();
   const filedValues = watch();
 
@@ -74,12 +76,12 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
         prev.map((ele) => (ele?.id === data?.id ? { ...data } : ele))
       );
     } else {
-      const isPanDuplicate = directors.some((ele) => ele?.pan === data?.pan);
+      // const isPanDuplicate = directors.some((ele) => ele?.pan === data?.pan);
 
-      if (isPanDuplicate) {
-        toast.error('Director with same PAN already registered.');
-        return;
-      }
+      // if (isPanDuplicate) {
+      //   toast.error('Director with same PAN already registered.');
+      //   return;
+      // }
 
       const newDirector = {
         id: Date.now(),
@@ -190,8 +192,6 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
 
   useEffect(() => {
     if (filedValues?.pincode?.length === 6) {
-      console.log(PIN_CODE);
-
       sendGetPincodeReq?.(
         `${PIN_CODE}${filedValues?.pincode}`,
         'GET',
@@ -200,6 +200,19 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
       );
     }
   }, [filedValues?.pincode]);
+
+  useEffect(() => {
+    const isPanDuplicate = directors.some(
+      (ele) => ele?.pan === filedValues?.pan
+    );
+
+    if (isPanDuplicate) {
+      setError('pan', {
+        type: 'custom',
+        message: 'Director with same PAN already registered.',
+      });
+    } else clearErrors('pan');
+  }, [filedValues?.pan, directors]);
 
   return (
     <div className="relative overflow-y-auto">
