@@ -53,7 +53,7 @@ const MandateSign: React.FC<OnBoardingProps> = ({ data }) => {
         txn_id: string;
       };
     }) => {
-      const urlFromQueryParam = data?.payload?.enachPageUrl?.split('/')[5];
+      const urlFromQueryParam = data?.payload?.enachPageUrl?.split('/')[6];
       if (event.data.digio_doc_id) {
         const body = {
           sid: event.data?.sid,
