@@ -35,6 +35,7 @@ import {
   AddressConstants,
   BankAccountConstants,
   CookieNames,
+  GST_ERROR_MSG,
   OnBoardingCardBtnClass,
   OnBoardingDetailsScreenText,
 } from '@/utils/constants';
@@ -257,10 +258,14 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
           null,
           (apiData) => {
             const updatedValues = { ...filedValues };
-            if (apiData?.errorMessage) {
+            if (
+              apiData?.errorMessage ||
+              apiData?.payload?.gstInStatus === GST_ERROR_MSG ||
+              apiData?.payload?.gst_in_status === GST_ERROR_MSG
+            ) {
               setError(gstKey, {
                 type: 'custom',
-                message: 'Wrong GST number',
+                message: GST_ERROR_MSG,
               });
               return;
             }

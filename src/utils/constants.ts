@@ -8,6 +8,8 @@ export const CookieNames = [
   'refreshToken',
 ];
 
+export const GST_ERROR_MSG = 'Enter Valid GST number';
+
 export const LoginScreenText = {
   title: 'Welcome to Kredmint',
   subTitle: 'Enter your mobile number to continue',
