@@ -7,9 +7,9 @@ import toast from 'react-hot-toast';
 import FormWrapper from '@/components/formWrapper';
 import useNewHttp from '@/hooks/useNewHttp';
 import {
+  MASTER_BANK_V1,
   UPDATE_BANK,
   USER_PROFILE_SAVE,
-  VERIFY_BANK,
 } from '@/utils/APIConstant';
 import {
   BankAccountConstants,
@@ -61,7 +61,7 @@ const BankAccountDetails = () => {
       return;
     }
 
-    const verifyBankUrl = attachParams(VERIFY_BANK, {
+    const verifyBankUrl = attachParams(MASTER_BANK_V1, {
       name: values?.accountHolderName,
       accountNumber: values?.accountNumber,
       ifsc: values?.ifsc,

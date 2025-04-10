@@ -34,3 +34,5 @@ export const REFRESH_TOKEN = `${AUTH_SERVICE}/refreshToken`;
 export const PIN_CODE = `${MASTER_CONFIG_V1}/pincode/`;
 export const VALIDATE_GST = `${process.env.NEXT_PUBLIC_USER_V1}/user/kyc/gst?gstin=`;
 export const VALIDATE_PAN = `${process.env.NEXT_PUBLIC_USER_V1}/user/kyc/pan`;
+
+export const MASTER_BANK_V1 = `${MASTER_CONFIG_V1}/master/kyc/validate/bank`;
