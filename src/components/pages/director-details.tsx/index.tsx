@@ -12,7 +12,7 @@ import FormWrapper from '@/components/formWrapper';
 import Loader from '@/components/loader';
 import useNewHttp from '@/hooks/useNewHttp';
 import CrossIcon from '@/public/cross-icon.svg';
-import { PIN_CODE, USER_PROFILE_SAVE } from '@/utils/APIConstant';
+import { PIN_CODE, USER_PROFILE_SAVE, VALIDATE_PAN } from '@/utils/APIConstant';
 import {
   CookieNames,
   DirectorDetailsConstants,
@@ -29,6 +29,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   const [directors, setDirectors] = useState([]);
   const [fields, setFields] = useState(DirectorDetailsConstants);
   const [errorGetPincode, loading, sendGetPincodeReq] = useNewHttp();
+  const [errorPanCheck, panCheckLoading, sendPanCheckReq] = useNewHttp();
 
   const {
     register,
@@ -213,6 +214,50 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
       });
     } else clearErrors('pan');
   }, [filedValues?.pan, directors]);
+
+  useEffect(() => {
+    const cleanTimeout = setTimeout(() => {
+      const validate = async (apiData: any) => {
+        const message = apiData?.payload?.pan_status;
+
+        if (
+          message?.panNumber === null ||
+          message?.panNumber === 'INVALID' ||
+          !apiData?.payload?.valid
+        ) {
+          setError('pan', { type: 'custom', message: 'Wrong PAN number' });
+          return;
+        }
+        clearErrors('pan');
+
+        const registeredName =
+          apiData?.payload?.registered_name || apiData?.payload?.name_pan_card;
+
+        if (
+          apiData?.payload?.pan_status === 'VALID' ||
+          apiData?.payload?.pan_status === true
+        ) {
+          reset({
+            ...filedValues,
+            name: registeredName,
+          });
+        }
+      };
+
+      if (filedValues?.pan?.length > 9 && filedValues?.name) {
+        sendPanCheckReq?.(
+          `${VALIDATE_PAN}?panNumber=${filedValues?.pan}&name=${filedValues?.name}`,
+          'GET',
+          null,
+          (res) => validate(res, 'pan')
+        );
+      }
+    }, 1000);
+
+    return () => {
+      clearTimeout(cleanTimeout);
+    };
+  }, [filedValues?.pan, filedValues?.name]);
 
   return (
     <div className="relative overflow-y-auto">

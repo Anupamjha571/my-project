@@ -269,6 +269,17 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
               });
               return;
             }
+
+            if (
+              apiData?.payload?.gstInStatus !== 'Active' ||
+              apiData?.payload?.gst_in_status !== 'Active'
+            ) {
+              setError(gstKey, {
+                type: 'custom',
+                message: 'GST is not active',
+              });
+              return;
+            }
             clearErrors(gstKey);
 
             const isActive =
