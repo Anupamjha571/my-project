@@ -25,7 +25,12 @@ import BusinessSvg from '@/public/business-img.svg';
 import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
 import { AuthMain } from '@/templates/AuthMain';
 import MainForDesktop from '@/templates/MainForDesktop';
-import { GET_PAGE, PIN_CODE, USER_PROFILE_SAVE } from '@/utils/APIConstant';
+import {
+  GET_PAGE,
+  PIN_CODE,
+  USER_PROFILE_SAVE,
+  VALIDATE_GST,
+} from '@/utils/APIConstant';
 import {
   AddressConstants,
   BankAccountConstants,
@@ -50,6 +55,9 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   const router = useRouter();
   const pinCodeRef = useRef('');
   const initialPinRef = useRef('');
+  const initialGstRef = useRef('');
+  const gstRef = useRef('');
+
   const { isDesktopView } = useWindowDimesions();
   const [cookies, setCookie, removeCookie] = useCookies(CookieNames);
   const [fields, setFields] = useState([]);
@@ -182,45 +190,98 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   );
 
   useEffect(() => {
-    // Store initial pincode only once (e.g., during update mode)
+    const entries = Object.entries(filedValues);
+
+    // --- Initial Setup (pincode & gst) ---
     if (!initialPinRef.current) {
-      const initialPin = Object.entries(filedValues).find(([key]) =>
+      initialPinRef.current = entries.find(([key]) =>
         key.includes('pincode')
       )?.[1];
+    }
 
-      if (initialPin) {
-        initialPinRef.current = initialPin;
+    if (!initialGstRef.current) {
+      initialGstRef.current = entries.find(([key]) => key.includes('gst'))?.[1];
+    }
+
+    // --- Handle Pincode Logic ---
+    const pincodeEntry = entries.find(
+      ([key, value]) => key.includes('pincode') && String(value)?.length === 6
+    );
+
+    if (pincodeEntry) {
+      const [pinKey, pinValue] = pincodeEntry;
+
+      if (
+        pinValue !== initialPinRef.current &&
+        pinValue !== pinCodeRef.current
+      ) {
+        pinCodeRef.current = pinValue;
+
+        sendGetPincodeReq?.(
+          `${PIN_CODE}${pinValue}`,
+          'GET',
+          null,
+          (apiData) => {
+            const updatedValues = { ...filedValues };
+
+            Object.keys(filedValues).forEach((k) => {
+              if (k.includes('city')) {
+                updatedValues[k] = apiData?.payload?.division;
+              } else if (k.includes('state')) {
+                updatedValues[k] = apiData?.payload?.state;
+              }
+            });
+
+            reset(updatedValues);
+          }
+        );
       }
     }
 
-    const entries = Object.entries(filedValues);
+    // --- Handle GST Logic ---
+    const gstEntry = entries.find(
+      ([key, value]) => key.includes('gst') && String(value)?.length === 15
+    );
 
-    for (const [key, value] of entries) {
-      if (key.includes('pincode') && String(value)?.length === 6) {
-        // Skip if value is same as initial prefilled one
-        if (value === initialPinRef.current || pinCodeRef.current === value)
-          return;
+    if (gstEntry) {
+      const [gstKey, gstValue] = gstEntry;
 
-        pinCodeRef.current = value;
+      if (gstValue !== initialGstRef.current && gstValue !== gstRef.current) {
+        gstRef.current = gstValue;
 
-        sendGetPincodeReq?.(`${PIN_CODE}${value}`, 'GET', null, (apiData) => {
-          const updatedValues = { ...filedValues };
+        sendGetPincodeReq?.(
+          `${VALIDATE_GST}${gstValue}&name=""`,
+          'GET',
+          null,
+          (apiData) => {
+            const updatedValues = { ...filedValues };
 
-          Object.keys(filedValues).forEach((k) => {
-            if (k.includes('city')) {
-              updatedValues[k] = apiData?.payload?.division;
-            } else if (k.includes('state')) {
-              updatedValues[k] = apiData?.payload?.state;
+            const isActive =
+              apiData?.payload?.gstInStatus === 'Active' ||
+              apiData?.payload?.gst_in_status === 'Active';
+
+            if (isActive) {
+              Object.keys(filedValues).forEach((k) => {
+                if (k.includes('pan')) {
+                  updatedValues[k] = gstValue.slice(2, 12);
+                } else if (k.includes('name')) {
+                  updatedValues[k] =
+                    apiData?.payload?.tradeName || apiData?.payload?.trade_name;
+                } else if (k.includes('business_type')) {
+                  updatedValues[k] =
+                    apiData?.payload?.constitutionOfBusiness ||
+                    apiData?.payload?.constitution_of_business;
+                }
+              });
             }
-          });
 
-          reset(updatedValues);
-        });
-
-        break;
+            reset(updatedValues);
+          }
+        );
       }
     }
   }, [filedValues]);
+
   return (
     <>
       {isDesktopView ? (

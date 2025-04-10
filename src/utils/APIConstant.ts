@@ -32,3 +32,4 @@ export const PAYMENTS_API = `${process.env.NEXT_PUBLIC_ACCOUNT_V1}/account/payme
 export const REFRESH_TOKEN = `${AUTH_SERVICE}/refreshToken`;
 
 export const PIN_CODE = `${MASTER_CONFIG_V1}/pincode/`;
+export const VALIDATE_GST = `${process.env.NEXT_PUBLIC_USER_V1}/user/kyc/gst?gstin=`;
