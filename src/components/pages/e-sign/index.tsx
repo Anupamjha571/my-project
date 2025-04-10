@@ -1,10 +1,11 @@
 import { useRouter } from 'next/router';
 import React, { useEffect } from 'react';
 import { useCookies } from 'react-cookie';
+import toast from 'react-hot-toast';
 
 import Loader from '@/components/loader';
 import useNewHttp from '@/hooks/useNewHttp';
-import { bn, did, UPDATE_ESIGN } from '@/utils/APIConstant';
+import { bn, did, UPDATE_ESIGN, USER_PROFILE_SAVE } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 
@@ -12,13 +13,34 @@ const ESign: React.FC<OnBoardingProps> = ({ data }) => {
   const router = useRouter();
   const [cookies] = useCookies(CookieNames);
   const [loadingPatch, errorPatch, sendPatchRequest] = useNewHttp();
+  const [loadingSubmitData, errorSubmitData, sendSubmitRequest] = useNewHttp();
 
-  async function getPatchRes(patchData) {
-    if (patchData) {
+  async function getPostRes(data: any) {
+    if (data?.payload?.nextPageId) {
       await router.replace({
         pathname: `/on-boarding`,
         query: { pageId: '' },
       });
+      toast.success('Details Submitted Successfully');
+    }
+    if (data?.errorMessage) toast.error(data?.errorMessage);
+  }
+
+  async function getPatchRes(patchData) {
+    if (patchData) {
+      const body = {
+        staticPageRes: patchData,
+        data: null,
+        pageId: data?.payload?.page?.id,
+        pageCategory: data?.payload?.page?.category,
+      };
+
+      sendSubmitRequest?.(
+        `${USER_PROFILE_SAVE}${cookies?.userId}`,
+        'POST',
+        body,
+        getPostRes
+      );
     }
   }
 
@@ -39,7 +61,7 @@ const ESign: React.FC<OnBoardingProps> = ({ data }) => {
             message: event.data.message,
             txnId: event.data.txn_id,
           },
-          documentId: data?.payload?.esignUrl?.split('/')[5],
+          documentId: data?.payload?.esignUrl?.split('/')[6],
         };
         sendPatchRequest?.(
           UPDATE_ESIGN + cookies?.userId,
@@ -61,12 +83,16 @@ const ESign: React.FC<OnBoardingProps> = ({ data }) => {
 
   return (
     <div className="relative">
-      {loadingPatch && (
+      {(loadingPatch || loadingSubmitData) && (
         <div className="absolute left-2/4 top-1/3">
           <Loader />
         </div>
       )}
-      <div className={`mt-4 ${loadingPatch && 'opacity-35'}`}>
+      <div
+        className={`mt-4 ${
+          (loadingPatch || loadingSubmitData) && 'opacity-35'
+        }`}
+      >
         <iframe
           src={`${data?.payload?.esignUrl || ''}`}
           className="min-h-screen w-full"

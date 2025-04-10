@@ -73,10 +73,22 @@ const Index = () => {
       // setCookie('token', data?.payload?.token, { path: '/' });
       // setCookie('refreshToken', data?.payload?.refreshToken, { path: '/' });
 
+      if (data?.version === 'v1') {
+        await router.replace({
+          pathname: process.env.NEXT_MERCHANT_V1,
+          query: {
+            token: data?.access_token,
+            userId: data?.profiles?.[0]?.id,
+            version: data?.version,
+          },
+        });
+      }
+
       setCookie('userId', data?.profiles?.[0]?.id, { path: '/' });
       setCookie('accountId', data?.accountId, { path: '/' });
       setCookie('token', data?.access_token, { path: '/' });
       setCookie('refreshToken', data?.refreshToken, { path: '/' });
+      setCookie('version', data?.version, { path: '/' });
 
       toast.success('OTP verified successfully');
     } else if (data?.errorMessage) toast.error(data?.errorMessage);

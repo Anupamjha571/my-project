@@ -6,6 +6,7 @@ export const CookieNames = [
   'mobile',
   'accountId',
   'refreshToken',
+  'version',
 ];
 
 export const GST_ERROR_MSG = 'Enter Valid GST number';
