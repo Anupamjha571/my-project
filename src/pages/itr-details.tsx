@@ -11,8 +11,8 @@ import Loader from '@/components/loader';
 import TextInfo from '@/components/textInfo';
 import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimesions from '@/hooks/useWindowDimensions';
+import UploadSvg from '@/public/fetch.svg';
 import LockScreen from '@/public/lockScreen.svg';
-import UploadSvg from '@/public/upload.svg';
 import { SUBMIT_ITR_FORM, USER_PROFILE_SAVE } from '@/utils/APIConstant';
 import {
   CookieNames,
@@ -95,9 +95,8 @@ const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
           message: `${field.label} is required`,
         });
         return;
-      } else {
-        clearErrors(field.key);
       }
+      clearErrors(field.key);
     }
 
     const body = {

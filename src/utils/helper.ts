@@ -519,7 +519,46 @@ export const formatObBoardingBody = (data, fields) => {
     acc[key] = field?.type === 'number' ? Number(value) : value;
     return acc;
   }, {});
-  return res;
+
+  const transformAddressFields = (data: Record<string, any>) => {
+    const result: Record<string, any> = {};
+
+    const addressData = {
+      addressLine1: data.addressLine1 || '',
+      addressLine2: data.addressLine2 || '',
+      addressLine3: data.addressLine3 || '',
+      pincode: data.pincode || '',
+      city: data.city || '',
+      state: data.state || '',
+    };
+
+    for (const [key, value] of Object.entries(data)) {
+      // Replace address-related keys with structured address object
+      if (key.toLowerCase().includes('address')) {
+        result[key] = addressData;
+      }
+
+      // Skip unwanted address-related keys from being added to result
+      else if (
+        ![
+          'addressLine1',
+          'addressLine2',
+          'addressLine3',
+          'pincode',
+          'city',
+          'state',
+        ].includes(key)
+      ) {
+        result[key] = value;
+      }
+    }
+
+    return result;
+  };
+
+  const finalRes = transformAddressFields(res);
+
+  return finalRes;
 };
 
 export function LoadScript(src: string) {
