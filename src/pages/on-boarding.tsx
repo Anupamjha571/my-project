@@ -249,7 +249,10 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     if (gstEntry) {
       const [gstKey, gstValue] = gstEntry;
 
-      if (gstValue !== initialGstRef.current && gstValue !== gstRef.current) {
+      if (
+        (gstValue !== initialGstRef.current && gstValue !== gstRef.current) ||
+        gstRef.current === ''
+      ) {
         gstRef.current = gstValue;
 
         sendGetPincodeReq?.(
