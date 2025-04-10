@@ -8,7 +8,7 @@ import { ReviewScreenText } from '@/utils/constants';
 const CongratsUser = ({ handleClick }) => {
   const { isDesktopView } = useWindowDimesions();
   const FormSection = () => (
-    <div className="mt-8">
+    <div className="mt-8 overflow-y-auto">
       <CardList
         heading={ReviewScreenText.heading}
         textList1={ReviewScreenText.textList1}

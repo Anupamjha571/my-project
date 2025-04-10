@@ -111,8 +111,12 @@ export const Input = ({
             value ? 'py-1' : ''
           }`}
         >
-          <span className={`text-xxs ${value ? 'block' : 'hidden'}`}>
-            {placeholder}{' '}
+          <span
+            className={`text-xxs ${
+              value || type === 'date' ? 'block' : 'hidden'
+            }`}
+          >
+            {placeholder}
             {form?.required ? <span className="text-red-100">*</span> : ''}
           </span>
           <input
