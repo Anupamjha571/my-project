@@ -72,6 +72,8 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     setValue,
     reset,
     setFocus,
+    setError,
+    clearErrors,
   } = useForm();
   const filedValues = watch();
 
@@ -255,6 +257,14 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
           null,
           (apiData) => {
             const updatedValues = { ...filedValues };
+            if (apiData?.errorMessage) {
+              setError(gstKey, {
+                type: 'custom',
+                message: 'Wrong GST number',
+              });
+              return;
+            }
+            clearErrors(gstKey);
 
             const isActive =
               apiData?.payload?.gstInStatus === 'Active' ||
