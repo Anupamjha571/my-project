@@ -27,7 +27,7 @@ export const UPDATE_ENACH = `${process.env.NEXT_PUBLIC_USER_V1}/user/mandate?use
 export const UPDATE_ESIGN = `${process.env.NEXT_PUBLIC_USER_V1}/user/esign?userId=`;
 export const UPDATE_KFS_ESIGN = `${process.env.NEXT_PUBLIC_USER_V1}/user/kfs/esignStatus?userId=`;
 export const VERIFY_BANK = `${process.env.NEXT_PUBLIC_USER_V1}/user/kyc/bank`;
-export const UPDATE_BANK = `${process.env.NEXT_PUBLIC_USER_V1}/account/bank`;
+export const UPDATE_BANK = `${process.env.NEXT_PUBLIC_ACCOUNT_V1}/account/bank`;
 export const PAYMENTS_API = `${process.env.NEXT_PUBLIC_ACCOUNT_V1}/account/payment/v1/pay`;
 export const REFRESH_TOKEN = `${AUTH_SERVICE}/refreshToken`;
 
@@ -35,4 +35,4 @@ export const PIN_CODE = `${MASTER_CONFIG_V1}/pincode/`;
 export const VALIDATE_GST = `${process.env.NEXT_PUBLIC_USER_V1}/user/kyc/gst?gstin=`;
 export const VALIDATE_PAN = `${process.env.NEXT_PUBLIC_USER_V1}/user/kyc/pan`;
 
-export const MASTER_BANK_V1 = `${MASTER_CONFIG_V1}/master/kyc/validate/bank`;
+export const MASTER_BANK_V1 = `${MASTER_CONFIG_V1}/kyc/validate/bank`;

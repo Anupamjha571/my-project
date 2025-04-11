@@ -48,6 +48,7 @@ const BankAccountDetails = () => {
     apiData: PromiseLike<{ payload: any }> | { payload: any }
   ) => {
     const { payload } = await apiData;
+    if (apiData?.errorMessage) toast.error(apiData?.errorMessage);
     if (payload?.accountStatus === 'VALID') {
       setSuccessMsg('Account verified successfully');
     } else {
@@ -62,8 +63,8 @@ const BankAccountDetails = () => {
     }
 
     const verifyBankUrl = attachParams(MASTER_BANK_V1, {
-      name: values?.accountHolderName,
-      accountNumber: values?.accountNumber,
+      name: values?.accountHolderName?.replace(' ', '+'),
+      bankAccount: values?.accountNumber,
       ifsc: values?.ifsc,
     });
 
@@ -87,6 +88,11 @@ const BankAccountDetails = () => {
     const data = await apiData;
     if (data?.errorMessage === 'accountNumber already exists') {
       setSuccessMsg('Account number already exists');
+    }
+
+    if (data?.errorMessage) {
+      toast.error(data?.errorMessage);
+      return;
     }
 
     const body = {
