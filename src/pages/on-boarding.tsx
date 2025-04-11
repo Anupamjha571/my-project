@@ -107,7 +107,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
       case 'LaEsignUrl':
         return <ESign data={data} />;
       case 'BankDetail':
-        return <BankAccountDetails />;
+        return <BankAccountDetails data={data} />;
       case 'MandateSignUrl':
         return <MandateSign data={data} />;
       case 'ProcessingFee':

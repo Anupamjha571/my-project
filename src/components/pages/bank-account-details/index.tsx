@@ -16,9 +16,10 @@ import {
   CookieNames,
   OnBoardingCardBtnClass,
 } from '@/utils/constants';
+import type { OnBoardingProps } from '@/utils/interfaceConstants';
 import { attachParams } from '@/utils/urlHelper';
 
-const BankAccountDetails = () => {
+const BankAccountDetails: React.FC<OnBoardingProps> = ({ data }) => {
   const router = useRouter();
   const [cookies] = useCookies(CookieNames);
   const [errorSendReq, loader, sendPostRequest] = useNewHttp();
@@ -85,13 +86,13 @@ const BankAccountDetails = () => {
   }
 
   const submitResponse = async (apiData: any) => {
-    const data = await apiData;
-    if (data?.errorMessage === 'accountNumber already exists') {
+    const dataRes = await apiData;
+    if (dataRes?.errorMessage === 'accountNumber already exists') {
       setSuccessMsg('Account number already exists');
     }
 
-    if (data?.errorMessage) {
-      toast.error(data?.errorMessage);
+    if (dataRes?.errorMessage) {
+      toast.error(dataRes?.errorMessage);
       return;
     }
 
@@ -110,20 +111,28 @@ const BankAccountDetails = () => {
     );
   };
 
-  const submitHandler = useCallback((submitData: any) => {
-    if (loader || loadingGetVerify) return;
+  const submitHandler = useCallback(
+    (submitData: any) => {
+      if (loader || loadingGetVerify) return;
 
-    if (!successMsg?.includes('success')) {
-      toast.error('Verify your bank account');
-      return;
-    }
-    const updateBankBody = {
-      ...values,
-      userId: cookies?.userId,
-    };
+      if (!successMsg?.includes('success')) {
+        toast.error('Verify your bank account');
+        return;
+      }
+      const updateBankBody = {
+        ...values,
+        userId: cookies?.userId,
+      };
 
-    sendSavePostRequest?.(UPDATE_BANK, 'POST', updateBankBody, submitResponse);
-  }, []);
+      sendSavePostRequest?.(
+        UPDATE_BANK,
+        'POST',
+        updateBankBody,
+        submitResponse
+      );
+    },
+    [successMsg, loadingGetVerify, loader]
+  );
 
   return (
     <div className="mt-5">
