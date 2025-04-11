@@ -18,7 +18,7 @@ import { getCurrentURL } from '@/utils/urlHelper';
 const Login = () => {
   const router = useRouter();
   const hostUrl = getCurrentURL();
-  const [cookies, setCookie] = useCookies(CookieNames);
+  const [cookies, setCookie, removeCookie] = useCookies(CookieNames);
   const [_, loading, sendPostReq] = useNewHttp();
   const {
     register,
@@ -30,6 +30,9 @@ const Login = () => {
 
   useEffect(() => {
     setFocus('phoneNumber');
+    CookieNames.forEach((cookie) => {
+      removeCookie(cookie, { path: '/' });
+    });
   }, []);
 
   async function getRes(data: { payload: string }) {
