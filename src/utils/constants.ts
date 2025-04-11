@@ -30,6 +30,7 @@ export const LoginScreenText = {
       form: {
         required: 'Phone number is required',
         maxLength: 10,
+        minLength: 10,
       },
       span: 'one',
     },
