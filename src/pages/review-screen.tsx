@@ -12,7 +12,7 @@ const ReviewScreen = () => {
   const handleClick = async () => {
     // if (cookies?.version === 'v1')
     await router.push({
-      pathname: `${process.env.NEXT_MERCHANT_V1}/auth`,
+      pathname: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth`,
       query: {
         token: cookies?.token,
         userId: cookies?.userId,

@@ -37,6 +37,7 @@ const NameDetails = () => {
       name: data?.fullName,
     };
 
+    console.log(process.env.NEXT_PUBLIC_MERCHANT_V1);
     await sendPostReq?.(CHECK_ACCOUNT, 'PATCH', body, async (res) => {
       if (res?.payload)
         // await router.push({
@@ -44,7 +45,7 @@ const NameDetails = () => {
         //   query: { pageId: '' },
         // });
         await router.push({
-          pathname: `${process.env.NEXT_MERCHANT_V1}/auth`,
+          pathname: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth`,
           query: {
             token: cookies?.token,
             userId: cookies?.userId,

@@ -53,7 +53,7 @@ const Index = () => {
       //   query: { pageId: '' },
       // });
       await router.push({
-        pathname: `${process.env.NEXT_MERCHANT_V1}/auth`,
+        pathname: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth`,
         query: {
           token: cookies?.token,
           userId: cookies?.userId,
@@ -83,7 +83,7 @@ const Index = () => {
 
       if (data?.version === 'v1') {
         await router.replace({
-          pathname: process.env.NEXT_MERCHANT_V1,
+          pathname: process.env.NEXT_PUBLIC_MERCHANT_V1,
           query: {
             token: data?.access_token,
             userId: data?.profiles?.[0]?.id,
