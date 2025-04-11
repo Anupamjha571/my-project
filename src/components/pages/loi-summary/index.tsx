@@ -77,6 +77,11 @@ const LoiSummary: React.FC<OnBoardingProps> = ({ data }) => {
     });
 
     async function getLoiData(submitData: any) {
+      if (submitData?.errorMessage) {
+        toast.error(submitData?.errorMessage);
+        return;
+      }
+
       const body = {
         data: null,
         pageId: data?.payload?.page?.id,
