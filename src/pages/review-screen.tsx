@@ -10,16 +10,16 @@ const ReviewScreen = () => {
   const [cookies] = useCookies(CookieNames);
 
   const handleClick = async () => {
-    if (cookies?.version === 'v1')
-      await router.push({
-        pathname: process.env.NEXT_MERCHANT_V1,
-        query: {
-          token: cookies?.token,
-          userId: cookies?.userId,
-          version: cookies?.version,
-        },
-      });
-    else router.push('/');
+    // if (cookies?.version === 'v1')
+    await router.push({
+      pathname: process.env.NEXT_MERCHANT_V1,
+      query: {
+        token: cookies?.token,
+        userId: cookies?.userId,
+        version: cookies?.version,
+      },
+    });
+    // else router.push('/');
   };
 
   return <CongratsUser handleClick={handleClick} />;
