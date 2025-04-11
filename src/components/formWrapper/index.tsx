@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import React from 'react';
 
@@ -207,11 +208,17 @@ const FormWrapper = (props) => {
         {pathname === '/login/' ? (
           <p className="mt-16 text-xs font-normal text-gray-0">
             {`${LoginScreenText.byContinuing}`}
-            <span className="cursor-pointer text-blue-100">{`${LoginScreenText.termsAndCond}`}</span>
+            <Link
+              href={'https://www.kredmint.com/terms-condition/'}
+              className="cursor-pointer text-blue-100"
+            >{`${LoginScreenText.termsAndCond}`}</Link>
             and
-            <span className="cursor-pointer text-blue-100">
+            <Link
+              href={'https://www.kredmint.com/privacy-policy/'}
+              className="cursor-pointer text-blue-100"
+            >
               {`${LoginScreenText.privacy}`}
-            </span>
+            </Link>
           </p>
         ) : null}
         <div className="mt-5"></div>
