@@ -1,3 +1,7 @@
+import type {
+  GetServerSidePropsContext,
+  GetServerSidePropsContext,
+} from 'next';
 import { useRouter } from 'next/router';
 import { useEffect } from 'react';
 import { useCookies } from 'react-cookie';
@@ -12,6 +16,7 @@ import WelcomeSvg from '@/public/welcome.svg';
 import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
 import { AuthMain } from '@/templates/AuthMain';
 import { CookieNames, LoginScreenText } from '@/utils/constants';
+import { parseCookies } from '@/utils/helper';
 import { getCurrentURL } from '@/utils/urlHelper';
 // import { SEND_OTP } from '@/utils/APIConstant';
 
@@ -30,9 +35,6 @@ const Login = () => {
 
   useEffect(() => {
     setFocus('phoneNumber');
-    CookieNames.forEach((cookie) => {
-      removeCookie(cookie, { path: '/' });
-    });
   }, []);
 
   async function getRes(data: { payload: string }) {
@@ -44,6 +46,9 @@ const Login = () => {
   }
 
   const submitHandler = async (data: any) => {
+    CookieNames.forEach((cookie) => {
+      removeCookie(cookie, { path: '/' });
+    });
     const body = {
       username: data.phoneNumber,
       medium: 'SMS',
@@ -117,17 +122,22 @@ const Login = () => {
 
 export default Login;
 
-// export async function getServerSideProps(context: GetServerSidePropsContext) {
-//   const tokenCookie = context.req;
-//   console.log(tokenCookie);
+export async function getServerSideProps(context: GetServerSidePropsContext) {
+  const cookies = parseCookies(context.req);
+  const { token, userId } = cookies;
 
-//   const cookies = .parse(context.req.headers.cookie || '');
-//   const token = cookies.token;
+  if (token && userId)
+    return {
+      redirect: {
+        destination: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${cookies?.token}&userId=${cookies?.userId}&version=v2`,
+        permanent: false,
+      },
+    };
 
-//   return {
-//     redirect: {
-//       destination: '/login',
-//       permanent: false,
-//     },
-//   };
-// }
+  return {
+    redirect: {
+      destination: '/login',
+      permanent: false,
+    },
+  };
+}

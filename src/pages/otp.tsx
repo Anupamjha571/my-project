@@ -1,3 +1,4 @@
+import type { GetServerSidePropsContext } from 'next';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
@@ -16,6 +17,7 @@ import WhatsappSvg from '@/public/whatsapp.svg';
 import { AuthMain } from '@/templates/AuthMain';
 import { CHECK_ACCOUNT, SEND_OTP } from '@/utils/APIConstant';
 import { CookieNames, OtpScreenText } from '@/utils/constants';
+import { parseCookies } from '@/utils/helper';
 
 const Index = () => {
   const router = useRouter();
@@ -271,3 +273,23 @@ const Index = () => {
 };
 
 export default Index;
+
+export async function getServerSideProps(context: GetServerSidePropsContext) {
+  const cookies = parseCookies(context.req);
+  const { token, userId } = cookies;
+
+  if (token && userId)
+    return {
+      redirect: {
+        destination: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${cookies?.token}&userId=${cookies?.userId}&version=v2`,
+        permanent: false,
+      },
+    };
+
+  return {
+    redirect: {
+      destination: '/login',
+      permanent: false,
+    },
+  };
+}
