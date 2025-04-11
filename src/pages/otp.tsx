@@ -86,7 +86,7 @@ const Index = () => {
               },
             });
           } else {
-            await router.push('/name-screen');
+            await router.replace('/name-screen');
           }
         },
         null,
