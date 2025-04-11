@@ -2,7 +2,6 @@ import Image from 'next/image';
 import type { ReactNode } from 'react';
 import React from 'react';
 
-import NeedHelp from '@/components/need-help';
 import BenefitsRightSvg from '@/public/benefits-right.svg';
 import KredmintLogo from '@/public/kredmint-logo.svg';
 import { KredmintBenefits } from '@/utils/constants';
@@ -42,9 +41,9 @@ type IAuthMainProps = {
 
 const AuthMainForDesktop = (props: IAuthMainProps) => (
   <div className="h-screen bg-gray-c2">
-    <div className="flex justify-end p-4">
+    {/* <div className="flex justify-end p-4">
       <NeedHelp />
-    </div>
+    </div> */}
     <div
       className="flex items-center justify-center"
       style={{ height: 'calc(100vh - 76px)' }}

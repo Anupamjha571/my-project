@@ -1,15 +1,12 @@
 import Image from 'next/image';
 import { useRouter } from 'next/router';
 import React, { useState } from 'react';
+import { useCookies } from 'react-cookie';
 
 import KredmintLogo from '@/public/kredmint-logo.svg';
-import ProfileLogo from '@/public/profile.svg';
-
-import NeedHelp from '../need-help';
-import { useCookies } from 'react-cookie';
-import { CookieNames } from '@/utils/constants';
-
 import LogoutSvg from '@/public/logout.svg';
+import ProfileLogo from '@/public/profile.svg';
+import { CookieNames } from '@/utils/constants';
 
 const Header = () => {
   const router = useRouter();
@@ -33,9 +30,9 @@ const Header = () => {
           onClick={() => router.push('/')}
         />
         <div className="flex items-center gap-3">
-          <NeedHelp />
+          {/* <NeedHelp /> */}
           <div
-            className="flex size-10 items-center justify-center rounded-[50px] bg-gray-c4 cursor-pointer"
+            className="flex size-10 cursor-pointer items-center justify-center rounded-[50px] bg-gray-c4"
             onMouseEnter={() => setShowTooltip(true)}
             onClick={() => setShowTooltip(!showTooltip)}
           >
