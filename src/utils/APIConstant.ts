@@ -30,6 +30,7 @@ export const VERIFY_BANK = `${process.env.NEXT_PUBLIC_USER_V1}/user/kyc/bank`;
 export const UPDATE_BANK = `${process.env.NEXT_PUBLIC_ACCOUNT_V1}/account/bank`;
 export const PAYMENTS_API = `${process.env.NEXT_PUBLIC_ACCOUNT_V1}/account/payment/v1/pay`;
 export const REFRESH_TOKEN = `${AUTH_SERVICE}/refreshToken`;
+export const REFRESH_TOKEN_V1 = `${process.env.NEXT_PUBLIC_AUTH_V1}/oauth/token`;
 
 export const PIN_CODE = `${MASTER_CONFIG_V1}/pincode/`;
 export const VALIDATE_GST = `${process.env.NEXT_PUBLIC_USER_V1}/user/kyc/gst?gstin=`;

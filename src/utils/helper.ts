@@ -4,7 +4,7 @@ import moment from 'moment';
 import type { GetServerSidePropsContext } from 'next';
 import Router from 'next/router';
 
-import { REFRESH_TOKEN } from './APIConstant';
+import { REFRESH_TOKEN_V1 } from './APIConstant';
 import { SpanValues } from './constants';
 
 export const capitalize = (str: string) => {
@@ -258,9 +258,14 @@ export async function RefreshAuthToken(
     throw new Error('Missing token or refreshToken');
   }
 
+  // const refreshTokenBody = {
+  //   token,
+  //   refreshToken,
+  // };
+
   const refreshTokenBody = {
-    token,
-    refreshToken,
+    grant_type: 'refresh_token',
+    refresh_token: refreshToken,
   };
 
   const response = await fetch(endpoint, {
@@ -313,7 +318,7 @@ export async function fetchWithAuth(
     await RefreshAuthToken(
       cookies?.token,
       cookies?.refreshToken,
-      REFRESH_TOKEN
+      REFRESH_TOKEN_V1
     );
   }
 

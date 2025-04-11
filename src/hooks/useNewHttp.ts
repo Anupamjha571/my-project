@@ -2,7 +2,7 @@ import { useRouter } from 'next/router';
 import { useState } from 'react';
 import { useCookies } from 'react-cookie';
 
-import { REFRESH_TOKEN } from '@/utils/APIConstant';
+import { REFRESH_TOKEN_V1 } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
 import { RefreshAuthToken } from '@/utils/helper';
 
@@ -52,7 +52,7 @@ const useNewHttp = () => {
         await RefreshAuthToken(
           cookies?.token,
           cookies?.refreshToken,
-          REFRESH_TOKEN
+          REFRESH_TOKEN_V1
         );
       }
 
