@@ -1,4 +1,3 @@
-import type { GetServerSidePropsContext } from 'next';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
@@ -17,7 +16,6 @@ import WhatsappSvg from '@/public/whatsapp.svg';
 import { AuthMain } from '@/templates/AuthMain';
 import { CHECK_ACCOUNT, SEND_OTP } from '@/utils/APIConstant';
 import { CookieNames, OtpScreenText } from '@/utils/constants';
-import { parseCookies } from '@/utils/helper';
 
 const Index = () => {
   const router = useRouter();
@@ -48,24 +46,24 @@ const Index = () => {
     return () => clearInterval(timer);
   }, [timeLeft]);
 
-  async function getAccRes(data: any) {
-    if (data?.payload?.name) {
-      // await router.replace({
-      //   pathname: `/on-boarding`,
-      //   query: { pageId: '' },
-      // });
-      await router.push({
-        pathname: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth`,
-        query: {
-          token: cookies?.token,
-          userId: cookies?.userId,
-          version: cookies?.version,
-        },
-      });
-    } else {
-      await router.push('/name-screen');
-    }
-  }
+  // async function getAccRes(data: any) {
+  //   if (data?.payload?.name) {
+  //     // await router.replace({
+  //     //   pathname: `/on-boarding`,
+  //     //   query: { pageId: '' },
+  //     // });
+  //     await router.push({
+  //       pathname: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth`,
+  //       query: {
+  //         token: cookies?.token,
+  //         userId: cookies?.userId,
+  //         version: cookies?.version,
+  //       },
+  //     });
+  //   } else {
+  //     await router.push('/name-screen');
+  //   }
+  // }
 
   async function getOtpRes(data: any) {
     if (data?.accountId) {
@@ -73,7 +71,24 @@ const Index = () => {
         `${CHECK_ACCOUNT}?accountId=${data?.accountId}`,
         'GET',
         null,
-        getAccRes,
+        async (res: { payload: { name: string } }) => {
+          if (res?.payload?.name) {
+            // await router.replace({
+            //   pathname: `/on-boarding`,
+            //   query: { pageId: '' },
+            // });
+            await router.push({
+              pathname: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth`,
+              query: {
+                token: data?.access_token,
+                userId: data?.profiles?.[0]?.id,
+                version: data?.version,
+              },
+            });
+          } else {
+            await router.push('/name-screen');
+          }
+        },
         null,
         `Bearer ${data?.access_token}` // For V1 API's
       );
@@ -274,22 +289,22 @@ const Index = () => {
 
 export default Index;
 
-export async function getServerSideProps(context: GetServerSidePropsContext) {
-  const cookies = parseCookies(context.req);
-  const { token, userId } = cookies;
+// export async function getServerSideProps(context: GetServerSidePropsContext) {
+//   const cookies = parseCookies(context.req);
+//   const { token, userId } = cookies;
 
-  if (token && userId)
-    return {
-      redirect: {
-        destination: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${cookies?.token}&userId=${cookies?.userId}&version=v2`,
-        permanent: false,
-      },
-    };
+//   if (token && userId)
+//     return {
+//       redirect: {
+//         destination: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${cookies?.token}&userId=${cookies?.userId}&version=v2`,
+//         permanent: false,
+//       },
+//     };
 
-  return {
-    redirect: {
-      destination: '/login',
-      permanent: false,
-    },
-  };
-}
+//   return {
+//     redirect: {
+//       destination: '/login',
+//       permanent: false,
+//     },
+//   };
+// }
