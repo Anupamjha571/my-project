@@ -47,7 +47,7 @@ const useNewHttp = () => {
         CookieNames.forEach((cookie) => {
           removeCookie(cookie, { path: '/' });
         });
-        await router.replace('/login');
+        // await router.replace('/login');
 
         await RefreshAuthToken(
           cookies?.token,

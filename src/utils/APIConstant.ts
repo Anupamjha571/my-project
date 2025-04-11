@@ -9,6 +9,8 @@ export const bn = '123';
 export const BASIC_TOKEN =
   'Basic UXFwd2RaNlZiVGtOcG0wRmtYc2NDekd5ZDY6VzRwcW9YUndKN2RzeUczejh3dWd5OEJERDd2SHZy';
 
+export const BASIC_TOKEN_V1 = 'Basic b2F1dGhfY2xpZW50X2lkOnNlY3JldC1hcHA=';
+
 export const WORKFLOW_NAMES = `${MASTER_CONFIG}workflow/old/`;
 export const PAGE_CONSTANTS = `${MASTER_CONFIG}page/`;
 export const USER_PROFILE_SAVE = `${LEAD_SERVICE}/userProfileStage/submit?userProfileId=`;

@@ -1,3 +1,4 @@
+import { BASIC_TOKEN_V1 } from '@/utils/APIConstant';
 import { callFlutterHandlers, setLocalStorage } from '@/utils/helper';
 
 export async function PostApi(
@@ -10,8 +11,7 @@ export async function PostApi(
     method: 'POST',
     headers: {
       'Content-Type': contentType || 'application/json',
-      Authorization:
-        accessToken || 'Basic b2F1dGhfY2xpZW50X2lkOnNlY3JldC1hcHA=',
+      Authorization: accessToken || BASIC_TOKEN_V1,
     },
     body: dataBody,
   };

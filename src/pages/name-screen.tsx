@@ -37,7 +37,6 @@ const NameDetails = () => {
       name: data?.fullName,
     };
 
-    console.log(process.env.NEXT_PUBLIC_MERCHANT_V1);
     await sendPostReq?.(CHECK_ACCOUNT, 'PATCH', body, async (res) => {
       if (res?.payload)
         // await router.push({

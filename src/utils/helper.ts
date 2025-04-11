@@ -4,7 +4,7 @@ import moment from 'moment';
 import type { GetServerSidePropsContext } from 'next';
 import Router from 'next/router';
 
-import { REFRESH_TOKEN_V1 } from './APIConstant';
+import { BASIC_TOKEN_V1, REFRESH_TOKEN_V1 } from './APIConstant';
 import { SpanValues } from './constants';
 
 export const capitalize = (str: string) => {
@@ -263,24 +263,31 @@ export async function RefreshAuthToken(
   //   refreshToken,
   // };
 
-  const refreshTokenBody = {
-    grant_type: 'refresh_token',
-    refresh_token: refreshToken,
-  };
-
   const response = await fetch(endpoint, {
     method: 'POST',
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/x-www-form-urlencoded',
+      Authorization: BASIC_TOKEN_V1,
     },
-    body: JSON.stringify(refreshTokenBody),
+    body: new URLSearchParams({
+      grant_type: 'refresh_token',
+      refresh_token: refreshToken,
+    }).toString(),
   });
 
-  if (!response.ok) {
-    throw new Error(`Token refresh failed: ${response.statusText}`);
+  if (response.status === 401) {
+    Router.replace('/login');
   }
   const data = await response.json();
-  console.log({ refreshTokenData: data });
+
+  // Delete cookies
+  document.cookie = 'token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC';
+  document.cookie =
+    'refreshToken=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC';
+
+  // Set cookies
+  document.cookie = `token=${data.access_token}; path=/;`;
+  document.cookie = `refreshToken=${data.refresh_token}; path=/;`;
 
   return data;
 }
