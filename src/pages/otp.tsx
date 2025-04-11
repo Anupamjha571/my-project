@@ -48,9 +48,17 @@ const Index = () => {
 
   async function getAccRes(data: any) {
     if (data?.payload?.name) {
-      await router.replace({
-        pathname: `/on-boarding`,
-        query: { pageId: '' },
+      // await router.replace({
+      //   pathname: `/on-boarding`,
+      //   query: { pageId: '' },
+      // });
+      await router.push({
+        pathname: `${process.env.NEXT_MERCHANT_V1}/auth`,
+        query: {
+          token: cookies?.token,
+          userId: cookies?.userId,
+          version: cookies?.version,
+        },
       });
     } else {
       await router.push('/name-screen');

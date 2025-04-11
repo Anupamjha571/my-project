@@ -39,9 +39,17 @@ const NameDetails = () => {
 
     await sendPostReq?.(CHECK_ACCOUNT, 'PATCH', body, async (res) => {
       if (res?.payload)
+        // await router.push({
+        //   pathname: `/on-boarding`,
+        //   query: { pageId: '' },
+        // });
         await router.push({
-          pathname: `/on-boarding`,
-          query: { pageId: '' },
+          pathname: `${process.env.NEXT_MERCHANT_V1}/auth`,
+          query: {
+            token: cookies?.token,
+            userId: cookies?.userId,
+            version: cookies?.version,
+          },
         });
       else if (res?.errorMessage) toast.error(res?.errorMessage);
     });
