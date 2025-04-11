@@ -4,7 +4,6 @@ import { useCookies } from 'react-cookie';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
 
-import Button from '@/components/Button';
 import FormWrapper from '@/components/formWrapper';
 import Loader from '@/components/loader';
 import useNewHttp from '@/hooks/useNewHttp';
@@ -97,7 +96,7 @@ const Login = () => {
             setFocus={setFocus}
             submitHandler={submitHandler}
           />
-          <div className="mt-4 flex flex-col justify-between gap-4">
+          {/* <div className="mt-4 flex flex-col justify-between gap-4">
             <div className="flex w-full items-center justify-between">
               <div className="w-1/3 border-t border-solid border-gray-100"></div>
               <span>OR</span>
@@ -108,7 +107,7 @@ const Login = () => {
               btnType={'secondary'}
               onClick={onContinueWIthEmail}
             />
-          </div>
+          </div> */}
         </div>
       </div>
     </AuthMain>
