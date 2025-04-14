@@ -301,6 +301,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
                   btnDivClass={'h-[7vh]'}
                   setFocus={setFocus}
                   btnType={DirectorDetailsScreenText.btnType}
+                  formBtn={true}
                 />
               </div>
             </div>
