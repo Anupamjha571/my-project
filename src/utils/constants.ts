@@ -373,7 +373,7 @@ export const ItrDetailsScreenText = {
     'We ask this to verify financial information and support your application process.',
   headerText: 'ITR Details',
   btnText: 'Confirm & Proceed',
-  securityText: 'We will auto fetch the ITR details in username & password.',
+  securityText: 'We will auto fetch the ITR details in pan & password.',
 };
 
 export const StepperData = [
