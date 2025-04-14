@@ -1,7 +1,9 @@
 import Image from 'next/image';
+import { useState } from 'react';
 
 import useWindowDimesions from '@/hooks/useWindowDimensions';
 import DeleteIconSvg from '@/public/delete-icon.svg';
+import EyeIcon from '@/public/eye.svg';
 import FileIconSvg from '@/public/file-icon.svg';
 import RightSvg from '@/public/right.svg';
 import FileUploadSvg from '@/public/upload-icon.svg';
@@ -93,7 +95,12 @@ export const Input = ({
   watch,
 }: FormFieldProps) => {
   const value = watch(id);
+  const [showVal, setShowVal] = useState('password');
   const { isDesktopView } = useWindowDimesions();
+
+  const condition =
+    id?.toLowerCase()?.includes('pass') ||
+    id?.toLowerCase()?.includes('aadhar');
 
   return (
     <div
@@ -117,11 +124,23 @@ export const Input = ({
             }`}
           >
             {placeholder}
+            {condition && (
+              <Image
+                src={EyeIcon}
+                alt="EyeIcon"
+                className="absolute right-2 cursor-pointer"
+                onClick={() => {
+                  if (showVal === 'password') {
+                    setShowVal('text');
+                  } else setShowVal('password');
+                }}
+              />
+            )}
             {form?.required ? <span className="text-red-100">*</span> : ''}
           </span>
           <input
             className={`w-full text-xs outline-none placeholder:text-xs placeholder:text-gray-1000`}
-            type={type}
+            type={condition ? showVal : type}
             disabled={disable}
             placeholder={`${placeholder}   ${form?.required ? '*' : ''}`}
             id={id}

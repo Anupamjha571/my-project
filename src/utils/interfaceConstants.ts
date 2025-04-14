@@ -84,6 +84,7 @@ export interface OnBoardingProps {
         heading: {
           title: string;
           subTitle: string;
+          pageLogo: string;
         };
         fields: FieldsConstantFromApi[];
         name: string;

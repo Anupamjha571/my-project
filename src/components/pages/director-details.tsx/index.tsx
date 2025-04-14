@@ -48,6 +48,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
     () => ({
       headerText: data?.payload?.page?.heading?.title,
       subTitle: data?.payload?.page?.heading?.subTitle,
+      logo: data?.payload?.page?.heading?.pageLogo,
     }),
     [data]
   );
