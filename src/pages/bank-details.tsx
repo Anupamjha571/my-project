@@ -1,6 +1,6 @@
 /* eslint-disable no-nested-ternary */
 import { useRouter } from 'next/router';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
@@ -79,7 +79,10 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
   const submitHandler = async (submitData: any) => {
     const body = {
       documents: form?.[0]?.files?.length ? form?.[0]?.files : [],
-      staticPageRes: submitData,
+      staticPageRes: {
+        txnId: router?.query?.txnId,
+        status: router?.query?.status,
+      },
       data: null,
       pageId: data?.payload?.page?.id,
       pageCategory: data?.payload?.page?.category,
@@ -183,11 +186,22 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
         }
       }, 500);
     }
-    submitHandler(netBankingData);
+    // submitHandler(netBankingData);
   }
+
+  useEffect(() => {
+    if (!router?.isReady) return;
+
+    if (router?.query?.status === 'false') {
+      toast.error(
+        'Unable to fetch bank statement at the moment. Please try again later.'
+      );
+    } else submitHandler();
+  }, [router.isReady]);
 
   const fetchHandeler = () => {
     if (loading) return;
+    if (router?.query?.txnId === '' || router?.query?.status || '') return;
     setFileUploadLoader(true);
     sendNetBankingReq?.(
       `${NET_BANKING}${cookies?.userId}`,
