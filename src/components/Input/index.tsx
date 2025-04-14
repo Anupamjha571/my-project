@@ -12,14 +12,12 @@ export const LoginInput = ({
   id,
   type,
   placeholder,
-  max,
   errors,
   register,
   form,
   errorFields,
   span,
   disable,
-  onPaste,
   watch,
 }: FormFieldProps) => {
   const value = watch(id);
@@ -46,7 +44,9 @@ export const LoginInput = ({
             id={id}
             // max={max}
             autoFocus
-            onPaste={onPaste}
+            onPaste={(e: React.ChangeEvent<HTMLInputElement>) =>
+              e.preventDefault()
+            }
             onWheel={(e: React.ChangeEvent<HTMLInputElement>) =>
               e.target.blur()
             }
