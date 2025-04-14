@@ -38,6 +38,7 @@ const KfsSign: React.FC<OnBoardingProps> = ({ data }) => {
         data: null,
         pageId: data?.payload?.page?.id,
         pageCategory: data?.payload?.page?.category,
+        prvPageId: data?.payload?.page?.prvPageId,
       };
 
       sendSubmitRequest?.(

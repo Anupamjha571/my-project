@@ -62,6 +62,7 @@ const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
       pageId: data?.payload?.page?.id,
       pageCategory: data?.payload?.page?.category,
       refId: submitData?.payload?.refId,
+      prvPageId: data?.payload?.page?.prvPageId,
     };
 
     sendPostRequest?.(

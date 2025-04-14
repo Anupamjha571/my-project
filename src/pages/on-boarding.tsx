@@ -185,6 +185,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
         data: updatedObject,
         pageId: data?.payload?.page?.id,
         pageCategory: data?.payload?.page?.category,
+        prvPageId: data?.payload?.page?.prvPageId,
       };
 
       sendPostRequest?.(

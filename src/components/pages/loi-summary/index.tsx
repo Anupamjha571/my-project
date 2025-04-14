@@ -87,6 +87,7 @@ const LoiSummary: React.FC<OnBoardingProps> = ({ data }) => {
         pageId: data?.payload?.page?.id,
         pageCategory: data?.payload?.page?.category,
         staticPageRes: submitData,
+        prvPageId: data?.payload?.page?.prvPageId,
       };
 
       sendSubmitApi?.(

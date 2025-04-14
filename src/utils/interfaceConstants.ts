@@ -92,6 +92,7 @@ export interface OnBoardingProps {
         name: string;
         category: string;
         id: string;
+        prvPageId: string;
       };
       esignUrl: string;
       enachPageUrl: string;

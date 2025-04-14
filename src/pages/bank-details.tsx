@@ -87,6 +87,7 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
       pageId: data?.payload?.page?.id,
       pageCategory: data?.payload?.page?.category,
       refId: submitData?.payload?.refId || null,
+      prvPageId: data?.payload?.page?.prvPageId,
     };
 
     sendPostRequest?.(
