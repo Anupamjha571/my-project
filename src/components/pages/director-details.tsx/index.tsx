@@ -209,24 +209,13 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
       (ele) => ele?.pan === filedValues?.pan
     );
 
-    const isMobileDuplicate = directors.some(
-      (ele) => ele?.mobile === filedValues?.mobile
-    );
-
-    if (isMobileDuplicate) {
-      setError('mobile', {
-        type: 'custom',
-        message: 'Director with same mobile already registered.',
-      });
-    } else clearErrors('mobile');
-
     if (isPanDuplicate) {
       setError('pan', {
         type: 'custom',
         message: 'Director with same PAN already registered.',
       });
     } else clearErrors('pan');
-  }, [filedValues?.pan, directors, filedValues?.mobile]);
+  }, [filedValues?.pan, directors]);
 
   useEffect(() => {
     const cleanTimeout = setTimeout(() => {
