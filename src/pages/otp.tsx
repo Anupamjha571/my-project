@@ -71,12 +71,25 @@ const Index = () => {
         `${CHECK_ACCOUNT}?accountId=${data?.accountId}`,
         'GET',
         null,
-        async (res: { payload: { name: string } }) => {
-          if (res?.payload?.name) {
-            // await router.replace({
-            //   pathname: `/on-boarding`,
-            //   query: { pageId: '' },
-            // });
+        async (res: { payload: any }) => {
+          // async (res: { payload: { name: string } }) => {
+          // if (res?.payload?.name) {
+          //   await router.replace({
+          //     pathname: `/on-boarding`,
+          //     query: { pageId: '' },
+          //   });
+          //   await router.push({
+          //     pathname: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth`,
+          //     query: {
+          //       token: data?.access_token,
+          //       userId: data?.profiles?.[0]?.id,
+          //       version: data?.version,
+          //     },
+          //   });
+          // } else {
+          //   await router.replace('/name-screen');
+          // }
+          if (res?.payload)
             await router.push({
               pathname: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth`,
               query: {
@@ -85,9 +98,6 @@ const Index = () => {
                 version: data?.version,
               },
             });
-          } else {
-            await router.replace('/name-screen');
-          }
         },
         null,
         `Bearer ${data?.access_token}` // For V1 API's

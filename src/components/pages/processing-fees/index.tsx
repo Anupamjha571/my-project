@@ -1,15 +1,18 @@
 import React, { useEffect, useState } from 'react';
+import { useCookies } from 'react-cookie';
 import toast from 'react-hot-toast';
 
 import Button from '@/components/Button';
 import useNewHttp from '@/hooks/useNewHttp';
 import { PAYMENTS_API } from '@/utils/APIConstant';
+import { CookieNames } from '@/utils/constants';
 import { formatCurrency, LoadScript } from '@/utils/helper';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 
 let cashfree;
 
 const ProcessingFees: React.FC<OnBoardingProps> = ({ data }) => {
+  const [cookies] = useCookies(CookieNames);
   const [processingData, setProcessingData] = useState({});
   const [pgData, setPgData] = useState({});
   const [loader, setLoader] = useState(false);
@@ -66,7 +69,7 @@ const ProcessingFees: React.FC<OnBoardingProps> = ({ data }) => {
       if (paymentInitRes?.payload?.pgSessionId) {
         const checkoutOptions = {
           paymentSessionId: paymentInitRes?.payload?.pgSessionId,
-          returnUrl: `${window.location.origin}/repayment-payment-details?pgName=CASH_FREE&pgSessionId=${paymentInitRes?.payload?.pgSessionId}&orderId={order_id}`,
+          returnUrl: `${process.env.NEXT_PUBLIC_MERCHANT}/repayment-payment-details?pgName=CASH_FREE&pgSessionId=${paymentInitRes?.payload?.pgSessionId}&orderId={order_id}&token=${cookies?.token}`,
         };
         cashfree.checkout(checkoutOptions).then(function (result) {
           if (result.error) {
