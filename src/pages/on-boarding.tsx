@@ -336,6 +336,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 btnDivClass={'h-[7vh]'}
                 btnType={'primary'}
                 loader={Boolean(loader)}
+                formBtn={true}
               />
             </div>
           )}
@@ -367,6 +368,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                   btnDivClass={'h-[7vh]'}
                   btnType={'primary'}
                   loader={Boolean(loader)}
+                  formBtn={true}
                 />
               </div>
             )}

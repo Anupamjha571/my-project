@@ -36,6 +36,7 @@ const FormWrapper = (props) => {
     handleVerification,
     hidebtn,
     fileDeleteHandeler,
+    formBtn,
   } = props;
 
   return (
@@ -228,6 +229,7 @@ const FormWrapper = (props) => {
             btnType={btnType}
             className={btnClass}
             loader={loader}
+            formBtn={formBtn}
           />
         )}
       </div>

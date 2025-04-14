@@ -11,6 +11,7 @@ interface ButtonProps {
   className?: string;
   onClick?: () => void;
   loader: boolean;
+  formBtn?: boolean;
 }
 
 const Button: FC<ButtonProps> = ({
@@ -20,6 +21,7 @@ const Button: FC<ButtonProps> = ({
   className,
   onClick,
   loader,
+  formBtn,
 }) => {
   const btnStyle = `w-full rounded-[100px] p-3 text-center text-sm font-medium ${
     btnType === 'primary'
@@ -28,16 +30,40 @@ const Button: FC<ButtonProps> = ({
   } ${className}`;
 
   return (
-    <button className={btnStyle} onClick={onClick}>
-      {!loader ? (
-        <>
-          {btnImg ? <Image src={btnImg} alt="InfoImg" /> : null}
-          <span className={`${btnImg ? 'pl-2' : 'pl-0'}`}>{btnName}</span>
-        </>
+    <>
+      {formBtn ? (
+        <div className="fixed inset-x-0 bottom-0 p-1 sm:sticky ">
+          <button
+            className={`float-right w-80 rounded-[100px] p-3 text-center text-sm font-medium ${
+              btnType === 'primary'
+                ? 'bg-blue-100 text-white-300'
+                : 'border border-solid border-gray-100'
+            }`}
+            onClick={onClick}
+          >
+            {!loader ? (
+              <>
+                {btnImg ? <Image src={btnImg} alt="InfoImg" /> : null}
+                <span className={`${btnImg ? 'pl-2' : 'pl-0'}`}>{btnName}</span>
+              </>
+            ) : (
+              <Loader />
+            )}
+          </button>
+        </div>
       ) : (
-        <Loader />
+        <button className={btnStyle} onClick={onClick}>
+          {!loader ? (
+            <>
+              {btnImg ? <Image src={btnImg} alt="InfoImg" /> : null}
+              <span className={`${btnImg ? 'pl-2' : 'pl-0'}`}>{btnName}</span>
+            </>
+          ) : (
+            <Loader />
+          )}
+        </button>
       )}
-    </button>
+    </>
   );
 };
 

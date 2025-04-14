@@ -155,6 +155,7 @@ const BankAccountDetails: React.FC<OnBoardingProps> = ({ data }) => {
         verifyBank={true}
         successMsg={successMsg}
         handleVerification={handleVerification}
+        formBtn={true}
       />
     </div>
   );
