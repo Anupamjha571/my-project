@@ -193,6 +193,8 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
   useEffect(() => {
     if (!router?.isReady) return;
 
+    if (!router?.query?.status) return;
+
     if (router?.query?.status === 'false') {
       toast.error(
         'Unable to fetch bank statement at the moment. Please try again later.'
