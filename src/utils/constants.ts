@@ -706,7 +706,7 @@ export const ReviewScreenText = {
     'Our team is now reviewing your application to ensure everything is correct.',
   textList2: 'Your application will be processed within 12 hours.',
   textList3:
-    'You can check the status of your application anytime in “Loan” tab in the app.',
+    'You can check the status of your application anytime by logging into your account.',
   btnName: 'Proceed to dashboard',
   btnType: 'primary',
 };
