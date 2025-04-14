@@ -11,6 +11,7 @@ const ConfirmDirectorDetails = ({
   onEdit,
   onSave,
   onDelete,
+  category,
 }) => {
   const { isDesktopView } = useWindowDimesions();
   return (
@@ -29,11 +30,15 @@ const ConfirmDirectorDetails = ({
             ))}
           </div>
           <div className="flex gap-4 p-4">
-            <Button
-              btnName={'Add More'}
-              btnType={'secondary'}
-              onClick={addMoreDirector}
-            />
+            {category !== 'IndividualPromoter' ? (
+              <Button
+                btnName={'Add More'}
+                btnType={'secondary'}
+                onClick={addMoreDirector}
+              />
+            ) : (
+              ''
+            )}
             <Button
               btnName={'Confirm Details'}
               btnType={'primary'}
@@ -58,13 +63,17 @@ const ConfirmDirectorDetails = ({
                 />
               ))}
             </div>
-            <Button
-              btnName={'Add more (Optional)'}
-              btnType={'secondary'}
-              btnImg={PlusIcon}
-              className="mt-4 flex !w-64 items-center justify-center !rounded-lg border-blue-100 text-blue-100"
-              onClick={addMoreDirector}
-            />
+            {category !== 'IndividualPromoter' ? (
+              <Button
+                btnName={'Add more (Optional)'}
+                btnType={'secondary'}
+                btnImg={PlusIcon}
+                className="mt-4 flex !w-64 items-center justify-center !rounded-lg border-blue-100 text-blue-100"
+                onClick={addMoreDirector}
+              />
+            ) : (
+              ''
+            )}
           </div>
           <div className="float-end mt-4 flex w-1/2">
             <Button

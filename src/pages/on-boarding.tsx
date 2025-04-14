@@ -90,9 +90,13 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   const renderComponent = () => {
     console.log(data?.payload);
 
+    const category = data?.payload?.page?.category?.toLowerCase();
+
+    if (category?.includes('promoter')) {
+      return <DirectorDetails data={data} />;
+    }
+
     switch (data?.payload?.page?.category) {
-      case 'Promoter':
-        return <DirectorDetails data={data} />;
       case 'BankStatement':
         return <BankDetails data={data} />;
       case 'Itr':
@@ -114,7 +118,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
       case 'ProcessingFee':
         return <ProcessingFees data={data} />;
       default:
-        return '';
+        return null;
     }
   };
 

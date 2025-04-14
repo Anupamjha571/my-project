@@ -315,6 +315,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
               onEdit={directorEditHandeler}
               onDelete={onDeleteHandeler}
               onSave={onSaveHandeler}
+              category={data?.payload?.page?.category}
             />
           </>
         )}
