@@ -246,7 +246,7 @@ const Index = () => {
           <p className="mt-2 text-sm font-normal">
             +91 {mobileNum}{' '}
             <span
-              className="text-blue-100 underline"
+              className="cursor-pointer text-blue-100 underline"
               onClick={async () => router.push('/login')}
             >
               {' '}
