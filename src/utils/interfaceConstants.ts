@@ -41,12 +41,14 @@ export interface WithChildren {
 export interface OnBoardingCardProps extends WithChildren {
   heading: string;
   subHeading: string;
+  logo: string;
 }
 
 export interface MainForDesktopProps extends WithChildren {
   title: {
     headerText: string;
     subTitle: string;
+    logo: string;
   };
   loader: boolean;
 }

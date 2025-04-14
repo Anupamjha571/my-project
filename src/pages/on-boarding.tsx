@@ -345,10 +345,10 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
       ) : (
         <>
           <AuthMain
-            img={BusinessSvg}
+            img={headings?.logo || BusinessSvg}
             eclipiseSvg={WelcomeEclipiseSvg}
-            title={OnBoardingDetailsScreenText.title}
-            subTitle={OnBoardingDetailsScreenText.subTitle}
+            title={headings.headerText}
+            subTitle={headings.subTitle}
             headerText={OnBoardingDetailsScreenText.headerText}
           >
             {renderComponent() ? (

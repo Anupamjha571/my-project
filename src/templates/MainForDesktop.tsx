@@ -19,6 +19,7 @@ const MainForDesktop: React.FC<MainForDesktopProps> = ({
     <OnBoardingCard
       heading={title?.headerText || ''}
       subHeading={title?.subTitle || ''}
+      logo={title?.logo || ''}
     >
       {children}
     </OnBoardingCard>
