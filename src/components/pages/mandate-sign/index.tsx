@@ -67,7 +67,7 @@ const MandateSign: React.FC<OnBoardingProps> = ({ data }) => {
             message: event.data.message,
             txnId: event.data.txn_id,
           },
-          documentId: urlFromQueryParam,
+          documentId: event.data.digio_doc_id,
         };
 
         sendPatchRequest?.(
