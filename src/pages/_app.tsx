@@ -10,11 +10,10 @@ import { Toaster } from 'react-hot-toast';
 import { QueryClient, QueryClientProvider } from 'react-query';
 
 import { SidebarDataProvider } from '@/context/SidebarDataContext';
+import useDisableRightClick from '@/hooks/useDisableRightClick';
 import useWindowDimesions from '@/hooks/useWindowDimensions';
 import MainForDesktop from '@/templates/MainForDesktop';
 import { StepperData } from '@/utils/constants';
-
-import useDisableRightClick from '../hooks/useDisableRightClick';
 
 type NextPageWithLayout = {
   getLayout?: (page: ReactElement) => ReactNode;
