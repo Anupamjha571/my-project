@@ -85,6 +85,7 @@ export interface OnBoardingProps {
       meta: {
         mobile: string;
         pan: string;
+        gst: string;
       };
       page: {
         heading: {

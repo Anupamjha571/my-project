@@ -98,7 +98,7 @@ const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
       userId: cookies?.userId,
       request: {
         type: 'EMAIL',
-        gstin: ['09AAJCK6298G1ZX'], // For Now Kredmint Gst Hardcoded
+        gstin: [data?.payload?.meta?.gst], // For Now Kredmint Gst Hardcoded
         email: [allFields?.gstEmail],
       },
     };
@@ -119,7 +119,7 @@ const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
             <TextInfo
               img={LockScreen}
               alt="LockScreen"
-              text={GstInfoScreenText.securityText}
+              text={`${GstInfoScreenText.securityText} ${data?.payload?.meta?.gst}`}
               classNName={undefined}
             />
 
@@ -135,7 +135,7 @@ const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
                 setValue={setValue}
                 btnClass={OnBoardingCardBtnClass}
                 hidebtn={true}
-                btnDivClass={'h-[0vh]'}
+                btnDivClass={'!h-[0vh]'}
                 setFocus={setFocus}
               />
               {/* <p>Your email has been automatically fetched.</p> */}
@@ -153,7 +153,7 @@ const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
             <TextInfo
               img={LockScreen}
               alt="LockScreen"
-              text={GstInfoScreenText.securityText}
+              text={`${GstInfoScreenText.securityText} ${data?.payload?.meta?.gst}`}
               classNName={undefined}
             />
 
@@ -168,7 +168,7 @@ const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
                 submitHandler={submitHandler}
                 setValue={setValue}
                 btnClass={OnBoardingCardBtnClass}
-                btnDivClass={'h-[0vh]'}
+                btnDivClass={'!h-[0vh]'}
                 setFocus={setFocus}
                 hidebtn={true}
               />

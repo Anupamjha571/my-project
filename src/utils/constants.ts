@@ -364,7 +364,8 @@ export const GstInfoScreenText = {
     'We ask this to verify financial information for your application process.',
   headerText: 'GST Details',
   btnText: 'Confirm & Proceed',
-  securityText: 'We will send a link to your email address.',
+  securityText:
+    'We will send a secure link to the email address registered with GST number',
 };
 
 export const ItrDetailsScreenText = {
