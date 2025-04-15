@@ -9,7 +9,6 @@ import ButtonForUpload from '@/components/ButtonForUpload';
 import FormWrapper from '@/components/formWrapper';
 import Loader from '@/components/loader';
 import TextInfo from '@/components/textInfo';
-import ToggleBtn from '@/components/ToggleButton';
 import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimesions from '@/hooks/useWindowDimensions';
 import LockScreen from '@/public/lockScreen.svg';
@@ -30,6 +29,35 @@ import {
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 import { attachParams } from '@/utils/urlHelper';
 
+const Toggle = ({ values, onChange, value }) => {
+  return (
+    <div className="mb-6 mt-10 flex items-center gap-5">
+      {values?.map((ele, i) => {
+        return (
+          <span key={i} className="whitespace-nowrap">
+            <input
+              type="radio"
+              checked={value === ele}
+              name="ownership"
+              id={ele.id}
+              onChange={() => onChange(ele)}
+              className="mr-2 cursor-pointer"
+            />
+            <label
+              htmlFor={ele}
+              className={`text-xs ${ele === 'Netbanking' ? 'mr-7' : ''} ${
+                ele === value ? 'text-blue-800' : 'text-[#868686]'
+              }`}
+            >
+              {ele}
+            </label>
+          </span>
+        );
+      })}
+    </div>
+  );
+};
+
 const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
   const router = useRouter();
   const [cookies] = useCookies(CookieNames);
@@ -39,7 +67,7 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
     'Upload bank statment',
   ]);
   const [fileUploadLoader, setFileUploadLoader] = useState(false);
-  const [toggleValue, setToggleValue] = useState(false);
+  const [toggleValue, setToggleValue] = useState('Netbanking');
   const [form, setForm] = useState(BankStatements);
   const [errorSendReq, loader, sendPostRequest] = useNewHttp();
   const [errorNetBankingReq, loaderNetBanking, sendNetBankingReq] =
@@ -251,14 +279,19 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
           text={BankDetailsScreenText.securityText}
           classNName="m"
         />
-        <ToggleBtn
+        <Toggle
+          values={toggleData}
+          onChange={(val) => setToggleValue(val)}
+          value={toggleValue}
+        />
+        {/* <ToggleBtn
           className="mb-6 mt-10"
           toggleText={toggleData}
           onChange={setToggleValue}
           value={toggleValue}
           mainClass={'!w-64'}
-        />
-        {!toggleValue ? (
+        /> */}
+        {toggleValue === 'Netbanking' ? (
           <ButtonForUpload
             btnName={'Fetch bank statement'}
             btnImg={UploadSvg}
