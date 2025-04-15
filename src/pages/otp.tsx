@@ -125,7 +125,7 @@ const Index = () => {
       setCookie('refreshToken', data?.refresh_token, { path: '/' });
       setCookie('version', data?.version, { path: '/' });
 
-      toast.success('OTP verified successfully');
+      // toast.success('OTP verified successfully');
     } else if (data?.errorMessage) toast.error(data?.errorMessage);
   }
 
@@ -157,12 +157,10 @@ const Index = () => {
     if (otp.length === 4) {
       onSubmit(otp);
     }
-  }, [otp]);
+  }, [otp, watchedFields]);
 
   useEffect(() => {
-    setTimeout(() => {
-      setFocus('pin[0]');
-    }, 0);
+    setFocus('pin[0]');
   }, []);
 
   const handleChange = (
@@ -271,10 +269,17 @@ const Index = () => {
                 />
               ))}
             </div>
-            <p className="mt-14 text-xs font-normal opacity-80 sm:mt-48">
-              Didn&apos;t receive the OTP? Retry in <b>{timeLeft}</b> seconds
-              via:
-            </p>
+
+            {timeLeft === 0 ? (
+              <p className="mt-14 text-xs font-normal opacity-80 sm:mt-48">
+                Resend OTP via WhatsApp or SMS
+              </p>
+            ) : (
+              <p className="mt-14 text-xs font-normal opacity-80 sm:mt-48">
+                Didn&apos;t receive the OTP? Retry in <b>{timeLeft}</b> seconds
+                via:
+              </p>
+            )}
             <div className="mt-4 flex w-[84%] items-center justify-between gap-4">
               <Button
                 btnImg={SMSSVG}
