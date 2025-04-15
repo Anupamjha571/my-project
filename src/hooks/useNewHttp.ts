@@ -44,16 +44,15 @@ const useNewHttp = () => {
         },
       });
       if (response.status === 401) {
-        CookieNames.forEach((cookie) => {
-          removeCookie(cookie, { path: '/' });
-        });
-        // await router.replace('/login');
-
         await RefreshAuthToken(
           cookies?.token,
           cookies?.refreshToken,
           REFRESH_TOKEN_V1
         );
+        // CookieNames.forEach((cookie) => {
+        //   removeCookie(cookie, { path: '/' });
+        // });
+        // await router.replace('/login');
       }
 
       if (!response.ok) {
