@@ -139,8 +139,8 @@ const Index = () => {
     setCookie('version', data?.version, { path: '/' });
 
     if (data) {
-      await router.replace({
-        pathname: process.env.NEXT_PUBLIC_MERCHANT_V1,
+      await router.push({
+        pathname: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth`,
         query: {
           token: data?.access_token,
           userId: data?.profiles?.[0]?.id,
