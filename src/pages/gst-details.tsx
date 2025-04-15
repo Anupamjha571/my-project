@@ -119,7 +119,7 @@ const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
             <TextInfo
               img={LockScreen}
               alt="LockScreen"
-              text={`${GstInfoScreenText.securityText} ${data?.payload?.meta?.gst}`}
+              text={`${GstInfoScreenText.securityText} ${data?.payload?.meta?.gst}.`}
               classNName={undefined}
             />
 
