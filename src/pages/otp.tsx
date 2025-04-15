@@ -140,9 +140,18 @@ const Index = () => {
 
     if (data) {
       await router.replace({
-        pathname: `/on-boarding`,
-        query: { pageId: '' },
+        pathname: process.env.NEXT_PUBLIC_MERCHANT_V1,
+        query: {
+          token: data?.access_token,
+          userId: data?.profiles?.[0]?.id,
+          version: data?.version,
+        },
       });
+
+      // await router.replace({
+      //   pathname: `/on-boarding`,
+      //   query: { pageId: '' },
+      // });
     }
 
     if (data?.errorMessage) toast.error(data?.errorMessage);

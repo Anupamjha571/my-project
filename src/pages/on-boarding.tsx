@@ -35,7 +35,6 @@ import {
   AddressConstants,
   BankAccountConstants,
   CookieNames,
-  GST_ERROR_MSG,
   OnBoardingCardBtnClass,
   OnBoardingDetailsScreenText,
 } from '@/utils/constants';
@@ -217,6 +216,10 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
       ([key, value]) => key.includes('pincode') && String(value)?.length === 6
     );
 
+    const name = entries.find(
+      ([key, value]) => key.includes('name') && String(value)?.length === 6
+    );
+
     if (pincodeEntry) {
       const [pinKey, pinValue] = pincodeEntry;
 
@@ -262,27 +265,23 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
         gstRef.current = gstValue;
 
         sendGetPincodeReq?.(
-          `${VALIDATE_GST}${gstValue}&name=""`,
+          `${VALIDATE_GST}${gstValue}&name=${name}`,
           'GET',
           null,
           (apiData) => {
             const updatedValues = { ...filedValues };
-            if (
-              apiData?.errorMessage ||
-              apiData?.payload?.gstInStatus === GST_ERROR_MSG ||
-              apiData?.payload?.gst_in_status === GST_ERROR_MSG
-            ) {
+            if (apiData?.valid === false) {
               setError(gstKey, {
                 type: 'custom',
-                message: GST_ERROR_MSG,
+                message: 'Wrong GST provided',
               });
               return;
             }
 
-            if (apiData?.payload?.gstInStatus !== 'Active') {
+            if (apiData?.nameMatched === false) {
               setError(gstKey, {
                 type: 'custom',
-                message: 'GST is not active',
+                message: 'Business name does not match the GST no.',
               });
               return;
             }
