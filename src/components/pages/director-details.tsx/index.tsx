@@ -220,30 +220,13 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   useEffect(() => {
     const cleanTimeout = setTimeout(() => {
       const validate = async (apiData: any) => {
-        const message = apiData?.payload?.pan_status;
+        const message = apiData?.payload?.nameMatched;
 
-        if (
-          message?.panNumber === null ||
-          message?.panNumber === 'INVALID' ||
-          !apiData?.payload?.valid
-        ) {
+        if (message === false) {
           setError('pan', { type: 'custom', message: 'Wrong PAN number' });
           return;
         }
         clearErrors('pan');
-
-        const registeredName =
-          apiData?.payload?.registered_name || apiData?.payload?.name_pan_card;
-
-        if (
-          apiData?.payload?.pan_status === 'VALID' ||
-          apiData?.payload?.pan_status === true
-        ) {
-          reset({
-            ...filedValues,
-            name: registeredName,
-          });
-        }
       };
 
       if (filedValues?.pan?.length > 9 && filedValues?.name) {
@@ -260,6 +243,16 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
       clearTimeout(cleanTimeout);
     };
   }, [filedValues?.pan, filedValues?.name]);
+
+  useEffect(() => {
+    if (data?.payload?.meta) {
+      reset({
+        ...filedValues,
+        mobile: data?.payload?.meta?.mobile,
+        pan: data?.payload?.meta?.pan,
+      });
+    }
+  }, [data?.payload?.meta]);
 
   return (
     <div className="relative overflow-y-auto">

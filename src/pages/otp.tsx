@@ -14,7 +14,7 @@ import WelcomeSvg from '@/public/welcome.svg';
 import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
 import WhatsappSvg from '@/public/whatsapp.svg';
 import { AuthMain } from '@/templates/AuthMain';
-import { CHECK_ACCOUNT, SEND_OTP } from '@/utils/APIConstant';
+import { SEND_OTP } from '@/utils/APIConstant';
 import { CookieNames, OtpScreenText } from '@/utils/constants';
 
 const Index = () => {
@@ -66,67 +66,86 @@ const Index = () => {
   // }
 
   async function getOtpRes(data: any) {
-    if (data?.accountId) {
-      sendCheckAccountReq?.(
-        `${CHECK_ACCOUNT}?accountId=${data?.accountId}`,
-        'GET',
-        null,
-        async (res: { payload: any }) => {
-          // async (res: { payload: { name: string } }) => {
-          // if (res?.payload?.name) {
-          //   await router.replace({
-          //     pathname: `/on-boarding`,
-          //     query: { pageId: '' },
-          //   });
-          //   await router.push({
-          //     pathname: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth`,
-          //     query: {
-          //       token: data?.access_token,
-          //       userId: data?.profiles?.[0]?.id,
-          //       version: data?.version,
-          //     },
-          //   });
-          // } else {
-          //   await router.replace('/name-screen');
-          // }
-          if (res?.payload)
-            await router.push({
-              pathname: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth`,
-              query: {
-                token: data?.access_token,
-                userId: data?.profiles?.[0]?.id,
-                version: data?.version,
-              },
-            });
-        },
-        null,
-        `Bearer ${data?.access_token}` // For V1 API's
-      );
+    // if (data?.accountId) {
+    //   sendCheckAccountReq?.(
+    //     `${CHECK_ACCOUNT}?accountId=${data?.accountId}`,
+    //     'GET',
+    //     null,
+    //     async (res: { payload: any }) => {
+    //       async (res: { payload: { name: string } }) => {
+    //       if (res?.payload?.name) {
+    //         await router.replace({
+    //           pathname: `/on-boarding`,
+    //           query: { pageId: '' },
+    //         });
+    //         await router.push({
+    //           pathname: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth`,
+    //           query: {
+    //             token: data?.access_token,
+    //             userId: data?.profiles?.[0]?.id,
+    //             version: data?.version,
+    //           },
+    //         });
+    //       } else {
+    //         await router.replace('/name-screen');
+    //       // }
+    //       if (res)
+    //         await router.replace({
+    //           pathname: `/on-boarding`,
+    //           query: { pageId: '' },
+    //         });
+    //       await router.push({
+    //         pathname: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth`,
+    //         query: {
+    //           token: data?.access_token,
+    //           userId: data?.profiles?.[0]?.id,
+    //           version: data?.version,
+    //         },
+    //       });
+    //     },
+    //     null,
+    //     `Bearer ${data?.access_token}` // For V1 API's
+    //   );
 
-      // setCookie('userId', data?.payload?.userProfiles?.[0], { path: '/' });
-      // setCookie('accountId', data?.payload?.accountId, { path: '/' });
-      // setCookie('token', data?.payload?.token, { path: '/' });
-      // setCookie('refreshToken', data?.payload?.refreshToken, { path: '/' });
+    //   // setCookie('userId', data?.payload?.userProfiles?.[0], { path: '/' });
+    //   // setCookie('accountId', data?.payload?.accountId, { path: '/' });
+    //   // setCookie('token', data?.payload?.token, { path: '/' });
+    //   // setCookie('refreshToken', data?.payload?.refreshToken, { path: '/' });
 
-      if (data?.version === 'v1') {
-        await router.replace({
-          pathname: process.env.NEXT_PUBLIC_MERCHANT_V1,
-          query: {
-            token: data?.access_token,
-            userId: data?.profiles?.[0]?.id,
-            version: data?.version,
-          },
-        });
-      }
+    //   if (data?.version === 'v1') {
+    //     await router.replace({
+    //       pathname: process.env.NEXT_PUBLIC_MERCHANT_V1,
+    //       query: {
+    //         token: data?.access_token,
+    //         userId: data?.profiles?.[0]?.id,
+    //         version: data?.version,
+    //       },
+    //     });
+    //   }
 
-      setCookie('userId', data?.profiles?.[0]?.id, { path: '/' });
-      setCookie('accountId', data?.accountId, { path: '/' });
-      setCookie('token', data?.access_token, { path: '/' });
-      setCookie('refreshToken', data?.refresh_token, { path: '/' });
-      setCookie('version', data?.version, { path: '/' });
+    //   setCookie('userId', data?.profiles?.[0]?.id, { path: '/' });
+    //   setCookie('accountId', data?.accountId, { path: '/' });
+    //   setCookie('token', data?.access_token, { path: '/' });
+    //   setCookie('refreshToken', data?.refresh_token, { path: '/' });
+    //   setCookie('version', data?.version, { path: '/' });
 
-      // toast.success('OTP verified successfully');
-    } else if (data?.errorMessage) toast.error(data?.errorMessage);
+    //   // toast.success('OTP verified successfully');
+    // } else
+
+    setCookie('userId', data?.profiles?.[0]?.id, { path: '/' });
+    setCookie('accountId', data?.accountId, { path: '/' });
+    setCookie('token', data?.access_token, { path: '/' });
+    setCookie('refreshToken', data?.refresh_token, { path: '/' });
+    setCookie('version', data?.version, { path: '/' });
+
+    if (data) {
+      await router.replace({
+        pathname: `/on-boarding`,
+        query: { pageId: '' },
+      });
+    }
+
+    if (data?.errorMessage) toast.error(data?.errorMessage);
   }
 
   const onSubmit = async (data: string) => {
@@ -157,7 +176,7 @@ const Index = () => {
     if (otp.length === 4) {
       onSubmit(otp);
     }
-  }, [otp, watchedFields]);
+  }, [otp]);
 
   useEffect(() => {
     setFocus('pin[0]');

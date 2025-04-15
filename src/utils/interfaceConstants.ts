@@ -82,6 +82,10 @@ export interface FieldsConstantFromApi {
 export interface OnBoardingProps {
   data: {
     payload: {
+      meta: {
+        mobile: string;
+        pan: string;
+      };
       page: {
         heading: {
           title: string;
