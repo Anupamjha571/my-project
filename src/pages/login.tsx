@@ -7,8 +7,7 @@ import toast from 'react-hot-toast';
 import FormWrapper from '@/components/formWrapper';
 import Loader from '@/components/loader';
 import useNewHttp from '@/hooks/useNewHttp';
-import WelcomeSvg from '@/public/welcome.svg';
-import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
+import WelcomeSvg from '@/public/login.svg';
 import { AuthMain } from '@/templates/AuthMain';
 import { CookieNames, LoginScreenText } from '@/utils/constants';
 import { getCurrentURL } from '@/utils/urlHelper';
@@ -65,7 +64,7 @@ const Login = () => {
   return (
     <AuthMain
       img={WelcomeSvg}
-      eclipiseSvg={WelcomeEclipiseSvg}
+      // eclipiseSvg={WelcomeEclipiseSvg}
       title={LoginScreenText.title}
       subTitle={LoginScreenText.subTitle}
       hideHeader={true}

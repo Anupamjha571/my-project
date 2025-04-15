@@ -35,7 +35,9 @@ export const LoginInput = ({
             value ? 'py-1' : ''
           }`}
         >
-          <span className={`text-xxs ${value ? 'block' : 'hidden'}`}>
+          <span
+            className={`text-xxs text-gray-c7 ${value ? 'block' : 'hidden'}`}
+          >
             {placeholder}
           </span>
           <input
@@ -119,7 +121,7 @@ export const Input = ({
           }`}
         >
           <span
-            className={`text-xxs ${
+            className={`text-xxs text-gray-c7 ${
               value || type === 'date' ? 'block' : 'hidden'
             }`}
           >

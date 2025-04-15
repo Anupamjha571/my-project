@@ -46,7 +46,7 @@ const Toggle = ({ values, onChange, value }) => {
             <label
               htmlFor={ele}
               className={`text-xs ${ele === 'Netbanking' ? 'mr-7' : ''} ${
-                ele === value ? 'text-blue-800' : 'text-[#868686]'
+                ele === value ? 'text-blue-800' : 'text-gray-c7'
               }`}
             >
               {ele}

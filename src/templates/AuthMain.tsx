@@ -28,7 +28,11 @@ const AuthMain = (props: IAuthMainProps) => {
               <div className={`text-gray-700 antialiased`}>
                 <div className="flex flex-col items-center gap-2 pt-16">
                   <Image src={props.img} alt="MainSvg" />
-                  <Image src={props.eclipiseSvg} alt="ShadowSvg" />
+                  {props.eclipiseSvg ? (
+                    <Image src={props.eclipiseSvg} alt="ShadowSvg" />
+                  ) : (
+                    ''
+                  )}
                   {/* <LottieAnimation
         loop={true}
         autoplay={true}
