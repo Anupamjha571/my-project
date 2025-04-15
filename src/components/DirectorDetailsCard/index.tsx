@@ -55,8 +55,8 @@ const DirectorCard: React.FC<DirectorCardProps> = ({
 
         <div className="rounded-md border border-white-400 bg-white-400 p-4">
           <div className="flex flex-col gap-5">
-            <div className="flex justify-between">
-              <div className="flex flex-col justify-between">
+            <div className="flex justify-between gap-4">
+              <div className="flex flex-col">
                 <div className="text-xs font-normal text-black-1000">
                   PAN Number
                 </div>

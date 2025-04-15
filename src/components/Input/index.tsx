@@ -41,6 +41,7 @@ export const LoginInput = ({
             {placeholder}
           </span>
           <input
+            autoComplete="off"
             className={`w-full text-xs outline-none placeholder:text-xs placeholder:text-gray-1000`}
             type={type}
             disabled={disable}
@@ -141,6 +142,7 @@ export const Input = ({
             {form?.required ? <span className="text-red-100">*</span> : ''}
           </span>
           <input
+            autoComplete="off"
             className={`w-full text-xs outline-none placeholder:text-xs placeholder:text-gray-1000`}
             type={condition ? showVal : type}
             disabled={disable}
