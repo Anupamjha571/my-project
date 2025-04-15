@@ -1,6 +1,6 @@
 /* eslint-disable no-nested-ternary */
 import { useRouter } from 'next/router';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useCookies } from 'react-cookie';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
@@ -40,7 +40,9 @@ const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
     setFocus,
     setError,
     clearErrors,
+    reset,
   } = useForm();
+  const allFields = watch();
 
   async function getPostRes(data: any) {
     if (data?.payload?.nextPageId) {
@@ -81,7 +83,6 @@ const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
 
   const onFetchItrSubmit = async () => {
     if (loading) return;
-    const allFields = watch();
 
     const requiredFields = [
       { key: 'userName', label: 'Pan number' },
@@ -112,6 +113,15 @@ const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
     };
     sendFetchItrReq?.(SUBMIT_ITR_FORM, 'POST', body, getItrRes);
   };
+
+  useEffect(() => {
+    if (data?.payload?.meta?.pan) {
+      reset({
+        ...allFields,
+        userName: data?.payload?.meta?.pan,
+      });
+    }
+  }, [data?.payload?.meta]);
 
   return (
     <div className="relative">
