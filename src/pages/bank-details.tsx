@@ -176,6 +176,7 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
             REFRESH_TOKEN_V1
           );
           if (refreshed?.access_token) {
+            localStorage.setItem('token', refreshed.access_token);
             setCookie('token', refreshed.access_token, { path: '/' });
             setCookie('refreshToken', refreshed.refresh_token, { path: '/' });
 
