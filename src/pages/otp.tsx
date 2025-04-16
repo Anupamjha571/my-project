@@ -138,7 +138,7 @@ const Index = () => {
     setCookie('refreshToken', data?.refresh_token, { path: '/' });
     setCookie('version', data?.version, { path: '/' });
 
-    if (data) {
+    if (data?.version === 'v2') {
       await router.push({
         pathname: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth`,
         query: {
@@ -152,6 +152,15 @@ const Index = () => {
       //   pathname: `/on-boarding`,
       //   query: { pageId: '' },
       // });
+    } else {
+      await router.push({
+        pathname: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth`,
+        query: {
+          token: data?.access_token,
+          userId: data?.id,
+          version: data?.version,
+        },
+      });
     }
 
     if (data?.errorMessage) toast.error(data?.errorMessage);
