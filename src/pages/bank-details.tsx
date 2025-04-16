@@ -17,6 +17,7 @@ import {
   DELETE_DOC_URL,
   DOC_UPLOAD_URL,
   NET_BANKING,
+  REFRESH_TOKEN_V1,
   USER_PROFILE_SAVE,
 } from '@/utils/APIConstant';
 import { FileUploadApi } from '@/utils/apiUtils';
@@ -26,6 +27,7 @@ import {
   CookieNames,
   OnBoardingCardBtnClass,
 } from '@/utils/constants';
+import { RefreshAuthToken } from '@/utils/helper';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 import { attachParams } from '@/utils/urlHelper';
 
@@ -60,7 +62,7 @@ const Toggle = ({ values, onChange, value }) => {
 
 const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
   const router = useRouter();
-  const [cookies] = useCookies(CookieNames);
+  const [cookies, setCookie, removeCookie] = useCookies(CookieNames);
   const { isDesktopView } = useWindowDimesions();
   const [toggleData, setToggleData] = useState([
     'Netbanking',
@@ -146,24 +148,45 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
         userId: cookies?.userId,
       });
       try {
-        const rawRes = FileUploadApi(
-          docUploadUrl.href,
-          'POST',
-          {
-            Authorization: `Bearer ${cookies?.token}`,
-            did: '05080095516537368704280141537360914412301668593416629',
-            bn: '1',
-            os: 'webos',
-            dt: 'browser',
-            // Version: '2.0',
-          },
-          formData
-        );
+        const makeRequest = async (authToken?: string | null) => {
+          const resp = FileUploadApi(
+            docUploadUrl.href,
+            'POST',
+            {
+              Authorization: authToken
+                ? `Bearer ${authToken}`
+                : `Bearer ${cookies?.token}`,
+              did: '05080095516537368704280141537360914412301668593416629',
+              bn: '1',
+              os: 'webos',
+              dt: 'browser',
+              // Version: '2.0',
+            },
+            formData
+          );
+          return resp;
+        };
+        const rawRes = makeRequest();
 
         const res = await rawRes;
         if (res.status === 401) {
-          toast.error('You are not authorized');
-          router.replace('/login');
+          const refreshed = await RefreshAuthToken(
+            cookies?.token,
+            cookies?.refreshToken,
+            REFRESH_TOKEN_V1
+          );
+          if (refreshed?.access_token) {
+            setCookie('token', refreshed.access_token, { path: '/' });
+            setCookie('refreshToken', refreshed.refresh_token, { path: '/' });
+
+            await makeRequest(refreshed.access_token);
+          } else {
+            CookieNames.forEach((cookie) => {
+              removeCookie(cookie, { path: '/' });
+            });
+            router.replace('/login');
+            return;
+          }
         }
         const jsonRes = await res.json();
 

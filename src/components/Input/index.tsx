@@ -240,7 +240,7 @@ export const FileInput = ({
         >
           <div className="flex gap-3">
             <Image src={FileIconSvg} alt="FileIconSvg" />
-            <span className="truncate text-xxs font-normal text-black-1000">
+            <span className="w-52 truncate text-xxs font-normal text-black-1000">
               {ele?.name}
             </span>
           </div>
