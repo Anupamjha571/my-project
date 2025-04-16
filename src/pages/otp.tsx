@@ -197,8 +197,10 @@ const Index = () => {
   }, [otp]);
 
   useEffect(() => {
-    setFocus('pin[0]');
-  }, []);
+    setTimeout(() => {
+      setFocus('pin[0]');
+    }, 0);
+  }, [setFocus]);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement>,
