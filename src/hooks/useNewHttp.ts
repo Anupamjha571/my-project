@@ -31,28 +31,44 @@ const useNewHttp = () => {
   ) => {
     const newBody = formatBody(body, isUrlEncoded);
     setloader(true);
-    try {
-      setErrorMessage(null);
-      const response = await fetch(url.replace(/\+/g, '%2B'), {
+    setErrorMessage(null);
+
+    const makeRequest = async (authToken?: string | null) => {
+      return fetch(url.replace(/\+/g, '%2B'), {
         method,
         body: newBody,
         headers: {
-          Authorization: token || `Bearer ${cookies?.token}`,
-          'content-type': contentType || 'application/json',
-          // Version: '2.0',
+          Authorization:
+            token ||
+            (authToken ? `Bearer ${authToken}` : `Bearer ${cookies?.token}`),
+          'Content-Type': contentType || 'application/json',
           ...customHeaders,
         },
       });
+    };
+
+    try {
+      let response = await makeRequest();
+
       if (response.status === 401) {
-        await RefreshAuthToken(
+        const refreshed = await RefreshAuthToken(
           cookies?.token,
           cookies?.refreshToken,
           REFRESH_TOKEN_V1
         );
-        // CookieNames.forEach((cookie) => {
-        //   removeCookie(cookie, { path: '/' });
-        // });
-        // await router.replace('/login');
+        if (refreshed?.access_token) {
+          // Update the token in cookies
+          setCookie('token', refreshed.access_token, { path: '/' });
+          setCookie('refreshToken', refreshed.refresh_token, { path: '/' });
+
+          response = await makeRequest(refreshed.access_token);
+        } else {
+          CookieNames.forEach((cookie) => {
+            removeCookie(cookie, { path: '/' });
+          });
+          router.replace('/login');
+          return;
+        }
       }
 
       if (!response.ok) {
