@@ -139,19 +139,19 @@ const Index = () => {
     setCookie('version', data?.version, { path: '/' });
 
     if (data) {
-      // await router.push({
-      //   pathname: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth`,
-      //   query: {
-      //     token: data?.access_token,
-      //     userId: data?.profiles?.[0]?.id,
-      //     version: data?.version,
-      //   },
-      // });
-
-      await router.replace({
-        pathname: `/on-boarding`,
-        query: { pageId: '' },
+      await router.push({
+        pathname: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth`,
+        query: {
+          token: data?.access_token,
+          userId: data?.profiles?.[0]?.id,
+          version: data?.version,
+        },
       });
+
+      // await router.replace({
+      //   pathname: `/on-boarding`,
+      //   query: { pageId: '' },
+      // });
     }
 
     if (data?.errorMessage) toast.error(data?.errorMessage);
