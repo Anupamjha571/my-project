@@ -101,7 +101,7 @@ const BankAccountDetails: React.FC<OnBoardingProps> = ({ data }) => {
 
     const body = {
       data: null,
-      pageId: data?.payload?.page?.id,
+      pageId: data?.payload?.pageId,
       pageCategory: data?.payload?.page?.category,
       prvPageId: data?.payload?.page?.prvPageId,
       staticPageRes: apiData,

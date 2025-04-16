@@ -198,7 +198,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
       const updatedObject = formatObBoardingBody(submitData, fields);
       const body = {
         data: updatedObject,
-        pageId: data?.payload?.page?.id,
+        pageId: data?.payload?.pageId,
         pageCategory: data?.payload?.page?.category,
         prvPageId: data?.payload?.page?.prvPageId,
       };

@@ -59,7 +59,7 @@ const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
     const body = {
       staticPageRes: submitData,
       data: null,
-      pageId: data?.payload?.page?.id,
+      pageId: data?.payload?.pageId,
       pageCategory: data?.payload?.page?.category,
       refId: submitData?.payload?.refId || null,
       prvPageId: data?.payload?.page?.prvPageId,

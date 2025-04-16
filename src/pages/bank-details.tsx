@@ -114,7 +114,7 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
         status: router?.query?.status,
       },
       data: null,
-      pageId: data?.payload?.page?.id,
+      pageId: data?.payload?.pageId,
       pageCategory: data?.payload?.page?.category,
       refId: submitData?.payload?.refId || null,
       prvPageId: data?.payload?.page?.prvPageId,

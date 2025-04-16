@@ -59,7 +59,7 @@ const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
     const body = {
       staticPageRes: submitData,
       data: null,
-      pageId: data?.payload?.page?.id,
+      pageId: data?.payload?.pageId,
       pageCategory: data?.payload?.page?.category,
       refId: submitData?.payload?.refId,
       prvPageId: data?.payload?.page?.prvPageId,

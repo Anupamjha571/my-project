@@ -162,7 +162,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
     const body = {
       staticPageRes: newBody,
       data: null,
-      pageId: data?.payload?.page?.id,
+      pageId: data?.payload?.pageId,
       pageCategory: data?.payload?.page?.category,
       prvPageId: data?.payload?.page?.prvPageId,
     };

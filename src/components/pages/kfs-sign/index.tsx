@@ -36,7 +36,7 @@ const KfsSign: React.FC<OnBoardingProps> = ({ data }) => {
       const body = {
         staticPageRes: patchData,
         data: null,
-        pageId: data?.payload?.page?.id,
+        pageId: data?.payload?.pageId,
         pageCategory: data?.payload?.page?.category,
         prvPageId: data?.payload?.page?.prvPageId,
       };
