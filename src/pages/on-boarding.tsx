@@ -130,21 +130,37 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
       ({ label, type, fieldId, option, disabled }) => {
         switch (type) {
           case 'address':
-            return AddressConstants;
+            return [
+              {
+                inputType: 'heading',
+                label,
+                span: 'one',
+              },
+              ...AddressConstants,
+            ];
           case 'bank':
-            return BankAccountConstants;
+            return [
+              {
+                inputType: 'heading',
+                label,
+                span: 'one',
+              },
+              ...BankAccountConstants,
+            ];
           default:
-            return {
-              label,
-              type,
-              inputType: type,
-              id: fieldId,
-              placeholder: label,
-              form: { required: `${label} is required` },
-              span: type === 'radio' ? 'one' : 'two',
-              options: option,
-              disable: disabled,
-            };
+            return [
+              {
+                label,
+                type,
+                inputType: type,
+                id: fieldId,
+                placeholder: label,
+                form: { required: `${label} is required` },
+                span: type === 'radio' ? 'one' : 'two',
+                options: option,
+                disable: disabled,
+              },
+            ];
         }
       }
     );
