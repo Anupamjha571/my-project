@@ -220,13 +220,22 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   useEffect(() => {
     const cleanTimeout = setTimeout(() => {
       const validate = async (apiData: any) => {
-        const message = apiData?.payload?.nameMatched;
+        const message = apiData?.payload?.valid;
 
         if (message === false) {
           setError('pan', { type: 'custom', message: 'Wrong PAN number' });
           return;
         }
         clearErrors('pan');
+
+        if (apiData?.payload?.nameMatched === false) {
+          setError('name', {
+            type: 'custom',
+            message: `Provided name doesn't align with PAN`,
+          });
+          return;
+        }
+        clearErrors('name');
       };
 
       if (filedValues?.pan?.length > 9 && filedValues?.name) {
