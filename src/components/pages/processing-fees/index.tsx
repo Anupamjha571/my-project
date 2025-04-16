@@ -69,7 +69,7 @@ const ProcessingFees: React.FC<OnBoardingProps> = ({ data }) => {
       if (paymentInitRes?.payload?.pgSessionId) {
         const checkoutOptions = {
           paymentSessionId: paymentInitRes?.payload?.pgSessionId,
-          returnUrl: `${process.env.NEXT_PUBLIC_MERCHANT}/repayment-payment-details?pgName=CASH_FREE&pgSessionId=${paymentInitRes?.payload?.pgSessionId}&orderId={order_id}&token=${cookies?.token}`,
+          returnUrl: `${process.env.NEXT_PUBLIC_MERCHANT}/repayment-payment-details?pgName=CASH_FREE&pgSessionId=${paymentInitRes?.payload?.pgSessionId}&orderId={order_id}&token=${cookies?.token}&userId=${cookies?.userId}`,
         };
         cashfree.checkout(checkoutOptions).then(function (result) {
           if (result.error) {
