@@ -10,6 +10,7 @@ import {
   MASTER_BANK_V1,
   UPDATE_BANK,
   USER_PROFILE_SAVE,
+  VALIDATE_IFSC_V1,
 } from '@/utils/APIConstant';
 import {
   BankAccountConstants,
@@ -42,6 +43,8 @@ const BankAccountDetails: React.FC<OnBoardingProps> = ({ data }) => {
     setValue,
     reset,
     setFocus,
+    setError,
+    clearErrors,
   } = useForm();
   const values = watch();
 
@@ -134,6 +137,27 @@ const BankAccountDetails: React.FC<OnBoardingProps> = ({ data }) => {
     },
     [successMsg, loadingGetVerify, loader]
   );
+
+  useEffect(() => {
+    if (values?.ifsc?.length === 11) {
+      sendGetRequestVerify?.(
+        `${VALIDATE_IFSC_V1}${values?.ifsc}`,
+        'GET',
+        null,
+        (apiData) => {
+          if (apiData?.payload?.valid === false) {
+            setError('ifsc', { type: 'custom', message: 'Invalid IFSC' });
+          }
+          clearErrors('ifsc');
+
+          reset({
+            ...values,
+            bankName: apiData?.payload?.bank,
+          });
+        }
+      );
+    }
+  }, [values?.ifsc]);
 
   return (
     <div className="mt-5">
