@@ -22,6 +22,18 @@ module.exports = {
       half: '50%',
     },
     extend: {
+      keyframes: {
+        popBounce: {
+          '0%': { transform: 'scale(0)' },
+          '30%': { transform: 'scale(1.5)' },
+          '50%': { transform: 'scale(0.95)' },
+          '70%': { transform: 'scale(1.2)' },
+          '100%': { transform: 'scale(1)' },
+        },
+      },
+      animation: {
+        popBounce: 'popBounce 0.8s ease-out',
+      },
       colors: {
         gray: {
           0: '#70747B',

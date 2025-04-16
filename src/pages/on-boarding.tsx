@@ -407,7 +407,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   const url = attachParams(GET_PAGE, {
     userProfileId: cookies?.userId,
-    pageId: context.query?.pageId,
+    pageId: context.query?.pageId || '',
   });
 
   const data = await fetchWithAuth(url.href, '', context);

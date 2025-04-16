@@ -69,7 +69,7 @@ const ProcessingFees: React.FC<OnBoardingProps> = ({ data }) => {
       if (paymentInitRes?.payload?.pgSessionId) {
         const checkoutOptions = {
           paymentSessionId: paymentInitRes?.payload?.pgSessionId,
-          returnUrl: `${process.env.NEXT_PUBLIC_MERCHANT}/repayment-payment-details?pgName=CASH_FREE&pgSessionId=${paymentInitRes?.payload?.pgSessionId}&orderId={order_id}&token=${cookies?.token}&userId=${cookies?.userId}`,
+          returnUrl: `${window.location.origin}/payment-success?pgName=CASH_FREE&orderId=${paymentInitRes?.payload?.orderId}`,
         };
         cashfree.checkout(checkoutOptions).then(function (result) {
           if (result.error) {
@@ -94,7 +94,7 @@ const ProcessingFees: React.FC<OnBoardingProps> = ({ data }) => {
           'https://kredmint-public.s3.ap-south-1.amazonaws.com/kredmint-logo.png',
         order_id: oraPgData.pgSessionId, // This is a sample Order ID. Pass the `id` obtained in the response of Step 1
         handler(response) {
-          window.location.href = `${window.location.origin}/?pgName=ORA&pgOrderId=${response.razorpay_order_id}&paymentSignature=${response.razorpay_signature}&pgSessionId=${response.razorpay_payment_id}&orderId=${oraPgData.orderId}`;
+          window.location.href = `${window.location.origin}/payment-success?pgName=CASH_FREE&orderId=${paymentInitRes?.payload?.orderId}`;
         },
         prefill: {
           name: oraPgData.name,
@@ -124,6 +124,7 @@ const ProcessingFees: React.FC<OnBoardingProps> = ({ data }) => {
           console.log(response);
           if (response?.payload === null) return;
           if (response?.status === 'success') {
+            window.location.href = `${window.location.origin}/payment-success?pgName=CASH_FREE&orderId=${paymentInitRes?.payload?.orderId}`;
           } else {
             setLoader(false);
             if (response?.message) {
