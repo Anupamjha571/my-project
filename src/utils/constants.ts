@@ -539,18 +539,18 @@ export const DirectorDetailsConstants = [
     type: 'number',
     inputType: 'number',
     id: 'aadharNumber',
-    max: 16,
+    max: 12,
     placeholder: 'Aadhar Card',
     span: 'two',
     form: {
       required: 'Aadhar number is required',
       minLength: {
-        value: 16,
-        message: 'Aadhar number must have 16 characters',
+        value: 12,
+        message: 'Aadhar number must have 12 characters',
       },
       maxLength: {
-        value: 16,
-        message: 'Aadhar number must have 16 characters',
+        value: 12,
+        message: 'Aadhar number must have 12 characters',
       },
     },
   },

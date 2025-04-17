@@ -154,6 +154,26 @@ export const Input = ({
             onWheel={(e: React.ChangeEvent<HTMLInputElement>) =>
               e.target.blur()
             }
+            onInput={(e) => {
+              const { id, value } = e.currentTarget;
+              let maxLength;
+
+              if (
+                id?.toLowerCase()?.includes('pan') ||
+                id?.toLowerCase()?.includes('mobile') ||
+                id?.toLowerCase()?.includes('phone')
+              ) {
+                maxLength = 10;
+              } else if (id?.toLowerCase()?.includes('aadhar')) {
+                maxLength = 12;
+              } else if (id?.toLowerCase()?.includes('gst')) {
+                maxLength = 15;
+              }
+
+              if (maxLength) {
+                e.currentTarget.value = value.slice(0, maxLength);
+              }
+            }}
             {...register(id, {
               ...form,
               validate: (value: string) => {},

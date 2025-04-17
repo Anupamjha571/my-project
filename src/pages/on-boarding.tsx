@@ -286,7 +286,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
           null,
           (apiData) => {
             const updatedValues = { ...filedValues };
-            if (apiData?.valid === false) {
+            if (apiData?.payload?.valid === false) {
               setError(gstKey, {
                 type: 'custom',
                 message: 'Wrong GST provided',
@@ -294,7 +294,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
               return;
             }
 
-            if (apiData?.nameMatched === false) {
+            if (apiData?.payload?.nameMatched === false) {
               setError(gstKey, {
                 type: 'custom',
                 message: 'Business name does not match the GST no.',
