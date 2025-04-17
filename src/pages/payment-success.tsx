@@ -57,9 +57,9 @@ const PaymentSuccessScreen = ({ status, data }) => {
   }>();
   const router = useRouter();
   useEffect(() => {
-    if (status === 'Completed') {
+    if (status === 'SUCCESS') {
       setDataToShow(successData.success);
-    } else if (status === 'Failed') {
+    } else if (status === 'FALIED') {
       setDataToShow(successData.failed);
     } else {
       setDataToShow(successData.inprocess);
