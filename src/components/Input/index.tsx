@@ -134,7 +134,7 @@ export const Input = ({
                 className="absolute right-2 cursor-pointer"
                 onClick={() => {
                   if (showVal === 'password') {
-                    setShowVal('text');
+                    setShowVal(type);
                   } else setShowVal('password');
                 }}
               />
