@@ -12,18 +12,23 @@ import type { OnBoardingProps } from '@/utils/interfaceConstants';
 const MandateSign: React.FC<OnBoardingProps> = ({ data }) => {
   const router = useRouter();
   const [cookies] = useCookies(CookieNames);
-  const [loadingPatch, errorPatch, sendPatchRequest] = useNewHttp();
-  const [loadingSubmitData, errorSubmitData, sendSubmitRequest] = useNewHttp();
+  const [errorPatch, loadingPatch, sendPatchRequest] = useNewHttp();
+  const [errorSubmitData, loadingSubmitData, sendSubmitRequest] = useNewHttp();
 
   async function getPostRes(data: any) {
-    if (data?.payload?.nextPageId) {
-      await router.replace({
-        pathname: `/on-boarding`,
-        query: { pageId: '' },
-      });
-      toast.success('Details Submitted Successfully');
+    if (data?.errorMessage) {
+      toast.error(data?.errorMessage);
+      return;
     }
-    if (data?.errorMessage) toast.error(data?.errorMessage);
+    await router.push({
+      pathname: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth`,
+      query: {
+        token: cookies?.token,
+        userId: cookies?.userId,
+        version: cookies?.version,
+      },
+    });
+    toast.success('Details Submitted Successfully');
   }
 
   async function getPatchData(patchData) {
@@ -54,7 +59,6 @@ const MandateSign: React.FC<OnBoardingProps> = ({ data }) => {
         txn_id: string;
       };
     }) => {
-      const urlFromQueryParam = data?.payload?.enachPageUrl?.split('/')[6];
       if (event.data.digio_doc_id) {
         const body = {
           sid: event.data?.sid,
