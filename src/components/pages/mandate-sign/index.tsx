@@ -15,9 +15,9 @@ const MandateSign: React.FC<OnBoardingProps> = ({ data }) => {
   const [errorPatch, loadingPatch, sendPatchRequest] = useNewHttp();
   const [errorSubmitData, loadingSubmitData, sendSubmitRequest] = useNewHttp();
 
-  async function getPostRes(data: any) {
-    if (data?.errorMessage) {
-      toast.error(data?.errorMessage);
+  async function getPostRes(submitData: any) {
+    if (submitData?.errorMessage) {
+      toast.error(submitData?.errorMessage);
       return;
     }
     await router.push({
