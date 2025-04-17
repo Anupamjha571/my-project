@@ -86,9 +86,12 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     [data]
   );
 
-  const renderComponent = () => {
-    console.log(data?.payload);
+  useEffect(() => {
+    if (data?.payload?.page?.category === undefined)
+      window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${cookies?.token}&userId=${cookies?.userId}&version=${cookies?.version}`;
+  }, [data?.payload?.page?.category, cookies]);
 
+  const renderComponent = () => {
     const category = data?.payload?.page?.category?.toLowerCase();
 
     if (category?.includes('promoter')) {
