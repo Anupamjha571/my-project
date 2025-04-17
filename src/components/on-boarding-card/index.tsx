@@ -42,7 +42,13 @@ const OnBoardingCard: React.FC<OnBoardingCardProps> = ({
             <h1 className="text-2xl font-medium text-black-1000">{heading}</h1>
             <h4 className="text-sm font-normal text-black-c1">{subHeading}</h4>
           </div>
-          <Image src={logo || GstSvg} alt="GstSvg" className="h-fit" />
+          <Image
+            src={logo || GstSvg}
+            alt="GstSvg"
+            className="h-fit"
+            width={100}
+            height={150}
+          />
         </div>
         {children}
       </div>

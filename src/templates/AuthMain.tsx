@@ -27,7 +27,12 @@ const AuthMain = (props: IAuthMainProps) => {
             <div className="flex flex-col gap-8">
               <div className={`text-gray-700 antialiased`}>
                 <div className="flex flex-col items-center gap-2 pt-16">
-                  <Image src={props.img} alt="MainSvg" />
+                  <Image
+                    src={props.img}
+                    alt="MainSvg"
+                    width={100}
+                    height={150}
+                  />
                   {props.eclipiseSvg ? (
                     <Image src={props.eclipiseSvg} alt="ShadowSvg" />
                   ) : (
