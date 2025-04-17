@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { useRouter } from 'next/router';
 import type { ReactNode } from 'react';
 
 import Header from '@/components/header';
@@ -18,6 +19,7 @@ type IAuthMainProps = {
 
 const AuthMain = (props: IAuthMainProps) => {
   const { isDesktopView } = useWindowDimesions();
+  const router = useRouter();
   return (
     <>
       {!isDesktopView ? (
@@ -30,7 +32,7 @@ const AuthMain = (props: IAuthMainProps) => {
                   <Image
                     src={props.img}
                     alt="MainSvg"
-                    width={100}
+                    width={router?.pathname === '/login' ? 150 : 100}
                     height={150}
                   />
                   {props.eclipiseSvg ? (
