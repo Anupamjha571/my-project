@@ -23,9 +23,7 @@ const LoiSummary: React.FC<OnBoardingProps> = ({ data }) => {
     const response = data?.payload?.loiSummary;
     const renderData = {
       'Financial Partner':
-        response?.financialPartnerName !== null
-          ? response?.financialPartnerName
-          : '-',
+        response?.lenderName !== null ? response?.lenderName : '-',
       'Borrower Name': response?.borrowerName || '-',
       'Loan Amount':
         response?.loanAmount !== null ? `Rs. ${response?.loanAmount}` : '0',
