@@ -525,8 +525,8 @@ export const DirectorDetailsConstants = [
   },
   {
     label: 'Director Email',
-    type: 'text',
-    inputType: 'text',
+    type: 'email',
+    inputType: 'email',
     id: 'email',
     placeholder: 'Director Email',
     form: {
@@ -536,8 +536,8 @@ export const DirectorDetailsConstants = [
   },
   {
     label: 'Aadhar Card',
-    type: 'text',
-    inputType: 'text',
+    type: 'number',
+    inputType: 'number',
     id: 'aadharNumber',
     max: 16,
     placeholder: 'Aadhar Card',
