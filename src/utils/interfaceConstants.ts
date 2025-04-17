@@ -105,7 +105,7 @@ export interface OnBoardingProps {
       prvPageId: string;
       prePageEnable: boolean;
       loiSummary: {
-        financialPartnerName: string;
+        lenderName: string;
         borrowerName: string;
         loanAmount: number;
         tenure: number;
