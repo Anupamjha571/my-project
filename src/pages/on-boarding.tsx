@@ -307,7 +307,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
               apiData?.payload?.gstInStatus === 'Active' ||
               apiData?.payload?.gst_in_status === 'Active';
 
-            if (isActive) {
+            if (apiData?.payload?.valid === true) {
               Object.keys(filedValues).forEach((k) => {
                 if (k.includes('pan')) {
                   updatedValues[k] = gstValue.slice(2, 12);
