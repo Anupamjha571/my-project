@@ -87,7 +87,10 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   );
 
   useEffect(() => {
-    if (data?.payload?.page?.category === undefined)
+    if (
+      data?.payload?.page?.category === undefined ||
+      data?.payload?.page?.category === 'Success'
+    )
       window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${cookies?.token}&userId=${cookies?.userId}&version=${cookies?.version}`;
   }, [data?.payload?.page?.category, cookies]);
 
