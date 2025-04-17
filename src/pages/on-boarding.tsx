@@ -87,9 +87,18 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   );
 
   useEffect(() => {
+    if (isDesktopView && data?.payload?.page?.category === 'Success') {
+      window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/`;
+      return;
+    }
+    if (!isDesktopView && data?.payload?.page?.category === 'Success') {
+      window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/loans`;
+      return;
+    }
+
     if (data?.payload?.page?.category === undefined)
       window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${cookies?.token}&userId=${cookies?.userId}&version=${cookies?.version}`;
-  }, [data?.payload?.page?.category, cookies]);
+  }, [data?.payload?.page?.category, cookies, isDesktopView]);
 
   const renderComponent = () => {
     const category = data?.payload?.page?.category?.toLowerCase();
