@@ -61,7 +61,7 @@ const PaymentSuccessScreen = ({ status, data }) => {
       setDataToShow(successData.success);
     } else if (status === 'FALIED') {
       setDataToShow(successData.failed);
-    } else {
+    } else if (status === 'InProcessing') {
       setDataToShow(successData.inprocess);
     }
   }, [status]);
