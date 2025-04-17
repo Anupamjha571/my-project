@@ -314,11 +314,12 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 } else if (k.includes('name')) {
                   updatedValues[k] =
                     apiData?.payload?.tradeName || apiData?.payload?.trade_name;
-                } else if (k.includes('business_type')) {
+                } else if (k.includes('businessType')) {
                   updatedValues[k] =
                     apiData?.payload?.constitutionOfBusiness ||
                     apiData?.payload?.constitution_of_business;
-                }
+                } else if (k.includes('incorporationDate'))
+                  updatedValues[k] = apiData?.payload?.dateOfRegistration;
               });
             }
 
