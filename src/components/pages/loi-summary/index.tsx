@@ -4,6 +4,7 @@ import { useCookies } from 'react-cookie';
 import toast from 'react-hot-toast';
 
 import Button from '@/components/Button';
+import Loader from '@/components/loader';
 import useNewHttp from '@/hooks/useNewHttp';
 import { UPDATE_LOI_STATUS, USER_PROFILE_SAVE } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
@@ -68,6 +69,7 @@ const LoiSummary: React.FC<OnBoardingProps> = ({ data }) => {
       );
       return;
     }
+    if (loader || LoaderSubmitAPI || loading) return;
     setLoader(true);
     const updateUrl = attachParams(UPDATE_LOI_STATUS, {
       status: 'Accepted',
@@ -75,6 +77,7 @@ const LoiSummary: React.FC<OnBoardingProps> = ({ data }) => {
     });
 
     async function getLoiData(submitData: any) {
+      setLoader(false);
       if (submitData?.errorMessage) {
         toast.error(submitData?.errorMessage);
         return;
@@ -98,42 +101,54 @@ const LoiSummary: React.FC<OnBoardingProps> = ({ data }) => {
     setGetLoiPath?.(updateUrl.href, 'PATCH', null, getLoiData);
   };
 
+  const loaders = loader || LoaderSubmitAPI || loading;
+
   return (
-    <div className="mt-4">
-      <div className="text-black-10">
-        {Object.keys(loanData).map((el, index) => {
-          return (
-            <div key={index} className="mb-2 flex justify-between pb-2 text-sm">
-              <div className="text-xs font-normal"> {el}</div>
-              <div className="text-right text-xs font-semibold">
-                {loanData[el] || '-'}
+    <div className="relative">
+      {loaders && (
+        <div className="absolute left-2/4 top-2/4">
+          <Loader />
+        </div>
+      )}
+      <div className={`mt-4 ${loaders && 'opacity-25'}`}>
+        <div className="text-black-10">
+          {Object.keys(loanData).map((el, index) => {
+            return (
+              <div
+                key={index}
+                className="mb-2 flex justify-between pb-2 text-sm"
+              >
+                <div className="text-xs font-normal"> {el}</div>
+                <div className="text-right text-xs font-semibold">
+                  {loanData[el] || '-'}
+                </div>
               </div>
-            </div>
-          );
-        })}
-      </div>
-      <div className="flex items-center">
-        <input
-          id="loanCheckbox"
-          type="checkbox"
-          value=""
-          onClick={() => setCheckbox(!checkbox)}
-          className="size-4 cursor-pointer rounded border-gray-300 bg-gray-100 text-blue-600 focus:ring-2 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700 dark:ring-offset-gray-800 dark:focus:ring-blue-600"
-        />
-        <label
-          htmlFor="loanCheckBox"
-          className="ml-2 text-sm font-normal text-black-10"
-        >
-          I accept above loan letter of Intent
-        </label>
-      </div>
-      <div className="my-4 flex justify-end">
-        <Button
-          btnName="Proceed"
-          btnType={checkbox ? 'primary' : 'secondary'}
-          className="!w-1/3"
-          onClick={handleClick}
-        />
+            );
+          })}
+        </div>
+        <div className="flex items-center">
+          <input
+            id="loanCheckbox"
+            type="checkbox"
+            value=""
+            onClick={() => setCheckbox(!checkbox)}
+            className="size-4 cursor-pointer rounded border-gray-300 bg-gray-100 text-blue-600 focus:ring-2 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700 dark:ring-offset-gray-800 dark:focus:ring-blue-600"
+          />
+          <label
+            htmlFor="loanCheckBox"
+            className="ml-2 text-sm font-normal text-black-10"
+          >
+            I accept above loan letter of Intent
+          </label>
+        </div>
+        <div className="my-4 flex justify-end">
+          <Button
+            btnName="Proceed"
+            btnType={checkbox ? 'primary' : 'secondary'}
+            className="!w-1/3"
+            onClick={handleClick}
+          />
+        </div>
       </div>
     </div>
   );

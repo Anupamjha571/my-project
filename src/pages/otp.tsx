@@ -134,6 +134,7 @@ const Index = () => {
 
     setCookie('userId', data?.profiles?.[0]?.id, { path: '/' });
     setCookie('accountId', data?.accountId, { path: '/' });
+
     setCookie('token', data?.access_token, { path: '/' });
     setCookie('refreshToken', data?.refresh_token, { path: '/' });
     setCookie('version', data?.version, { path: '/' });

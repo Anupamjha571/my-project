@@ -86,9 +86,21 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     [data]
   );
 
-  const renderComponent = () => {
-    console.log(data?.payload);
+  useEffect(() => {
+    if (isDesktopView && data?.payload?.page?.category === 'Success') {
+      window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/`;
+      return;
+    }
+    if (!isDesktopView && data?.payload?.page?.category === 'Success') {
+      window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/loans`;
+      return;
+    }
 
+    if (data?.payload?.page?.category === undefined)
+      window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${cookies?.token}&userId=${cookies?.userId}&version=${cookies?.version}`;
+  }, [data?.payload?.page?.category, cookies, isDesktopView]);
+
+  const renderComponent = () => {
     const category = data?.payload?.page?.category?.toLowerCase();
 
     if (category?.includes('promoter')) {
@@ -314,11 +326,12 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 } else if (k.includes('name')) {
                   updatedValues[k] =
                     apiData?.payload?.tradeName || apiData?.payload?.trade_name;
-                } else if (k.includes('business_type')) {
+                } else if (k.includes('businessType')) {
                   updatedValues[k] =
                     apiData?.payload?.constitutionOfBusiness ||
                     apiData?.payload?.constitution_of_business;
-                }
+                } else if (k.includes('incorporationDate'))
+                  updatedValues[k] = apiData?.payload?.dateOfRegistration;
               });
             }
 
@@ -370,6 +383,12 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
             title={headings.headerText}
             subTitle={headings.subTitle}
             headerText={OnBoardingDetailsScreenText.headerText}
+            onBack={() =>
+              router.push({
+                pathname: '/on-boarding',
+                query: { pageId: data?.payload?.prvPageId },
+              })
+            }
           >
             {renderComponent() ? (
               renderComponent()

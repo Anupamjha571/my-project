@@ -57,11 +57,11 @@ const PaymentSuccessScreen = ({ status, data }) => {
   }>();
   const router = useRouter();
   useEffect(() => {
-    if (status === 'Completed') {
+    if (status === 'SUCCESS') {
       setDataToShow(successData.success);
-    } else if (status === 'Failed') {
+    } else if (status === 'FALIED') {
       setDataToShow(successData.failed);
-    } else {
+    } else if (status === 'InProcessing') {
       setDataToShow(successData.inprocess);
     }
   }, [status]);
@@ -127,14 +127,15 @@ const PgSuccess = () => {
       false,
       false
     );
+    setData(paymentInitRes?.payload);
     return paymentInitRes?.payload;
   };
 
   useEffect(() => {
-    if (!router.isReady || !router.query?.data) return;
-
-    setData(paymentsUpdate());
+    if (!router.isReady) return;
+    paymentsUpdate();
   }, [router.isReady]);
+
   return (
     <div className="relative">
       {loadingPayment && (
