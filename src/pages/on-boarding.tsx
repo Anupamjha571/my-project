@@ -371,7 +371,12 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
             title={headings.headerText}
             subTitle={headings.subTitle}
             headerText={OnBoardingDetailsScreenText.headerText}
-            onBack={() => router.push('/on-boarding')}
+            onBack={() =>
+              router.push({
+                pathname: '/on-boarding',
+                query: { pageId: data?.payload?.prvPageId },
+              })
+            }
           >
             {renderComponent() ? (
               renderComponent()
