@@ -127,13 +127,15 @@ const PgSuccess = () => {
       false,
       false
     );
+    setData(paymentInitRes?.payload);
     return paymentInitRes?.payload;
   };
 
   useEffect(() => {
     if (!router.isReady) return;
-    setData(paymentsUpdate());
+    paymentsUpdate();
   }, [router.isReady]);
+
   return (
     <div className="relative">
       {loadingPayment && (
