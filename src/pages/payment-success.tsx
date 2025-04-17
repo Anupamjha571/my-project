@@ -131,8 +131,7 @@ const PgSuccess = () => {
   };
 
   useEffect(() => {
-    if (!router.isReady || !router.query?.data) return;
-
+    if (!router.isReady) return;
     setData(paymentsUpdate());
   }, [router.isReady]);
   return (
