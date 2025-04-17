@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 
 import Button from '@/components/Button';
+import Header from '@/components/headerForDesktop';
 import Loader from '@/components/loader';
 import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
@@ -10,8 +11,6 @@ import ErrorSvg from '@/public/error.svg';
 import FailedCheckIcon from '@/public/payment-failed.svg';
 import SuccessCheckIcon from '@/public/payment-succeess.svg';
 import SuccessSvg from '@/public/success.svg';
-import { AuthMain } from '@/templates/AuthMain';
-import MainForDesktop from '@/templates/MainForDesktop';
 import { PAYMENTS_API } from '@/utils/APIConstant';
 
 const successData = {
@@ -92,14 +91,15 @@ const PaymentSuccessScreen = ({ status, data }) => {
         </header>
       </div>
       <div className="mt-10 flex animate-popBounce items-center justify-center">
-        <Image src={dataToShow?.bodyIcon} alt="icon" className="size-36" />
+        <Image src={dataToShow?.bodyIcon} alt="icon" className="size-28" />
       </div>
 
-      <div className="mt-5">
+      <div className="mt-10 p-8">
         <Button
           btnName="Okay"
           btnType="primary"
-          onClick={() => router.back()}
+          onClick={() => router.push('/on-boarding')}
+          formBtn={true}
         />
       </div>
     </div>
@@ -109,7 +109,6 @@ const PgSuccess = () => {
   const router = useRouter();
   const { isDesktopView } = useWindowDimensions();
   const [data, setData] = useState({});
-  const [loader, setLoader] = useState(false);
   const [error, loadingPayment, sendPaymentReq] = useNewHttp();
 
   const paymentsUpdate = async () => {
@@ -135,30 +134,29 @@ const PgSuccess = () => {
     if (!router.isReady || !router.query?.data) return;
 
     setData(paymentsUpdate());
-    setLoader(false);
   }, [router.isReady]);
-
-  if (loader) {
-    return (
-      <div className="flex h-screen items-center justify-center">
-        <Loader />
-      </div>
-    );
-  }
   return (
-    <>
-      {isDesktopView ? (
-        <MainForDesktop hideData={true}>
-          <PaymentSuccessScreen status={data?.status || ''} data={data} />
-        </MainForDesktop>
-      ) : (
-        <>
-          <AuthMain>
-            <PaymentSuccessScreen status={data?.status || ''} data={data} />
-          </AuthMain>
-        </>
+    <div className="relative">
+      {loadingPayment && (
+        <div className="absolute left-2/4 top-2/4">
+          <Loader />
+        </div>
       )}
-    </>
+      <div className={`${loadingPayment && 'opacity-35'}`}>
+        {isDesktopView ? (
+          <div className="h-screen bg-gray-c2">
+            <Header />
+            <div className="m-auto mt-[10%] w-2/4  rounded-t-lg bg-white-0">
+              <PaymentSuccessScreen status={data?.status || ''} data={data} />
+            </div>
+          </div>
+        ) : (
+          <>
+            <PaymentSuccessScreen status={data?.status || ''} data={data} />
+          </>
+        )}
+      </div>
+    </div>
   );
 };
 
