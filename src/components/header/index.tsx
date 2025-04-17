@@ -13,7 +13,7 @@ const Header = (props) => {
         src={BackIcon}
         alt="BackIcon"
         className="cursor-pointer"
-        onClick={() => router.back()}
+        onClick={() => (props?.onBack ? props?.onBack : router.back())}
       />
       <header className="text-center text-sm font-medium text-black-1000">
         {props.headerText}

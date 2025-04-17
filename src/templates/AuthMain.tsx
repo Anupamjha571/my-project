@@ -14,6 +14,7 @@ type IAuthMainProps = {
   eclipiseSvg: any;
   headerText?: string;
   hideHeader?: boolean;
+  onBack?: () => void;
 };
 
 const AuthMain = (props: IAuthMainProps) => {
@@ -22,7 +23,9 @@ const AuthMain = (props: IAuthMainProps) => {
     <>
       {!isDesktopView ? (
         <div className="block sm:hidden">
-          {props?.hideHeader ? null : <Header headerText={props.headerText} />}
+          {props?.hideHeader ? null : (
+            <Header headerText={props.headerText} onBack={props.onBack} />
+          )}
           <div className="h-screen gap-8 overflow-auto p-4">
             <div className="flex flex-col gap-8">
               <div className={`text-gray-700 antialiased`}>
