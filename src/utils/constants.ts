@@ -12,8 +12,9 @@ export const CookieNames = [
 export const GST_ERROR_MSG = 'Enter Valid GST number';
 
 export const LoginScreenText = {
-  title: 'Welcome to Kredmint',
-  subTitle: 'Enter your mobile number to continue',
+  title: 'Welcome to',
+  subTitle: 'Enter your mobile number',
+  subTitle2: `We’ll send an OTP to verify this number.`,
   byContinuing: 'By continuing, you agree with our',
   privacy: ' Privacy Policy.',
   termsAndCond: ' Terms and Conditions ',

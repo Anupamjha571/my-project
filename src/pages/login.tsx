@@ -11,12 +11,19 @@ import WelcomeSvg from '@/public/login.svg';
 import { AuthMain } from '@/templates/AuthMain';
 import { CookieNames, LoginScreenText } from '@/utils/constants';
 import { getCurrentURL } from '@/utils/urlHelper';
+import Logo from '@/public/login_logo.svg';
+import Image from 'next/image';
+import PrivacySvg from '@/public/privacy.svg';
+import RbiSvg from '@/public/RBI.svg';
+import SecureSvg from '@/public/secure2.svg';
+
+//privacy RBI secure2
 // import { SEND_OTP } from '@/utils/APIConstant';
 
 const Login = () => {
   const router = useRouter();
   const hostUrl = getCurrentURL();
-  const [cookies, setCookie, removeCookie] = useCookies(CookieNames);
+  const [setCookie, removeCookie] = useCookies(CookieNames);
   const [_, loading, sendPostReq] = useNewHttp();
   const {
     register,
@@ -64,9 +71,11 @@ const Login = () => {
   return (
     <AuthMain
       img={WelcomeSvg}
+      logo={Logo}
       // eclipiseSvg={WelcomeEclipiseSvg}
       title={LoginScreenText.title}
       subTitle={LoginScreenText.subTitle}
+      subTitle2={LoginScreenText.subTitle2}
       hideHeader={true}
     >
       <div className="relative">
@@ -107,6 +116,26 @@ const Login = () => {
               onClick={onContinueWIthEmail}
             />
           </div> */}
+        </div>
+      </div>
+
+      <div className="fixed w-[92%] bottom-6 items-center flex justify-between p-4 sm:hidden">
+        <div className="flex flex-col items-center">
+          <Image src={SecureSvg} alt="SecureSvg" className='mb-2' />
+          <h3 className="text-[9px] text-[#767676] font-thin">AES 256-BIT</h3>
+          <h3 className="text-[11px] text-black font-thin">SSL Secured</h3>
+        </div>
+        <div className="flex flex-col items-center">
+          <Image src={PrivacySvg} alt="SecureSvg" className='mb-2' />
+
+          <h3 className="text-[9px] text-[#767676] font-thin">100% Data Privacy</h3>
+          <h3 className="text-[11px] text-black font-thin">With leading protocols</h3>
+        </div>
+        <div className="flex flex-col items-center">
+          <Image src={RbiSvg} alt="RbiSvg" className='mb-2' />
+
+          <h3 className="text-[9px] text-[#767676] font-thin">RBI Registered NBFC’s</h3>
+          <h3 className="text-[11px] text-black font-thin">RBI Licensed</h3>
         </div>
       </div>
     </AuthMain>
