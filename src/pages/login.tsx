@@ -12,10 +12,6 @@ import { AuthMain } from '@/templates/AuthMain';
 import { CookieNames, LoginScreenText } from '@/utils/constants';
 import { getCurrentURL } from '@/utils/urlHelper';
 import Logo from '@/public/login_logo.svg';
-import Image from 'next/image';
-import PrivacySvg from '@/public/privacy.svg';
-import RbiSvg from '@/public/RBI.svg';
-import SecureSvg from '@/public/secure2.svg';
 
 //privacy RBI secure2
 // import { SEND_OTP } from '@/utils/APIConstant';
@@ -77,21 +73,22 @@ const Login = () => {
       subTitle={LoginScreenText.subTitle}
       subTitle2={LoginScreenText.subTitle2}
       hideHeader={true}
+      isLoginPage={true}
     >
-      <div className="relative">
+      <div className='relative'>
         {loading && (
-          <div className="absolute left-2/4 top-2/4">
+          <div className='absolute left-2/4 top-2/4'>
             <Loader />
           </div>
         )}
 
         <div className={`${loading && 'opacity-45'}`}>
-          <div className="mt-6"></div>
+          <div className='mt-6'></div>
           {/* <h1 className="text-3xl font-medium text-black-1000 sm:block">Sign In</h1> */}
-          <p className="mb-6 hidden text-3xl font-medium text-black-1000 sm:block">
+          <p className='mb-6 hidden text-3xl font-medium text-black-1000 sm:block'>
             Sign In{' '}
           </p>
-          <p className="mb-4 hidden text-base font-medium sm:block">
+          <p className='mb-4 hidden text-base font-medium sm:block'>
             Sign in with phone number{' '}
           </p>
           <FormWrapper
@@ -117,26 +114,6 @@ const Login = () => {
               onClick={onContinueWIthEmail}
             />
           </div> */}
-        </div>
-      </div>
-
-      <div className="fixed w-[92%] bottom-6 items-center flex justify-between p-4 sm:hidden">
-        <div className="flex flex-col items-center">
-          <Image src={SecureSvg} alt="SecureSvg" className='mb-2' />
-          <h3 className="text-[7px] text-[#767676] font-thin">AES 256-BIT</h3>
-          <h3 className="text-[9px] text-black font-thin">SSL Secured</h3>
-        </div>
-        <div className="flex flex-col items-center">
-          <Image src={PrivacySvg} alt="SecureSvg" className='mb-2' />
-
-          <h3 className="text-[7px] text-[#767676] font-thin">100% Data Privacy</h3>
-          <h3 className="text-[9px] text-black font-thin">With leading protocols</h3>
-        </div>
-        <div className="flex flex-col items-center">
-          <Image src={RbiSvg} alt="RbiSvg" className='mb-2' />
-
-          <h3 className="text-[7px] text-[#767676] font-thin">RBI Registered NBFC’s</h3>
-          <h3 className="text-[9px] text-black font-thin">RBI Licensed</h3>
         </div>
       </div>
     </AuthMain>
