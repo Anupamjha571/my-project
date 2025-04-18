@@ -23,7 +23,7 @@ import SecureSvg from '@/public/secure2.svg';
 const Login = () => {
   const router = useRouter();
   const hostUrl = getCurrentURL();
-  const [setCookie, removeCookie] = useCookies(CookieNames);
+  const [cookies, setCookie, removeCookie] = useCookies(CookieNames);
   const [_, loading, sendPostReq] = useNewHttp();
   const {
     register,
