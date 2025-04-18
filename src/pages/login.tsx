@@ -96,6 +96,7 @@ const Login = () => {
           </p>
           <FormWrapper
             btnText={LoginScreenText.otp}
+            btnType={'primary'}
             form={LoginScreenText.loginForm}
             errors={errors}
             register={register}
@@ -122,20 +123,20 @@ const Login = () => {
       <div className="fixed w-[92%] bottom-6 items-center flex justify-between p-4 sm:hidden">
         <div className="flex flex-col items-center">
           <Image src={SecureSvg} alt="SecureSvg" className='mb-2' />
-          <h3 className="text-[9px] text-[#767676] font-thin">AES 256-BIT</h3>
-          <h3 className="text-[11px] text-black font-thin">SSL Secured</h3>
+          <h3 className="text-[7px] text-[#767676] font-thin">AES 256-BIT</h3>
+          <h3 className="text-[9px] text-black font-thin">SSL Secured</h3>
         </div>
         <div className="flex flex-col items-center">
           <Image src={PrivacySvg} alt="SecureSvg" className='mb-2' />
 
-          <h3 className="text-[9px] text-[#767676] font-thin">100% Data Privacy</h3>
-          <h3 className="text-[11px] text-black font-thin">With leading protocols</h3>
+          <h3 className="text-[7px] text-[#767676] font-thin">100% Data Privacy</h3>
+          <h3 className="text-[9px] text-black font-thin">With leading protocols</h3>
         </div>
         <div className="flex flex-col items-center">
           <Image src={RbiSvg} alt="RbiSvg" className='mb-2' />
 
-          <h3 className="text-[9px] text-[#767676] font-thin">RBI Registered NBFC’s</h3>
-          <h3 className="text-[11px] text-black font-thin">RBI Licensed</h3>
+          <h3 className="text-[7px] text-[#767676] font-thin">RBI Registered NBFC’s</h3>
+          <h3 className="text-[9px] text-black font-thin">RBI Licensed</h3>
         </div>
       </div>
     </AuthMain>
