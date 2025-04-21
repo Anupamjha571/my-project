@@ -78,12 +78,16 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
         prev.map((ele) => (ele?.id === data?.id ? { ...data } : ele))
       );
     } else {
-      // const isPanDuplicate = directors.some((ele) => ele?.pan === data?.pan);
+      const isPanDuplicate = directors.some((ele) => ele?.pan === data?.pan);
 
-      // if (isPanDuplicate) {
-      //   toast.error('Director with same PAN already registered.');
-      //   return;
-      // }
+      if (isPanDuplicate) {
+        setError('pan', {
+          type: 'custom',
+          message: 'Director with same PAN already registered.',
+        });
+        return;
+      }
+      clearErrors('pan');
 
       const newDirector = {
         id: Date.now(),
