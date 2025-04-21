@@ -134,10 +134,10 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
     formData.append('docType', 'BANK_STATEMENT');
 
     const file = e.target.files?.[0];
-    const MAX_FILE_SIZE = 20 * 1024 * 1024; // 20 MB
+    const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50 MB
 
     if (file && file.size > MAX_FILE_SIZE) {
-      toast.error('File size should not exceed 20 MB');
+      toast.error('File size should not exceed 50 MB');
       e.target.value = '';
       return;
     }

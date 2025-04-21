@@ -19,7 +19,7 @@ export default async function handler(req, res) {
       // Check the response status and handle it accordingly
       if (response.ok) {
         const data = await response.json();
-        res.status(200).json(data); // Send the response from the external API back to the client
+        res.status(200).send(data); // Send the response from the external API back to the client
       } else {
         const errorData = await response.text();
         res.status(response.status).json(errorData);

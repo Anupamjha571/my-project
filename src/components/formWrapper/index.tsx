@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { useRouter } from 'next/router';
 import React from 'react';
 
 import useWindowDimesions from '@/hooks/useWindowDimensions';
@@ -12,7 +12,7 @@ import ToggleButton from '../ToggleBtn';
 
 const FormWrapper = (props) => {
   const { isDesktopView } = useWindowDimesions();
-  const pathname = usePathname();
+  const router = useRouter();
   const {
     form,
     register,
@@ -206,7 +206,7 @@ const FormWrapper = (props) => {
 
       {forgotPass && <p className="text-blue-100">Forgot Password?</p>}
       <div className={`flex h-[18vh] flex-col justify-end ${btnDivClass}`}>
-        {pathname === '/login/' ? (
+        {router.pathname === '/login' ? (
           <p className="mt-16 text-xs font-normal text-gray-0">
             {`${LoginScreenText.byContinuing}`}
             <Link

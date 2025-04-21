@@ -11,7 +11,9 @@ export default async function handler(req, res) {
           method: 'POST',
           body: JSON.stringify(req.body),
           headers: {
-            Authorization: 'Basic b2F1dGhfY2xpZW50X2lkOnNlY3JldC1hcHA=',
+            Authorization: req.query.clientToken
+              ? `Basic ${req.query.clientToken}`
+              : 'Basic b2F1dGhfY2xpZW50X2lkOnNlY3JldC1hcHA=',
             'content-type': 'application/json',
           },
         }

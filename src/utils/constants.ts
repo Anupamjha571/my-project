@@ -1,3 +1,7 @@
+import PrivacySvg from '@/public/privacy.svg';
+import RbiSvg from '@/public/RBI.svg';
+import SecureSvg from '@/public/secure2.svg';
+
 export const CookieNames = [
   'pageId',
   'prevPgId',
@@ -36,10 +40,19 @@ export const LoginScreenText = {
       span: 'one',
     },
   ],
+  secureConstants: [
+    { logo: SecureSvg, title: 'AES 256-BIT', subTitle: 'SSL Secured' },
+    {
+      logo: PrivacySvg,
+      title: '100% Data Privacy',
+      subTitle: 'With leading protocols',
+    },
+    { logo: RbiSvg, title: `RBI Registered NBFC’s`, subTitle: 'RBI Licensed' },
+  ],
 };
 
 export const OtpScreenText = {
-  title: 'Enter the 4-digit OTP sent to',
+  title: 'Enter the OTP sent to',
   subTitle: '',
   didNot: `Didn't receive the OTP? Retry in `,
   secondsVia: ' seconds via:',
@@ -580,7 +593,83 @@ export const DirectorDetailsConstants = [
       { name: 'Other', value: 'OTHER' },
     ],
   },
+  {
+    inputType: 'heading',
+    label: 'Current Address',
+    span: 'one',
+  },
   ...AddressConstants,
+  {
+    inputType: 'heading',
+    label: 'Permanent Address',
+    span: 'one',
+  },
+  {
+    label: 'Address Line 1',
+    type: 'text',
+    inputType: 'text',
+    id: 'paddressLine1',
+    placeholder: 'Address Line 1',
+    form: {
+      required: 'Address line 1 is required',
+    },
+    span: 'two',
+  },
+  {
+    label: 'Address Line 2',
+    type: 'text',
+    inputType: 'text',
+    id: 'paddressLine2',
+    placeholder: 'Address Line 2',
+    form: {
+      required: false,
+    },
+    span: 'two',
+  },
+  {
+    label: 'Address Line 3',
+    type: 'text',
+    inputType: 'text',
+    id: 'paddressLine3',
+    placeholder: 'Address Line 3',
+    form: {
+      required: false,
+    },
+    span: 'two',
+  },
+  {
+    label: 'Pincode',
+    type: 'number',
+    inputType: 'text',
+    id: 'pPincode',
+    placeholder: 'Pincode',
+    form: {
+      required: 'pincode is required',
+    },
+    span: 'two',
+  },
+  {
+    label: 'City',
+    type: 'text',
+    inputType: 'text',
+    id: 'pcity',
+    placeholder: 'City',
+    form: {
+      required: 'city is required',
+    },
+    span: 'two',
+  },
+  {
+    label: 'State',
+    type: 'text',
+    inputType: 'text',
+    id: 'pstate',
+    placeholder: 'State',
+    form: {
+      required: 'state is required',
+    },
+    span: 'two',
+  },
 ];
 export const ItrDetailsConstants = [
   {

@@ -44,7 +44,11 @@ const ConfirmDirectorDetails = ({
 
           {category !== 'IndividualPromoter' && (
             <Button
-              btnName={isDesktopView ? 'Add more (Optional)' : 'Add More'}
+              btnName={
+                isDesktopView
+                  ? 'Add Co-Applicant (Optional)'
+                  : 'Add Co-Applicant'
+              }
               btnType="secondary"
               btnImg={isDesktopView ? PlusIcon : undefined}
               className={

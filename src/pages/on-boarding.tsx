@@ -16,6 +16,7 @@ import BankAccountDetails from '@/components/pages/bank-account-details';
 import DirectorDetails from '@/components/pages/director-details.tsx';
 import ESign from '@/components/pages/e-sign';
 import KfsSign from '@/components/pages/kfs-sign';
+import KycDetails from '@/components/pages/kyc-details';
 import LoiSummary from '@/components/pages/loi-summary';
 import MandateSign from '@/components/pages/mandate-sign';
 import ProcessingFees from '@/components/pages/processing-fees';
@@ -128,6 +129,8 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
         return <MandateSign data={data} />;
       case 'ProcessingFee':
         return <ProcessingFees data={data} />;
+      case 'KycDetail':
+        return <KycDetails data={data} />;
       default:
         return null;
     }
@@ -346,7 +349,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     if (fields?.length) {
       setFocus(fields?.[0]?.id);
     }
-  }, [fields?.length]);
+  }, [fields?.length, setFocus]);
 
   return (
     <>
