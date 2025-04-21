@@ -79,7 +79,7 @@ const Login = () => {
       subTitle={LoginScreenText.subTitle}
       subTitle2={LoginScreenText.subTitle2}
       hideHeader={true}
-      isLoginPage={true}
+      isLoginPage={LoginScreenText?.secureConstants}
     >
       <div className="relative">
         {loading && (

@@ -346,7 +346,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     if (fields?.length) {
       setFocus(fields?.[0]?.id);
     }
-  }, [fields?.length]);
+  }, [fields?.length, setFocus]);
 
   return (
     <>

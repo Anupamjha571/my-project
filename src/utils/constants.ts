@@ -1,3 +1,7 @@
+import PrivacySvg from '@/public/privacy.svg';
+import RbiSvg from '@/public/RBI.svg';
+import SecureSvg from '@/public/secure2.svg';
+
 export const CookieNames = [
   'pageId',
   'prevPgId',
@@ -36,10 +40,19 @@ export const LoginScreenText = {
       span: 'one',
     },
   ],
+  secureConstants: [
+    { logo: SecureSvg, title: 'AES 256-BIT', subTitle: 'SSL Secured' },
+    {
+      logo: PrivacySvg,
+      title: '100% Data Privacy',
+      subTitle: 'With leading protocols',
+    },
+    { logo: RbiSvg, title: `RBI Registered NBFC’s`, subTitle: 'RBI Licensed' },
+  ],
 };
 
 export const OtpScreenText = {
-  title: 'Enter the 4-digit OTP sent to',
+  title: 'Enter the OTP sent to',
   subTitle: '',
   didNot: `Didn't receive the OTP? Retry in `,
   secondsVia: ' seconds via:',
