@@ -12,6 +12,7 @@ interface ButtonProps {
   onClick?: () => void;
   loader: boolean;
   formBtn?: boolean;
+  disabled?: boolean;
 }
 
 const Button: FC<ButtonProps> = ({
@@ -22,6 +23,7 @@ const Button: FC<ButtonProps> = ({
   onClick,
   loader,
   formBtn,
+  disabled,
 }) => {
   const btnStyle = `w-full rounded-[100px] p-3 text-center text-sm font-medium ${
     btnType === 'primary'
@@ -32,7 +34,7 @@ const Button: FC<ButtonProps> = ({
   return (
     <>
       {formBtn ? (
-        <div className="fixed inset-x-0 bottom-0 p-1 sm:sticky ">
+        <div className='fixed inset-x-0 bottom-0 p-1 sm:sticky '>
           <button
             className={`float-right w-full rounded-[100px] p-3 text-center text-sm font-medium sm:w-80 ${
               btnType === 'primary'
@@ -40,10 +42,11 @@ const Button: FC<ButtonProps> = ({
                 : 'border border-solid border-gray-100'
             }`}
             onClick={onClick}
+            disabled={!!disabled}
           >
             {!loader ? (
               <>
-                {btnImg ? <Image src={btnImg} alt="InfoImg" /> : null}
+                {btnImg ? <Image src={btnImg} alt='InfoImg' /> : null}
                 <span className={`${btnImg ? 'pl-2' : 'pl-0'}`}>{btnName}</span>
               </>
             ) : (
@@ -52,10 +55,10 @@ const Button: FC<ButtonProps> = ({
           </button>
         </div>
       ) : (
-        <button className={btnStyle} onClick={onClick}>
+        <button className={btnStyle} onClick={onClick} disabled={!!disabled}>
           {!loader ? (
             <>
-              {btnImg ? <Image src={btnImg} alt="InfoImg" /> : null}
+              {btnImg ? <Image src={btnImg} alt='InfoImg' /> : null}
               <span className={`${btnImg ? 'pl-2' : 'pl-0'}`}>{btnName}</span>
             </>
           ) : (

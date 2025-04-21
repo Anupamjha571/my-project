@@ -12,8 +12,9 @@ export const CookieNames = [
 export const GST_ERROR_MSG = 'Enter Valid GST number';
 
 export const LoginScreenText = {
-  title: 'Welcome to Kredmint',
-  subTitle: 'Enter your mobile number to continue',
+  title: 'Welcome to',
+  subTitle: 'Enter your mobile number',
+  subTitle2: `We’ll send an OTP to verify this number.`,
   byContinuing: 'By continuing, you agree with our',
   privacy: ' Privacy Policy.',
   termsAndCond: ' Terms and Conditions ',
@@ -598,7 +599,7 @@ export const ItrDetailsConstants = [
   },
   {
     label: 'Password',
-    type: 'password',
+    type: 'text',
     inputType: 'password',
     id: 'itrPass',
     span: 'one',
@@ -615,7 +616,7 @@ export const GstInfoConstants = [
     label: '',
     type: 'email',
     inputType: 'email',
-    id: 'gstEmail',
+    id: 'email',
     placeholder: 'Email',
     // form: {
     //   required: 'User Name',

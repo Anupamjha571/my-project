@@ -86,11 +86,11 @@ const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
     e.preventDefault();
     const allFields = watch();
 
-    if (allFields?.gstEmail?.trim() === '') {
-      setError('gstEmail', { type: 'custom', message: 'Email is required' });
+    if (allFields?.email?.trim() === '') {
+      setError('email', { type: 'custom', message: 'Email is required' });
       return;
     }
-    clearErrors('gstEmail');
+    clearErrors('email');
 
     const body = {
       type: 'EMAIL',
@@ -99,7 +99,7 @@ const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
       request: {
         type: 'EMAIL',
         gstin: [data?.payload?.meta?.gst], // For Now Kredmint Gst Hardcoded
-        email: [allFields?.gstEmail],
+        email: [allFields?.email],
       },
     };
 

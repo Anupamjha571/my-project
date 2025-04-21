@@ -11,6 +11,9 @@ import WelcomeSvg from '@/public/login.svg';
 import { AuthMain } from '@/templates/AuthMain';
 import { CookieNames, LoginScreenText } from '@/utils/constants';
 import { getCurrentURL } from '@/utils/urlHelper';
+import Logo from '@/public/login_logo.svg';
+
+//privacy RBI secure2
 // import { SEND_OTP } from '@/utils/APIConstant';
 
 const Login = () => {
@@ -64,29 +67,33 @@ const Login = () => {
   return (
     <AuthMain
       img={WelcomeSvg}
+      logo={Logo}
       // eclipiseSvg={WelcomeEclipiseSvg}
       title={LoginScreenText.title}
       subTitle={LoginScreenText.subTitle}
+      subTitle2={LoginScreenText.subTitle2}
       hideHeader={true}
+      isLoginPage={true}
     >
-      <div className="relative">
+      <div className='relative'>
         {loading && (
-          <div className="absolute left-2/4 top-2/4">
+          <div className='absolute left-2/4 top-2/4'>
             <Loader />
           </div>
         )}
 
         <div className={`${loading && 'opacity-45'}`}>
-          <div className="mt-6"></div>
+          <div className='mt-6'></div>
           {/* <h1 className="text-3xl font-medium text-black-1000 sm:block">Sign In</h1> */}
-          <p className="mb-6 hidden text-3xl font-medium text-black-1000 sm:block">
+          <p className='mb-6 hidden text-3xl font-medium text-black-1000 sm:block'>
             Sign In{' '}
           </p>
-          <p className="mb-4 hidden text-base font-medium sm:block">
+          <p className='mb-4 hidden text-base font-medium sm:block'>
             Sign in with phone number{' '}
           </p>
           <FormWrapper
             btnText={LoginScreenText.otp}
+            btnType={'primary'}
             form={LoginScreenText.loginForm}
             errors={errors}
             register={register}
