@@ -599,7 +599,7 @@ export const ItrDetailsConstants = [
   },
   {
     label: 'Password',
-    type: 'password',
+    type: 'text',
     inputType: 'password',
     id: 'itrPass',
     span: 'one',
@@ -616,7 +616,7 @@ export const GstInfoConstants = [
     label: '',
     type: 'email',
     inputType: 'email',
-    id: 'gstEmail',
+    id: 'email',
     placeholder: 'Email',
     // form: {
     //   required: 'User Name',
