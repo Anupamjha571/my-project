@@ -132,7 +132,7 @@ const Index = () => {
     //   // toast.success('OTP verified successfully');
     // } else
 
-    setCookie('userId', data?.profiles?.[0]?.id, { path: '/' });
+    setCookie('userId', data?.profiles?.[0]?.id || data?.id, { path: '/' });
     setCookie('accountId', data?.accountId, { path: '/' });
 
     setCookie('token', data?.access_token, { path: '/' });
