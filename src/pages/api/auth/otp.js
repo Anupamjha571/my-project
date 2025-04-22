@@ -22,7 +22,7 @@ export default async function handler(req, res) {
         res.status(200).send(data); // Send the response from the external API back to the client
       } else {
         const errorData = await response.text();
-        res.status(response.status).json(errorData);
+        res.status(response.status).send(errorData);
       }
     } catch (error) {
       res.status(500).send('Internal Server Error');
