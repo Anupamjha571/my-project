@@ -94,7 +94,6 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     }
     if (!isDesktopView && data?.payload?.page?.category === 'Success') {
       window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/loans`;
-      return;
     }
 
     if (data?.payload?.page?.category === undefined)
@@ -103,6 +102,8 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 
   const renderComponent = () => {
     const category = data?.payload?.page?.category?.toLowerCase();
+
+    console.log(data?.payload?.page);
 
     if (category?.includes('promoter')) {
       return <DirectorDetails data={data} />;
