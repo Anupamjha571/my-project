@@ -267,6 +267,30 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
     }
   }, [data?.payload?.meta]);
 
+  useEffect(() => {
+    if (filedValues?.checkbox === true) {
+      reset({
+        ...filedValues,
+        paddressLine1: filedValues?.addressLine1,
+        paddressLine2: filedValues?.addressLine2,
+        paddressLine3: filedValues?.addressLine3,
+        pcity: filedValues?.city,
+        pstate: filedValues?.state,
+        pPincode: filedValues?.pincode,
+      });
+    } else {
+      reset({
+        ...filedValues,
+        paddressLine1: '',
+        paddressLine2: '',
+        paddressLine3: '',
+        pcity: '',
+        pstate: '',
+        pPincode: '',
+      });
+    }
+  }, [filedValues?.checkbox]);
+
   return (
     <div className="relative overflow-y-auto">
       {loader && (

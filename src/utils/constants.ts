@@ -605,6 +605,12 @@ export const DirectorDetailsConstants = [
     span: 'one',
   },
   {
+    inputType: 'checkbox',
+    label: 'Same as current address',
+    span: 'one',
+    id: 'checkbox',
+  },
+  {
     label: 'Address Line 1',
     type: 'text',
     inputType: 'text',
