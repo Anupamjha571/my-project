@@ -275,7 +275,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   }, [filedValues?.pan, filedValues?.name]);
 
   useEffect(() => {
-    if (data?.payload?.meta) {
+    if (data?.payload?.meta?.mobile || data?.payload?.meta?.pan) {
       reset({
         ...filedValues,
         mobile: data?.payload?.meta?.mobile,
@@ -307,6 +307,12 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
       });
     }
   }, [filedValues?.checkbox]);
+
+  useEffect(() => {
+    if (fields?.length) {
+      setFocus(fields?.[0]?.id);
+    }
+  }, [fields?.length, setFocus]);
 
   return (
     <div className="relative overflow-y-auto">
