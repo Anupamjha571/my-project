@@ -27,11 +27,15 @@ import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
 import { AuthMain } from '@/templates/AuthMain';
 import MainForDesktop from '@/templates/MainForDesktop';
 import {
+  DELETE_DOC_URL,
+  DOC_UPLOAD_URL,
   GET_PAGE,
   PIN_CODE,
+  REFRESH_TOKEN_V1,
   USER_PROFILE_SAVE,
   VALIDATE_GST,
 } from '@/utils/APIConstant';
+import { FileUploadApi } from '@/utils/apiUtils';
 import {
   AddressConstants,
   BankAccountConstants,
@@ -43,6 +47,7 @@ import {
   fetchWithAuth,
   formatObBoardingBody,
   parseCookies,
+  RefreshAuthToken,
 } from '@/utils/helper';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 import { attachParams } from '@/utils/urlHelper';
@@ -64,6 +69,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   const [fields, setFields] = useState([]);
   const [errorSendReq, loader, sendPostRequest] = useNewHttp();
   const [errorGetPincode, loadingPinCode, sendGetPincodeReq] = useNewHttp();
+  const [fileUploadLoader, setFileUploadLoader] = useState(false);
 
   const {
     register,
@@ -352,10 +358,128 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     }
   }, [fields?.length, setFocus]);
 
+  const onFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const formData = new FormData();
+    formData.append('file', e?.target?.files[0]);
+    formData.append('docType', 'BANK_STATEMENT');
+
+    const file = e.target.files?.[0];
+    const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50 MB
+
+    if (file && file.size > MAX_FILE_SIZE) {
+      toast.error('File size should not exceed 50 MB');
+      e.target.value = '';
+      return;
+    }
+
+    if (file && file.size < MAX_FILE_SIZE) {
+      setFileUploadLoader(true);
+      const docUploadUrl = attachParams(DOC_UPLOAD_URL, {
+        userId: cookies?.userId,
+      });
+      try {
+        const makeRequest = async (authToken?: string | null) => {
+          const resp = FileUploadApi(
+            docUploadUrl.href,
+            'POST',
+            {
+              Authorization: authToken
+                ? `Bearer ${authToken}`
+                : `Bearer ${cookies?.token}`,
+              did: '05080095516537368704280141537360914412301668593416629',
+              bn: '1',
+              os: 'webos',
+              dt: 'browser',
+              // Version: '2.0',
+            },
+            formData
+          );
+          return resp;
+        };
+        const rawRes = makeRequest();
+
+        const res = await rawRes;
+        if (res.status === 401) {
+          const refreshed = await RefreshAuthToken(
+            cookies?.token,
+            cookies?.refreshToken,
+            REFRESH_TOKEN_V1
+          );
+          if (refreshed?.access_token) {
+            localStorage.setItem('token', refreshed.access_token);
+            setCookie('token', refreshed.access_token, { path: '/' });
+            setCookie('refreshToken', refreshed.refresh_token, { path: '/' });
+
+            await makeRequest(refreshed.access_token);
+          } else {
+            CookieNames.forEach((cookie) => {
+              removeCookie(cookie, { path: '/' });
+            });
+            router.replace('/login');
+            return;
+          }
+        }
+        const jsonRes = await res.json();
+
+        const newArr = [...fields]?.map((ele) => {
+          const newFile = {
+            userId: cookies.userId,
+            id: jsonRes?.payload?.id,
+            name: jsonRes?.payload?.name,
+            url: jsonRes?.payload?.url,
+            relativeUrl: jsonRes?.payload?.relativeUrl,
+          };
+
+          if (!Array.isArray(ele.files)) {
+            ele.files = [];
+          }
+
+          ele.files.push(newFile);
+          return ele;
+        });
+        setFields([...newArr]);
+      } catch (e) {
+      } finally {
+        setFileUploadLoader(false);
+      }
+    }
+  };
+
+  const fileDeleteHandeler = (documentId: string) => {
+    setFileUploadLoader(true);
+
+    const getUrl = attachParams(DELETE_DOC_URL, {
+      id: documentId,
+      uid: cookies?.userId,
+    });
+    async function getRes() {
+      const newArr = [...fields].map((ele) => {
+        const newFiles = ele.files?.map((item) => {
+          if (item.id === documentId) {
+            return { ...item, deleted: true };
+          }
+          return item;
+        });
+        ele.name = '';
+        ele.fileId = '';
+        ele.relativeUrl = '';
+        ele.files = newFiles?.filter((item) => !item.deleted);
+        return ele;
+      });
+
+      setFields([...newArr]);
+      setFileUploadLoader(false);
+    }
+    sendPostRequest?.(getUrl.href, 'DELETE', null, getRes);
+  };
+
   return (
     <>
       {isDesktopView ? (
-        <MainForDesktop title={headings} loader={Boolean(loader)}>
+        <MainForDesktop
+          title={headings}
+          loader={Boolean(loader || fileUploadLoader)}
+        >
           {renderComponent() ? (
             renderComponent()
           ) : (
@@ -375,6 +499,8 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 btnType={'primary'}
                 loader={Boolean(loader)}
                 formBtn={true}
+                onFileChange={onFileChange}
+                fileDeleteHandeler={fileDeleteHandeler}
               />
             </div>
           )}
@@ -411,8 +537,10 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                   btnClass={`${OnBoardingCardBtnClass} bottom-[11%]`}
                   btnDivClass={'h-[7vh]'}
                   btnType={'primary'}
-                  loader={Boolean(loader)}
+                  loader={Boolean(loader || fileUploadLoader)}
                   formBtn={true}
+                  onFileChange={onFileChange}
+                  fileDeleteHandeler={fileDeleteHandeler}
                 />
               </div>
             )}
