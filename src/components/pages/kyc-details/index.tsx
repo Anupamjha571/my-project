@@ -1,6 +1,7 @@
 import { useRouter } from 'next/router';
 import React, { useState } from 'react';
 import { useCookies } from 'react-cookie';
+import toast from 'react-hot-toast';
 
 import ButtonForUpload from '@/components/ButtonForUpload';
 import KYCFileUploader from '@/components/kyc-file-upload';
@@ -54,8 +55,11 @@ const KycDetails: React.FC<OnBoardingProps> = ({ data }) => {
       null,
       null
     );
-
-    console.log({ res });
+    if (res?.errorMessage) {
+      toast.error(res?.errorMessage);
+      return;
+    }
+    await router.push({ pathname: '/on-boarding', query: { pageId: '' } });
   };
   return (
     <div className="relative">
