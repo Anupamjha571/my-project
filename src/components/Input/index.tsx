@@ -143,7 +143,12 @@ export const Input = ({
           </span>
           <input
             autoComplete="off"
-            className={`w-full text-xs outline-none placeholder:text-xs placeholder:text-gray-1000`}
+            className={`w-full text-xs outline-none placeholder:text-xs placeholder:text-gray-1000 ${
+              id?.toLowerCase()?.includes('pan') ||
+              id?.toLowerCase()?.includes('gst')
+                ? 'uppercase'
+                : 'normal-case'
+            }`}
             type={condition ? showVal : type}
             disabled={disable}
             placeholder={`${placeholder}   ${form?.required ? '*' : ''}`}
