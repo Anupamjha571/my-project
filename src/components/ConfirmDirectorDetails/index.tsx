@@ -20,7 +20,7 @@ const ConfirmDirectorDetails = ({
         <div className={isDesktopView ? 'w-full' : 'block sm:hidden'}>
           {isDesktopView && (
             <p className="mb-3 text-lg font-medium text-black-1000">
-              Saved directors
+              Saved Details
             </p>
           )}
 
