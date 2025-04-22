@@ -119,6 +119,15 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
       city: data?.address?.city || data?.city,
       state: data?.address?.state || data?.state,
       pincode: data?.address?.pincode || data?.pincode,
+      paddressLine1:
+        data?.permanentAddress?.paddressLine1 || data?.paddressLine1,
+      paddressLine2:
+        data?.permanentAddress?.paddressLine2 || data?.paddressLine2,
+      paddressLine3:
+        data?.permanentAddress?.paddressLine3 || data?.paddressLine3,
+      pcity: data?.permanentAddress?.pcity || data?.pcity,
+      pstate: data?.permanentAddress?.pstate || data?.pstate,
+      pPincode: data?.permanentAddress?.pPincode || data?.pPincode,
     };
 
     reset(newData);
@@ -161,6 +170,14 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
         city: ele?.city || ele?.address?.city,
         state: ele?.state || ele?.address?.state,
         pincode: ele?.pincode || ele?.address?.pincode,
+      },
+      permanentAddress: {
+        addressLine1: ele?.paddressLine1 || ele?.address?.paddressLine1,
+        addressLine2: ele?.paddressLine2 || ele?.address?.paddressLine2,
+        addressLine3: ele?.paddressLine3 || ele?.address?.paddressLine3,
+        city: ele?.pcity || ele?.address?.pcity,
+        state: ele?.pstate || ele?.address?.pstate,
+        pincode: ele?.pPincode || ele?.address?.pPincode,
       },
     }));
     const body = {
