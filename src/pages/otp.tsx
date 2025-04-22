@@ -139,6 +139,11 @@ const Index = () => {
     setCookie('refreshToken', data?.refresh_token, { path: '/' });
     setCookie('version', data?.version, { path: '/' });
 
+    if (data?.error) {
+      toast.error(data?.error_description);
+      return;
+    }
+
     if (data?.version === 'v2') {
       await router.push({
         pathname: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth`,
