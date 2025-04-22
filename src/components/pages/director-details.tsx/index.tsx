@@ -128,7 +128,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
       pcity: data?.permanentAddress?.city || data?.pcity,
       pstate: data?.permanentAddress?.state || data?.pstate,
       pPincode: data?.permanentAddress?.pincode || data?.pPincode,
-      isSameAsCurrentAddress: data?.checkbox,
+      checkbox: data?.isSameAsCurrentAddress,
     };
 
     reset(newData);
