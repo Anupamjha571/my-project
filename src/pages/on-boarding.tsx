@@ -103,7 +103,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   const renderComponent = () => {
     const category = data?.payload?.page?.category?.toLowerCase();
 
-    console.log(data?.payload?.page);
+    console.log(data?.payload);
 
     if (category?.includes('promoter')) {
       return <DirectorDetails data={data} />;
