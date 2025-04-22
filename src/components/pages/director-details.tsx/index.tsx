@@ -120,14 +120,15 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
       state: data?.address?.state || data?.state,
       pincode: data?.address?.pincode || data?.pincode,
       paddressLine1:
-        data?.permanentAddress?.paddressLine1 || data?.paddressLine1,
+        data?.permanentAddress?.addressLine1 || data?.paddressLine1,
       paddressLine2:
-        data?.permanentAddress?.paddressLine2 || data?.paddressLine2,
+        data?.permanentAddress?.addressLine2 || data?.paddressLine2,
       paddressLine3:
-        data?.permanentAddress?.paddressLine3 || data?.paddressLine3,
-      pcity: data?.permanentAddress?.pcity || data?.pcity,
-      pstate: data?.permanentAddress?.pstate || data?.pstate,
-      pPincode: data?.permanentAddress?.pPincode || data?.pPincode,
+        data?.permanentAddress?.addressLine3 || data?.paddressLine3,
+      pcity: data?.permanentAddress?.city || data?.pcity,
+      pstate: data?.permanentAddress?.state || data?.pstate,
+      pPincode: data?.permanentAddress?.pincode || data?.pPincode,
+      isSameAsCurrentAddress: data?.checkbox,
     };
 
     reset(newData);
@@ -179,6 +180,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
         state: ele?.pstate || ele?.address?.pstate,
         pincode: ele?.pPincode || ele?.address?.pPincode,
       },
+      isSameAsCurrentAddress: ele?.checkbox,
     }));
     const body = {
       staticPageRes: newBody,
@@ -295,7 +297,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
         pstate: filedValues?.state,
         pPincode: filedValues?.pincode,
       });
-    } else {
+    } else if (filedValues?.checkbox === false) {
       reset({
         ...filedValues,
         paddressLine1: '',
