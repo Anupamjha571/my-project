@@ -70,6 +70,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   const [errorSendReq, loader, sendPostRequest] = useNewHttp();
   const [errorGetPincode, loadingPinCode, sendGetPincodeReq] = useNewHttp();
   const [fileUploadLoader, setFileUploadLoader] = useState(false);
+  const [allFiles, setAllFiles] = useState([]);
 
   const {
     register,
@@ -149,7 +150,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     if (!apiFields?.length) return;
 
     const newArr = apiFields?.flatMap(
-      ({ label, type, fieldId, option, disabled }) => {
+      ({ label, type, fieldId, option, disabled, ...rest }) => {
         switch (type) {
           case 'address':
             return [
@@ -181,6 +182,8 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 span: type === 'radio' ? 'one' : 'two',
                 options: option,
                 disable: disabled,
+                files: [],
+                docType: rest?.docType,
               },
             ];
         }
@@ -218,8 +221,23 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     (submitData: any) => {
       if (loader) return;
       const updatedObject = formatObBoardingBody(submitData, fields);
+
+      const documents = fields
+        ?.filter((ele) => {
+          if (ele?.files?.length) return ele;
+        })
+        ?.map((ele) => {
+          const res = {
+            [ele?.id]: ele?.files,
+          };
+          return res;
+        })
+        ?.reduce((acc, curr) => {
+          return { ...acc, ...curr };
+        }, {});
+
       const body = {
-        data: updatedObject,
+        data: { ...(updatedObject || {}), ...(documents || {}) },
         pageId: data?.payload?.pageId,
         pageCategory: data?.payload?.page?.category,
         prvPageId: data?.payload?.page?.prvPageId,
@@ -358,10 +376,14 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     }
   }, [fields?.length, setFocus]);
 
-  const onFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const onFileChange = async (
+    e: React.ChangeEvent<HTMLInputElement>,
+    docType: string,
+    id: string
+  ) => {
     const formData = new FormData();
     formData.append('file', e?.target?.files[0]);
-    formData.append('docType', 'BANK_STATEMENT');
+    formData.append('docType', docType);
 
     const file = e.target.files?.[0];
     const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50 MB
@@ -399,6 +421,11 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
         const rawRes = makeRequest();
 
         const res = await rawRes;
+        if (res.status === 413) {
+          toast.error('File too large');
+          setFileUploadLoader(false);
+          return;
+        }
         if (res.status === 401) {
           const refreshed = await RefreshAuthToken(
             cookies?.token,
@@ -422,20 +449,22 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
         const jsonRes = await res.json();
 
         const newArr = [...fields]?.map((ele) => {
-          const newFile = {
-            userId: cookies.userId,
-            id: jsonRes?.payload?.id,
-            name: jsonRes?.payload?.name,
-            url: jsonRes?.payload?.url,
-            relativeUrl: jsonRes?.payload?.relativeUrl,
-          };
+          if (ele?.id === id) {
+            const newFile = {
+              userId: cookies.userId,
+              id: jsonRes?.payload?.id,
+              name: jsonRes?.payload?.name,
+              url: jsonRes?.payload?.url,
+              relativeUrl: jsonRes?.payload?.relativeUrl,
+            };
 
-          if (!Array.isArray(ele.files)) {
-            ele.files = [];
-          }
+            if (!Array.isArray(ele.files)) {
+              ele.files = [];
+            }
 
-          ele.files.push(newFile);
-          return ele;
+            ele.files.push(newFile);
+            return ele;
+          } else return ele;
         });
         setFields([...newArr]);
       } catch (e) {
@@ -501,6 +530,8 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 formBtn={true}
                 onFileChange={onFileChange}
                 fileDeleteHandeler={fileDeleteHandeler}
+                setAllFiles={setAllFiles}
+                allFiles={allFiles}
               />
             </div>
           )}
@@ -523,7 +554,11 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
             {renderComponent() ? (
               renderComponent()
             ) : (
-              <div className="mt-5">
+              <div
+                className={`mt-5 ${
+                  (loader || fileUploadLoader) && 'opacity-25'
+                }`}
+              >
                 <FormWrapper
                   btnText={'Proceed'}
                   form={fields}
@@ -541,6 +576,8 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                   formBtn={true}
                   onFileChange={onFileChange}
                   fileDeleteHandeler={fileDeleteHandeler}
+                  setAllFiles={setAllFiles}
+                  allFiles={allFiles}
                 />
               </div>
             )}

@@ -144,7 +144,8 @@ export const Input = ({
           <input
             autoComplete="off"
             className={`w-full text-xs outline-none placeholder:text-xs placeholder:text-gray-1000 ${
-              id?.toLowerCase()?.includes('pan') ||
+              (id?.toLowerCase()?.includes('pan') &&
+                !id?.toLowerCase()?.includes('company')) ||
               id?.toLowerCase()?.includes('gst')
                 ? 'uppercase'
                 : 'normal-case'
