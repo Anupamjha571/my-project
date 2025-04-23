@@ -3,11 +3,12 @@ import { useRouter } from 'next/router';
 import React from 'react';
 
 import useWindowDimesions from '@/hooks/useWindowDimensions';
-import { LoginScreenText } from '@/utils/constants';
+import { KycConstantTest, LoginScreenText } from '@/utils/constants';
 import { getColSpanValue } from '@/utils/helper';
 
 import Button from '../Button';
 import { Checkbox, FileInput, Input, LoginInput } from '../Input';
+import KYCFileUploader from '../kyc-file-upload';
 import ToggleButton from '../ToggleBtn';
 
 const FormWrapper = (props) => {
@@ -37,8 +38,10 @@ const FormWrapper = (props) => {
     hidebtn,
     fileDeleteHandeler,
     formBtn,
+    setAllFiles,
+    allFiles,
   } = props;
-
+  console.log(form);
   return (
     <form
       onSubmit={(e) => {
@@ -90,6 +93,47 @@ const FormWrapper = (props) => {
                 onPaste={onPaste}
                 watch={watch}
               />
+            );
+          }
+
+          if (
+            item?.inputType === 'file' &&
+            (item?.id?.toLowerCase()?.includes('pan') ||
+              item?.id?.toLowerCase()?.includes('aadhar'))
+          ) {
+            return (
+              <div className={`mb-5 ${getColSpanValue(item.span)}`} key={index}>
+                <h3 className="mt-4 mb-2 text-sm font-medium text-black-1000">
+                  {`${
+                    item?.id?.toLowerCase()?.includes('pan')
+                      ? 'Pan '
+                      : 'Aadhar '
+                  }`}
+                  card upload
+                </h3>
+                <div className="flex justify-center gap-6">
+                  <KYCFileUploader
+                    setAllFiles={setAllFiles}
+                    placeholderText2={KycConstantTest.PAN.accepted}
+                    docType={KycConstantTest.PAN.docTypeFront}
+                    allFiles={allFiles}
+                    errors={errors}
+                    placeholderText={KycConstantTest.PAN.placeHolderFront}
+                    // setValidateError={setValidateError}
+                    // setErrors={setErrors}
+                  />
+                  <KYCFileUploader
+                    setAllFiles={setAllFiles}
+                    placeholderText2={KycConstantTest.PAN.accepted}
+                    docType={KycConstantTest.PAN.docTypeBack}
+                    allFiles={allFiles}
+                    errors={errors}
+                    placeholderText={KycConstantTest.PAN.docTypeBack}
+                    // setValidateError={setValidateError}
+                    // setErrors={setErrors}
+                  />
+                </div>
+              </div>
             );
           }
 

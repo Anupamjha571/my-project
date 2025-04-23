@@ -70,6 +70,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   const [errorSendReq, loader, sendPostRequest] = useNewHttp();
   const [errorGetPincode, loadingPinCode, sendGetPincodeReq] = useNewHttp();
   const [fileUploadLoader, setFileUploadLoader] = useState(false);
+  const [allFiles, setAllFiles] = useState([]);
 
   const {
     register,
@@ -145,6 +146,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 
   useEffect(() => {
     const apiFields = data?.payload?.page?.fields;
+    console.log({ apiFields });
 
     if (!apiFields?.length) return;
 
@@ -181,6 +183,8 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 span: type === 'radio' ? 'one' : 'two',
                 options: option,
                 disable: disabled,
+                files: [],
+                docType: '',
               },
             ];
         }
@@ -191,6 +195,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
       acc[fieldId] = value;
       return acc;
     }, {});
+    console.log({ newArr });
 
     reset(values);
     setFields(newArr);
@@ -358,10 +363,14 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     }
   }, [fields?.length, setFocus]);
 
-  const onFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const onFileChange = async (
+    e: React.ChangeEvent<HTMLInputElement>,
+    docType: string,
+    id: string
+  ) => {
     const formData = new FormData();
     formData.append('file', e?.target?.files[0]);
-    formData.append('docType', 'BANK_STATEMENT');
+    formData.append('docType', docType);
 
     const file = e.target.files?.[0];
     const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50 MB
@@ -422,20 +431,22 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
         const jsonRes = await res.json();
 
         const newArr = [...fields]?.map((ele) => {
-          const newFile = {
-            userId: cookies.userId,
-            id: jsonRes?.payload?.id,
-            name: jsonRes?.payload?.name,
-            url: jsonRes?.payload?.url,
-            relativeUrl: jsonRes?.payload?.relativeUrl,
-          };
+          if (ele?.id === id) {
+            const newFile = {
+              userId: cookies.userId,
+              id: jsonRes?.payload?.id,
+              name: jsonRes?.payload?.name,
+              url: jsonRes?.payload?.url,
+              relativeUrl: jsonRes?.payload?.relativeUrl,
+            };
 
-          if (!Array.isArray(ele.files)) {
-            ele.files = [];
-          }
+            if (!Array.isArray(ele.files)) {
+              ele.files = [];
+            }
 
-          ele.files.push(newFile);
-          return ele;
+            ele.files.push(newFile);
+            return ele;
+          } else return ele;
         });
         setFields([...newArr]);
       } catch (e) {
@@ -501,6 +512,8 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 formBtn={true}
                 onFileChange={onFileChange}
                 fileDeleteHandeler={fileDeleteHandeler}
+                setAllFiles={setAllFiles}
+                allFiles={allFiles}
               />
             </div>
           )}
@@ -541,6 +554,8 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                   formBtn={true}
                   onFileChange={onFileChange}
                   fileDeleteHandeler={fileDeleteHandeler}
+                  setAllFiles={setAllFiles}
+                  allFiles={allFiles}
                 />
               </div>
             )}

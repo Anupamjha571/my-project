@@ -808,3 +808,20 @@ export const ReviewScreenText = {
   btnName: 'Proceed to dashboard',
   btnType: 'primary',
 };
+
+export const KycConstantTest = {
+  PAN: {
+    accepted: 'JPG or PNG (Max 2MB)',
+    docTypeFront: 'KYC_PAN_FRONT',
+    docTypeBack: 'KYC_PAN_BACK',
+    placeHolderFront: 'Front side of PAN',
+    placeHolderBack: 'Back side of PAN',
+  },
+  AADHAR: {
+    accepted: 'JPG or PNG (Max 2MB)',
+    docTypeFront: 'KYC_AADHAR_FRONT',
+    docTypeBack: 'KYC_AADHAR_BACK',
+    placeHolderFront: 'Front side of AADHAR',
+    placeHolderBack: 'Back side of AADHAR',
+  },
+};
