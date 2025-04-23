@@ -1,4 +1,3 @@
-import { GetServerSidePropsContext } from 'next';
 import { useRouter } from 'next/router';
 import { useEffect } from 'react';
 import { useCookies } from 'react-cookie';
@@ -13,7 +12,6 @@ import Logo from '@/public/login_logo.svg';
 import { AuthMain } from '@/templates/AuthMain';
 import { CookieNames, LoginScreenText } from '@/utils/constants';
 import { getCurrentURL } from '@/utils/urlHelper';
-import { parseCookies } from '@/utils/helper';
 
 // privacy RBI secure2
 // import { SEND_OTP } from '@/utils/APIConstant';
@@ -32,6 +30,9 @@ const Login = () => {
   } = useForm();
 
   useEffect(() => {
+    CookieNames.forEach((cookie) => {
+      removeCookie(cookie, { path: '/' });
+    });
     setFocus('phoneNumber');
   }, []);
 
@@ -129,20 +130,3 @@ const Login = () => {
 };
 
 export default Login;
-
-export async function getServerSideProps(context: GetServerSidePropsContext) {
-  const { token } = parseCookies(context?.req);
-
-  if (token) {
-    return {
-      redirect: {
-        destination: process.env.NEXT_PUBLIC_MERCHANT_V1 || '/',
-        permanent: false,
-      },
-    };
-  }
-
-  return {
-    props: {},
-  };
-}
