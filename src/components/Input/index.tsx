@@ -155,7 +155,7 @@ export const Input = ({
             placeholder={`${placeholder}   ${form?.required ? '*' : ''}`}
             id={id}
             maxLength={max}
-            max={id?.toLowerCase()?.includes('dob') ? getMinDate() : max}
+            max={id?.toLowerCase()?.includes('dob') && getMinDate()}
             autoFocus
             onPaste={onPaste}
             onWheel={(e: React.ChangeEvent<HTMLInputElement>) =>
