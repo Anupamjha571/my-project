@@ -549,12 +549,12 @@ export const DirectorDetailsConstants = [
     span: 'two',
   },
   {
-    label: 'Aadhar Card',
+    label: 'Aadhar Number',
     type: 'number',
     inputType: 'number',
     id: 'aadharNumber',
     max: 12,
-    placeholder: 'Aadhar Card',
+    placeholder: 'Aadhar Number',
     span: 'two',
     form: {
       required: 'Aadhar number is required',
