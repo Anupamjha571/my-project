@@ -549,12 +549,12 @@ export const DirectorDetailsConstants = [
     span: 'two',
   },
   {
-    label: 'Aadhar Card',
+    label: 'Aadhar Number',
     type: 'number',
     inputType: 'number',
     id: 'aadharNumber',
     max: 12,
-    placeholder: 'Aadhar Card',
+    placeholder: 'Aadhar Number',
     span: 'two',
     form: {
       required: 'Aadhar number is required',
@@ -824,4 +824,11 @@ export const KycConstantTest = {
     placeHolderFront: 'Front side of AADHAR',
     placeHolderBack: 'Back side of AADHAR',
   },
+  Required_doc: [
+    'KYC_PAN_FRONT',
+    'KYC_PAN_BACK',
+    'KYC_AADHAR_FRONT',
+    'KYC_AADHAR_BACK',
+    'KYC_SELFIE',
+  ],
 };

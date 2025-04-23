@@ -146,12 +146,11 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 
   useEffect(() => {
     const apiFields = data?.payload?.page?.fields;
-    console.log({ apiFields });
 
     if (!apiFields?.length) return;
 
     const newArr = apiFields?.flatMap(
-      ({ label, type, fieldId, option, disabled }) => {
+      ({ label, type, fieldId, option, disabled, ...rest }) => {
         switch (type) {
           case 'address':
             return [
@@ -184,7 +183,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 options: option,
                 disable: disabled,
                 files: [],
-                docType: '',
+                docType: rest?.docType,
               },
             ];
         }
@@ -195,7 +194,6 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
       acc[fieldId] = value;
       return acc;
     }, {});
-    console.log({ newArr });
 
     reset(values);
     setFields(newArr);
@@ -223,11 +221,26 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     (submitData: any) => {
       if (loader) return;
       const updatedObject = formatObBoardingBody(submitData, fields);
+
+      const documents = fields
+        ?.filter((ele) => {
+          if (ele?.files?.length) return ele;
+        })
+        ?.map((ele) => {
+          const res = {
+            [ele?.id]: ele?.files,
+          };
+          return res;
+        });
+      console.log({ documents });
+      return;
+
       const body = {
         data: updatedObject,
         pageId: data?.payload?.pageId,
         pageCategory: data?.payload?.page?.category,
         prvPageId: data?.payload?.page?.prvPageId,
+        documents: documents?.length ? documents : [],
       };
 
       sendPostRequest?.(
@@ -408,6 +421,11 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
         const rawRes = makeRequest();
 
         const res = await rawRes;
+        if (res.status === 413) {
+          toast.error('File too large');
+          setFileUploadLoader(false);
+          return;
+        }
         if (res.status === 401) {
           const refreshed = await RefreshAuthToken(
             cookies?.token,
@@ -536,7 +554,11 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
             {renderComponent() ? (
               renderComponent()
             ) : (
-              <div className="mt-5">
+              <div
+                className={`mt-5 ${
+                  (loader || fileUploadLoader) && 'opacity-25'
+                }`}
+              >
                 <FormWrapper
                   btnText={'Proceed'}
                   form={fields}

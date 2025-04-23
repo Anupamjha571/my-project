@@ -212,7 +212,7 @@ const KYCFileUploader = ({
   if (selfieUpload) {
     return (
       <div
-        className={`flex items-center justify-between rounded-[7px] border border-[#0A4492] pb-4 pl-[14px] pr-7 pt-[15px] ${
+        className={`flex w-full items-center justify-between rounded-[7px] border border-[#0A4492] pb-4 pl-[14px] pr-7 pt-[15px] ${
           fileName ? '' : 'cursor-pointer'
         }`}
         onClick={handleSelfieClick}

@@ -102,7 +102,7 @@ const FormWrapper = (props) => {
               item?.id?.toLowerCase()?.includes('aadhar'))
           ) {
             return (
-              <div className={`mb-5 ${getColSpanValue(item.span)}`} key={index}>
+              <div className={`mb-5 col-span-6`} key={index}>
                 <h3 className="mt-4 mb-2 text-sm font-medium text-black-1000">
                   {`${
                     item?.id?.toLowerCase()?.includes('pan')
@@ -114,21 +114,83 @@ const FormWrapper = (props) => {
                 <div className="flex justify-center gap-6">
                   <KYCFileUploader
                     setAllFiles={setAllFiles}
-                    placeholderText2={KycConstantTest.PAN.accepted}
-                    docType={KycConstantTest.PAN.docTypeFront}
+                    placeholderText2={
+                      item?.id?.toLowerCase()?.includes('pan')
+                        ? KycConstantTest.PAN.accepted
+                        : KycConstantTest.AADHAR.accepted
+                    }
+                    docType={
+                      item?.id?.toLowerCase()?.includes('pan')
+                        ? KycConstantTest.PAN.docTypeFront
+                        : KycConstantTest.AADHAR.docTypeFront
+                    }
                     allFiles={allFiles}
                     errors={errors}
-                    placeholderText={KycConstantTest.PAN.placeHolderFront}
+                    placeholderText={
+                      item?.id?.toLowerCase()?.includes('pan')
+                        ? KycConstantTest.PAN.placeHolderFront
+                        : KycConstantTest.AADHAR.placeHolderFront
+                    }
                     // setValidateError={setValidateError}
                     // setErrors={setErrors}
                   />
                   <KYCFileUploader
                     setAllFiles={setAllFiles}
-                    placeholderText2={KycConstantTest.PAN.accepted}
-                    docType={KycConstantTest.PAN.docTypeBack}
+                    placeholderText2={
+                      item?.id?.toLowerCase()?.includes('pan')
+                        ? KycConstantTest.PAN.accepted
+                        : KycConstantTest.AADHAR.accepted
+                    }
+                    docType={
+                      item?.id?.toLowerCase()?.includes('pan')
+                        ? KycConstantTest.PAN.docTypeBack
+                        : KycConstantTest.AADHAR.docTypeBack
+                    }
                     allFiles={allFiles}
                     errors={errors}
-                    placeholderText={KycConstantTest.PAN.docTypeBack}
+                    placeholderText={
+                      item?.id?.toLowerCase()?.includes('pan')
+                        ? KycConstantTest.PAN.placeHolderBack
+                        : KycConstantTest.AADHAR.placeHolderBack
+                    }
+                    // setValidateError={setValidateError}
+                    // setErrors={setErrors}
+                  />
+                </div>
+              </div>
+            );
+          }
+
+          if (
+            item?.inputType === 'file' &&
+            item?.id?.toLowerCase()?.includes('selfie')
+          ) {
+            return (
+              <div className={`mb-5 col-span-6`} key={index}>
+                <h3 className="mt-4 mb-2 text-sm font-medium text-black-1000">
+                  Selfie Upload
+                </h3>
+                <div className="flex justify-center gap-6">
+                  <KYCFileUploader
+                    setAllFiles={setAllFiles}
+                    selfieUpload={true}
+                    placeholderText2={
+                      item?.id?.toLowerCase()?.includes('pan')
+                        ? KycConstantTest.PAN.accepted
+                        : KycConstantTest.AADHAR.accepted
+                    }
+                    docType={
+                      item?.id?.toLowerCase()?.includes('pan')
+                        ? KycConstantTest.PAN.docTypeFront
+                        : KycConstantTest.AADHAR.docTypeFront
+                    }
+                    allFiles={allFiles}
+                    errors={errors}
+                    placeholderText={
+                      item?.id?.toLowerCase()?.includes('pan')
+                        ? KycConstantTest.PAN.placeHolderFront
+                        : KycConstantTest.AADHAR.placeHolderFront
+                    }
                     // setValidateError={setValidateError}
                     // setErrors={setErrors}
                   />

@@ -148,7 +148,7 @@ export const Input = ({
               id?.toLowerCase()?.includes('gst')
                 ? 'uppercase'
                 : 'normal-case'
-            }`}
+            } placeholder:normal-case`}
             type={condition ? showVal : type}
             disabled={disable}
             placeholder={`${placeholder}   ${form?.required ? '*' : ''}`}
@@ -257,7 +257,7 @@ export const FileInput = ({
 }: any) => {
   const fileNameClass = `text-base truncate ${name && 'px-1'}`;
   return (
-    <div className={`col-span-3 mb-5 self-start`}>
+    <div className={`col-span-6 mb-5 self-start`}>
       {files?.map((ele, i) => (
         <div
           key={i}
@@ -277,10 +277,7 @@ export const FileInput = ({
           />
         </div>
       ))}
-      <div
-        key={key}
-        className={`mb-5 self-start ${getColSpanValue(span)} w-48`}
-      >
+      <div key={key} className={`self-start ${getColSpanValue(span)} w-48`}>
         <label htmlFor={id} className="cursor-pointer">
           <div className="flex items-center gap-2 rounded-lg border border-solid  border-blue-100 p-2 text-xxs font-medium text-blue-100">
             <Image src={FileUploadSvg} alt="FileUploadSvg" className="size-3" />
