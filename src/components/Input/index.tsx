@@ -7,7 +7,7 @@ import EyeIcon from '@/public/eye.svg';
 import FileIconSvg from '@/public/file-icon.svg';
 import RightSvg from '@/public/right.svg';
 import FileUploadSvg from '@/public/upload-icon.svg';
-import { getColSpanValue } from '@/utils/helper';
+import { getColSpanValue, getMinDate } from '@/utils/helper';
 import type { FormFieldProps } from '@/utils/interfaceConstants';
 
 export const LoginInput = ({
@@ -148,12 +148,13 @@ export const Input = ({
               id?.toLowerCase()?.includes('gst')
                 ? 'uppercase'
                 : 'normal-case'
-            }`}
+            } placeholder:normal-case`}
             type={condition ? showVal : type}
             disabled={disable}
             placeholder={`${placeholder}   ${form?.required ? '*' : ''}`}
             id={id}
             maxLength={max}
+            max={id?.toLowerCase()?.includes('dob') ? getMinDate() : max}
             autoFocus
             onPaste={onPaste}
             onWheel={(e: React.ChangeEvent<HTMLInputElement>) =>
