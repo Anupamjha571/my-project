@@ -58,7 +58,7 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
     if (data?.errorMessage) toast.error(data?.errorMessage);
   }
 
-  const sendUpdateReq = async (status, success) => {
+  const sendUpdateReq = async (status, success, response) => {
     const url = attachParams(UPDATE_KYC, {
       status,
       userId: cookies?.userId,
@@ -84,7 +84,7 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
         return;
       }
     }
-    await sendPatchRequest?.(url.href, 'PATCH', null, getRes);
+    await sendPatchRequest?.(url.href, 'PATCH', { digioRes: response }, getRes);
   };
 
   const handleDigioSubmit = () => {
@@ -98,12 +98,12 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
         environment: 'production',
         callback(response: any) {
           if (response.hasOwnProperty('error_code')) {
-            sendUpdateReq('Rejected', false);
+            sendUpdateReq('Rejected', false, response);
             console.error('Error occurred in process:', response.message);
           } else {
             console.log('Signing completed successfully:', response?.message);
 
-            sendUpdateReq('Accepted', true);
+            sendUpdateReq('Accepted', true, response);
           }
         },
         is_iframe: true,
