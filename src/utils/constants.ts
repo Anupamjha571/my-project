@@ -751,6 +751,7 @@ export const BankAccountConstants = [
     label: 'Account Number',
     type: 'number',
     id: 'accountNumber',
+    span: 'two',
     placeholder: 'Enter your account number',
     form: {
       required: 'Account number is required',
@@ -764,6 +765,7 @@ export const BankAccountConstants = [
     label: 'IFSC code',
     type: 'text',
     id: 'ifsc',
+    span: 'two',
     placeholder: 'Enter your IFSC code',
     form: {
       required: 'IFSC code is required',
@@ -777,6 +779,7 @@ export const BankAccountConstants = [
     label: 'Bank Name',
     type: 'text',
     id: 'bankName',
+    span: 'two',
     placeholder: 'Enter your bank name',
     disable: false,
     form: {
@@ -790,6 +793,7 @@ export const BankAccountConstants = [
   {
     label: 'Customer Name',
     type: 'text',
+    span: 'two',
     id: 'accountHolderName',
     placeholder: 'Enter your name',
     form: {

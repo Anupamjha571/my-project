@@ -116,6 +116,8 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 
     console.log(data?.payload);
 
+    if (true) return <BankAccountDetails data={data} />;
+
     if (category?.includes('promoter')) {
       return <DirectorDetails data={data} />;
     }
