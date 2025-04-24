@@ -333,12 +333,13 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
             watch={watch}
             submitHandler={submitHandler}
             setValue={setValue}
-            btnClass={`${OnBoardingCardBtnClass} bottom-[11%]`}
-            // btnDivClass={'h-[7vh]'}
+            btnClass={`${OnBoardingCardBtnClass} !right-0 bottom-[11%]`}
+            btnDivClass={'!h-[37vh]'}
             setFocus={setFocus}
             onFileChange={onFileChange}
             fileDeleteHandeler={fileDeleteHandeler}
             btnType={'primary'}
+            formBtn={true}
           />
         )}
       </>

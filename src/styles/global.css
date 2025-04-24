@@ -50,14 +50,14 @@ input[type='radio'] {
   margin-left: 4px;
 }
 
-div::-webkit-scrollbar {
+/* div::-webkit-scrollbar {
   display: none;
 }
 
 div {
   -ms-overflow-style: none;
   scrollbar-width: none;
-}
+} */
 
 .rdrDateInput input::placeholder {
   color: #000;

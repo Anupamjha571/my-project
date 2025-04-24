@@ -16,7 +16,6 @@ import BankAccountDetails from '@/components/pages/bank-account-details';
 import DirectorDetails from '@/components/pages/director-details.tsx';
 import ESign from '@/components/pages/e-sign';
 import KfsSign from '@/components/pages/kfs-sign';
-import KycDetails from '@/components/pages/kyc-details';
 import LoiSummary from '@/components/pages/loi-summary';
 import MandateSign from '@/components/pages/mandate-sign';
 import ProcessingFees from '@/components/pages/processing-fees';
@@ -57,6 +56,7 @@ import BankDetails from './bank-details';
 import GstDetails from './gst-details';
 import ItrDetails from './itr-details';
 import ReviewScreen from './review-screen';
+import CKyc from '@/components/pages/c-kyc';
 
 const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   const router = useRouter();
@@ -142,7 +142,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
       case 'ProcessingFee':
         return <ProcessingFees data={data} />;
       case 'KycDetail':
-        return <KycDetails data={data} />;
+        return <CKyc data={data} />;
       default:
         return null;
     }

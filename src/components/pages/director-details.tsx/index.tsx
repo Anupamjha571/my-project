@@ -5,6 +5,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useCookies } from 'react-cookie';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
+import moment from 'moment';
 
 import ConfirmDirectorDetails from '@/components/ConfirmDirectorDetails';
 import DirectorDetailsModal from '@/components/director-details-modal';
@@ -106,7 +107,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
     const newData = {
       id: data?.id,
       aadharNumber: data?.aadharNumber,
-      dob: data?.dob,
+      dob: moment(data?.dob)?.format('dd/mm/yyyy'),
       email: data?.email,
       gender: data?.gender,
       mobile: data?.mobile,
@@ -161,8 +162,8 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
       email: ele?.email,
       gender: ele?.gender,
       mobile: ele?.mobile,
-      name: ele?.name,
-      pan: ele?.pan,
+      name: ele?.name?.toUpperCase(),
+      pan: ele?.pan?.toUpperCase(),
       residence: ele?.residence,
       address: {
         addressLine1: ele?.addressLine1 || ele?.address?.addressLine1,
@@ -263,7 +264,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
 
       if (filedValues?.pan?.length > 9 && filedValues?.name) {
         sendPanCheckReq?.(
-          `${VALIDATE_PAN}?panNumber=${filedValues?.pan}&name=${filedValues?.name}`,
+          `${VALIDATE_PAN}?panNumber=${filedValues?.pan?.toUpperCase()}&name=${filedValues?.name?.toUpperCase()}`,
           'GET',
           null,
           (res) => validate(res, 'pan')
