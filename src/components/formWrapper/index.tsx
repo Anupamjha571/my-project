@@ -40,8 +40,9 @@ const FormWrapper = (props) => {
     formBtn,
     setAllFiles,
     allFiles,
+    setKycErrors,
+    kycErrors,
   } = props;
-  console.log(form);
   return (
     <form
       onSubmit={(e) => {
@@ -125,14 +126,13 @@ const FormWrapper = (props) => {
                         : KycConstantTest.AADHAR.docTypeFront
                     }
                     allFiles={allFiles}
-                    errors={errors}
+                    errors={kycErrors}
                     placeholderText={
                       item?.id?.toLowerCase()?.includes('pan')
                         ? KycConstantTest.PAN.placeHolderFront
                         : KycConstantTest.AADHAR.placeHolderFront
                     }
-                    // setValidateError={setValidateError}
-                    // setErrors={setErrors}
+                    setErrors={setKycErrors}
                   />
                   <KYCFileUploader
                     setAllFiles={setAllFiles}
@@ -147,14 +147,13 @@ const FormWrapper = (props) => {
                         : KycConstantTest.AADHAR.docTypeBack
                     }
                     allFiles={allFiles}
-                    errors={errors}
+                    errors={kycErrors}
                     placeholderText={
                       item?.id?.toLowerCase()?.includes('pan')
                         ? KycConstantTest.PAN.placeHolderBack
                         : KycConstantTest.AADHAR.placeHolderBack
                     }
-                    // setValidateError={setValidateError}
-                    // setErrors={setErrors}
+                    setErrors={setKycErrors}
                   />
                 </div>
               </div>
@@ -185,14 +184,13 @@ const FormWrapper = (props) => {
                         : KycConstantTest.AADHAR.docTypeFront
                     }
                     allFiles={allFiles}
-                    errors={errors}
+                    errors={kycErrors}
                     placeholderText={
                       item?.id?.toLowerCase()?.includes('pan')
                         ? KycConstantTest.PAN.placeHolderFront
                         : KycConstantTest.AADHAR.placeHolderFront
                     }
-                    // setValidateError={setValidateError}
-                    // setErrors={setErrors}
+                    setErrors={setKycErrors}
                   />
                 </div>
               </div>

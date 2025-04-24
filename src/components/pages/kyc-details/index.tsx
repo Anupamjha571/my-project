@@ -17,7 +17,6 @@ const KycDetails: React.FC<OnBoardingProps> = ({ data }) => {
   const router = useRouter();
   const [cookies] = useCookies(CookieNames);
   const [errors, setErrors] = useState<string[]>(KycConstantTest.Required_doc);
-  const [validateError, setValidateError] = useState('');
   const [allFiles, setAllFiles] = useState([]);
   const [errorSendReq, loader, sendPostRequest] = useNewHttp();
   const [error, setError] = useState('');
@@ -75,7 +74,6 @@ const KycDetails: React.FC<OnBoardingProps> = ({ data }) => {
             placeholderText2="JPG or PNG (Max 2MB)"
             docType="KYC_PAN_FRONT"
             allFiles={allFiles}
-            setValidateError={setValidateError}
             errors={errors}
             setErrors={setErrors}
             placeholderText="Front side of PAN"
@@ -85,7 +83,6 @@ const KycDetails: React.FC<OnBoardingProps> = ({ data }) => {
             placeholderText2="JPG or PNG (Max 2MB)"
             docType="KYC_PAN_BACK"
             allFiles={allFiles}
-            setValidateError={setValidateError}
             errors={errors}
             setErrors={setErrors}
             placeholderText="Back side of PAN"
@@ -104,7 +101,6 @@ const KycDetails: React.FC<OnBoardingProps> = ({ data }) => {
             placeholderText2="JPG or PNG (Max 2MB)"
             docType="KYC_PAN_FRONT"
             allFiles={allFiles}
-            setValidateError={setValidateError}
             errors={errors}
             setErrors={setErrors}
             placeholderText="Front side of aadhar"
@@ -114,7 +110,6 @@ const KycDetails: React.FC<OnBoardingProps> = ({ data }) => {
             placeholderText2="JPG or PNG (Max 2MB)"
             docType="KYC_PAN_BACK"
             allFiles={allFiles}
-            setValidateError={setValidateError}
             errors={errors}
             placeholderText="Back side of aadhar"
             setErrors={setErrors}
@@ -130,7 +125,6 @@ const KycDetails: React.FC<OnBoardingProps> = ({ data }) => {
           allFiles={allFiles}
           setAllFiles={setAllFiles}
           docType={'KYC_SELFIE'}
-          setValidateError={setValidateError}
           selfieUpload={true}
           isDesktopView={isDesktopView}
           errors={errors}

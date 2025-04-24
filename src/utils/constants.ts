@@ -501,6 +501,17 @@ export const DirectorDetailsConstants = [
     span: 'one',
   },
   {
+    label: 'Name As Per PAN',
+    type: 'text',
+    inputType: 'text',
+    id: 'name',
+    placeholder: 'Name As Per PAN',
+    form: {
+      required: 'Name is required',
+    },
+    span: 'two',
+  },
+  {
     label: 'PAN',
     type: 'text',
     inputType: 'text',
@@ -511,17 +522,6 @@ export const DirectorDetailsConstants = [
       required: 'PAN number is required',
       minLength: { value: 10, message: 'PAN number must have 10 characters' },
       maxLength: { value: 10, message: 'PAN number must have 10 characters' },
-    },
-    span: 'two',
-  },
-  {
-    label: 'Name',
-    type: 'text',
-    inputType: 'text',
-    id: 'name',
-    placeholder: 'Name',
-    form: {
-      required: 'Name is required',
     },
     span: 'two',
   },

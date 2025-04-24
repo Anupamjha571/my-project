@@ -40,6 +40,7 @@ import {
   AddressConstants,
   BankAccountConstants,
   CookieNames,
+  KycConstantTest,
   OnBoardingCardBtnClass,
   OnBoardingDetailsScreenText,
 } from '@/utils/constants';
@@ -71,6 +72,9 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   const [errorGetPincode, loadingPinCode, sendGetPincodeReq] = useNewHttp();
   const [fileUploadLoader, setFileUploadLoader] = useState(false);
   const [allFiles, setAllFiles] = useState([]);
+  const [kycErrors, setKycErrors] = useState<string[]>(
+    KycConstantTest.Required_doc
+  );
 
   const {
     register,
@@ -147,10 +151,12 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   useEffect(() => {
     const apiFields = data?.payload?.page?.fields;
 
+    console.log(data?.payload);
+
     if (!apiFields?.length) return;
 
     const newArr = apiFields?.flatMap(
-      ({ label, type, fieldId, option, disabled, ...rest }) => {
+      ({ label, type, fieldId, option, disabled, placeholder, ...rest }) => {
         switch (type) {
           case 'address':
             return [
@@ -177,7 +183,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 type,
                 inputType: type,
                 id: fieldId,
-                placeholder: label,
+                placeholder: placeholder,
                 form: { required: `${label} is required` },
                 span: type === 'radio' ? 'one' : 'two',
                 options: option,
@@ -231,16 +237,20 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
             [ele?.id]: ele?.files,
           };
           return res;
-        });
-      console.log({ documents });
-      return;
+        })
+        ?.reduce((acc, curr) => {
+          return { ...acc, ...curr };
+        }, {});
 
       const body = {
-        data: updatedObject,
+        data: {
+          ...(updatedObject || {}),
+          ...(documents || {}),
+          ...(allFiles?.length ? allFiles : []),
+        },
         pageId: data?.payload?.pageId,
         pageCategory: data?.payload?.page?.category,
         prvPageId: data?.payload?.page?.prvPageId,
-        documents: documents?.length ? documents : [],
       };
 
       sendPostRequest?.(
@@ -532,6 +542,8 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 fileDeleteHandeler={fileDeleteHandeler}
                 setAllFiles={setAllFiles}
                 allFiles={allFiles}
+                setKycErrors={setKycErrors}
+                kycErrors={kycErrors}
               />
             </div>
           )}
@@ -578,6 +590,8 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                   fileDeleteHandeler={fileDeleteHandeler}
                   setAllFiles={setAllFiles}
                   allFiles={allFiles}
+                  setKycErrors={setKycErrors}
+                  kycErrors={kycErrors}
                 />
               </div>
             )}

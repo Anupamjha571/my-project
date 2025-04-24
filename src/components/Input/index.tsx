@@ -7,7 +7,7 @@ import EyeIcon from '@/public/eye.svg';
 import FileIconSvg from '@/public/file-icon.svg';
 import RightSvg from '@/public/right.svg';
 import FileUploadSvg from '@/public/upload-icon.svg';
-import { getColSpanValue } from '@/utils/helper';
+import { getColSpanValue, getMinDate } from '@/utils/helper';
 import type { FormFieldProps } from '@/utils/interfaceConstants';
 
 export const LoginInput = ({
@@ -144,7 +144,8 @@ export const Input = ({
           <input
             autoComplete="off"
             className={`w-full text-xs outline-none placeholder:text-xs placeholder:text-gray-1000 ${
-              id?.toLowerCase()?.includes('pan') ||
+              (id?.toLowerCase()?.includes('pan') &&
+                !id?.toLowerCase()?.includes('company')) ||
               id?.toLowerCase()?.includes('gst')
                 ? 'uppercase'
                 : 'normal-case'
@@ -154,6 +155,7 @@ export const Input = ({
             placeholder={`${placeholder}   ${form?.required ? '*' : ''}`}
             id={id}
             maxLength={max}
+            max={id?.toLowerCase()?.includes('dob') && getMinDate()}
             autoFocus
             onPaste={onPaste}
             onWheel={(e: React.ChangeEvent<HTMLInputElement>) =>
@@ -254,6 +256,9 @@ export const FileInput = ({
   loader,
   fileId,
   files,
+  errorFields,
+  form,
+  register,
 }: any) => {
   const fileNameClass = `text-base truncate ${name && 'px-1'}`;
   return (
@@ -277,9 +282,16 @@ export const FileInput = ({
           />
         </div>
       ))}
-      <div key={key} className={`self-start ${getColSpanValue(span)} w-48`}>
+      <div
+        key={key}
+        className={`mb-5 self-start ${getColSpanValue(span)} w-48`}
+      >
         <label htmlFor={id} className="cursor-pointer">
-          <div className="flex items-center gap-2 rounded-lg border border-solid  border-blue-100 p-2 text-xxs font-medium text-blue-100">
+          <div
+            className={`flex items-center gap-2 rounded-lg border border-solid p-2 text-xxs font-medium text-blue-100 ${
+              errorFields ? 'border-[#FF0000]' : 'border-blue-100'
+            }`}
+          >
             <Image src={FileUploadSvg} alt="FileUploadSvg" className="size-3" />
             <div className={fileNameClass}>{name || placeholder}</div>
           </div>
@@ -294,13 +306,12 @@ export const FileInput = ({
           placeholder={placeholder}
           hidden
           disabled={!!name || isUploaded}
-          onChange={(e) => onFileChange(e, docType, id)}
+          {...register(id, {
+            ...form,
+            onChange: (e: React.ChangeEvent<HTMLInputElement>) =>
+              onFileChange(e, docType, id),
+          })}
         />
-
-        {/* Error Message */}
-        <div className="mt-2 pt-1 text-xs text-red-100">
-          {errors?.[id]?.message}
-        </div>
       </div>
     </div>
   );

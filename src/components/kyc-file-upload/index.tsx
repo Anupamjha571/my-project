@@ -19,13 +19,13 @@ import { RefreshAuthToken } from '@/utils/helper';
 import { attachParams } from '@/utils/urlHelper';
 
 import Loader from '../loader';
+import toast from 'react-hot-toast';
 
 interface KYCFileUploaderProps {
   docType: string;
   placeholderText?: string;
   setAllFiles: any;
   allFiles: any;
-  setValidateError: any;
   selfieUpload?: boolean;
   isDesktopView?: boolean;
   errors: string[];
@@ -38,7 +38,6 @@ const KYCFileUploader = ({
   placeholderText,
   setAllFiles,
   allFiles,
-  setValidateError,
   selfieUpload,
   isDesktopView,
   errors,
@@ -154,7 +153,6 @@ const KYCFileUploader = ({
   };
 
   const handleFileChange = (event) => {
-    setValidateError('');
     const file = event.target.files[0];
 
     if (file) {
@@ -163,7 +161,7 @@ const KYCFileUploader = ({
         !file.name.endsWith('.jpeg') &&
         !file.name.endsWith('.png')
       ) {
-        setValidateError("Can't upload file, try formats like jpg,jpeg,png");
+        toast.error("Can't upload file, try formats like jpg,jpeg,png");
         return;
       }
 
@@ -175,7 +173,7 @@ const KYCFileUploader = ({
       };
 
       reader.onerror = () => {
-        setValidateError("Can't upload file, try formats like jpg,jpeg,png");
+        toast.error("Can't upload file, try formats like jpg,jpeg,png");
       };
 
       reader.readAsText(file);
