@@ -100,6 +100,13 @@ export interface OnBoardingProps {
         id: string;
         prvPageId: string;
       };
+      digioKycResponse: {
+        customer_identifier: string;
+        access_token: {
+          id: string;
+          entity_id: string;
+        };
+      };
       pageId: string;
       esignUrl: string;
       enachPageUrl: string;

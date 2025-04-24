@@ -1,5 +1,5 @@
 import { useRouter } from 'next/router';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { useCookies } from 'react-cookie';
 
 import Button from '@/components/Button';
@@ -8,6 +8,7 @@ import useNewHttp from '@/hooks/useNewHttp';
 import { UPDATE_KYC } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
 import { attachParams } from '@/utils/urlHelper';
+import { OnBoardingProps } from '@/utils/interfaceConstants';
 
 const KYCSection = (props) => (
   <div className="mt-[35%] flex h-[55vh] flex-col items-center justify-between sm:mt-[20%] sm:h-[43vh]">
@@ -27,12 +28,10 @@ const KYCSection = (props) => (
   </div>
 );
 
-const CKyc = () => {
+const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
   const router = useRouter();
   const [cookies] = useCookies(CookieNames);
   const [errorPatch, loadingPatchReq, sendPatchRequest] = useNewHttp();
-  const [data, setData] = useState({});
-  const [loader, setLoader] = useState(false);
 
   useEffect(() => {
     const script = document.createElement('script');
@@ -48,25 +47,22 @@ const CKyc = () => {
   }, []);
 
   const sendUpdateReq = async (status, success) => {
-    setLoader(true);
     const url = attachParams(UPDATE_KYC, {
       status,
       userId: cookies?.userId,
       success,
     });
-    async function getRes(data: any) {
-      if (data?.payload === 'Success') {
+    async function getRes(patchData: any) {
+      if (patchData?.payload === 'Success') {
         await router.push('/on-boarding');
         return;
       }
-
-      setLoader(false);
     }
     await sendPatchRequest?.(url.href, 'PATCH', null, getRes);
   };
 
   const handleDigioSubmit = () => {
-    if (loader) return;
+    if (loadingPatchReq) return;
     if (typeof window !== 'undefined' && (window as any).Digio) {
       const options = {
         // Use the environment variable for dynamic configuration
@@ -105,18 +101,10 @@ const CKyc = () => {
         console.error('Event listener method not found in Digio SDK');
       }
 
-      const requestId = data?.access_token?.entity_id;
-      const identifier = data?.customer_identifier;
-      const tokenId = data?.access_token?.id;
-
-      // const url = `${process.env.NEXT_PUBLIC_DIGIO_SDK}/document/esign?requestId=${requestId}&identifier=${identifier}&tokenId=${tokenId}`;
-
-      // if (window.flutter_inappwebview) {
-      //   callFlutterHandlers({
-      //     digioUrl: url,
-      //   });
-      //   console.log('Sent KYC URL to Flutter:', url);
-      // }
+      const requestId =
+        data?.payload?.digioKycResponse?.access_token?.entity_id;
+      const identifier = data?.payload?.digioKycResponse?.customer_identifier;
+      const tokenId = data?.payload?.digioKycResponse?.access_token?.id;
 
       digio.submit(requestId, identifier, tokenId);
     } else {
@@ -126,19 +114,23 @@ const CKyc = () => {
 
   return (
     <div className="relative">
-      {loader && (
+      {loadingPatchReq && (
         <div className="absolute left-2/4 flex h-[90vh] items-center">
           <Loader />
         </div>
       )}
 
       {/* DESKTOP VIEW */}
-      <div className={`relative hidden sm:block ${loader && 'opacity-30'}`}>
+      <div
+        className={`relative hidden sm:block ${
+          loadingPatchReq && 'opacity-30'
+        }`}
+      >
         <KYCSection handleDigioSubmit={handleDigioSubmit} />
       </div>
 
       {/* MOBILE VIEW */}
-      <div className={`block sm:hidden ${loader && 'opacity-30'}`}>
+      <div className={`block sm:hidden ${loadingPatchReq && 'opacity-30'}`}>
         <KYCSection handleDigioSubmit={handleDigioSubmit} />
       </div>
     </div>
