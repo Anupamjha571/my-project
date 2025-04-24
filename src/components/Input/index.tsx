@@ -96,6 +96,7 @@ export const Input = ({
   disable,
   onPaste,
   watch,
+  disabled,
 }: FormFieldProps) => {
   const value = watch(id);
   const [showVal, setShowVal] = useState('password');
@@ -151,7 +152,7 @@ export const Input = ({
                 : 'normal-case'
             } placeholder:normal-case`}
             type={condition ? showVal : type}
-            disabled={disable}
+            disabled={disabled}
             placeholder={`${placeholder}   ${form?.required ? '*' : ''}`}
             id={id}
             maxLength={max}

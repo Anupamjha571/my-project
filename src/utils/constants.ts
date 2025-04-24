@@ -684,7 +684,7 @@ export const ItrDetailsConstants = [
     inputType: 'text',
     id: 'userName',
     placeholder: 'PAN Number',
-    disable: true,
+    disabled: true,
     // form: {
     //   required: 'User Name',
     //   minLength: { value: 10, message: 'PAN number must have 10 characters' },
@@ -781,7 +781,6 @@ export const BankAccountConstants = [
     id: 'bankName',
     span: 'two',
     placeholder: 'Enter your bank name',
-    disable: false,
     form: {
       required: 'Bank name is required',
       maxLength: {

@@ -47,6 +47,7 @@ const BankAccountDetails: React.FC<OnBoardingProps> = ({ data }) => {
     if (data?.payload?.ifsc) {
       const newForm = [...form]?.map((ele) => ({ ...ele, disable: true }));
       setForm(newForm);
+      setSuccessMsg('Account verified successfully');
     }
     reset({
       accountNumber: data?.payload?.accountNumber,
@@ -179,6 +180,10 @@ const BankAccountDetails: React.FC<OnBoardingProps> = ({ data }) => {
       );
     }
   }, [values?.ifsc]);
+
+  useEffect(() => {
+    setFocus(form?.[0]?.id);
+  }, [form]);
 
   return (
     <div className="mt-5">

@@ -32,6 +32,7 @@ export interface FormFieldProps {
   span: string;
   disable?: boolean;
   watch: any;
+  disabled?: boolean;
 }
 
 export interface WithChildren {
