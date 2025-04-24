@@ -139,10 +139,6 @@ const Index = () => {
     setCookie('refreshToken', data?.refresh_token, { path: '/' });
     setCookie('version', data?.version, { path: '/' });
 
-    router.push('/on-boarding');
-
-    return;
-
     if (data?.error) {
       toast.error(data?.error_description);
       return;
