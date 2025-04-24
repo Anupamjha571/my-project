@@ -1,11 +1,12 @@
 import { useRouter } from 'next/router';
 import React, { useEffect } from 'react';
 import { useCookies } from 'react-cookie';
+import toast from 'react-hot-toast';
 
 import Button from '@/components/Button';
 import Loader from '@/components/loader';
 import useNewHttp from '@/hooks/useNewHttp';
-import { UPDATE_KYC } from '@/utils/APIConstant';
+import { UPDATE_KYC, USER_PROFILE_SAVE } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
 import { attachParams } from '@/utils/urlHelper';
 import { OnBoardingProps } from '@/utils/interfaceConstants';
@@ -46,6 +47,17 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
     };
   }, []);
 
+  async function getPostRes(data: any) {
+    if (data?.payload?.nextPageId) {
+      await router.replace({
+        pathname: `/on-boarding`,
+        query: { pageId: '' },
+      });
+      toast.success('Details Submitted Successfully');
+    }
+    if (data?.errorMessage) toast.error(data?.errorMessage);
+  }
+
   const sendUpdateReq = async (status, success) => {
     const url = attachParams(UPDATE_KYC, {
       status,
@@ -54,7 +66,21 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
     });
     async function getRes(patchData: any) {
       if (patchData?.payload === 'Success') {
-        await router.push('/on-boarding');
+        const body = {
+          staticPageRes: patchData,
+          data: null,
+          pageId: data?.payload?.pageId,
+          pageCategory: data?.payload?.page?.category,
+          refId: patchData?.payload?.refId || null,
+          prvPageId: data?.payload?.page?.prvPageId,
+        };
+
+        sendPatchRequest?.(
+          `${USER_PROFILE_SAVE}${cookies?.userId}`,
+          'POST',
+          body,
+          getPostRes
+        );
         return;
       }
     }
