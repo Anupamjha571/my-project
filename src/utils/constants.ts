@@ -491,16 +491,6 @@ export const BusinessDetailsConstants = [
 
 export const DirectorDetailsConstants = [
   {
-    label: 'Your residence is - ',
-    type: 'password',
-    inputType: 'radio',
-    id: 'residence',
-    form: {
-      required: 'Residence type is required',
-    },
-    span: 'one',
-  },
-  {
     label: 'Name As Per PAN',
     type: 'text',
     inputType: 'text',
@@ -675,6 +665,16 @@ export const DirectorDetailsConstants = [
       required: 'state is required',
     },
     span: 'two',
+  },
+  {
+    label: 'Your residence is - ',
+    type: 'password',
+    inputType: 'radio',
+    id: 'residence',
+    form: {
+      required: 'Residence type is required',
+    },
+    span: 'one',
   },
 ];
 export const ItrDetailsConstants = [
