@@ -151,8 +151,6 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   useEffect(() => {
     const apiFields = data?.payload?.page?.fields;
 
-    console.log(data?.payload);
-
     if (!apiFields?.length) return;
 
     const newArr = apiFields?.flatMap(
@@ -613,6 +611,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   });
 
   const data = await fetchWithAuth(url.href, '', context);
+  console.log({ data: data?.props?.data });
 
   return data;
 }
