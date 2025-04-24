@@ -96,6 +96,7 @@ export const Input = ({
   disable,
   onPaste,
   watch,
+  disabled,
 }: FormFieldProps) => {
   const value = watch(id);
   const [showVal, setShowVal] = useState('password');
@@ -151,7 +152,7 @@ export const Input = ({
                 : 'normal-case'
             } placeholder:normal-case`}
             type={condition ? showVal : type}
-            disabled={disable}
+            disabled={disabled}
             placeholder={`${placeholder}   ${form?.required ? '*' : ''}`}
             id={id}
             maxLength={max}
@@ -256,10 +257,13 @@ export const FileInput = ({
   loader,
   fileId,
   files,
+  errorFields,
+  form,
+  register,
 }: any) => {
   const fileNameClass = `text-base truncate ${name && 'px-1'}`;
   return (
-    <div className={`col-span-3 mb-5 self-start`}>
+    <div className={`col-span-6 mb-5 self-start`}>
       {files?.map((ele, i) => (
         <div
           key={i}
@@ -284,7 +288,11 @@ export const FileInput = ({
         className={`mb-5 self-start ${getColSpanValue(span)} w-48`}
       >
         <label htmlFor={id} className="cursor-pointer">
-          <div className="flex items-center gap-2 rounded-lg border border-solid  border-blue-100 p-2 text-xxs font-medium text-blue-100">
+          <div
+            className={`flex items-center gap-2 rounded-lg border border-solid p-2 text-xxs font-medium text-blue-100 ${
+              errorFields ? 'border-[#FF0000]' : 'border-blue-100'
+            }`}
+          >
             <Image src={FileUploadSvg} alt="FileUploadSvg" className="size-3" />
             <div className={fileNameClass}>{name || placeholder}</div>
           </div>
@@ -299,13 +307,12 @@ export const FileInput = ({
           placeholder={placeholder}
           hidden
           disabled={!!name || isUploaded}
-          onChange={(e) => onFileChange(e, docType, id)}
+          {...register(id, {
+            ...form,
+            onChange: (e: React.ChangeEvent<HTMLInputElement>) =>
+              onFileChange(e, docType, id),
+          })}
         />
-
-        {/* Error Message */}
-        <div className="mt-2 pt-1 text-xs text-red-100">
-          {errors?.[id]?.message}
-        </div>
       </div>
     </div>
   );

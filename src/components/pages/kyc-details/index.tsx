@@ -3,27 +3,20 @@ import React, { useState } from 'react';
 import { useCookies } from 'react-cookie';
 import toast from 'react-hot-toast';
 
-import ButtonForUpload from '@/components/ButtonForUpload';
 import KYCFileUploader from '@/components/kyc-file-upload';
 import Loader from '@/components/loader';
 import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
 import { USER_PROFILE_SAVE } from '@/utils/APIConstant';
-import { CookieNames } from '@/utils/constants';
+import { CookieNames, KycConstantTest } from '@/utils/constants';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
+import Button from '@/components/Button';
 
 const KycDetails: React.FC<OnBoardingProps> = ({ data }) => {
   const { isDesktopView } = useWindowDimensions();
   const router = useRouter();
   const [cookies] = useCookies(CookieNames);
-  const [errors, setErrors] = useState<string[]>([
-    'KYC_PAN_FRONT',
-    'KYC_PAN_BACK',
-    'KYC_AADHAR_FRONT',
-    'KYC_AADHAR_BACK',
-    'KYC_SELFIE',
-  ]);
-  const [validateError, setValidateError] = useState('');
+  const [errors, setErrors] = useState<string[]>(KycConstantTest.Required_doc);
   const [allFiles, setAllFiles] = useState([]);
   const [errorSendReq, loader, sendPostRequest] = useNewHttp();
   const [error, setError] = useState('');
@@ -81,7 +74,6 @@ const KycDetails: React.FC<OnBoardingProps> = ({ data }) => {
             placeholderText2="JPG or PNG (Max 2MB)"
             docType="KYC_PAN_FRONT"
             allFiles={allFiles}
-            setValidateError={setValidateError}
             errors={errors}
             setErrors={setErrors}
             placeholderText="Front side of PAN"
@@ -91,7 +83,6 @@ const KycDetails: React.FC<OnBoardingProps> = ({ data }) => {
             placeholderText2="JPG or PNG (Max 2MB)"
             docType="KYC_PAN_BACK"
             allFiles={allFiles}
-            setValidateError={setValidateError}
             errors={errors}
             setErrors={setErrors}
             placeholderText="Back side of PAN"
@@ -110,7 +101,6 @@ const KycDetails: React.FC<OnBoardingProps> = ({ data }) => {
             placeholderText2="JPG or PNG (Max 2MB)"
             docType="KYC_PAN_FRONT"
             allFiles={allFiles}
-            setValidateError={setValidateError}
             errors={errors}
             setErrors={setErrors}
             placeholderText="Front side of aadhar"
@@ -120,7 +110,6 @@ const KycDetails: React.FC<OnBoardingProps> = ({ data }) => {
             placeholderText2="JPG or PNG (Max 2MB)"
             docType="KYC_PAN_BACK"
             allFiles={allFiles}
-            setValidateError={setValidateError}
             errors={errors}
             placeholderText="Back side of aadhar"
             setErrors={setErrors}
@@ -136,7 +125,6 @@ const KycDetails: React.FC<OnBoardingProps> = ({ data }) => {
           allFiles={allFiles}
           setAllFiles={setAllFiles}
           docType={'KYC_SELFIE'}
-          setValidateError={setValidateError}
           selfieUpload={true}
           isDesktopView={isDesktopView}
           errors={errors}
@@ -144,7 +132,7 @@ const KycDetails: React.FC<OnBoardingProps> = ({ data }) => {
         />
         {error ? <p className="text-xs text-red-100">{error}</p> : null}
         <div className="float-right mt-4 pb-20">
-          <ButtonForUpload
+          <Button
             btnName={'Proceed'}
             btnType={'primary'}
             onClick={submitHandler}

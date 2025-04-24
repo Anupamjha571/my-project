@@ -3,11 +3,12 @@ import { useRouter } from 'next/router';
 import React from 'react';
 
 import useWindowDimesions from '@/hooks/useWindowDimensions';
-import { LoginScreenText } from '@/utils/constants';
+import { KycConstantTest, LoginScreenText } from '@/utils/constants';
 import { getColSpanValue } from '@/utils/helper';
 
 import Button from '../Button';
 import { Checkbox, FileInput, Input, LoginInput } from '../Input';
+import KYCFileUploader from '../kyc-file-upload';
 import ToggleButton from '../ToggleBtn';
 
 const FormWrapper = (props) => {
@@ -37,8 +38,11 @@ const FormWrapper = (props) => {
     hidebtn,
     fileDeleteHandeler,
     formBtn,
+    setAllFiles,
+    allFiles,
+    setKycErrors,
+    kycErrors,
   } = props;
-
   return (
     <form
       onSubmit={(e) => {
@@ -90,6 +94,106 @@ const FormWrapper = (props) => {
                 onPaste={onPaste}
                 watch={watch}
               />
+            );
+          }
+
+          if (
+            item?.inputType === 'file' &&
+            (item?.id?.toLowerCase()?.includes('pan') ||
+              item?.id?.toLowerCase()?.includes('aadhar'))
+          ) {
+            return (
+              <div className={`mb-5 col-span-6`} key={index}>
+                <h3 className="mt-4 mb-2 text-sm font-medium text-black-1000">
+                  {`${
+                    item?.id?.toLowerCase()?.includes('pan')
+                      ? 'Pan '
+                      : 'Aadhar '
+                  }`}
+                  card upload
+                </h3>
+                <div className="flex justify-center gap-6">
+                  <KYCFileUploader
+                    setAllFiles={setAllFiles}
+                    placeholderText2={
+                      item?.id?.toLowerCase()?.includes('pan')
+                        ? KycConstantTest.PAN.accepted
+                        : KycConstantTest.AADHAR.accepted
+                    }
+                    docType={
+                      item?.id?.toLowerCase()?.includes('pan')
+                        ? KycConstantTest.PAN.docTypeFront
+                        : KycConstantTest.AADHAR.docTypeFront
+                    }
+                    allFiles={allFiles}
+                    errors={kycErrors}
+                    placeholderText={
+                      item?.id?.toLowerCase()?.includes('pan')
+                        ? KycConstantTest.PAN.placeHolderFront
+                        : KycConstantTest.AADHAR.placeHolderFront
+                    }
+                    setErrors={setKycErrors}
+                  />
+                  <KYCFileUploader
+                    setAllFiles={setAllFiles}
+                    placeholderText2={
+                      item?.id?.toLowerCase()?.includes('pan')
+                        ? KycConstantTest.PAN.accepted
+                        : KycConstantTest.AADHAR.accepted
+                    }
+                    docType={
+                      item?.id?.toLowerCase()?.includes('pan')
+                        ? KycConstantTest.PAN.docTypeBack
+                        : KycConstantTest.AADHAR.docTypeBack
+                    }
+                    allFiles={allFiles}
+                    errors={kycErrors}
+                    placeholderText={
+                      item?.id?.toLowerCase()?.includes('pan')
+                        ? KycConstantTest.PAN.placeHolderBack
+                        : KycConstantTest.AADHAR.placeHolderBack
+                    }
+                    setErrors={setKycErrors}
+                  />
+                </div>
+              </div>
+            );
+          }
+
+          if (
+            item?.inputType === 'file' &&
+            item?.id?.toLowerCase()?.includes('selfie')
+          ) {
+            return (
+              <div className={`mb-5 col-span-6`} key={index}>
+                <h3 className="mt-4 mb-2 text-sm font-medium text-black-1000">
+                  Selfie Upload
+                </h3>
+                <div className="flex justify-center gap-6">
+                  <KYCFileUploader
+                    setAllFiles={setAllFiles}
+                    selfieUpload={true}
+                    placeholderText2={
+                      item?.id?.toLowerCase()?.includes('pan')
+                        ? KycConstantTest.PAN.accepted
+                        : KycConstantTest.AADHAR.accepted
+                    }
+                    docType={
+                      item?.id?.toLowerCase()?.includes('pan')
+                        ? KycConstantTest.PAN.docTypeFront
+                        : KycConstantTest.AADHAR.docTypeFront
+                    }
+                    allFiles={allFiles}
+                    errors={kycErrors}
+                    placeholderText={
+                      item?.id?.toLowerCase()?.includes('pan')
+                        ? KycConstantTest.PAN.placeHolderFront
+                        : KycConstantTest.AADHAR.placeHolderFront
+                    }
+                    setErrors={setKycErrors}
+                  />
+                </div>
+              </div>
             );
           }
 

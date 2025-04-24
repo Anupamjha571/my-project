@@ -501,6 +501,17 @@ export const DirectorDetailsConstants = [
     span: 'one',
   },
   {
+    label: 'Name As Per PAN',
+    type: 'text',
+    inputType: 'text',
+    id: 'name',
+    placeholder: 'Name As Per PAN',
+    form: {
+      required: 'Name is required',
+    },
+    span: 'two',
+  },
+  {
     label: 'PAN',
     type: 'text',
     inputType: 'text',
@@ -511,17 +522,6 @@ export const DirectorDetailsConstants = [
       required: 'PAN number is required',
       minLength: { value: 10, message: 'PAN number must have 10 characters' },
       maxLength: { value: 10, message: 'PAN number must have 10 characters' },
-    },
-    span: 'two',
-  },
-  {
-    label: 'Name',
-    type: 'text',
-    inputType: 'text',
-    id: 'name',
-    placeholder: 'Name',
-    form: {
-      required: 'Name is required',
     },
     span: 'two',
   },
@@ -684,7 +684,7 @@ export const ItrDetailsConstants = [
     inputType: 'text',
     id: 'userName',
     placeholder: 'PAN Number',
-    disable: true,
+    disabled: true,
     // form: {
     //   required: 'User Name',
     //   minLength: { value: 10, message: 'PAN number must have 10 characters' },
@@ -751,6 +751,7 @@ export const BankAccountConstants = [
     label: 'Account Number',
     type: 'number',
     id: 'accountNumber',
+    span: 'two',
     placeholder: 'Enter your account number',
     form: {
       required: 'Account number is required',
@@ -764,6 +765,7 @@ export const BankAccountConstants = [
     label: 'IFSC code',
     type: 'text',
     id: 'ifsc',
+    span: 'two',
     placeholder: 'Enter your IFSC code',
     form: {
       required: 'IFSC code is required',
@@ -777,8 +779,8 @@ export const BankAccountConstants = [
     label: 'Bank Name',
     type: 'text',
     id: 'bankName',
+    span: 'two',
     placeholder: 'Enter your bank name',
-    disable: false,
     form: {
       required: 'Bank name is required',
       maxLength: {
@@ -790,6 +792,7 @@ export const BankAccountConstants = [
   {
     label: 'Customer Name',
     type: 'text',
+    span: 'two',
     id: 'accountHolderName',
     placeholder: 'Enter your name',
     form: {
@@ -807,4 +810,28 @@ export const ReviewScreenText = {
     'You can check the status of your application anytime by logging into your account.',
   btnName: 'Proceed to dashboard',
   btnType: 'primary',
+};
+
+export const KycConstantTest = {
+  PAN: {
+    accepted: 'JPG or PNG (Max 2MB)',
+    docTypeFront: 'KYC_PAN_FRONT',
+    docTypeBack: 'KYC_PAN_BACK',
+    placeHolderFront: 'Front side of PAN',
+    placeHolderBack: 'Back side of PAN',
+  },
+  AADHAR: {
+    accepted: 'JPG or PNG (Max 2MB)',
+    docTypeFront: 'KYC_AADHAR_FRONT',
+    docTypeBack: 'KYC_AADHAR_BACK',
+    placeHolderFront: 'Front side of AADHAR',
+    placeHolderBack: 'Back side of AADHAR',
+  },
+  Required_doc: [
+    'KYC_PAN_FRONT',
+    'KYC_PAN_BACK',
+    'KYC_AADHAR_FRONT',
+    'KYC_AADHAR_BACK',
+    'KYC_SELFIE',
+  ],
 };
