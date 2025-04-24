@@ -107,7 +107,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
     const newData = {
       id: data?.id,
       aadharNumber: data?.aadharNumber,
-      dob: moment(data?.dob)?.format('dd/mm/yyyy'),
+      dob: data?.dob,
       email: data?.email,
       gender: data?.gender,
       mobile: data?.mobile,
@@ -158,7 +158,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
     const newBody = [...directors]?.map((ele) => ({
       id: ele?.id,
       aadharNumber: ele?.aadharNumber,
-      dob: ele?.dob,
+      dob: moment(data?.dob)?.format('dd/mm/yyyy'),
       email: ele?.email,
       gender: ele?.gender,
       mobile: ele?.mobile,
