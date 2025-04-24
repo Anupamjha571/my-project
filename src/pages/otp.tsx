@@ -44,7 +44,7 @@ const Index = () => {
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [timeLeft]);
+  }, []);
 
   // async function getAccRes(data: any) {
   //   if (data?.payload?.name) {
@@ -319,7 +319,7 @@ const Index = () => {
               ))}
             </div>
 
-            {timeLeft === 0 ? (
+            {timeLeft <= 0 ? (
               <p className="mt-14 text-xs font-normal opacity-80 sm:mt-48">
                 Resend OTP via WhatsApp or SMS
               </p>

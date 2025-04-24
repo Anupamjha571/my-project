@@ -30,6 +30,9 @@ const Login = () => {
   } = useForm();
 
   useEffect(() => {
+    CookieNames.forEach((cookie) => {
+      removeCookie(cookie, { path: '/' });
+    });
     setFocus('phoneNumber');
   }, []);
 
