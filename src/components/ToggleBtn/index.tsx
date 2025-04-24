@@ -1,60 +1,49 @@
 import type { ToggleButtonProps } from '@/utils/interfaceConstants';
 
 const ToggleButton: React.FC<ToggleButtonProps> = ({
-  mainClass,
-  knobClass,
+  mainClass = '',
   errors,
   register,
   watch,
   id,
   setValue,
 }) => {
-  const checked = watch(id) === 'Rented'; // Watch value
+  const value = watch(id);
+  const options = ['Owned', 'Rented'];
 
   return (
-    <div className="flex flex-col gap-3">
-      <label className="text-xs font-normal text-gray-c6">
-        Your residence is -{' '}
+    <div className="flex flex-col gap-2">
+      <label htmlFor={id} className="text-xs font-normal text-gray-c6">
+        Your residence is -
       </label>
-      <div
-        className={`relative flex h-10 w-52 items-center justify-between rounded-lg bg-gray-200 p-1 px-2 text-sm font-semibold transition duration-300 ${mainClass}`}
-      >
-        {/* Hidden Input for useForm */}
-        <input
-          type="hidden"
-          id
-          {...register(id)}
-          value={checked ? 'Rented' : 'Owned'}
-        />
 
-        <span
-          onClick={() => setValue(id, 'Owned')}
-          className={`absolute left-3 z-50 cursor-pointer px-2 py-3 text-xs font-medium transition-all duration-300 ${
-            checked ? 'text-gray-500' : 'text-blue-600'
-          }`}
-        >
-          Owned
-        </span>
-
-        <span
-          onClick={() => setValue(id, 'Rented')}
-          className={`absolute right-3 z-50 cursor-pointer px-2 py-3 text-xs font-medium transition-all duration-300 ${
-            checked ? 'text-blue-600' : 'text-gray-500'
-          }`}
-        >
-          Rented
-        </span>
-
-        {/* Toggle Knob */}
-        <div
-          className={`absolute top-1 h-8 w-24 rounded-md bg-white-0 shadow-md transition-all duration-300 ${
-            checked ? 'left-2/4' : 'left-1'
-          } ${knobClass}`}
-        ></div>
-        <div className="mt-1 text-xxs text-red-100">
-          {errors?.[id]?.message}
-        </div>
+      <div className={`mb-1 mt-2 flex items-center gap-5 ${mainClass}`}>
+        {options.map((option) => (
+          <span key={option} className="flex items-center gap-2">
+            <input
+              type="radio"
+              id={`${id}-${option}`}
+              name={id}
+              value={option}
+              checked={value === option}
+              onChange={() => setValue(id, option)}
+              className="cursor-pointer accent-blue-700"
+            />
+            <label
+              htmlFor={`${id}-${option}`}
+              className={`cursor-pointer text-xs ${
+                value === option ? 'text-blue-800' : 'text-gray-c7'
+              }`}
+            >
+              {option}
+            </label>
+          </span>
+        ))}
       </div>
+
+      {errors?.[id]?.message && (
+        <p className="text-xxs text-red-100 mt-1">{errors[id].message}</p>
+      )}
     </div>
   );
 };
