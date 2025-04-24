@@ -311,9 +311,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   }, [filedValues?.checkbox]);
 
   useEffect(() => {
-    if (fields?.length) {
-      setFocus(fields?.[0]?.id);
-    }
+    setFocus('name');
   }, [fields, setFocus]);
 
   return (

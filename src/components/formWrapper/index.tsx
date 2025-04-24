@@ -45,6 +45,7 @@ const FormWrapper = (props) => {
   } = props;
   return (
     <form
+      className="relative"
       onSubmit={(e) => {
         e.preventDefault();
         if (Object.keys(errors).length === 0) {
@@ -309,7 +310,11 @@ const FormWrapper = (props) => {
       )}
 
       {forgotPass && <p className="text-blue-100">Forgot Password?</p>}
-      <div className={`flex h-[18vh] flex-col justify-end ${btnDivClass}`}>
+      <div
+        className={`flex h-[18vh] flex-col justify-end ${btnDivClass}  ${
+          formBtn && 'sticky bottom-0'
+        }`}
+      >
         {router.pathname === '/login' ? (
           <p className="mt-16 text-xs font-normal text-gray-0">
             {`${LoginScreenText.byContinuing}`}
