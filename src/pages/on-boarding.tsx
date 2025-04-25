@@ -186,7 +186,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 span: type === 'radio' || type === 'heading' ? 'one' : 'two',
                 options: option,
                 disable: disabled,
-                files: [],
+                files: rest?.value,
                 docType: rest?.docType,
               },
             ];
@@ -199,7 +199,19 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
       return acc;
     }, {});
 
-    reset(values);
+    const AddressValues = Object.entries(values || {}).filter(([key]) =>
+      key.toLowerCase().includes('address')
+    );
+
+    reset({
+      ...values,
+      addressLine1: AddressValues?.[0]?.[1]?.addressLine1,
+      addressLine2: AddressValues?.[0]?.[1]?.addressLine2,
+      addessLine3: AddressValues?.[0]?.[1]?.addressLine3,
+      city: AddressValues?.[0]?.[1]?.city,
+      state: AddressValues?.[0]?.[1]?.state,
+      pincode: AddressValues?.[0]?.[1]?.pincode,
+    });
     setFields(newArr);
   }, [data?.payload?.page?.fields]);
 
