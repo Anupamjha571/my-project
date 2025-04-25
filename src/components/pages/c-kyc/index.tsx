@@ -8,8 +8,8 @@ import Loader from '@/components/loader';
 import useNewHttp from '@/hooks/useNewHttp';
 import { UPDATE_KYC, USER_PROFILE_SAVE } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
+import type { OnBoardingProps } from '@/utils/interfaceConstants';
 import { attachParams } from '@/utils/urlHelper';
-import { OnBoardingProps } from '@/utils/interfaceConstants';
 
 const KYCSection = (props) => (
   <div className="mt-[35%] flex h-[55vh] flex-col items-center justify-between sm:mt-[20%] sm:h-[43vh]">
@@ -82,7 +82,6 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
           body,
           getPostRes
         );
-        return;
       }
     }
     await sendPatchRequest?.(url.href, 'PATCH', { digioRes: response }, getRes);
@@ -138,6 +137,12 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
       console.error('Digio SDK not loaded');
     }
   };
+
+  useEffect(() => {
+    setTimeout(() => {
+      handleDigioSubmit();
+    }, 500);
+  }, [loadingPatchReq]);
 
   return (
     <div className="relative">
