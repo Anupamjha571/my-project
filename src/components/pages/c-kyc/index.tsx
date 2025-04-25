@@ -63,7 +63,7 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
       status,
       userId: cookies?.userId,
       success,
-      kId: data?.payload?.digioKycResponse?.access_token?.entity_id,
+      kid: data?.payload?.digioKycResponse?.access_token?.entity_id,
     });
     async function getRes(patchData: any) {
       if (patchData?.payload === 'Success') {
