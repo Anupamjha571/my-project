@@ -58,7 +58,11 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
     if (data?.errorMessage) toast.error(data?.errorMessage);
   }
 
-  const sendUpdateReq = async (status, success, response) => {
+  const sendUpdateReq = async (
+    status: string,
+    success: string,
+    response: any
+  ) => {
     const url = attachParams(UPDATE_KYC, {
       status,
       userId: cookies?.userId,
