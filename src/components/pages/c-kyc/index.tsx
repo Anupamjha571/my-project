@@ -1,5 +1,5 @@
 import { useRouter } from 'next/router';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
 import toast from 'react-hot-toast';
 
@@ -33,6 +33,7 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
   const router = useRouter();
   const [cookies] = useCookies(CookieNames);
   const [errorPatch, loadingPatchReq, sendPatchRequest] = useNewHttp();
+  const [kyc, setKyc] = useState(true);
 
   useEffect(() => {
     const script = document.createElement('script');
@@ -80,7 +81,7 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
             data?.payload?.digioKycResponse?.access_token?.entity_id || null,
           prvPageId: data?.payload?.page?.prvPageId,
         };
-
+        setKyc(false);
         sendPatchRequest?.(
           `${USER_PROFILE_SAVE}${cookies?.userId}`,
           'POST',
@@ -163,12 +164,12 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
           loadingPatchReq && 'opacity-30'
         }`}
       >
-        <KYCSection handleDigioSubmit={handleDigioSubmit} />
+        {kyc ? <KYCSection handleDigioSubmit={handleDigioSubmit} /> : ''}
       </div>
 
       {/* MOBILE VIEW */}
       <div className={`block sm:hidden ${loadingPatchReq && 'opacity-30'}`}>
-        <KYCSection handleDigioSubmit={handleDigioSubmit} />
+        {kyc ? <KYCSection handleDigioSubmit={handleDigioSubmit} /> : ''}
       </div>
     </div>
   );
