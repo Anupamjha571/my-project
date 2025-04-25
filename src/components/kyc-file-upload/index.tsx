@@ -2,6 +2,7 @@ import { useRouter } from 'next/router';
 import Image from 'node_modules/next/image';
 import React, { useEffect, useRef, useState } from 'react';
 import { useCookies } from 'react-cookie';
+import toast from 'react-hot-toast';
 
 import useNewHttp from '@/hooks/useNewHttp';
 import camera from '@/public/addBtn.svg';
@@ -19,7 +20,6 @@ import { RefreshAuthToken } from '@/utils/helper';
 import { attachParams } from '@/utils/urlHelper';
 
 import Loader from '../loader';
-import toast from 'react-hot-toast';
 
 interface KYCFileUploaderProps {
   docType: string;
@@ -124,6 +124,7 @@ const KYCFileUploader = ({
           url: payload?.url,
           name: payload?.name,
           relativeUrl: payload?.relativeUrl,
+          docType: payload?.documentType,
         };
         setAllFiles((preVal: any) => [...preVal, newFile]);
         setLoader(false); // Check if 'KYC_PAN_FRONT' is available in the array

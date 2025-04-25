@@ -179,11 +179,7 @@ const FormWrapper = (props) => {
                         ? KycConstantTest.PAN.accepted
                         : KycConstantTest.AADHAR.accepted
                     }
-                    docType={
-                      item?.id?.toLowerCase()?.includes('pan')
-                        ? KycConstantTest.PAN.docTypeFront
-                        : KycConstantTest.AADHAR.docTypeFront
-                    }
+                    docType={'KYC_SELFIE_FRONT'}
                     allFiles={allFiles}
                     errors={kycErrors}
                     placeholderText={

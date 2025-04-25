@@ -260,7 +260,7 @@ export const FileInput = ({
 }: any) => {
   const fileNameClass = `text-base truncate ${name && 'px-1'}`;
   return (
-    <div className={`z-[799] col-span-3 mb-5 self-start`}>
+    <div className={`z-[799] col-span-6 mb-5 self-start`}>
       {files?.map((ele, i) => (
         <div
           key={i}

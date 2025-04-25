@@ -183,7 +183,10 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 id: fieldId,
                 placeholder,
                 form: { required: `${label} is required` },
-                span: type === 'radio' || type === 'heading' ? 'one' : 'two',
+                span:
+                  type === 'radio' || type === 'heading' || type === 'file'
+                    ? 'one'
+                    : 'two',
                 options: option,
                 disable: disabled,
                 files: rest?.value,
@@ -252,11 +255,27 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
           return { ...acc, ...curr };
         }, {});
 
+      const kycDocs: Record<string, any[]> = {};
+
+      if (allFiles?.length) {
+        Object.keys(updatedObject || {}).forEach((key) => {
+          const matchedDocs = allFiles.filter((doc) => {
+            return doc?.docType
+              ?.toLowerCase()
+              .includes(key?.toLowerCase()?.split('_')?.[1]);
+          });
+
+          if (matchedDocs.length > 0) {
+            kycDocs[key.toLowerCase()] = matchedDocs;
+          }
+        });
+      }
+
       const body = {
         data: {
           ...(updatedObject || {}),
           ...(documents || {}),
-          ...(allFiles?.length ? allFiles : []),
+          ...(kycDocs?.length ? kycDocs : []),
         },
         pageId: data?.payload?.pageId,
         pageCategory: data?.payload?.page?.category,
