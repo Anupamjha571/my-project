@@ -735,13 +735,13 @@ export const BankStatements = [
     label: 'Upload Files(s)',
     type: 'file',
     inputType: 'file',
-    id: 'dob',
+    id: 'bankFile',
     placeholder: 'Upload Files(s)',
     docType: 'Bank_Statement',
     form: {
       required: 'Statement is required',
     },
-    span: 'three',
+    span: 'two',
     files: [],
   },
 ];
