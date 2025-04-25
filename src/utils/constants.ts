@@ -491,21 +491,22 @@ export const BusinessDetailsConstants = [
 
 export const DirectorDetailsConstants = [
   {
-    label: 'Your residence is - ',
-    type: 'password',
-    inputType: 'radio',
-    id: 'residence',
+    label: 'Name As Per PAN',
+    type: 'text',
+    inputType: 'text',
+    id: 'name',
+    placeholder: 'Name As Per PAN',
     form: {
-      required: 'Residence type is required',
+      required: 'Name is required',
     },
-    span: 'one',
+    span: 'two',
   },
   {
-    label: 'Director PAN',
+    label: 'PAN',
     type: 'text',
     inputType: 'text',
     id: 'pan',
-    placeholder: 'Director PAN',
+    placeholder: 'PAN',
     max: 10,
     form: {
       required: 'PAN number is required',
@@ -515,46 +516,35 @@ export const DirectorDetailsConstants = [
     span: 'two',
   },
   {
-    label: 'Director Name',
-    type: 'text',
-    inputType: 'text',
-    id: 'name',
-    placeholder: 'Director Name',
-    form: {
-      required: 'Name is required',
-    },
-    span: 'two',
-  },
-  {
-    label: 'Director Mobile',
+    label: 'Mobile',
     type: 'number',
     inputType: 'number',
     id: 'mobile',
     max: 10,
-    placeholder: 'Director Mobile',
+    placeholder: 'Mobile',
     form: {
       required: 'Mobile is required',
     },
     span: 'two',
   },
   {
-    label: 'Director Email',
+    label: 'Email',
     type: 'email',
     inputType: 'email',
     id: 'email',
-    placeholder: 'Director Email',
+    placeholder: 'Email',
     form: {
       required: 'Email is required',
     },
     span: 'two',
   },
   {
-    label: 'Aadhar Card',
+    label: 'Aadhar Number',
     type: 'number',
     inputType: 'number',
     id: 'aadharNumber',
     max: 12,
-    placeholder: 'Aadhar Card',
+    placeholder: 'Aadhar Number',
     span: 'two',
     form: {
       required: 'Aadhar number is required',
@@ -593,7 +583,99 @@ export const DirectorDetailsConstants = [
       { name: 'Other', value: 'OTHER' },
     ],
   },
+  {
+    inputType: 'heading',
+    label: 'Current Address',
+    span: 'one',
+  },
   ...AddressConstants,
+  {
+    inputType: 'heading',
+    label: 'Permanent Address',
+    span: 'one',
+  },
+  {
+    inputType: 'checkbox',
+    label: 'Same as current address',
+    span: 'one',
+    id: 'checkbox',
+  },
+  {
+    label: 'Address Line 1',
+    type: 'text',
+    inputType: 'text',
+    id: 'paddressLine1',
+    placeholder: 'Address Line 1',
+    form: {
+      required: 'Address line 1 is required',
+    },
+    span: 'two',
+  },
+  {
+    label: 'Address Line 2',
+    type: 'text',
+    inputType: 'text',
+    id: 'paddressLine2',
+    placeholder: 'Address Line 2',
+    form: {
+      required: false,
+    },
+    span: 'two',
+  },
+  {
+    label: 'Address Line 3',
+    type: 'text',
+    inputType: 'text',
+    id: 'paddressLine3',
+    placeholder: 'Address Line 3',
+    form: {
+      required: false,
+    },
+    span: 'two',
+  },
+  {
+    label: 'Pincode',
+    type: 'number',
+    inputType: 'text',
+    id: 'pPincode',
+    placeholder: 'Pincode',
+    form: {
+      required: 'pincode is required',
+    },
+    span: 'two',
+  },
+  {
+    label: 'City',
+    type: 'text',
+    inputType: 'text',
+    id: 'pcity',
+    placeholder: 'City',
+    form: {
+      required: 'city is required',
+    },
+    span: 'two',
+  },
+  {
+    label: 'State',
+    type: 'text',
+    inputType: 'text',
+    id: 'pstate',
+    placeholder: 'State',
+    form: {
+      required: 'state is required',
+    },
+    span: 'two',
+  },
+  {
+    label: 'Your residence is - ',
+    type: 'password',
+    inputType: 'radio',
+    id: 'residence',
+    form: {
+      required: 'Residence type is required',
+    },
+    span: 'one',
+  },
 ];
 export const ItrDetailsConstants = [
   {
@@ -602,7 +684,7 @@ export const ItrDetailsConstants = [
     inputType: 'text',
     id: 'userName',
     placeholder: 'PAN Number',
-    disable: true,
+    disabled: true,
     // form: {
     //   required: 'User Name',
     //   minLength: { value: 10, message: 'PAN number must have 10 characters' },
@@ -653,13 +735,13 @@ export const BankStatements = [
     label: 'Upload Files(s)',
     type: 'file',
     inputType: 'file',
-    id: 'dob',
+    id: 'bankFile',
     placeholder: 'Upload Files(s)',
     docType: 'Bank_Statement',
     form: {
       required: 'Statement is required',
     },
-    span: 'three',
+    span: 'two',
     files: [],
   },
 ];
@@ -669,6 +751,7 @@ export const BankAccountConstants = [
     label: 'Account Number',
     type: 'number',
     id: 'accountNumber',
+    span: 'two',
     placeholder: 'Enter your account number',
     form: {
       required: 'Account number is required',
@@ -682,6 +765,7 @@ export const BankAccountConstants = [
     label: 'IFSC code',
     type: 'text',
     id: 'ifsc',
+    span: 'two',
     placeholder: 'Enter your IFSC code',
     form: {
       required: 'IFSC code is required',
@@ -695,8 +779,8 @@ export const BankAccountConstants = [
     label: 'Bank Name',
     type: 'text',
     id: 'bankName',
+    span: 'two',
     placeholder: 'Enter your bank name',
-    disable: false,
     form: {
       required: 'Bank name is required',
       maxLength: {
@@ -708,6 +792,7 @@ export const BankAccountConstants = [
   {
     label: 'Customer Name',
     type: 'text',
+    span: 'two',
     id: 'accountHolderName',
     placeholder: 'Enter your name',
     form: {
@@ -725,4 +810,28 @@ export const ReviewScreenText = {
     'You can check the status of your application anytime by logging into your account.',
   btnName: 'Proceed to dashboard',
   btnType: 'primary',
+};
+
+export const KycConstantTest = {
+  PAN: {
+    accepted: 'JPG or PNG (Max 2MB)',
+    docTypeFront: 'KYC_PAN_FRONT',
+    docTypeBack: 'KYC_PAN_BACK',
+    placeHolderFront: 'Front side of PAN',
+    placeHolderBack: 'Back side of PAN',
+  },
+  AADHAR: {
+    accepted: 'JPG or PNG (Max 2MB)',
+    docTypeFront: 'KYC_AADHAR_FRONT',
+    docTypeBack: 'KYC_AADHAR_BACK',
+    placeHolderFront: 'Front side of AADHAR',
+    placeHolderBack: 'Back side of AADHAR',
+  },
+  Required_doc: [
+    'KYC_PAN_FRONT',
+    'KYC_PAN_BACK',
+    'KYC_AADHAR_FRONT',
+    'KYC_AADHAR_BACK',
+    'KYC_SELFIE',
+  ],
 };

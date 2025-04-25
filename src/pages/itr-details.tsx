@@ -184,7 +184,7 @@ const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
                 submitHandler={submitHandler}
                 setValue={setValue}
                 btnClass={OnBoardingCardBtnClass}
-                btnDivClass={'h-[7vh]'}
+                btnDivClass={'!h-[0vh]'}
                 setFocus={setFocus}
                 hidebtn={true}
               />

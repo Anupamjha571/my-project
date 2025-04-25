@@ -32,6 +32,7 @@ export interface FormFieldProps {
   span: string;
   disable?: boolean;
   watch: any;
+  disabled?: boolean;
 }
 
 export interface WithChildren {
@@ -98,6 +99,13 @@ export interface OnBoardingProps {
         category: string;
         id: string;
         prvPageId: string;
+      };
+      digioKycResponse: {
+        customer_identifier: string;
+        access_token: {
+          id: string;
+          entity_id: string;
+        };
       };
       pageId: string;
       esignUrl: string;

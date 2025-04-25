@@ -44,7 +44,7 @@ const Index = () => {
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [timeLeft]);
+  }, []);
 
   // async function getAccRes(data: any) {
   //   if (data?.payload?.name) {
@@ -132,12 +132,17 @@ const Index = () => {
     //   // toast.success('OTP verified successfully');
     // } else
 
-    setCookie('userId', data?.profiles?.[0]?.id, { path: '/' });
+    setCookie('userId', data?.profiles?.[0]?.id || data?.id, { path: '/' });
     setCookie('accountId', data?.accountId, { path: '/' });
 
     setCookie('token', data?.access_token, { path: '/' });
     setCookie('refreshToken', data?.refresh_token, { path: '/' });
     setCookie('version', data?.version, { path: '/' });
+
+    if (data?.error) {
+      toast.error(data?.error_description);
+      return;
+    }
 
     if (data?.version === 'v2') {
       await router.push({
@@ -310,7 +315,7 @@ const Index = () => {
               ))}
             </div>
 
-            {timeLeft === 0 ? (
+            {timeLeft <= 0 ? (
               <p className="mt-14 text-xs font-normal opacity-80 sm:mt-48">
                 Resend OTP via WhatsApp or SMS
               </p>

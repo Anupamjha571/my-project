@@ -169,6 +169,11 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
         const rawRes = makeRequest();
 
         const res = await rawRes;
+        if (res.status === 413) {
+          toast.error('File too large');
+          setFileUploadLoader(false);
+          return;
+        }
         if (res.status === 401) {
           const refreshed = await RefreshAuthToken(
             cookies?.token,
@@ -333,12 +338,13 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
             watch={watch}
             submitHandler={submitHandler}
             setValue={setValue}
-            btnClass={`${OnBoardingCardBtnClass} bottom-[11%]`}
-            // btnDivClass={'h-[7vh]'}
+            btnClass={`${OnBoardingCardBtnClass} !right-0 bottom-[11%]`}
+            btnDivClass={'!h-[37vh]'}
             setFocus={setFocus}
             onFileChange={onFileChange}
             fileDeleteHandeler={fileDeleteHandeler}
             btnType={'primary'}
+            formBtn={true}
           />
         )}
       </>

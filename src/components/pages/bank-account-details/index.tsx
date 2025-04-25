@@ -7,6 +7,7 @@ import toast from 'react-hot-toast';
 import FormWrapper from '@/components/formWrapper';
 import useNewHttp from '@/hooks/useNewHttp';
 import {
+  GET_BANK_DETAILS,
   MASTER_BANK_V1,
   UPDATE_BANK,
   USER_PROFILE_SAVE,
@@ -23,17 +24,11 @@ import { attachParams } from '@/utils/urlHelper';
 const BankAccountDetails: React.FC<OnBoardingProps> = ({ data }) => {
   const router = useRouter();
   const [cookies] = useCookies(CookieNames);
-  const [errorSendReq, loader, sendPostRequest] = useNewHttp();
   const [form, setForm] = useState(BankAccountConstants);
   const [successMsg, setSuccessMsg] = useState('');
   const [errorGetVerify, loadingGetVerify, sendGetRequestVerify] = useNewHttp();
   const [errorSaveBank, loadingSaveBank, sendSavePostRequest] = useNewHttp();
   const [errorSubmitData, loadingSubmitData, sendSubmitRequest] = useNewHttp();
-
-  useEffect(() => {
-    const newForm = [...form]?.map((ele) => ({ ...ele, span: 'one' }));
-    setForm(newForm);
-  }, []);
 
   const {
     register,
@@ -47,6 +42,33 @@ const BankAccountDetails: React.FC<OnBoardingProps> = ({ data }) => {
     clearErrors,
   } = useForm();
   const values = watch();
+
+  async function getBankRes(data: any) {
+    if (data?.payload?.ifsc) {
+      const newForm = [...form]?.map((ele) => ({ ...ele, disable: true }));
+      setForm(newForm);
+      setSuccessMsg('Account verified successfully');
+    }
+    reset({
+      accountNumber: data?.payload?.accountNumber,
+      ifsc: data?.payload?.ifsc,
+      bankName: data?.payload?.bankName,
+      accountHolderName: data?.payload?.accountHolderName,
+    });
+  }
+
+  const callBankDetailsAPi = useCallback(() => {
+    sendGetRequestVerify?.(
+      GET_BANK_DETAILS + cookies?.userId,
+      'GET',
+      null,
+      getBankRes
+    );
+  }, []);
+
+  useEffect(() => {
+    callBankDetailsAPi();
+  }, []);
 
   const verifyBank = async (
     apiData: PromiseLike<{ payload: any }> | { payload: any }
@@ -117,7 +139,7 @@ const BankAccountDetails: React.FC<OnBoardingProps> = ({ data }) => {
 
   const submitHandler = useCallback(
     (submitData: any) => {
-      if (loader || loadingGetVerify) return;
+      if (loadingGetVerify) return;
 
       if (!successMsg?.includes('success')) {
         toast.error('Verify your bank account');
@@ -135,7 +157,7 @@ const BankAccountDetails: React.FC<OnBoardingProps> = ({ data }) => {
         submitResponse
       );
     },
-    [successMsg, loadingGetVerify, loader]
+    [successMsg, loadingGetVerify]
   );
 
   useEffect(() => {
@@ -159,6 +181,10 @@ const BankAccountDetails: React.FC<OnBoardingProps> = ({ data }) => {
     }
   }, [values?.ifsc]);
 
+  useEffect(() => {
+    setFocus(form?.[0]?.id);
+  }, [form]);
+
   return (
     <div className="mt-5">
       <FormWrapper
@@ -171,11 +197,11 @@ const BankAccountDetails: React.FC<OnBoardingProps> = ({ data }) => {
         submitHandler={submitHandler}
         setValue={setValue}
         setFocus={setFocus}
-        btnClass={`${OnBoardingCardBtnClass} bottom-[11%]`}
-        btnDivClass={'h-[7vh]'}
+        btnClass={`${OnBoardingCardBtnClass} !right-0 bottom-[0%]`}
+        btnDivClass={'!h-[25vh]'}
         btnType={'primary'}
         loader={Boolean(
-          loader || loadingGetVerify || loadingSaveBank || loadingSubmitData
+          loadingGetVerify || loadingSaveBank || loadingSubmitData
         )}
         verifyBank={true}
         successMsg={successMsg}

@@ -1,6 +1,11 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 
 const DirectorDetailsModal = ({ children, onClose }) => {
+  const topRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    topRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, []);
   return (
     <>
       <div
@@ -14,7 +19,9 @@ const DirectorDetailsModal = ({ children, onClose }) => {
           sm:m-auto sm:h-[80vh] sm:max-h-[90vh] sm:w-[80vw] sm:rounded-xl
         `}
       >
-        <div className="relative p-4">{children}</div>
+        <div className="relative p-4" ref={topRef}>
+          {children}
+        </div>
       </div>
     </>
   );

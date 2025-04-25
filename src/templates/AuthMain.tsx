@@ -61,7 +61,7 @@ const AuthMain = (props: IAuthMainProps) => {
                       className={`${router?.pathname !== '/login' && 'hidden'}`}
                     />
                     <h1
-                      className={`whitespace-nowrap text-xl font-medium tracking-[0.08px] ${
+                      className={`whitespace-nowrap text-lg font-medium tracking-[0.08px] text-black-1000 ${
                         router?.pathname === '/login' && 'hidden'
                       }`}
                     >
@@ -89,7 +89,7 @@ const AuthMain = (props: IAuthMainProps) => {
                       </div>
                     </div>
                     {props.subTitle ? (
-                      <h5 className="font-semibold tracking-[0.07px] opacity-80">
+                      <h5 className="text-sm font-normal tracking-[0.07px] text-black-c1 opacity-80">
                         {props.subTitle}
                       </h5>
                     ) : (

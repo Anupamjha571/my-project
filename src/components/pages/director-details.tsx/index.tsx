@@ -119,6 +119,16 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
       city: data?.address?.city || data?.city,
       state: data?.address?.state || data?.state,
       pincode: data?.address?.pincode || data?.pincode,
+      paddressLine1:
+        data?.permanentAddress?.addressLine1 || data?.paddressLine1,
+      paddressLine2:
+        data?.permanentAddress?.addressLine2 || data?.paddressLine2,
+      paddressLine3:
+        data?.permanentAddress?.addressLine3 || data?.paddressLine3,
+      pcity: data?.permanentAddress?.city || data?.pcity,
+      pstate: data?.permanentAddress?.state || data?.pstate,
+      pPincode: data?.permanentAddress?.pincode || data?.pPincode,
+      checkbox: data?.isSameAsCurrentAddress,
     };
 
     reset(newData);
@@ -144,15 +154,28 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
 
   const onSaveHandeler = () => {
     if (loader) return;
+
+    const formatDate = (date: Date) => {
+      const inputDate = new Date(date);
+
+      const dd = String(inputDate.getDate()).padStart(2, '0');
+      const mm = String(inputDate.getMonth() + 1).padStart(2, '0'); // Months are 0-based
+      const yyyy = inputDate.getFullYear();
+
+      const format2 = `${dd}-${mm}-${yyyy}`;
+
+      return format2;
+    };
+
     const newBody = [...directors]?.map((ele) => ({
       id: ele?.id,
       aadharNumber: ele?.aadharNumber,
-      dob: ele?.dob,
+      dob: formatDate(ele?.dob),
       email: ele?.email,
       gender: ele?.gender,
       mobile: ele?.mobile,
-      name: ele?.name,
-      pan: ele?.pan,
+      name: ele?.name?.toUpperCase(),
+      pan: ele?.pan?.toUpperCase(),
       residence: ele?.residence,
       address: {
         addressLine1: ele?.addressLine1 || ele?.address?.addressLine1,
@@ -162,6 +185,15 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
         state: ele?.state || ele?.address?.state,
         pincode: ele?.pincode || ele?.address?.pincode,
       },
+      permanentAddress: {
+        addressLine1: ele?.paddressLine1 || ele?.address?.paddressLine1,
+        addressLine2: ele?.paddressLine2 || ele?.address?.paddressLine2,
+        addressLine3: ele?.paddressLine3 || ele?.address?.paddressLine3,
+        city: ele?.pcity || ele?.address?.pcity,
+        state: ele?.pstate || ele?.address?.pstate,
+        pincode: ele?.pPincode || ele?.address?.pPincode,
+      },
+      isSameAsCurrentAddress: ele?.checkbox,
     }));
     const body = {
       staticPageRes: newBody,
@@ -244,7 +276,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
 
       if (filedValues?.pan?.length > 9 && filedValues?.name) {
         sendPanCheckReq?.(
-          `${VALIDATE_PAN}?panNumber=${filedValues?.pan}&name=${filedValues?.name}`,
+          `${VALIDATE_PAN}?panNumber=${filedValues?.pan?.toUpperCase()}&name=${filedValues?.name?.toUpperCase()}`,
           'GET',
           null,
           (res) => validate(res, 'pan')
@@ -258,7 +290,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   }, [filedValues?.pan, filedValues?.name]);
 
   useEffect(() => {
-    if (data?.payload?.meta) {
+    if (data?.payload?.meta?.mobile || data?.payload?.meta?.pan) {
       reset({
         ...filedValues,
         mobile: data?.payload?.meta?.mobile,
@@ -266,6 +298,34 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
       });
     }
   }, [data?.payload?.meta]);
+
+  useEffect(() => {
+    if (filedValues?.checkbox === true) {
+      reset({
+        ...filedValues,
+        paddressLine1: filedValues?.addressLine1,
+        paddressLine2: filedValues?.addressLine2,
+        paddressLine3: filedValues?.addressLine3,
+        pcity: filedValues?.city,
+        pstate: filedValues?.state,
+        pPincode: filedValues?.pincode,
+      });
+    } else if (filedValues?.checkbox === false) {
+      reset({
+        ...filedValues,
+        paddressLine1: '',
+        paddressLine2: '',
+        paddressLine3: '',
+        pcity: '',
+        pstate: '',
+        pPincode: '',
+      });
+    }
+  }, [filedValues?.checkbox]);
+
+  useEffect(() => {
+    setFocus('name');
+  }, [fields, setFocus]);
 
   return (
     <div className="relative overflow-y-auto">

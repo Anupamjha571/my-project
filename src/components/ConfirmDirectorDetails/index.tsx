@@ -20,7 +20,7 @@ const ConfirmDirectorDetails = ({
         <div className={isDesktopView ? 'w-full' : 'block sm:hidden'}>
           {isDesktopView && (
             <p className="mb-3 text-lg font-medium text-black-1000">
-              Saved directors
+              Saved Details
             </p>
           )}
 
@@ -42,19 +42,19 @@ const ConfirmDirectorDetails = ({
             ))}
           </div>
 
-          {category !== 'IndividualPromoter' && (
-            <Button
-              btnName={isDesktopView ? 'Add more (Optional)' : 'Add More'}
-              btnType="secondary"
-              btnImg={isDesktopView ? PlusIcon : undefined}
-              className={
-                isDesktopView
-                  ? 'mt-4 flex !w-64 items-center justify-center !rounded-lg border-blue-100 text-blue-100'
-                  : 'mt-4'
-              }
-              onClick={addMoreDirector}
-            />
-          )}
+          <Button
+            btnName={`Add ${
+              category === 'IndividualPromoter' ? 'Co-Applicant' : 'Director'
+            } `}
+            btnType="secondary"
+            btnImg={isDesktopView ? PlusIcon : undefined}
+            className={
+              isDesktopView
+                ? 'mt-4 flex !w-64 items-center justify-center !rounded-lg border-blue-100 text-blue-100'
+                : 'mt-4'
+            }
+            onClick={addMoreDirector}
+          />
 
           <div
             className={

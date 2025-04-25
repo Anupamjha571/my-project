@@ -7,7 +7,7 @@ import EyeIcon from '@/public/eye.svg';
 import FileIconSvg from '@/public/file-icon.svg';
 import RightSvg from '@/public/right.svg';
 import FileUploadSvg from '@/public/upload-icon.svg';
-import { getColSpanValue } from '@/utils/helper';
+import { getColSpanValue, getMinDate } from '@/utils/helper';
 import type { FormFieldProps } from '@/utils/interfaceConstants';
 
 export const LoginInput = ({
@@ -96,6 +96,7 @@ export const Input = ({
   disable,
   onPaste,
   watch,
+  disabled,
 }: FormFieldProps) => {
   const value = watch(id);
   const [showVal, setShowVal] = useState('password');
@@ -143,12 +144,19 @@ export const Input = ({
           </span>
           <input
             autoComplete="off"
-            className={`w-full text-xs outline-none placeholder:text-xs placeholder:text-gray-1000`}
+            className={`w-full text-xs outline-none placeholder:text-xs placeholder:text-gray-1000 ${
+              (id?.toLowerCase()?.includes('pan') &&
+                !id?.toLowerCase()?.includes('company')) ||
+              id?.toLowerCase()?.includes('gst')
+                ? 'uppercase'
+                : 'normal-case'
+            } placeholder:normal-case`}
             type={condition ? showVal : type}
-            disabled={disable}
+            disabled={disabled}
             placeholder={`${placeholder}   ${form?.required ? '*' : ''}`}
             id={id}
             maxLength={max}
+            max={id?.toLowerCase()?.includes('dob') && getMinDate()}
             autoFocus
             onPaste={onPaste}
             onWheel={(e: React.ChangeEvent<HTMLInputElement>) =>
@@ -159,14 +167,14 @@ export const Input = ({
               let maxLength;
 
               if (
-                id?.toLowerCase()?.includes('pan') ||
-                id?.toLowerCase()?.includes('mobile') ||
-                id?.toLowerCase()?.includes('phone')
+                id?.toLowerCase()?.includes('pan ') ||
+                id?.toLowerCase()?.includes('mobile ') ||
+                id?.toLowerCase()?.includes('phone ')
               ) {
                 maxLength = 10;
-              } else if (id?.toLowerCase()?.includes('aadhar')) {
+              } else if (id?.toLowerCase()?.includes('aadhar ')) {
                 maxLength = 12;
-              } else if (id?.toLowerCase()?.includes('gst')) {
+              } else if (id?.toLowerCase()?.includes('gst ')) {
                 maxLength = 15;
               }
 
@@ -252,11 +260,11 @@ export const FileInput = ({
 }: any) => {
   const fileNameClass = `text-base truncate ${name && 'px-1'}`;
   return (
-    <div className={`col-span-3 mb-5 self-start`}>
+    <div className={`z-[799] col-span-6 mb-5 self-start`}>
       {files?.map((ele, i) => (
         <div
           key={i}
-          className={`mb-3 flex items-center justify-between gap-3 rounded-lg border border-solid border-[#E6E6E6] px-3 py-4`}
+          className={`mb-3 flex items-center justify-between gap-3 rounded-lg border border-solid border-[#E6E6E6] px-3 py-4 sm:w-72`}
         >
           <div className="flex gap-3">
             <Image src={FileIconSvg} alt="FileIconSvg" />
@@ -268,7 +276,7 @@ export const FileInput = ({
             src={DeleteIconSvg}
             alt="DeleteIconSvg"
             className="cursor-pointer"
-            onClick={() => fileDeleteHandeler(ele?.id)}
+            onClick={() => fileDeleteHandeler(ele?.id, id)}
           />
         </div>
       ))}

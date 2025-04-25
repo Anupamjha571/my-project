@@ -28,7 +28,7 @@ const OnBoardingCard: React.FC<OnBoardingCardProps> = ({
 
   return (
     <div className="relative m-auto my-8 min-w-half">
-      <div className="h-[75vh] overflow-y-auto rounded-t-lg bg-white-0 p-8 pb-16">
+      <div className="h-[85vh] overflow-y-auto rounded-t-lg bg-white-0 p-8 pb-[50px]">
         <button
           className={`flex gap-2 text-xs font-normal ${
             typeof cookies?.prevPgId === 'undefined' ? 'opacity-35' : ''
@@ -45,9 +45,9 @@ const OnBoardingCard: React.FC<OnBoardingCardProps> = ({
           <Image
             src={logo || GstSvg}
             alt="GstSvg"
-            className="h-fit"
+            className="size-24"
             width={100}
-            height={150}
+            height={100}
           />
         </div>
         {children}

@@ -23,7 +23,7 @@ const DirectorCard: React.FC<DirectorCardProps> = ({
       <div className="flex flex-col gap-3">
         <div className="flex justify-between">
           <div className="text-sm font-medium text-black-1000">
-            {`Director No. ${index + 1}`}
+            {`Detail No. ${index + 1}`}
           </div>
 
           <div

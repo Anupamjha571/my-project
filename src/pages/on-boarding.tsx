@@ -13,6 +13,7 @@ import toast from 'react-hot-toast';
 
 import FormWrapper from '@/components/formWrapper';
 import BankAccountDetails from '@/components/pages/bank-account-details';
+import CKyc from '@/components/pages/c-kyc';
 import DirectorDetails from '@/components/pages/director-details.tsx';
 import ESign from '@/components/pages/e-sign';
 import KfsSign from '@/components/pages/kfs-sign';
@@ -26,15 +27,20 @@ import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
 import { AuthMain } from '@/templates/AuthMain';
 import MainForDesktop from '@/templates/MainForDesktop';
 import {
+  DELETE_DOC_URL,
+  DOC_UPLOAD_URL,
   GET_PAGE,
   PIN_CODE,
+  REFRESH_TOKEN_V1,
   USER_PROFILE_SAVE,
   VALIDATE_GST,
 } from '@/utils/APIConstant';
+import { FileUploadApi } from '@/utils/apiUtils';
 import {
   AddressConstants,
   BankAccountConstants,
   CookieNames,
+  KycConstantTest,
   OnBoardingCardBtnClass,
   OnBoardingDetailsScreenText,
 } from '@/utils/constants';
@@ -42,6 +48,7 @@ import {
   fetchWithAuth,
   formatObBoardingBody,
   parseCookies,
+  RefreshAuthToken,
 } from '@/utils/helper';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 import { attachParams } from '@/utils/urlHelper';
@@ -63,6 +70,11 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   const [fields, setFields] = useState([]);
   const [errorSendReq, loader, sendPostRequest] = useNewHttp();
   const [errorGetPincode, loadingPinCode, sendGetPincodeReq] = useNewHttp();
+  const [fileUploadLoader, setFileUploadLoader] = useState(false);
+  const [allFiles, setAllFiles] = useState([]);
+  const [kycErrors, setKycErrors] = useState<string[]>(
+    KycConstantTest.Required_doc
+  );
 
   const {
     register,
@@ -93,7 +105,6 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     }
     if (!isDesktopView && data?.payload?.page?.category === 'Success') {
       window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/loans`;
-      return;
     }
 
     if (data?.payload?.page?.category === undefined)
@@ -102,6 +113,8 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 
   const renderComponent = () => {
     const category = data?.payload?.page?.category?.toLowerCase();
+
+    console.log(data?.payload);
 
     if (category?.includes('promoter')) {
       return <DirectorDetails data={data} />;
@@ -128,6 +141,8 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
         return <MandateSign data={data} />;
       case 'ProcessingFee':
         return <ProcessingFees data={data} />;
+      case 'KycDetail':
+        return <CKyc data={data} />;
       default:
         return null;
     }
@@ -139,7 +154,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     if (!apiFields?.length) return;
 
     const newArr = apiFields?.flatMap(
-      ({ label, type, fieldId, option, disabled }) => {
+      ({ label, type, fieldId, option, disabled, placeholder, ...rest }) => {
         switch (type) {
           case 'address':
             return [
@@ -166,11 +181,16 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 type,
                 inputType: type,
                 id: fieldId,
-                placeholder: label,
+                placeholder,
                 form: { required: `${label} is required` },
-                span: type === 'radio' ? 'one' : 'two',
+                span:
+                  type === 'radio' || type === 'heading' || type === 'file'
+                    ? 'one'
+                    : 'two',
                 options: option,
                 disable: disabled,
+                files: rest?.value,
+                docType: rest?.docType,
               },
             ];
         }
@@ -182,7 +202,19 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
       return acc;
     }, {});
 
-    reset(values);
+    const AddressValues = Object.entries(values || {}).filter(([key]) =>
+      key.toLowerCase().includes('address')
+    );
+
+    reset({
+      ...values,
+      addressLine1: AddressValues?.[0]?.[1]?.addressLine1,
+      addressLine2: AddressValues?.[0]?.[1]?.addressLine2,
+      addessLine3: AddressValues?.[0]?.[1]?.addressLine3,
+      city: AddressValues?.[0]?.[1]?.city,
+      state: AddressValues?.[0]?.[1]?.state,
+      pincode: AddressValues?.[0]?.[1]?.pincode,
+    });
     setFields(newArr);
   }, [data?.payload?.page?.fields]);
 
@@ -208,8 +240,43 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     (submitData: any) => {
       if (loader) return;
       const updatedObject = formatObBoardingBody(submitData, fields);
+
+      const documents = fields
+        ?.filter((ele) => {
+          if (ele?.files?.length) return ele;
+        })
+        ?.map((ele) => {
+          const res = {
+            [ele?.id]: ele?.files,
+          };
+          return res;
+        })
+        ?.reduce((acc, curr) => {
+          return { ...acc, ...curr };
+        }, {});
+
+      const kycDocs: Record<string, any[]> = {};
+
+      if (allFiles?.length) {
+        Object.keys(updatedObject || {}).forEach((key) => {
+          const matchedDocs = allFiles.filter((doc) => {
+            return doc?.docType
+              ?.toLowerCase()
+              .includes(key?.toLowerCase()?.split('_')?.[1]);
+          });
+
+          if (matchedDocs.length > 0) {
+            kycDocs[key.toLowerCase()] = matchedDocs;
+          }
+        });
+      }
+
       const body = {
-        data: updatedObject,
+        data: {
+          ...(updatedObject || {}),
+          ...(documents || {}),
+          ...(kycDocs?.length ? kycDocs : []),
+        },
         pageId: data?.payload?.pageId,
         pageCategory: data?.payload?.page?.category,
         prvPageId: data?.payload?.page?.prvPageId,
@@ -348,10 +415,142 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     }
   }, [fields?.length, setFocus]);
 
+  const onFileChange = async (
+    e: React.ChangeEvent<HTMLInputElement>,
+    docType: string,
+    id: string
+  ) => {
+    const formData = new FormData();
+    formData.append('file', e?.target?.files[0]);
+    formData.append('docType', docType);
+
+    const file = e.target.files?.[0];
+    const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50 MB
+
+    if (file && file.size > MAX_FILE_SIZE) {
+      toast.error('File size should not exceed 50 MB');
+      e.target.value = '';
+      return;
+    }
+
+    if (file && file.size < MAX_FILE_SIZE) {
+      setFileUploadLoader(true);
+      const docUploadUrl = attachParams(DOC_UPLOAD_URL, {
+        userId: cookies?.userId,
+      });
+      try {
+        const makeRequest = async (authToken?: string | null) => {
+          const resp = FileUploadApi(
+            docUploadUrl.href,
+            'POST',
+            {
+              Authorization: authToken
+                ? `Bearer ${authToken}`
+                : `Bearer ${cookies?.token}`,
+              did: '05080095516537368704280141537360914412301668593416629',
+              bn: '1',
+              os: 'webos',
+              dt: 'browser',
+              // Version: '2.0',
+            },
+            formData
+          );
+          return resp;
+        };
+        const rawRes = makeRequest();
+
+        const res = await rawRes;
+        if (res.status === 413) {
+          toast.error('File too large');
+          setFileUploadLoader(false);
+          return;
+        }
+        if (res.status === 401) {
+          const refreshed = await RefreshAuthToken(
+            cookies?.token,
+            cookies?.refreshToken,
+            REFRESH_TOKEN_V1
+          );
+          if (refreshed?.access_token) {
+            localStorage.setItem('token', refreshed.access_token);
+            setCookie('token', refreshed.access_token, { path: '/' });
+            setCookie('refreshToken', refreshed.refresh_token, { path: '/' });
+
+            await makeRequest(refreshed.access_token);
+          } else {
+            CookieNames.forEach((cookie) => {
+              removeCookie(cookie, { path: '/' });
+            });
+            router.replace('/login');
+            return;
+          }
+        }
+        const jsonRes = await res.json();
+
+        const newArr = [...fields]?.map((ele) => {
+          if (ele?.id === id) {
+            const newFile = {
+              userId: cookies.userId,
+              id: jsonRes?.payload?.id,
+              name: jsonRes?.payload?.name,
+              url: jsonRes?.payload?.url,
+              relativeUrl: jsonRes?.payload?.relativeUrl,
+            };
+
+            if (!Array.isArray(ele.files)) {
+              ele.files = [];
+            }
+
+            ele.files.push(newFile);
+            return ele;
+          }
+          return ele;
+        });
+        setFields([...newArr]);
+      } catch (e) {
+      } finally {
+        setFileUploadLoader(false);
+      }
+    }
+  };
+
+  const fileDeleteHandeler = (documentId: string, fieldId: string) => {
+    setFileUploadLoader(true);
+
+    const getUrl = attachParams(DELETE_DOC_URL, {
+      id: documentId,
+      uid: cookies?.userId,
+    });
+    async function getRes() {
+      const newArr = [...fields].map((ele) => {
+        if (ele?.id === fieldId) {
+          const newFiles = ele?.files?.map((item) => {
+            if (item.id === documentId) {
+              return { ...item, deleted: true };
+            }
+            return item;
+          });
+          ele.name = '';
+          ele.fileId = '';
+          ele.relativeUrl = '';
+          ele.files = newFiles?.filter((item) => !item.deleted);
+        }
+        return ele;
+      });
+
+      setFields([...newArr]);
+      setFileUploadLoader(false);
+    }
+    sendPostRequest?.(getUrl.href, 'DELETE', null, getRes);
+  };
+
   return (
     <>
       {isDesktopView ? (
-        <MainForDesktop title={headings} loader={Boolean(loader)}>
+        <MainForDesktop
+          title={headings}
+          loader={Boolean(loader || fileUploadLoader)}
+        >
           {renderComponent() ? (
             renderComponent()
           ) : (
@@ -371,6 +570,12 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 btnType={'primary'}
                 loader={Boolean(loader)}
                 formBtn={true}
+                onFileChange={onFileChange}
+                fileDeleteHandeler={fileDeleteHandeler}
+                setAllFiles={setAllFiles}
+                allFiles={allFiles}
+                setKycErrors={setKycErrors}
+                kycErrors={kycErrors}
               />
             </div>
           )}
@@ -393,7 +598,9 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
             {renderComponent() ? (
               renderComponent()
             ) : (
-              <div className="mt-5">
+              <div
+                className={`${(loader || fileUploadLoader) && 'opacity-25'}`}
+              >
                 <FormWrapper
                   btnText={'Proceed'}
                   form={fields}
@@ -407,8 +614,14 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                   btnClass={`${OnBoardingCardBtnClass} bottom-[11%]`}
                   btnDivClass={'h-[7vh]'}
                   btnType={'primary'}
-                  loader={Boolean(loader)}
+                  loader={Boolean(loader || fileUploadLoader)}
                   formBtn={true}
+                  onFileChange={onFileChange}
+                  fileDeleteHandeler={fileDeleteHandeler}
+                  setAllFiles={setAllFiles}
+                  allFiles={allFiles}
+                  setKycErrors={setKycErrors}
+                  kycErrors={kycErrors}
                 />
               </div>
             )}
@@ -430,6 +643,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   });
 
   const data = await fetchWithAuth(url.href, '', context);
+  console.log({ data: data?.props?.data });
 
   return data;
 }
