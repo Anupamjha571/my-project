@@ -257,17 +257,14 @@ export const FileInput = ({
   loader,
   fileId,
   files,
-  errorFields,
-  form,
-  register,
 }: any) => {
   const fileNameClass = `text-base truncate ${name && 'px-1'}`;
   return (
-    <div className={`col-span-6 mb-5 self-start`}>
+    <div className={`col-span-3 mb-5 self-start`}>
       {files?.map((ele, i) => (
         <div
           key={i}
-          className={`mb-3 flex items-center justify-between gap-3 rounded-lg border border-solid border-[#E6E6E6] px-3 py-4 sm:w-72`}
+          className={`mb-3 flex items-center justify-between gap-3 rounded-lg border border-solid border-[#E6E6E6] px-3 py-4`}
         >
           <div className="flex gap-3">
             <Image src={FileIconSvg} alt="FileIconSvg" />
@@ -279,7 +276,7 @@ export const FileInput = ({
             src={DeleteIconSvg}
             alt="DeleteIconSvg"
             className="cursor-pointer"
-            onClick={() => fileDeleteHandeler(ele?.id)}
+            onClick={() => fileDeleteHandeler(ele?.id, id)}
           />
         </div>
       ))}
@@ -288,11 +285,7 @@ export const FileInput = ({
         className={`mb-5 self-start ${getColSpanValue(span)} w-48`}
       >
         <label htmlFor={id} className="cursor-pointer">
-          <div
-            className={`flex items-center gap-2 rounded-lg border border-solid p-2 text-xxs font-medium text-blue-100 ${
-              errorFields ? 'border-[#FF0000]' : 'border-blue-100'
-            }`}
-          >
+          <div className="flex items-center gap-2 rounded-lg border border-solid  border-blue-100 p-2 text-xxs font-medium text-blue-100">
             <Image src={FileUploadSvg} alt="FileUploadSvg" className="size-3" />
             <div className={fileNameClass}>{name || placeholder}</div>
           </div>
@@ -307,12 +300,13 @@ export const FileInput = ({
           placeholder={placeholder}
           hidden
           disabled={!!name || isUploaded}
-          {...register(id, {
-            ...form,
-            onChange: (e: React.ChangeEvent<HTMLInputElement>) =>
-              onFileChange(e, docType, id),
-          })}
+          onChange={(e) => onFileChange(e, docType, id)}
         />
+
+        {/* Error Message */}
+        <div className="mt-2 pt-1 text-xs text-red-100">
+          {errors?.[id]?.message}
+        </div>
       </div>
     </div>
   );

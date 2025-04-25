@@ -495,7 +495,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     }
   };
 
-  const fileDeleteHandeler = (documentId: string) => {
+  const fileDeleteHandeler = (documentId: string, fieldId: string) => {
     setFileUploadLoader(true);
 
     const getUrl = attachParams(DELETE_DOC_URL, {
@@ -504,16 +504,18 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     });
     async function getRes() {
       const newArr = [...fields].map((ele) => {
-        const newFiles = ele.files?.map((item) => {
-          if (item.id === documentId) {
-            return { ...item, deleted: true };
-          }
-          return item;
-        });
-        ele.name = '';
-        ele.fileId = '';
-        ele.relativeUrl = '';
-        ele.files = newFiles?.filter((item) => !item.deleted);
+        if (ele?.id === fieldId) {
+          const newFiles = ele?.files?.map((item) => {
+            if (item.id === documentId) {
+              return { ...item, deleted: true };
+            }
+            return item;
+          });
+          ele.name = '';
+          ele.fileId = '';
+          ele.relativeUrl = '';
+          ele.files = newFiles?.filter((item) => !item.deleted);
+        }
         return ele;
       });
 
