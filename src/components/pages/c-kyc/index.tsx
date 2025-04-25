@@ -72,7 +72,8 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
           data: null,
           pageId: data?.payload?.pageId,
           pageCategory: data?.payload?.page?.category,
-          refId: patchData?.payload?.refId || null,
+          refId:
+            data?.payload?.digioKycResponse?.access_token?.entity_id || null,
           prvPageId: data?.payload?.page?.prvPageId,
         };
 
