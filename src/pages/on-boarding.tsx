@@ -599,9 +599,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
               renderComponent()
             ) : (
               <div
-                className={`mt-5 ${
-                  (loader || fileUploadLoader) && 'opacity-25'
-                }`}
+                className={`${(loader || fileUploadLoader) && 'opacity-25'}`}
               >
                 <FormWrapper
                   btnText={'Proceed'}

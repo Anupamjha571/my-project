@@ -106,12 +106,12 @@ const FormWrapper = (props) => {
             return (
               <div className={`col-span-6 mb-5`} key={index}>
                 <h3 className="mb-2 mt-4 text-sm font-medium text-black-1000">
-                  {`${
+                  {`Co-applicant ${
                     item?.id?.toLowerCase()?.includes('pan')
-                      ? 'Pan '
-                      : 'Aadhar '
+                      ? 'PAN '
+                      : 'AADHAR '
                   }`}
-                  card upload
+                  Upload
                 </h3>
                 <div className="flex justify-center gap-6">
                   <KYCFileUploader
@@ -168,7 +168,7 @@ const FormWrapper = (props) => {
             return (
               <div className={`col-span-6 mb-5`} key={index}>
                 <h3 className="mb-2 mt-4 text-sm font-medium text-black-1000">
-                  Selfie Upload
+                  Co-applicant Selfie
                 </h3>
                 <div className="flex justify-center gap-6">
                   <KYCFileUploader

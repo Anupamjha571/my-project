@@ -89,7 +89,7 @@ const AuthMain = (props: IAuthMainProps) => {
                       </div>
                     </div>
                     {props.subTitle ? (
-                      <h5 className="font-normal tracking-[0.07px] opacity-80 text-sm text-black-c1">
+                      <h5 className="text-sm font-normal tracking-[0.07px] text-black-c1 opacity-80">
                         {props.subTitle}
                       </h5>
                     ) : (

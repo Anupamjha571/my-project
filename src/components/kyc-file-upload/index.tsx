@@ -283,11 +283,11 @@ const KYCFileUploader = ({
   return (
     <div
       onClick={handleFileClick}
-      className={`relative size-[145px] ${
+      className={`relative h-32 w-[145px] ${
         imagePreview ? '' : 'cursor-pointer'
-      } rounded border border-[#224091] px-[6px] pb-5 pt-[6px] ${
+      } rounded border-2 border-[#224091] px-[6px] pb-5 pt-[6px] ${
         !imagePreview ? '!flex flex-col items-center justify-center gap-2' : ''
-      }`}
+      } ${fileName && 'border-green-400'}`}
     >
       {loader ? (
         <div className="flex h-full items-center justify-center">

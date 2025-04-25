@@ -45,7 +45,7 @@ const OnBoardingCard: React.FC<OnBoardingCardProps> = ({
           <Image
             src={logo || GstSvg}
             alt="GstSvg"
-            className="h-fit"
+            className="size-24"
             width={100}
             height={100}
           />
