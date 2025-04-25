@@ -5,7 +5,6 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useCookies } from 'react-cookie';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
-import moment from 'moment';
 
 import ConfirmDirectorDetails from '@/components/ConfirmDirectorDetails';
 import DirectorDetailsModal from '@/components/director-details-modal';
@@ -155,10 +154,23 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
 
   const onSaveHandeler = () => {
     if (loader) return;
+
+    const formatDate = (date: Date) => {
+      const inputDate = new Date(date);
+
+      const dd = String(inputDate.getDate()).padStart(2, '0');
+      const mm = String(inputDate.getMonth() + 1).padStart(2, '0'); // Months are 0-based
+      const yyyy = inputDate.getFullYear();
+
+      const format2 = `${dd}-${mm}-${yyyy}`;
+
+      return format2;
+    };
+
     const newBody = [...directors]?.map((ele) => ({
       id: ele?.id,
       aadharNumber: ele?.aadharNumber,
-      dob: moment(data?.dob)?.format('dd/mm/yyyy'),
+      dob: formatDate(ele?.dob),
       email: ele?.email,
       gender: ele?.gender,
       mobile: ele?.mobile,
