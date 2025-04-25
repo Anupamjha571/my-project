@@ -197,8 +197,8 @@ const BankAccountDetails: React.FC<OnBoardingProps> = ({ data }) => {
         submitHandler={submitHandler}
         setValue={setValue}
         setFocus={setFocus}
-        btnClass={`${OnBoardingCardBtnClass} bottom-[11%]`}
-        btnDivClass={'h-[7vh]'}
+        btnClass={`${OnBoardingCardBtnClass} !right-0 bottom-[0%]`}
+        btnDivClass={'!h-[37vh]'}
         btnType={'primary'}
         loader={Boolean(
           loadingGetVerify || loadingSaveBank || loadingSubmitData
