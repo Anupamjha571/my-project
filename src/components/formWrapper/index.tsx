@@ -104,8 +104,8 @@ const FormWrapper = (props) => {
               item?.id?.toLowerCase()?.includes('aadhar'))
           ) {
             return (
-              <div className={`mb-5 col-span-6`} key={index}>
-                <h3 className="mt-4 mb-2 text-sm font-medium text-black-1000">
+              <div className={`col-span-6 mb-5`} key={index}>
+                <h3 className="mb-2 mt-4 text-sm font-medium text-black-1000">
                   {`${
                     item?.id?.toLowerCase()?.includes('pan')
                       ? 'Pan '
@@ -166,8 +166,8 @@ const FormWrapper = (props) => {
             item?.id?.toLowerCase()?.includes('selfie')
           ) {
             return (
-              <div className={`mb-5 col-span-6`} key={index}>
-                <h3 className="mt-4 mb-2 text-sm font-medium text-black-1000">
+              <div className={`col-span-6 mb-5`} key={index}>
+                <h3 className="mb-2 mt-4 text-sm font-medium text-black-1000">
                   Selfie Upload
                 </h3>
                 <div className="flex justify-center gap-6">
