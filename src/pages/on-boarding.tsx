@@ -13,6 +13,7 @@ import toast from 'react-hot-toast';
 
 import FormWrapper from '@/components/formWrapper';
 import BankAccountDetails from '@/components/pages/bank-account-details';
+import CKyc from '@/components/pages/c-kyc';
 import DirectorDetails from '@/components/pages/director-details.tsx';
 import ESign from '@/components/pages/e-sign';
 import KfsSign from '@/components/pages/kfs-sign';
@@ -56,7 +57,6 @@ import BankDetails from './bank-details';
 import GstDetails from './gst-details';
 import ItrDetails from './itr-details';
 import ReviewScreen from './review-screen';
-import CKyc from '@/components/pages/c-kyc';
 
 const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   const router = useRouter();
@@ -181,7 +181,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 type,
                 inputType: type,
                 id: fieldId,
-                placeholder: placeholder,
+                placeholder,
                 form: { required: `${label} is required` },
                 span: type === 'radio' || type === 'heading' ? 'one' : 'two',
                 options: option,
@@ -472,7 +472,8 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 
             ele.files.push(newFile);
             return ele;
-          } else return ele;
+          }
+          return ele;
         });
         setFields([...newArr]);
       } catch (e) {
