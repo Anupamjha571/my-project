@@ -47,15 +47,15 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
     };
   }, []);
 
-  async function getPostRes(data: any) {
-    if (data?.payload?.nextPageId) {
+  async function getPostRes(submitData: any) {
+    if (submitData?.payload?.nextPageId) {
       await router.replace({
         pathname: `/on-boarding`,
         query: { pageId: '' },
       });
       toast.success('Details Submitted Successfully');
     }
-    if (data?.errorMessage) toast.error(data?.errorMessage);
+    if (submitData?.errorMessage) toast.error(submitData?.errorMessage);
   }
 
   const sendUpdateReq = async (
