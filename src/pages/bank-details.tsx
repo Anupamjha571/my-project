@@ -169,6 +169,11 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
         const rawRes = makeRequest();
 
         const res = await rawRes;
+        if (res.status === 413) {
+          toast.error('File too large');
+          setFileUploadLoader(false);
+          return;
+        }
         if (res.status === 401) {
           const refreshed = await RefreshAuthToken(
             cookies?.token,
