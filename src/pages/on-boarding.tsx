@@ -390,14 +390,14 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
               Object.keys(filedValues).forEach((k) => {
                 if (k.includes('pan')) {
                   updatedValues[k] = gstValue.slice(2, 12);
-                } else if (k.includes('name')) {
+                } else if (k.includes('name'?.toLowerCase())) {
                   updatedValues[k] =
                     apiData?.payload?.tradeName || apiData?.payload?.trade_name;
-                } else if (k.includes('businessType')) {
+                } else if (k.includes('businessType'?.toLowerCase())) {
                   updatedValues[k] =
                     apiData?.payload?.constitutionOfBusiness ||
                     apiData?.payload?.constitution_of_business;
-                } else if (k.includes('incorporationDate'))
+                } else if (k.includes('incorporationDate'?.toLowerCase()))
                   updatedValues[k] = apiData?.payload?.dateOfRegistration;
               });
             }
