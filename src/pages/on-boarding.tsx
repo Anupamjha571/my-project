@@ -393,7 +393,10 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 } else if (k.includes('name'?.toLowerCase())) {
                   updatedValues[k] =
                     apiData?.payload?.tradeName || apiData?.payload?.trade_name;
-                } else if (k.includes('businessType'?.toLowerCase())) {
+                } else if (
+                  k.includes('businessType'?.toLowerCase()) ||
+                  k.includes('companyType'?.toLowerCase())
+                ) {
                   updatedValues[k] =
                     apiData?.payload?.constitutionOfBusiness ||
                     apiData?.payload?.constitution_of_business;
