@@ -21,7 +21,7 @@ const Index = () => {
   const router = useRouter();
   const [cookies, setCookie] = useCookies(CookieNames);
   const [mobileNum, setMobileNum] = useState('');
-  const [timeLeft, setTimeLeft] = useState(60);
+  const [timeLeft, setTimeLeft] = useState(30);
   const { register, handleSubmit, setValue, setFocus, getValues, watch } =
     useForm();
   const [_, loading, sendPostReq] = useNewHttp();
@@ -240,6 +240,7 @@ const Index = () => {
 
   async function getRes(data: { payload: string }) {
     if (data?.payload === 'Success') {
+      setTimeLeft(30);
       toast.success('OTP send successfully');
     }
   }
