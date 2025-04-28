@@ -275,7 +275,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
         data: {
           ...(updatedObject || {}),
           ...(documents || {}),
-          ...(kycDocs?.length ? kycDocs : []),
+          ...(allFiles?.length ? kycDocs : []),
         },
         pageId: data?.payload?.pageId,
         pageCategory: data?.payload?.page?.category,
