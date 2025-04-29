@@ -191,6 +191,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 disable: disabled,
                 files: rest?.value,
                 docType: rest?.docType,
+                docCount: rest?.docCount,
               },
             ];
         }

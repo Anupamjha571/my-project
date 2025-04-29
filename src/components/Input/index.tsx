@@ -257,6 +257,7 @@ export const FileInput = ({
   loader,
   fileId,
   files,
+  docCount,
 }: any) => {
   const fileNameClass = `text-base truncate ${name && 'px-1'}`;
   return (
@@ -284,8 +285,21 @@ export const FileInput = ({
         key={key}
         className={`mb-5 self-start ${getColSpanValue(span)} w-48`}
       >
-        <label htmlFor={id} className="cursor-pointer">
-          <div className="flex items-center gap-2 rounded-lg border border-solid  border-blue-100 p-2 text-xxs font-medium text-blue-100">
+        <label
+          htmlFor={id}
+          className={`${
+            files?.length === Number(docCount)
+              ? 'cursor-not-allowed'
+              : 'cursor-pointer'
+          }`}
+        >
+          <div
+            className={`flex items-center gap-2 rounded-lg border border-solid p-2 text-xxs font-medium ${
+              files?.length === Number(docCount)
+                ? 'border-gray-0 text-gray-0'
+                : 'border-blue-100 text-blue-100'
+            }`}
+          >
             <Image src={FileUploadSvg} alt="FileUploadSvg" className="size-3" />
             <div className={fileNameClass}>{name || placeholder}</div>
           </div>
@@ -299,7 +313,7 @@ export const FileInput = ({
           accept={accept}
           placeholder={placeholder}
           hidden
-          disabled={!!name || isUploaded}
+          disabled={files?.length === Number(docCount)}
           onChange={(e) => onFileChange(e, docType, id)}
         />
 
