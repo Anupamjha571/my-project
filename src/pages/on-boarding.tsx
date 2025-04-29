@@ -380,7 +380,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
         gstRef.current = gstValue;
 
         sendGetPincodeReq?.(
-          `${VALIDATE_GST}${gstValue}&name=${name}`,
+          `${VALIDATE_GST}${gstValue}&name=${name || ''}`,
           'GET',
           null,
           (apiData) => {
