@@ -402,13 +402,9 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
             }
             clearErrors(gstKey);
 
-            const isActive =
-              apiData?.payload?.gstInStatus === 'Active' ||
-              apiData?.payload?.gst_in_status === 'Active';
-
             if (apiData?.payload?.valid === true) {
               Object.keys(filedValues).forEach((k) => {
-                if (k.includes('pan')) {
+                if (k.includes('pan_')) {
                   updatedValues[k] = gstValue.slice(2, 12);
                 } else if (k.includes('name'?.toLowerCase())) {
                   updatedValues[k] =
@@ -419,9 +415,9 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 ) {
                   updatedValues[k] =
                     apiData?.payload?.constitutionOfBusiness ||
-                    apiData?.payload?.constitution_of_business;
-                } else if (k.includes('incorporationDate'?.toLowerCase()))
-                  updatedValues[k] = apiData?.payload?.dateOfRegistration;
+                    apiData?.payload?.constitution_of_business ||
+                    apiData?.payload?.businessType;
+                }
               });
             }
 
