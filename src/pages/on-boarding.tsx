@@ -198,6 +198,25 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
       }
     );
 
+    const kycDocValues = apiFields
+      ?.filter((ele) => {
+        if (
+          ele?.fieldId?.toLowerCase()?.includes('pan_') ||
+          ele?.fieldId?.toLowerCase()?.includes('aadhar_') ||
+          ele?.fieldId?.toLowerCase()?.includes('selfie_')
+        )
+          return ele;
+      })
+      ?.map((ele) => ele?.value);
+
+    const singleKycDocArr = [
+      ...(kycDocValues?.[0]?.length ? kycDocValues[0] : []),
+      ...(kycDocValues?.[1]?.length ? kycDocValues[1] : []),
+      ...(kycDocValues?.[2]?.length ? kycDocValues[2] : []),
+    ];
+
+    if (singleKycDocArr?.length) setAllFiles(singleKycDocArr);
+
     const values = apiFields.reduce((acc, { fieldId, value }) => {
       acc[fieldId] = value;
       return acc;
