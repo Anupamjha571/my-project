@@ -107,6 +107,11 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
   }
 
   const submitHandler = async (submitData: any) => {
+    if (!form?.[0]?.files?.length) {
+      toast.error('Upload bank statement');
+      return;
+    }
+
     const body = {
       documents: form?.[0]?.files?.length ? form?.[0]?.files : [],
       staticPageRes: {

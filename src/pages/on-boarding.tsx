@@ -183,7 +183,12 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 id: fieldId,
                 placeholder,
                 form: {
-                  required: rest?.mandatory ? `${label} is required` : false,
+                  required:
+                    type === 'file' && rest?.value?.length
+                      ? false
+                      : rest?.mandatory
+                      ? `${label} is required`
+                      : false,
                 },
                 span:
                   type === 'radio' || type === 'heading' || type === 'file'
@@ -303,6 +308,20 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
         pageCategory: data?.payload?.page?.category,
         prvPageId: data?.payload?.page?.prvPageId,
       };
+
+      // const kycFields = fields?.filter((ele) => {
+      //   if (
+      //     (ele?.id?.includes('kyc_aadhar') ||
+      //       ele?.id?.includes('kyc_selfie') ||
+      //       ele?.id?.includes('kyc_pan')) &&
+      //     ele?.type === 'file'
+      //   )
+      //     return ele;
+      // });
+
+      // console.log({ kycDocs, kycFields });
+
+      // return;
 
       sendPostRequest?.(
         `${USER_PROFILE_SAVE}${cookies?.userId}`,

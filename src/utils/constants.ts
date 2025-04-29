@@ -739,7 +739,7 @@ export const BankStatements = [
     placeholder: 'Upload Files(s)',
     docType: 'Bank_Statement',
     form: {
-      required: 'Statement is required',
+      required: false,
     },
     span: 'two',
     files: [],
