@@ -182,7 +182,9 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 inputType: type,
                 id: fieldId,
                 placeholder,
-                form: { required: `${label} is required` },
+                form: {
+                  required: rest?.mandatory ? `${label} is required` : false,
+                },
                 span:
                   type === 'radio' || type === 'heading' || type === 'file'
                     ? 'one'
