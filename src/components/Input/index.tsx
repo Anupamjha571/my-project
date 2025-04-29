@@ -258,6 +258,8 @@ export const FileInput = ({
   fileId,
   files,
   docCount,
+  register,
+  form,
 }: any) => {
   const fileNameClass = `text-base truncate ${name && 'px-1'}`;
   return (
@@ -298,7 +300,7 @@ export const FileInput = ({
               files?.length === Number(docCount)
                 ? 'border-gray-0 text-gray-0'
                 : 'border-blue-100 text-blue-100'
-            }`}
+            } ${errors?.[id]?.message && 'border-red-100 text-red-100'}`}
           >
             <Image src={FileUploadSvg} alt="FileUploadSvg" className="size-3" />
             <div className={fileNameClass}>{name || placeholder}</div>
@@ -314,13 +316,11 @@ export const FileInput = ({
           placeholder={placeholder}
           hidden
           disabled={files?.length === Number(docCount)}
-          onChange={(e) => onFileChange(e, docType, id)}
+          {...register(id, {
+            ...form,
+            onChange: (e) => onFileChange(e, docType, id),
+          })}
         />
-
-        {/* Error Message */}
-        <div className="mt-2 pt-1 text-xs text-red-100">
-          {errors?.[id]?.message}
-        </div>
       </div>
     </div>
   );
