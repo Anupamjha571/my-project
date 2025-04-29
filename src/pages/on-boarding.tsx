@@ -293,7 +293,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
           });
 
           if (matchedDocs.length > 0) {
-            kycDocs[key.toLowerCase()] = matchedDocs;
+            kycDocs[key] = matchedDocs;
           }
         });
       }
