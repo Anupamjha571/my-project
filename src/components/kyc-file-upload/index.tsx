@@ -68,6 +68,20 @@ const KYCFileUploader = ({
   const handleSelfieClick = () => {
     if (!fileName) fileSelfieRef?.current.click();
   };
+
+  useEffect(() => {
+    function prefillDoc() {
+      allFiles?.forEach((element) => {
+        if (element?.docType === docType) {
+          setImagePreview(element.url);
+          setDocId(element.id);
+          setFileName(element?.name);
+        }
+      });
+    }
+    prefillDoc();
+  }, [allFiles]);
+
   const uploadInvoice = async (formData: FormData) => {
     const docUploadUrl = attachParams(DOC_UPLOAD_URL, {
       userId: cookies?.userId,
@@ -287,7 +301,7 @@ const KYCFileUploader = ({
         imagePreview ? '' : 'cursor-pointer'
       } rounded border-2 border-[#224091] px-[6px] pb-5 pt-[6px] ${
         !imagePreview ? '!flex flex-col items-center justify-center gap-2' : ''
-      } ${fileName && 'border-green-400'}`}
+      } ${imagePreview && 'border-green-400'}`}
     >
       {loader ? (
         <div className="flex h-full items-center justify-center">
