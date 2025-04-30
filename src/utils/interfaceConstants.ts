@@ -78,6 +78,18 @@ export interface FieldsConstantFromApi {
   underwritingField: boolean;
   globalField: boolean;
   option?: { label: string; value: string }[];
+  value?: {
+    userId: string;
+    id: string;
+    name: string;
+    url: string;
+    relativeUrl: string;
+    docType?: string;
+  }[];
+  docType: string;
+  docCount: number;
+  minCount: number;
+  disabled: boolean;
 }
 
 export interface OnBoardingProps {
