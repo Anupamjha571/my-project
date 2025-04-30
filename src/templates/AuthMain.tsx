@@ -89,7 +89,11 @@ const AuthMain = (props: IAuthMainProps) => {
                       </div>
                     </div>
                     {props.subTitle ? (
-                      <h5 className="text-sm font-normal tracking-[0.07px] !text-black-1000">
+                      <h5
+                        className={`text-sm font-normal tracking-[0.07px] !text-black-1000 ${
+                          router?.pathname === '/login' ? 'mt-14' : ''
+                        }`}
+                      >
                         {props.subTitle}
                       </h5>
                     ) : (
