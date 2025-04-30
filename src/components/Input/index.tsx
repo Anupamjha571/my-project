@@ -30,45 +30,46 @@ export const LoginInput = ({
           errorFields ? 'border-[#FF0000]' : 'border-gray-100'
         }`}
       >
-        <div
-          className={`flex h-12 w-full flex-col justify-center p-3 ${
-            value ? 'py-1' : ''
-          }`}
-        >
-          <span
-            className={`text-xxs text-gray-c7 ${value ? 'block' : 'hidden'}`}
-          >
-            {placeholder}
-          </span>
-          <input
-            autoComplete="off"
-            className={`w-full text-xs outline-none placeholder:text-xs placeholder:text-gray-1000`}
-            type={type}
-            disabled={disable}
-            placeholder={`+91   ${placeholder}`}
-            id={id}
-            // max={max}
-            autoFocus
-            onPaste={(e: React.ChangeEvent<HTMLInputElement>) =>
-              e.preventDefault()
-            }
-            onWheel={(e: React.ChangeEvent<HTMLInputElement>) =>
-              e.target.blur()
-            }
-            onInput={(e) => {
-              e.currentTarget.value = e.currentTarget.value.slice(0, 10); // Prevents extra input
-            }}
-            {...register(id, {
-              ...form,
-              validate: (value: string) => {
-                return (
-                  value === '' ||
-                  value?.trim() !== '' ||
-                  'This field is required'
-                );
-              },
-            })}
-          />
+        <div className={`flex h-12 w-full flex-row items-center`}>
+          <h6 className="h-full rounded-[6px] bg-blue-c2 px-3 py-4 text-center text-xs font-medium text-blue-100">
+            +91
+          </h6>
+          <div className="w-full p-3">
+            <span
+              className={`text-xxs text-gray-c7 ${value ? 'block' : 'hidden'}`}
+            >
+              {placeholder}
+            </span>
+            <input
+              autoComplete="off"
+              className={`w-full text-xs outline-none placeholder:text-xs placeholder:text-gray-1000`}
+              type={type}
+              disabled={disable}
+              placeholder={`${placeholder}`}
+              id={id}
+              // max={max}
+              autoFocus
+              onPaste={(e: React.ChangeEvent<HTMLInputElement>) =>
+                e.preventDefault()
+              }
+              onWheel={(e: React.ChangeEvent<HTMLInputElement>) =>
+                e.target.blur()
+              }
+              onInput={(e) => {
+                e.currentTarget.value = e.currentTarget.value.slice(0, 10); // Prevents extra input
+              }}
+              {...register(id, {
+                ...form,
+                validate: (value: string) => {
+                  return (
+                    value === '' ||
+                    value?.trim() !== '' ||
+                    'This field is required'
+                  );
+                },
+              })}
+            />
+          </div>
         </div>
         {value?.length === 10 ? (
           <Image
