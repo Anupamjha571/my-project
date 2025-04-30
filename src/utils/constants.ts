@@ -744,6 +744,7 @@ export const BankStatements = [
     span: 'two',
     files: [],
     docCount: 100,
+    style: '!z-[799]',
   },
 ];
 

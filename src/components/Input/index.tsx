@@ -265,10 +265,11 @@ export const FileInput = ({
   docCount,
   register,
   form,
+  style,
 }: any) => {
   const fileNameClass = `text-base truncate ${name && 'px-1'}`;
   return (
-    <div className={`col-span-6 mb-5 self-start`}>
+    <div className={`col-span-6 mb-5 self-start ${style}`}>
       {files?.map((ele, i) => (
         <div
           key={i}
