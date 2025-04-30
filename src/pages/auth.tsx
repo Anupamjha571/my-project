@@ -17,6 +17,7 @@ const Auth = (props) => {
     if (props?.userid && props?.token) {
       setCookie('userId', props.userid, { path: '/' });
       setCookie('token', props.token, { path: '/' });
+      setCookie('version', 'v2');
 
       // Redirect after cookies are set
       router.replace({ pathname: '/on-boarding', query: { pageId: '' } });
