@@ -34,7 +34,7 @@ const Button: FC<ButtonProps> = ({
   return (
     <>
       {formBtn ? (
-        <div className="fixed inset-x-0 bottom-0 p-1 sm:sticky bg-white-0 sm:p-4 sm:pr-0">
+        <div className="fixed inset-x-0 bottom-0 bg-white-0 p-1 sm:sticky sm:p-4 sm:pr-0">
           <button
             className={`float-right w-full rounded-[100px] p-3 text-center text-sm font-medium sm:w-80 ${
               btnType === 'primary'

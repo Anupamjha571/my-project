@@ -14,11 +14,12 @@ import WelcomeSvg from '@/public/welcome.svg';
 import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
 import WhatsappSvg from '@/public/whatsapp.svg';
 import { AuthMain } from '@/templates/AuthMain';
-import { SEND_OTP } from '@/utils/APIConstant';
 import { CookieNames, OtpScreenText } from '@/utils/constants';
+import { getCurrentURL } from '@/utils/urlHelper';
 
 const Index = () => {
   const router = useRouter();
+  const hostUrl = getCurrentURL();
   const [cookies, setCookie] = useCookies(CookieNames);
   const [mobileNum, setMobileNum] = useState('');
   const [timeLeft, setTimeLeft] = useState(30);
@@ -239,7 +240,7 @@ const Index = () => {
   };
 
   async function getRes(data: { payload: string }) {
-    if (data?.payload === 'Success') {
+    if (data?.payload) {
       setTimeLeft(30);
       toast.success('OTP send successfully');
     }
@@ -251,7 +252,12 @@ const Index = () => {
       medium,
       meta: {},
     };
-    sendPostReq?.(SEND_OTP, 'POST', body, getRes);
+    sendPostReq?.(
+      `${hostUrl}/api/auth/login/?mobile=${mobileNum}`,
+      'POST',
+      body,
+      getRes
+    );
   };
 
   return (
@@ -317,32 +323,33 @@ const Index = () => {
             </div>
 
             {timeLeft <= 0 ? (
-              <p className="mt-14 text-xs font-normal opacity-80 sm:mt-48">
-                Resend OTP via WhatsApp or SMS
-              </p>
+              <>
+                <p className="mt-14 text-xs font-normal opacity-80 sm:mt-14">
+                  Resend OTP via WhatsApp or SMS
+                </p>
+
+                <div className="mt-4 flex w-[84%] items-center justify-between gap-4">
+                  <Button
+                    btnImg={SMSSVG}
+                    btnName={OtpScreenText.sms}
+                    onClick={() => resendOtp('SMS')}
+                    className="flex items-center gap-1 border-yellow-10 bg-yellow-10 text-xs font-normal text-yellow-c1"
+                  />
+                  <p className="text-xs font-normal opacity-60">OR</p>
+                  <Button
+                    btnImg={WhatsappSvg}
+                    onClick={() => resendOtp('WHATSAPP')}
+                    btnName={OtpScreenText.whatsApp}
+                    className="flex items-center gap-1 border-green-0 bg-green-0 text-xs font-normal text-green-10"
+                  />
+                </div>
+              </>
             ) : (
-              <p className="mt-14 text-xs font-normal opacity-80 sm:mt-48">
+              <p className="mt-14 text-xs font-normal opacity-80 sm:mt-14">
                 Didn&apos;t receive the OTP? Retry in <b>{timeLeft}</b> seconds
                 via:
               </p>
             )}
-            <div className="mt-4 flex w-[84%] items-center justify-between gap-4">
-              <Button
-                disabled={timeLeft !== 0}
-                btnImg={SMSSVG}
-                btnName={OtpScreenText.sms}
-                onClick={() => resendOtp('SMS')}
-                className="flex items-center gap-1 border-yellow-10 bg-yellow-10 text-xs font-normal text-yellow-c1"
-              />
-              <p className="text-xs font-normal opacity-60">OR</p>
-              <Button
-                disabled={timeLeft !== 0}
-                btnImg={WhatsappSvg}
-                onClick={() => resendOtp('WHATSAPP')}
-                btnName={OtpScreenText.whatsApp}
-                className="flex items-center gap-1 border-green-0 bg-green-0 text-xs font-normal text-green-10"
-              />
-            </div>
           </form>
         </div>
       </div>
