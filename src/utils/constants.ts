@@ -31,7 +31,7 @@ export const LoginScreenText = {
       inputType: 'login',
       id: 'phoneNumber',
       max: 10,
-      placeholder: 'Enter your phone number',
+      placeholder: 'Mobile number',
       form: {
         required: 'Phone number is required',
         maxLength: 10,

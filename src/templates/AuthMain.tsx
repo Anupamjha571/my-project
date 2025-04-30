@@ -89,14 +89,14 @@ const AuthMain = (props: IAuthMainProps) => {
                       </div>
                     </div>
                     {props.subTitle ? (
-                      <h5 className="text-sm font-normal tracking-[0.07px] text-black-c1 opacity-80">
+                      <h5 className="text-sm font-normal tracking-[0.07px] !text-black-1000">
                         {props.subTitle}
                       </h5>
                     ) : (
                       ''
                     )}
                     {props.subTitle2 ? (
-                      <h5 className="text-xs font-thin opacity-80">
+                      <h5 className="text-xs font-thin !text-[#767676]">
                         {props.subTitle2}
                       </h5>
                     ) : (
@@ -108,7 +108,7 @@ const AuthMain = (props: IAuthMainProps) => {
               {props.children}
             </div>
             {props?.isLoginPage?.length && (
-              <div className="bottom-6 flex w-full items-center justify-between gap-3 p-4 sm:hidden">
+              <div className="bottom-6 flex w-full items-center justify-between gap-3 sm:hidden">
                 {props?.isLoginPage?.map((ele, i) => (
                   <div className="flex flex-1 flex-col items-center" key={i}>
                     <Image
