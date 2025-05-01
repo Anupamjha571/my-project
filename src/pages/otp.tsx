@@ -146,7 +146,7 @@ const Index = () => {
     }
 
     if (data?.version === 'v2') {
-      await router.push({
+      await router.replace({
         pathname: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth`,
         query: {
           token: data?.access_token,
@@ -160,7 +160,7 @@ const Index = () => {
       //   query: { pageId: '' },
       // });
     } else {
-      await router.push({
+      await router.replace({
         pathname: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth`,
         query: {
           token: data?.access_token,
