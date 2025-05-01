@@ -95,6 +95,7 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
   };
 
   const handleDigioSubmit = () => {
+    if (window.flutter_inappwebview) return;
     if (loadingPatchReq) return;
     if (typeof window !== 'undefined' && (window as any).Digio) {
       const options = {
@@ -155,7 +156,6 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
   };
 
   useEffect(() => {
-    if (window.flutter_inappwebview) return;
     setTimeout(() => {
       handleDigioSubmit();
     }, 500);
