@@ -142,7 +142,7 @@ export const Input = ({
                 }}
               />
             )}
-            {form?.required ? <span className="text-red-100">*</span> : ''}
+            {form?.required ? <span className="text-red-100">{` *`}</span> : ''}
           </span>
           <input
             autoComplete="off"
@@ -155,7 +155,7 @@ export const Input = ({
             } placeholder:normal-case`}
             type={condition ? showVal : type}
             disabled={disabled}
-            placeholder={`${placeholder}   ${form?.required ? '*' : ''}`}
+            placeholder={`${placeholder}   ${form?.required ? '{` *`}' : ''}`}
             id={id}
             maxLength={max}
             max={id?.toLowerCase()?.includes('dob') && getMinDate()}

@@ -200,7 +200,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 docType: rest?.docType,
                 docCount: rest?.docCount,
                 minCount: rest?.minCount,
-                regex: rest?.regex,
+                regex: rest?.regex ? new RegExp(rest?.regex) : '',
               },
             ];
         }
