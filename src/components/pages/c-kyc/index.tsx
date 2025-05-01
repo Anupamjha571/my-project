@@ -155,6 +155,7 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
   };
 
   useEffect(() => {
+    if (window.flutter_inappwebview) return;
     setTimeout(() => {
       handleDigioSubmit();
     }, 500);
