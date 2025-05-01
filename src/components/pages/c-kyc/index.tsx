@@ -8,6 +8,7 @@ import Loader from '@/components/loader';
 import useNewHttp from '@/hooks/useNewHttp';
 import { UPDATE_KYC, USER_PROFILE_SAVE } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
+import { callFlutterHandlers } from '@/utils/helper';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 import { attachParams } from '@/utils/urlHelper';
 
@@ -137,6 +138,15 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
         data?.payload?.digioKycResponse?.access_token?.entity_id;
       const identifier = data?.payload?.digioKycResponse?.customer_identifier;
       const tokenId = data?.payload?.digioKycResponse?.access_token?.id;
+
+      const url = `${process.env.NEXT_PUBLIC_DIGIO_SDK}/document/esign?requestId=${requestId}&identifier=${identifier}&tokenId=${tokenId}`;
+
+      if (window.flutter_inappwebview) {
+        callFlutterHandlers({
+          digioUrl: url,
+        });
+        console.log('Sent KYC URL to Flutter:', url);
+      }
 
       digio.submit(requestId, identifier, tokenId);
     } else {
