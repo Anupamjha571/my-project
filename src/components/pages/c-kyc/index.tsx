@@ -13,16 +13,16 @@ import type { OnBoardingProps } from '@/utils/interfaceConstants';
 import { attachParams } from '@/utils/urlHelper';
 
 const KYCSection = (props) => (
-  <div className="mt-[35%] flex h-[55vh] flex-col items-center justify-between sm:mt-[20%] sm:h-[43vh]">
+  <div className='mt-[35%] flex h-[55vh] flex-col items-center justify-between sm:mt-[20%] sm:h-[43vh]'>
     {/* <Image src={RedirectGif} alt="RedirectGif" /> */}
-    <div className="w-full">
+    <div className='w-full'>
       <Button
-        className="mb-6"
-        btnType="primary"
+        className='mb-6'
+        btnType='primary'
         btnName={'Proceed'}
         onClick={props.handleDigioSubmit}
       />
-      <label className="flex justify-center gap-2 text-xs font-normal sm:text-sm sm:font-medium">
+      <label className='flex justify-center gap-2 text-xs font-normal sm:text-sm sm:font-medium'>
         {/* <Image alt="LockSvg" src={LockSvg} /> */}
         Your data is 100% safe and secure.
       </label>
@@ -94,7 +94,7 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
     await sendPatchRequest?.(url.href, 'PATCH', { digioRes: response }, getRes);
   };
 
-  const handleDigioSubmit = () => {
+  const handleDigioSubmit = async () => {
     if (loadingPatchReq) return;
     if (typeof window !== 'undefined' && (window as any).Digio) {
       const options = {
@@ -124,7 +124,7 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
 
       const digio = new (window as any).Digio(options);
 
-      digio.init();
+      if (!window.flutter_inappwebview) digio.init();
 
       if (typeof digio.on === 'function') {
         digio.on('digioEvent', (event: any) => {
@@ -140,14 +140,33 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
       const tokenId = data?.payload?.digioKycResponse?.access_token?.id;
 
       const url = `${process.env.NEXT_PUBLIC_DIGIO_SDK}/document/esign?requestId=${requestId}&identifier=${identifier}&tokenId=${tokenId}`;
-
+      let isFlutterSuccess = false;
       if (window.flutter_inappwebview) {
-        callFlutterHandlers({
+        const response = await callFlutterHandlers({
           digioUrl: url,
         });
-        console.log('Sent KYC URL to Flutter:', url);
+
+        if (!response) {
+          toast.success('no response');
+          return;
+        }
+        if (response?.error_code) {
+          sendUpdateReq('Rejected', false, response);
+        } else {
+          isFlutterSuccess = true;
+          sendUpdateReq('Accepted', true, response);
+        }
       }
 
+      if (isFlutterSuccess) {
+        console.log('isFlutterSuccess', isFlutterSuccess);
+        toast.success('Details Submitted Successfully');
+        router.replace({
+          pathname: `/on-boarding`,
+          query: { pageId: '' },
+        });
+        return;
+      }
       digio.submit(requestId, identifier, tokenId);
     } else {
       console.error('Digio SDK not loaded');
@@ -162,9 +181,9 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
   }, [loadingPatchReq]);
 
   return (
-    <div className="relative">
+    <div className='relative'>
       {loadingPatchReq && (
-        <div className="absolute left-2/4 flex h-[90vh] items-center">
+        <div className='absolute left-2/4 flex h-[90vh] items-center'>
           <Loader />
         </div>
       )}
