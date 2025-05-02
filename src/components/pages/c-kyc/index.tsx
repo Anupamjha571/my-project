@@ -37,7 +37,6 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
   const [kyc, setKyc] = useState(true);
 
   useEffect(() => {
-    if (window.flutter_inappwebview) return;
     const script = document.createElement('script');
     script.src = `${process.env.NEXT_PUBLIC_DIGIO_SDK}/sdk/v10/digio.js`;
     script.type = 'text/javascript';
