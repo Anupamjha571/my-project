@@ -257,7 +257,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     if (apiRes?.payload?.nextPageId) {
       await router.replace({
         pathname: `/on-boarding`,
-        query: { pageId: '' },
+        query: { pageId: apiRes?.payload?.nextPageId || '' },
       });
       reset({});
       toast.success('Details Submitted Successfully');
@@ -598,7 +598,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
           {renderComponent() ? (
             renderComponent()
           ) : (
-            <div className="mt-5">
+            <div className='mt-5'>
               <FormWrapper
                 btnText={'Proceed'}
                 form={fields}
@@ -687,7 +687,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   });
 
   const data = await fetchWithAuth(url.href, '', context);
-  console.log({ data: data?.props?.data });
+  console.log({ data: data?.props?.data?.payload?.page?.category });
 
   return data;
 }
