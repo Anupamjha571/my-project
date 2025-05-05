@@ -25,7 +25,9 @@ const Home = () => {
           subTitle={HomePageSectionNames.ActiveProduct.subTitle}
         >
           <div className="flex flex-wrap gap-5">
-            <ActiveProductCard />
+            {[1, 2, 4]?.map((_, i) => (
+              <ActiveProductCard key={i} />
+            ))}
           </div>
         </Heading>
 
