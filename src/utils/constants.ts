@@ -392,7 +392,6 @@ export const ItrDetailsScreenText = {
 };
 
 export const StepperData = [
-  { pageName: 'GST Number', route: '/', headings: GstDetailsScreenText },
   {
     pageName: 'Business Details',
     route: '/business-details/',
@@ -836,4 +835,41 @@ export const KycConstantTest = {
     'KYC_AADHAR_BACK',
     'KYC_SELFIE',
   ],
+};
+
+export const HomePageSectionNames = {
+  ActiveProduct: {
+    title: 'Active products',
+    subTitle: 'Get to know all your account summary',
+  },
+  AvaliableProduct: {
+    title: 'Available products',
+    subTitle: 'Get to know all your account summary',
+  },
+  Faq: {
+    title: 'All your questions answered',
+    subTitle: 'Get to know all your account summary',
+    data: [
+      {
+        ques: 'What is Kredmint?',
+        answer: `Kredmint is a Noida-based fintech startup founded in 2022, specializing in providing digital financial solutions to Micro, Small, and Medium Enterprises (MSMEs). The company offers a range of services, including working capital loans, invoice discounting, term loans, and embedded finance products, aiming to support businesses in their growth and operational needs. By leveraging transaction data and advanced analytics, Kredmint assesses the creditworthiness of businesses, enabling access to funding without the need for traditional collateral.`,
+      },
+      {
+        ques: 'Who all are our brands?',
+        answer: `Kredmint is a Noida-based fintech startup founded in 2022, specializing in providing digital financial solutions to Micro, Small, and Medium Enterprises (MSMEs). The company offers a range of services, including working capital loans, invoice discounting, term loans, and embedded finance products, aiming to support businesses in their growth and operational needs. By leveraging transaction data and advanced analytics, Kredmint assesses the creditworthiness of businesses, enabling access to funding without the need for traditional collateral.`,
+      },
+      {
+        ques: 'What is Kredmint?',
+        answer: `Kredmint is a Noida-based fintech startup founded in 2022, specializing in providing digital financial solutions to Micro, Small, and Medium Enterprises (MSMEs). The company offers a range of services, including working capital loans, invoice discounting, term loans, and embedded finance products, aiming to support businesses in their growth and operational needs. By leveraging transaction data and advanced analytics, Kredmint assesses the creditworthiness of businesses, enabling access to funding without the need for traditional collateral.`,
+      },
+      {
+        ques: 'What is Kredmint?',
+        answer: `Kredmint is a Noida-based fintech startup founded in 2022, specializing in providing digital financial solutions to Micro, Small, and Medium Enterprises (MSMEs). The company offers a range of services, including working capital loans, invoice discounting, term loans, and embedded finance products, aiming to support businesses in their growth and operational needs. By leveraging transaction data and advanced analytics, Kredmint assesses the creditworthiness of businesses, enabling access to funding without the need for traditional collateral.`,
+      },
+    ],
+  },
+  CustomerReview: {
+    title: 'What do our customers say',
+    subTitle: 'Get to know all your account summary',
+  },
 };

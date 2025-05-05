@@ -22,7 +22,7 @@ const Header = () => {
 
   return (
     <div
-      className="bg-white-0 px-7 py-3 xl:px-11"
+      className="border border-solid border-gray-c8 bg-white-0 px-7 py-3 xl:px-11"
       onMouseLeave={() => setShowTooltip(false)}
     >
       <div className="flex justify-between">
