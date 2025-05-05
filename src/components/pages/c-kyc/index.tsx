@@ -144,7 +144,7 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
         });
 
         if (!response) {
-          toast.success('no response');
+          toast.error('no response found');
           return;
         }
         if (response?.error_code) {
