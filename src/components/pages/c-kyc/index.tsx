@@ -13,16 +13,16 @@ import type { OnBoardingProps } from '@/utils/interfaceConstants';
 import { attachParams } from '@/utils/urlHelper';
 
 const KYCSection = (props) => (
-  <div className='mt-[35%] flex h-[55vh] flex-col items-center justify-between sm:mt-[20%] sm:h-[43vh]'>
+  <div className="mt-[35%] flex h-[55vh] flex-col items-center justify-between sm:mt-[20%] sm:h-[43vh]">
     {/* <Image src={RedirectGif} alt="RedirectGif" /> */}
-    <div className='w-full'>
+    <div className="w-full">
       <Button
-        className='mb-6'
-        btnType='primary'
+        className="mb-6"
+        btnType="primary"
         btnName={'Proceed'}
         onClick={props.handleDigioSubmit}
       />
-      <label className='flex justify-center gap-2 text-xs font-normal sm:text-sm sm:font-medium'>
+      <label className="flex justify-center gap-2 text-xs font-normal sm:text-sm sm:font-medium">
         {/* <Image alt="LockSvg" src={LockSvg} /> */}
         Your data is 100% safe and secure.
       </label>
@@ -106,10 +106,7 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
         callback(response: any) {
           if (response.hasOwnProperty('error_code')) {
             sendUpdateReq('Rejected', false, response);
-            console.error('Error occurred in process:', response.message);
           } else {
-            console.log('Signing completed successfully:', response?.message);
-
             sendUpdateReq('Accepted', true, response);
           }
         },
@@ -159,7 +156,6 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
       }
 
       if (isFlutterSuccess) {
-        console.log('isFlutterSuccess', isFlutterSuccess);
         toast.success('Details Submitted Successfully');
         router.replace({
           pathname: `/on-boarding`,
@@ -181,9 +177,9 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
   }, [loadingPatchReq]);
 
   return (
-    <div className='relative'>
+    <div className="relative">
       {loadingPatchReq && (
-        <div className='absolute left-2/4 flex h-[90vh] items-center'>
+        <div className="absolute left-2/4 flex h-[90vh] items-center">
           <Loader />
         </div>
       )}
