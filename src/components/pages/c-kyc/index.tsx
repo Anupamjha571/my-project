@@ -62,7 +62,7 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
 
   const sendUpdateReq = async (
     status: string,
-    success: string,
+    success: boolean,
     response: any
   ) => {
     const url = attachParams(UPDATE_KYC, {
