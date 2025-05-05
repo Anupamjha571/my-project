@@ -273,7 +273,7 @@ export const FileInput = ({
       {files?.map((ele, i) => (
         <div
           key={i}
-          className={`mb-3 flex items-center justify-between gap-3 rounded-lg border border-solid border-[#E6E6E6] px-3 py-4 sm:w-72`}
+          className={`mb-3 flex items-center justify-between gap-3 rounded-lg border border-solid border-gray-c10 px-3 py-4 sm:w-72`}
         >
           <div className="flex gap-3">
             <Image src={FileIconSvg} alt="FileIconSvg" />
