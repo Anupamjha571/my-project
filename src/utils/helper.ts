@@ -6,6 +6,7 @@ import Router from 'next/router';
 
 import { BASIC_TOKEN_V1, REFRESH_TOKEN_V1 } from './APIConstant';
 import { SpanValues } from './constants';
+import { SubType, TyType } from './interfaceConstants';
 
 export const capitalize = (str: string) => {
   const arr = str?.split(' ');
@@ -618,4 +619,53 @@ export function LoadScript(src: string) {
     };
     document.body.appendChild(script);
   });
+}
+
+export const getDynamicRoutes = (type: TyType, subTy?: SubType) => {
+  // const allRoutes = [
+  //   { type: 'LOAN', route: '/loans' },
+  //   { type: 'POST_BILL', route: '/bill-screen' },
+  //   { type: 'PRE_BILL', route: '/pre-bill' },
+  // ];
+  const allRoutes: { [key: string]: string } = {
+    LOAN: '/loans',
+    POST_BILL: '/bill-screen',
+    PRE_BILL: '/pre-bill',
+    BBPS_DEFAULT: `/pre-bill/${subTy || ''}`,
+  };
+
+  // const route = allRoutes.find((ele) => ele.type === type);
+  return allRoutes[type] || '/';
+};
+
+export const handleRedirectToSuccessFormFlutter = (
+  page = '/payment-success'
+) => {
+  const intentUrl = `intent://kredmint.web.app?data=${page}#Intent;scheme=kredmint-scheme;package=com.schn9891.onecodewebnew;end`;
+  // const intentUrl = `${process.env.NEXT_PUBLIC_MERCHANT}/paymentPage?data=${page}`;
+  window.location.href = intentUrl;
+};
+
+export const updateSelectProps = (
+  formObj: any,
+  id: string,
+  updatedOptions: [{ label: string; value: string; details?: any }],
+  updatedId?: string
+) => {
+  const newForm = JSON.parse(JSON.stringify(formObj));
+  const selectObj = newForm.find((ele: any) => ele?.id === id);
+  if (!selectObj) return newForm;
+  if (updatedId) {
+    selectObj.id = updatedId;
+  }
+  selectObj.selectProps = updatedOptions;
+  return newForm;
+};
+
+export function formatText(str: string) {
+  if (!str) return;
+  return str
+    ?.toLowerCase() // Convert to lowercase
+    ?.replace(/_/g, ' ') // Replace underscores with spaces
+    ?.replace(/\b\w/g, (char) => char.toUpperCase()); // Capitalize first letter of each word
 }

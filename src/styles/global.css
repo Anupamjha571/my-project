@@ -192,3 +192,12 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   animation: zoomIn 0.2s ease-in;
 }
 
+
+div::-webkit-scrollbar {
+  display: none;
+}
+
+div {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

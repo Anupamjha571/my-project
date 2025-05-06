@@ -1,0 +1,237 @@
+import React, { useState } from 'react';
+import Slider from 'react-slick';
+import Button from './button';
+import {
+  CtaActionType,
+  CtaType,
+  SubType,
+  TyType,
+} from '@/utils/interfaceConstants';
+import { useRouter } from 'next/router';
+import Image from 'next/image';
+
+type ClientType = {
+  bgClr: string;
+  icon: any;
+  cta: CtaType;
+  t: string;
+  ty: TyType;
+  st: string;
+  subTy: SubType | null;
+};
+interface CarouselInterface {
+  content: Array<ClientType>;
+  slidesToShow?: number;
+  slidesToScroll?: number;
+  autoplay?: boolean;
+  dots?: boolean;
+  mdSlidesToShow?: number;
+  isSingleData?: boolean;
+}
+
+const handlePageRef = (action: CtaActionType, router: any) => {
+  switch (action) {
+    case 'LOAN_DASHBOARD':
+      router.push('/loans');
+      break;
+    case 'OFFER_DASHBOARD':
+      router.push('/offers');
+      break;
+
+    default:
+      break;
+  }
+  // /loans/
+};
+const handleClickCarousel = (cta: CtaType, router: any) => {
+  if (!cta) return;
+  switch (cta?.acTy) {
+    case 'PAGE_REF':
+      handlePageRef(cta?.action, router);
+      break;
+    case 'URL':
+      window.open(cta?.action, '_blank', 'noopener,noreferrer');
+      break;
+    case 'PAGE_API':
+      break;
+    case 'DEEPLINK':
+      break;
+    default:
+      break;
+  }
+};
+const BannerWithBtn = ({ client }: { client: ClientType }) => {
+  const router = useRouter();
+  return (
+    <div
+      className={`w-full !flex items-center justify-between overflow-hidden text-custom-b2 rounded-lg h-full min-h-[6rem]`}
+      style={{ background: `#${client?.bgClr || 'FAFAFA'}` }}
+    >
+      <div className='flex flex-col gap-2.5 py-3 pl-3'>
+        <div className='flex flex-col text-sm '>
+          <header className='font-normal'>{client?.t}</header>
+          <header className='font-semibold'>{client?.st}</header>
+        </div>
+        <Button
+          btnName={client?.cta?.t || 'Check Now'}
+          btnType='secondary'
+          className='!p-1 !rounded-full'
+          onClick={() => handleClickCarousel(client?.cta, router)}
+        />
+      </div>
+      <img src={client?.icon} alt='' className='h-full object-contain' />
+    </div>
+  );
+};
+
+const BannerWithoutBtn = ({ client }: { client: ClientType }) => {
+  const router = useRouter();
+  const [isLoading, setIsLoading] = useState(true);
+  return (
+    <div
+      onClick={() => handleClickCarousel(client?.cta, router)}
+      className={`w-full relative !flex items-center justify-between overflow-hidden h-full`}
+      style={{ background: `#${client?.bgClr || ''}` }}
+    >
+      {isLoading && (
+        <div className='absolute inset-0 skeleton overflow-hidden rounded' />
+      )}
+      <Image
+        src={client?.icon}
+        alt='banner'
+        className='w-full'
+        sizes='100vw'
+        fill={false}
+        width={0}
+        height={0}
+        onLoad={() => setIsLoading(false)}
+      />
+    </div>
+  );
+};
+const Carousel = ({
+  content,
+  slidesToShow = 6,
+  slidesToScroll = 1,
+  autoplay = true,
+  dots = false,
+  mdSlidesToShow = 3,
+  isSingleData = false,
+}: CarouselInterface) => {
+  var settings = {
+    dots,
+    infinite: true,
+    speed: 500,
+    slidesToShow,
+    slidesToScroll,
+    initialSlide: 0,
+    arrows: false,
+    autoplay,
+    appendDots: (dots: any) => (
+      <div
+        style={{
+          top: '87%',
+          position: 'absolute',
+        }}
+      >
+        <ul
+          style={{ margin: '0px' }}
+          className='flex justify-center items-center'
+        >
+          {dots}
+        </ul>
+      </div>
+    ),
+    customPaging: () => (
+      <div className='h-1.5 w-1.5 rounded-full bg-white-0'></div>
+    ),
+    responsive: [
+      {
+        breakpoint: 1024,
+        settings: {
+          slidesToShow: mdSlidesToShow,
+          slidesToScroll: mdSlidesToShow,
+          infinite: true,
+          dots: true,
+        },
+      },
+      {
+        breakpoint: 600,
+        settings: {
+          slidesToShow: 2,
+          slidesToScroll: 2,
+          initialSlide: 2,
+        },
+      },
+      {
+        breakpoint: 480,
+        settings: {
+          slidesToShow: 1,
+          slidesToScroll: 1,
+          dots: true,
+        },
+      },
+    ],
+  };
+
+  return (
+    <div className={`slider-container ${isSingleData ? 'px-3' : ''}`}>
+      {isSingleData ? (
+        content?.map((client, index) => {
+          if (client?.ty === 'BANNER_WITH_BTN') {
+            return <BannerWithBtn key={index} client={client} />;
+          }
+          return <BannerWithoutBtn key={index} client={client} />;
+        })
+      ) : (
+        <Slider {...settings}>
+          {content?.map((client, index) => {
+            if (client?.ty === 'BANNER_WITH_BTN') {
+              return (
+                <div key={index}>
+                  <BannerWithBtn key={index} client={client} />
+                </div>
+              );
+            }
+            return (
+              <div key={index}>
+                <BannerWithoutBtn key={index} client={client} />
+              </div>
+            );
+            // return (
+            //   <div>
+            //     <div
+            //       className={`w-full !flex items-center justify-between overflow-hidden text-custom-b2 rounded-lg h-full min-h-[6rem]`}
+            //       key={index}
+            //       style={{ background: `#${client?.bgClr || 'FAFAFA'}` }}
+            //     >
+            //       <div className='flex flex-col gap-2.5 py-3 pl-3'>
+            //         <div className='flex flex-col text-sm '>
+            //           <header className='font-normal'>{client?.t}</header>
+            //           <header className='font-semibold'>{client?.st}</header>
+            //         </div>
+            //         {client?.ty === 'BANNER_WITH_BTN' && (
+            //           <Button
+            //             btnName={client?.cta?.t || 'Check Now'}
+            //             btnType='secondary'
+            //             className='!p-1 !rounded-full'
+            //             onClick={() => console.log('test')}
+            //           />
+            //         )}
+            //       </div>
+            //       <img
+            //         src={client?.icon}
+            //         alt=''
+            //         className='h-full object-contain'
+            //       />
+            //     </div>
+            //   </div>
+            // );
+          })}
+        </Slider>
+      )}
+    </div>
+  );
+};
+
+export default Carousel;

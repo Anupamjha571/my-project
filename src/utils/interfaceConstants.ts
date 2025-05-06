@@ -146,3 +146,60 @@ export interface OnBoardingProps {
     };
   };
 }
+
+export type TyType =
+  | 'BANNER'
+  | 'BANNER_WITH_BTN'
+  | 'NOTIFICATION'
+  | 'DEFAULT'
+  | 'DEFAULT_BG'
+  | 'POST_BILL'
+  | 'PRE_BILL'
+  | 'PAGE'
+  | 'LOAN'
+  | 'BBPS_DEFAULT'
+  | 'GOLD_LOAN'
+  | 'LAP_LOAN'
+  | 'LOAN_DASHBOARD';
+export type SubType =
+  | 'BROADBAND'
+  | 'CABLE'
+  | 'CREDIT_CARD'
+  | 'DATACARD_PREPAID'
+  | 'DIGITAL_VOUCHER'
+  | 'DONATION'
+  | 'DTH'
+  | 'ELECTRICITY'
+  | 'EMI'
+  | 'FAS_TAG'
+  | 'FEE_PAYMENT'
+  | 'GAS'
+  | 'INSURANCE'
+  | 'LANDLINE'
+  | 'LOAN_REPAYMENT'
+  | 'LPG'
+  | 'MUNICIPALITY'
+  | 'POSTPAID'
+  | 'PREPAID'
+  | 'WATER_SUPPLIER'
+  | 'OFFERS_PAGE'
+  | 'MOBILE'
+  | null;
+
+export type CtaActionType =
+  | 'HOME'
+  | 'CREDIT_SCORE'
+  | 'ACCOUNTS'
+  | 'OPERATORS'
+  | 'BILL_FETCH'
+  | 'OFFERS_PAGE'
+  | 'LOAN_DASHBOARD'
+  | 'OFFER_DASHBOARD'
+  | `PAGE-${number}`
+  | undefined;
+
+export type CtaType = {
+  t?: string;
+  action?: CtaActionType;
+  acTy?: 'DEEPLINK' | 'URL' | 'PAGE_REF' | 'PAGE_API';
+};
