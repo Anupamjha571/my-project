@@ -1,12 +1,13 @@
 'use client';
+
 import { useRouter } from 'next/router';
 import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
 
-import Header from '@/components/header';
 import Navbar from '@/components/navbar';
 import SideBar from '@/components/sidebar';
+import TemplateHeader from '@/components/templeteHeader';
 import useNewHttp from '@/hooks/useNewHttp';
 import HomeSvg from '@/public/homesidebar.svg';
 import InvoiceSvg from '@/public/invoice.svg';
@@ -15,6 +16,7 @@ import MyCouponSvg from '@/public/my-coupon.svg';
 import PrivacySvg from '@/public/privacy.svg';
 import RepaymentSvg from '@/public/repayment.svg';
 import TermsSvg from '@/public/terms.svg';
+import { CookieNames } from '@/utils/constants';
 // import { LOGOUT } from '@/utils/APIConstant';
 import FetchApi from '@/utils/FetchApi';
 import {
@@ -24,8 +26,6 @@ import {
   setLocalStorage,
 } from '@/utils/helper';
 import { getPath } from '@/utils/urlHelper';
-import { CookieNames } from '@/utils/constants';
-import TemplateHeader from '@/components/templeteHeader';
 
 type IMainProps = {
   meta: ReactNode;
@@ -58,7 +58,6 @@ const GlobalTemplate = (props: IMainProps) => {
       ? 'hidden absolute top-0 bottom-0 z-[100]'
       : 'absolute top-0 bottom-0 z-[100] w-60'
   }`;
-  console.log(userData);
 
   const bodyClass = `mx-auto h-screen max-w-screen-md ${
     props?.apiData > 0 && 'mb-36'
@@ -179,7 +178,7 @@ const GlobalTemplate = (props: IMainProps) => {
   return (
     <>
       <div
-        className='relative text-gray-700 antialiased'
+        className="relative text-gray-700 antialiased"
         onClick={() => {
           if (showSideBar) setShowSideBar(false);
         }}
@@ -188,7 +187,7 @@ const GlobalTemplate = (props: IMainProps) => {
         <div
           className={`${bodyClass || ''} ${
             props?.bodyClassName || ''
-          } flex h-[100dvh] flex-col justify-between bg-white-300`}
+          } flex h-dvh flex-col justify-between bg-white-300`}
         >
           {props.showHeader ? (
             <>
@@ -200,7 +199,7 @@ const GlobalTemplate = (props: IMainProps) => {
                 headerBgColor={props?.headerBgColor}
               />
               {!props?.isShowTabHidden && (
-                <div className='flex gap-4 px-4 pt-4'>
+                <div className="flex gap-4 px-4 pt-4">
                   {props.tabs &&
                     userData?.dashboards?.map((ele: string, i: number) => (
                       <p
@@ -218,7 +217,7 @@ const GlobalTemplate = (props: IMainProps) => {
             </>
           ) : null}
           <div
-            className={`content h-full overflow-auto py-5 px-3 pt-0 text-xl ${
+            className={`content h-full overflow-auto px-3 py-5 pt-0 text-xl ${
               props?.className || ''
             }`}
           >
