@@ -133,10 +133,10 @@ const Offers: React.FC<OffersProps> = ({ data }) => {
         if (ele?.type === 'grid') {
           return (
             <div key={i}>
-              <h1 className='text-black my-3 text-xs font-semibold'>
+              <h1 className="my-3 text-xs font-semibold text-black-10">
                 Top Categories
               </h1>
-              <div className='grid grid-cols-4 border border-[#EEE] rounded-xl bg-gray-g1 px-2 py-3'>
+              <div className="grid grid-cols-4 rounded-xl border border-[#EEE] bg-gray-50 px-2 py-3">
                 {ele?.contents?.map((item: any, j: number) => (
                   <CategoryCard ele={item} key={j} />
                 ))}
@@ -148,14 +148,10 @@ const Offers: React.FC<OffersProps> = ({ data }) => {
         if (ele?.type === 'default') {
           return (
             <div key={i}>
-              <h1 className='text-black my-3 text-xs font-semibold'>
+              <h1 className="my-3 text-xs font-semibold text-black-10">
                 Top Offers
               </h1>
-              <div
-                className={`grid grid-cols-2 gap-x-${ele?.gridX || '2'} gap-y-${
-                  ele?.gridY || 'Y'
-                }`}
-              >
+              <div className={`grid grid-cols-2 gap-x-3 gap-y-4`}>
                 {ele?.contents?.map((item: any, j: number) => (
                   <OffersCard key={j} item={item} />
                 ))}
@@ -174,9 +170,9 @@ const Offers: React.FC<OffersProps> = ({ data }) => {
       // tColor={'#000000'}
       pageTitle={'Offers'}
       showHeader={true}
-      bodyClassName='!bg-white-0'
+      bodyClassName="!bg-white-0"
     >
-      <div className='pb-20'>
+      <div className="pb-20">
         <SearchInput
           placeholder={'Please search your categories & coupons.'}
           handleOnChange={searchHandle}
