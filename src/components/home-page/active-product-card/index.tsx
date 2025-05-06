@@ -2,6 +2,7 @@ import Image from 'next/image';
 import React from 'react';
 
 import Button from '@/components/Button';
+import CircleChart from '@/components/circle-chart';
 import { capitalize } from '@/utils/helper';
 import type { ActiveProductTypes } from '@/utils/interfaceConstants';
 
@@ -25,7 +26,7 @@ const ActiveProductCard: React.FC<ActiveProductTypes> = ({ data, loading }) => {
         <ShimmerCard />
       ) : (
         <div className="col-span-1 w-[328px] rounded-[11px] border border-solid border-gray-c10 p-5 xl:w-[368px]">
-          <div className="mb-5">
+          <div className="mb-5 flex justify-between gap-1">
             <div className="flex flex-col gap-3">
               <Image
                 src={data?.icon}
@@ -40,6 +41,9 @@ const ActiveProductCard: React.FC<ActiveProductTypes> = ({ data, loading }) => {
               <p className="text-sm font-normal text-gray-c11">
                 Total Limit: ₹20,00,000
               </p>
+            </div>
+            <div className="w-36">
+              <CircleChart seriesNo={[10]} color={`#6290FE`} />
             </div>
           </div>
           <Button btnType="primary" btnName="Manage" loader={false} />
