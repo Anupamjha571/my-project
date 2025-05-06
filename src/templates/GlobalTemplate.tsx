@@ -117,7 +117,7 @@ const GlobalTemplate = (props: IMainProps) => {
     } else document.body.style.overflow = 'unset';
   }, [showSideBar]);
 
-  const onSideBarClick = async (i: { fieldName: string }) => {
+  const onSideBarClick = async (i: { fieldName: string; pathName: string }) => {
     if (i.fieldName === 'Logout') {
       const res = await FetchApi(LOG_OUT, 'POST', {
         Authorization: `Bearer ${cookies?.token}`,
