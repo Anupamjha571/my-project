@@ -26,7 +26,6 @@ import {
   sendMessageToApp,
   setLocalStorage,
 } from '@/utils/helper';
-import { getPath } from '@/utils/urlHelper';
 
 type IMainProps = {
   meta: ReactNode;
@@ -68,38 +67,47 @@ const GlobalTemplate = (props: IMainProps) => {
     {
       fieldName: 'Home',
       icon: HomeSvg,
+      pathName: '/',
     },
     {
       fieldName: 'Repayments',
       icon: RepaymentSvg,
+      pathName: 'repayment',
     },
     {
       fieldName: 'Invoices',
       icon: InvoiceSvg,
+      pathName: 'invoice-list',
     },
     {
       fieldName: 'My Coupons',
       icon: MyCouponSvg,
+      pathName: 'my-coupons',
     },
     {
       fieldName: 'Documents',
       icon: MyCouponSvg,
+      pathName: 'documents',
     },
     {
       fieldName: 'Help & Support',
       icon: MyCouponSvg,
+      pathName: 'history-queries',
     },
     {
       fieldName: 'Privacy Policy',
       icon: PrivacySvg,
+      pathName: 'https://www.kredmint.com/privacy-policy/',
     },
     {
       fieldName: 'Terms & Conditions',
       icon: TermsSvg,
+      pathName: 'https://www.kredmint.com/terms-condition/',
     },
     {
       fieldName: 'Logout',
       icon: LogoutSvg,
+      pathName: '/login',
     },
   ];
 
@@ -124,9 +132,13 @@ const GlobalTemplate = (props: IMainProps) => {
         await router.replace('/login');
       }
     }
-    const route = getPath(i.fieldName);
+    const url = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${cookies?.userId}&token=${cookies?.token}&route=${i?.pathName}`;
+    if (i?.pathName === '/') await router.push('/');
+    else if (i.fieldName === 'Privacy Policy') await router.push(i?.pathName);
+    else if (i.fieldName === 'Terms & Conditions')
+      await router.push(i?.pathName);
+    else await router.push(url);
     setShowSideBar(false);
-    router.push(route);
   };
 
   const [name, setName] = useState('');
