@@ -169,7 +169,6 @@ const GlobalTemplate = (props: IMainProps) => {
     } else if (name) {
       greeting = `Hello, ${name}`;
     }
-    console.log('greeting', greeting);
 
     return greeting;
   };
