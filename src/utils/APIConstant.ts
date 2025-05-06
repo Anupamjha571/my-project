@@ -43,6 +43,7 @@ export const VALIDATE_IFSC_V1 = `${MASTER_CONFIG_V1}/kyc/validate/ifsc?ifsc=`;
 export const UPDATE_KYC = `${process.env.NEXT_PUBLIC_USER_V1}/user/kyc/digio/workflow`;
 
 export const GET_BANK_DETAILS = `${process.env.NEXT_PUBLIC_ACCOUNT_V1}/account/bank/`;
+export const ALL_PRODUCTS = `${LEAD_SERVICE}/dashboard/product`;
 
 export const HOME_PAGE_LAYOUT = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}/layout/page`;
 export const CREATE_LEAD = `${process.env.NEXT_PUBLIC_LEAD_V1}/lead/create`;
