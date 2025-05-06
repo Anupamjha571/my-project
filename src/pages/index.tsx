@@ -1,22 +1,46 @@
 import Image from 'next/image';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { useCookies } from 'react-cookie';
 
 import Accordion from '@/components/accordion';
 import Header from '@/components/headerForDesktop';
 import ActiveProductCard from '@/components/home-page/active-product-card';
 import AvaliableProductcard from '@/components/home-page/avaliable-product-card';
 import Heading from '@/components/home-page/heading';
+import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
 import BannerSvg from '@/public/home-hero.svg';
-import { HomePageSectionNames } from '@/utils/constants';
+import { ALL_PRODUCTS } from '@/utils/APIConstant';
+import { CookieNames, HomePageSectionNames } from '@/utils/constants';
+import type {
+  ActiveProductTypes,
+  AvaliableProductTypes,
+  ProductTypes,
+} from '@/utils/interfaceConstants';
+import { attachParams } from '@/utils/urlHelper';
 
 const Home = () => {
   const { isDesktopView } = useWindowDimensions();
+  const [cookies] = useCookies(CookieNames);
+  const [errorGetProducts, loaderGetProducts, sendGetProducts] = useNewHttp();
+  const [productsData, setProductsData] = useState({});
+
+  useEffect(() => {}, [errorGetProducts]);
+
+  async function getProductRes(productData: ProductTypes) {
+    setProductsData(productData?.payload);
+  }
+
+  useEffect(() => {
+    const url = attachParams(ALL_PRODUCTS, {
+      accountId: cookies?.userId,
+    });
+    sendGetProducts?.(url.href, 'GET', null, getProductRes);
+  }, []);
+
   return (
     <>
       {isDesktopView ? (
-        ''
-      ) : (
         <>
           <Header />
 
@@ -30,10 +54,16 @@ const Home = () => {
               title={HomePageSectionNames.ActiveProduct.title}
               subTitle={HomePageSectionNames.ActiveProduct.subTitle}
             >
-              <div className="flex flex-wrap gap-5">
-                {[1, 2, 4]?.map((_, i) => (
-                  <ActiveProductCard key={i} />
-                ))}
+              <div className="grid grid-cols-3 gap-5">
+                {productsData?.activeProducts?.map(
+                  (ele: ActiveProductTypes, i: number) => (
+                    <ActiveProductCard
+                      key={i}
+                      data={ele}
+                      loading={Boolean(loaderGetProducts)}
+                    />
+                  )
+                )}
               </div>
             </Heading>
 
@@ -43,9 +73,15 @@ const Home = () => {
               subTitle={HomePageSectionNames.AvaliableProduct.subTitle}
             >
               <div className="grid grid-cols-4 gap-5">
-                {[1, 2, 3, 4]?.map((_, i) => (
-                  <AvaliableProductcard key={i} />
-                ))}
+                {productsData?.availableProducts?.map(
+                  (ele: AvaliableProductTypes, i: number) => (
+                    <AvaliableProductcard
+                      key={i}
+                      data={ele}
+                      loading={Boolean(loaderGetProducts)}
+                    />
+                  )
+                )}
               </div>
             </Heading>
 
@@ -58,6 +94,8 @@ const Home = () => {
             </Heading>
           </div>
         </>
+      ) : (
+        ''
       )}
     </>
   );

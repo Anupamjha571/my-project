@@ -146,3 +146,34 @@ export interface OnBoardingProps {
     };
   };
 }
+
+export interface AvaliableProductTypes {
+  data: {
+    id: string;
+    productId: string;
+    title: string;
+    icon: string;
+    description: string;
+    type: string;
+  };
+  loading?: boolean;
+}
+
+export interface ActiveProductTypes {
+  data: {
+    id: string;
+    productId: string;
+    title: string;
+    icon: string;
+    description: string;
+    type: string;
+  };
+  loading?: boolean;
+}
+
+export interface ProductTypes {
+  payload: {
+    availableProducts: AvaliableProductTypes[];
+    activeProducts: ActiveProductTypes[];
+  };
+}
