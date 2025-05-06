@@ -55,15 +55,25 @@ const Home = () => {
               subTitle={HomePageSectionNames.ActiveProduct.subTitle}
             >
               <div className="grid grid-cols-3 gap-5">
-                {productsData?.activeProducts?.map(
-                  (ele: ActiveProductTypes, i: number) => (
-                    <ActiveProductCard
-                      key={i}
-                      data={ele}
-                      loading={Boolean(loaderGetProducts)}
-                    />
-                  )
-                )}
+                {loaderGetProducts
+                  ? Array(4)
+                      .fill(0)
+                      ?.map((ele: ActiveProductTypes, i: number) => (
+                        <ActiveProductCard
+                          key={i}
+                          data={ele}
+                          loading={Boolean(loaderGetProducts)}
+                        />
+                      ))
+                  : productsData?.activeProducts?.map(
+                      (ele: ActiveProductTypes, i: number) => (
+                        <ActiveProductCard
+                          key={i}
+                          data={ele}
+                          loading={Boolean(loaderGetProducts)}
+                        />
+                      )
+                    )}
               </div>
             </Heading>
 
@@ -73,15 +83,25 @@ const Home = () => {
               subTitle={HomePageSectionNames.AvaliableProduct.subTitle}
             >
               <div className="grid grid-cols-4 gap-5">
-                {productsData?.availableProducts?.map(
-                  (ele: AvaliableProductTypes, i: number) => (
-                    <AvaliableProductcard
-                      key={i}
-                      data={ele}
-                      loading={Boolean(loaderGetProducts)}
-                    />
-                  )
-                )}
+                {loaderGetProducts
+                  ? Array(4)
+                      .fill(0)
+                      ?.map((ele: AvaliableProductTypes, i: number) => (
+                        <AvaliableProductcard
+                          key={i}
+                          data={ele}
+                          loading={Boolean(loaderGetProducts)}
+                        />
+                      ))
+                  : productsData?.availableProducts?.map(
+                      (ele: AvaliableProductTypes, i: number) => (
+                        <AvaliableProductcard
+                          key={i}
+                          data={ele}
+                          loading={Boolean(loaderGetProducts)}
+                        />
+                      )
+                    )}
               </div>
             </Heading>
 
@@ -105,17 +125,29 @@ export default Home;
 
 // export async function getServerSideProps(context: GetServerSidePropsContext) {
 //   const cookies = parseCookies(context.req);
+//   const currentPath = context.resolvedUrl;
 
-//   const destination = cookies?.token
-//     ? `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${
-//         cookies?.token || ''
-//       }&userId=${cookies?.userId || ''}&version=${cookies?.version || ''}`
-//     : '/login';
+//   const isLoggedIn = !!cookies?.token;
+
+//   if (!isLoggedIn && currentPath !== '/login') {
+//     return {
+//       redirect: {
+//         destination: '/login',
+//         permanent: false,
+//       },
+//     };
+//   }
+
+//   if (isLoggedIn && currentPath === '/login') {
+//     return {
+//       redirect: {
+//         destination: '/',
+//         permanent: false,
+//       },
+//     };
+//   }
 
 //   return {
-//     redirect: {
-//       destination,
-//       permanent: false,
-//     },
+//     props: {},
 //   };
 // }
