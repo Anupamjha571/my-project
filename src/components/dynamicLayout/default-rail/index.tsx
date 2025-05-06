@@ -49,7 +49,7 @@ const DefaultRail = ({ layout, isDefaultRail }: RailInterface) => {
     // }
     if (ty === 'LOAN_DASHBOARD') {
       router.push(
-        `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${cookies?.userId}&token=${cookies?.token}&route=loans`
+        `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${cookies?.userId}&token=${cookies?.token}&route=loans&version=${cookies?.version}`
       );
       return;
     }

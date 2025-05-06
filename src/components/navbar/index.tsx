@@ -79,7 +79,7 @@ const Navbar = ({ className }: { className?: string }) => {
             <div
               onClick={() =>
                 router.push(
-                  `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${cookies?.userId}&token=${cookies?.token}&route=loans`
+                  `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${cookies?.userId}&token=${cookies?.token}&route=loans&version=${cookies?.version}`
                 )
               }
               key={i}

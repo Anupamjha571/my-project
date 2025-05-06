@@ -132,7 +132,7 @@ const GlobalTemplate = (props: IMainProps) => {
         await router.replace('/login');
       }
     }
-    const url = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${cookies?.userId}&token=${cookies?.token}&route=${i?.pathName}`;
+    const url = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${cookies?.userId}&token=${cookies?.token}&route=${i?.pathName}&version=${cookies?.version}`;
     if (i?.pathName === '/') await router.push('/');
     else if (i.fieldName === 'Privacy Policy') await router.push(i?.pathName);
     else if (i.fieldName === 'Terms & Conditions')
