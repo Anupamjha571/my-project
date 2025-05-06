@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import React from 'react';
+import { useCookies } from 'react-cookie';
 
 import RepaymentSvg from '@/public/history.svg';
 import RepaymentIconSelected from '@/public/history-selected.svg';
@@ -11,9 +12,11 @@ import InvoiceSvg from '@/public/loans.svg';
 import OfferIconSelected from '@/public/offer-selected.svg';
 import OffersSvg from '@/public/offers.svg';
 import InvoiceIconSelected from '@/public/selected-loans.svg';
+import { CookieNames } from '@/utils/constants';
 
 const Navbar = ({ className }: { className?: string }) => {
   const router = useRouter();
+  const [cookies] = useCookies(CookieNames);
   const { pathname } = router;
   const buttons = [
     {
@@ -43,7 +46,7 @@ const Navbar = ({ className }: { className?: string }) => {
   ];
 
   return (
-    <div className='h-fit w-full'>
+    <div className="h-fit w-full">
       <div
         className={`btm-nav !relative ${className || ''}`}
         style={{
@@ -54,14 +57,39 @@ const Navbar = ({ className }: { className?: string }) => {
         }}
       >
         {buttons.map((ele, i) => {
+          if (i !== 1)
+            return (
+              <Link href={ele.key} key={i}>
+                <Image
+                  src={pathname !== ele.key ? ele.icon : ele.iconSelected}
+                  alt={ele.name}
+                />
+                <span
+                  className={`${
+                    pathname === ele.key
+                      ? 'font-semibold text-blue-800'
+                      : '!text-gray-700'
+                  }`}
+                >
+                  {ele.name}
+                </span>
+              </Link>
+            );
           return (
-            <Link href={ele.key} key={i}>
+            <div
+              onClick={() =>
+                router.push(
+                  `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${cookies?.userId}&token=${cookies?.token}&route=loans`
+                )
+              }
+              key={i}
+            >
               <Image
                 src={pathname !== ele.key ? ele.icon : ele.iconSelected}
                 alt={ele.name}
               />
               <span
-                className={`btn-nav-label ${
+                className={`${
                   pathname === ele.key
                     ? 'font-semibold text-blue-800'
                     : '!text-gray-700'
@@ -69,7 +97,7 @@ const Navbar = ({ className }: { className?: string }) => {
               >
                 {ele.name}
               </span>
-            </Link>
+            </div>
           );
         })}
       </div>

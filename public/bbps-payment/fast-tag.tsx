@@ -1,18 +1,18 @@
-import DetailsTemplate from '@/templates/DetailsTemplate';
-import React, { useEffect, useState } from 'react';
-import BillFetchSvg from '@/public/bill-fetch.svg';
 import { useRouter } from 'next/router';
-
-import { useForm } from 'react-hook-form';
-import Loader from '@/components/loader';
-import Button from '@/components/dynamic-layout/button';
-import { BILL_SESSION, BILL_SESSION_PATCH } from '@/utils/APIConstant';
-import FetchApi from '@/utils/FetchApi';
+import React, { useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
+import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
+
+import Loader from '@/components/loader';
 import useEasebuzzLoadScript from '@/hooks/useLoadScript';
 import useNewHttp from '@/hooks/useNewHttp';
+import BillFetchSvg from '@/public/bill-fetch.svg';
+import DetailsTemplate from '@/templates/DetailsTemplate';
+import { BILL_SESSION, BILL_SESSION_PATCH } from '@/utils/APIConstant';
+import FetchApi from '@/utils/FetchApi';
 import { callFlutterHandlers } from '@/utils/helper';
+import Button from '@/components/dynamic-layout/button';
 
 const defaultRecharges = [100, 500, 1000, 2000, 5000];
 const BillDetails = ({
@@ -22,10 +22,10 @@ const BillDetails = ({
   label: string;
   value: string | undefined;
 }) => (
-  <div className='flex justify-between text-xs font-medium text-gray-g5'>
-    <header className='flex-1'>{label}</header>
+  <div className="text-gray-g5 flex justify-between text-xs font-medium">
+    <header className="flex-1">{label}</header>
     <span>:</span>
-    <header className='flex-1 flex justify-end'>{value}</header>
+    <header className="flex flex-1 justify-end">{value}</header>
   </div>
 );
 const FastTagPayment = () => {
@@ -76,7 +76,7 @@ const FastTagPayment = () => {
         pvalue: '',
         ad1: '',
         ad2: '',
-        userId: localStorage.getItem('id'),
+        userId: cookies?.userId,
         userBillId: data?.id,
         cir: data?.cirId,
         amt: formData?.amount,
@@ -88,7 +88,7 @@ const FastTagPayment = () => {
         BILL_SESSION,
         'POST',
         {
-          Authorization: `Bearer ${localStorage.getItem('token')}`,
+          Authorization: `Bearer ${cookies?.token}`,
         },
         body
       );
@@ -114,7 +114,7 @@ const FastTagPayment = () => {
             if (response?.payload === null) return;
             const newBody = {
               transactionId: response?.txnid,
-              userId: localStorage.getItem('id'),
+              userId: cookies?.userId,
               sdl: `${process.env.NEXT_PUBLIC_MERCHANT}/payment-success`,
               fdl: 'https://www.google.com/',
             };
@@ -152,56 +152,56 @@ const FastTagPayment = () => {
     <DetailsTemplate
       img={BillFetchSvg}
       heading={'FASTag Recharge'}
-      headingClass='!text-xs'
-      childrenClass='overflow-hidden'
-      className='flex h-screen max-h-screen flex-col'
+      headingClass="!text-xs"
+      childrenClass="overflow-hidden"
+      className="flex h-screen max-h-screen flex-col"
       onClick={() => {
         router.push(`/pre-bill/${router?.query?.type}`);
       }}
     >
       {loader ? (
-        <div className='flex justify-center items-center h-full'>
+        <div className="flex h-full items-center justify-center">
           <Loader />
         </div>
       ) : (
-        <div className='flex flex-col gap-8 h-full'>
-          <div className='flex flex-col divide-y divide-gray-g3'>
-            <div className='flex items-center gap-4 mb-3'>
-              <div className='aspect-square h-12 rounded-full border border-gray-400'>
+        <div className="flex h-full flex-col gap-8">
+          <div className="divide-gray-g3 flex flex-col divide-y">
+            <div className="mb-3 flex items-center gap-4">
+              <div className="aspect-square h-12 rounded-full border border-gray-400">
                 <img
                   src={`https://static.mobikwik.com/appdata/operator_icons/op${data?.opId}.png`}
-                  alt='icon'
-                  className='flex w-full h-full items-center justify-center p-2 object-cover overflow-hidden rounded-full bg-white-0'
+                  alt="icon"
+                  className="flex size-full items-center justify-center overflow-hidden rounded-full bg-white-0 object-cover p-2"
                 />
               </div>
-              <div className='flex flex-col'>
-                <header className='font-medium text-sm w-full'>
+              <div className="flex flex-col">
+                <header className="w-full text-sm font-medium">
                   {data?.opName || ''}
                 </header>
-                <header className='text-black-c1 opacity-60 text-xs'>
+                <header className="text-xs text-black-c1 opacity-60">
                   {data?.number || ''}
                 </header>
               </div>
             </div>
-            <div className='flex flex-col gap-2 pt-3'>
-              <header className='text-sm font-semibold'>Bill Details:</header>
+            <div className="flex flex-col gap-2 pt-3">
+              <header className="text-sm font-semibold">Bill Details:</header>
               <BillDetails
-                label='Customer Name'
+                label="Customer Name"
                 value={data?.billData?.userName || 'NA'}
               />
               <BillDetails
-                label='FASTag Balance'
+                label="FASTag Balance"
                 value={data?.billData?.balance || 'NA'}
               />
               <BillDetails
-                label='Vehicle Modal'
+                label="Vehicle Modal"
                 value={data?.billData?.vehicleModal || 'NA'}
               />
             </div>
           </div>
-          <div className='h-full'>
+          <div className="h-full">
             <form
-              className='flex flex-col justify-between h-full'
+              className="flex h-full flex-col justify-between"
               onSubmit={(e) => {
                 e.preventDefault();
                 if (Object.keys(errors).length === 0) {
@@ -209,16 +209,16 @@ const FastTagPayment = () => {
                 }
               }}
             >
-              <div className='flex flex-col'>
+              <div className="flex flex-col">
                 <div
-                  className={`mx-0 h-14 flex items-center gap-2 truncate rounded-lg border border-solid p-2 px-3 ${
+                  className={`mx-0 flex h-14 items-center gap-2 truncate rounded-lg border border-solid p-2 px-3 ${
                     errors?.amount ? 'border-red-100' : 'border-gray-400'
                   } w-full bg-white-0 text-sm font-normal text-custom-blue1 outline-none`}
                 >
-                  <span className='text-black-10 font-medium text-2xl'>₹</span>
+                  <span className="text-2xl font-medium text-black-10">₹</span>
                   <input
-                    className='outline-none font-medium text-2xl placeholder:font-medium placeholder:text-2xl'
-                    type='number'
+                    className="text-2xl font-medium outline-none placeholder:text-2xl placeholder:font-medium"
+                    type="number"
                     placeholder={'Enter Amount'}
                     onWheel={(e: any) => e.target.blur()}
                     {...register('amount', {
@@ -234,28 +234,28 @@ const FastTagPayment = () => {
                 </div>
 
                 {errors?.amount?.message && (
-                  <span className='text-xxs text-red-100'>
+                  <span className="text-xxs text-red-100">
                     {errors?.amount?.message}
                   </span>
                 )}
-                <div className='flex flex-wrap gap-3 mt-3'>
+                <div className="mt-3 flex flex-wrap gap-3">
                   {defaultRechargeList?.map((amt) => (
                     <Button
                       key={amt}
-                      type='button'
+                      type="button"
                       btnName={`₹${amt}`}
-                      btnType='secondary'
-                      className='flex-1  border border-blue-c1'
+                      btnType="secondary"
+                      className="flex-1  border border-blue-c1"
                       onClick={() => setValue('amount', amt)}
                     />
                   ))}
                 </div>
               </div>
               <Button
-                type='submit'
-                btnType='primary'
-                btnName='PROCEED TO PAY'
-                className='!w-full !rounded-md !bg-custom-blue1 !px-4 !py-2.5 !text-sm !font-medium !text-white-0'
+                type="submit"
+                btnType="primary"
+                btnName="PROCEED TO PAY"
+                className="!w-full !rounded-md !bg-custom-blue1 !px-4 !py-2.5 !text-sm !font-medium !text-white-0"
               />
             </form>
           </div>

@@ -71,3 +71,4 @@ export const EASE_BUZZ_PG = `${process.env.NEXT_PUBLIC_ACCOUNT_V1}/account/pg/pa
 
 export const GET_HISTORY_DETAILS = `${MASTER_CONFIG_V1}/bill/session/id/`;
 export const GET_HISTORY_LIST = `${MASTER_CONFIG_V1}/user/bill/transaction`;
+export const LOG_OUT = `${process.env.NEXT_PUBLIC_AUTH_V1}/auth/oauth/logout`;

@@ -1,12 +1,14 @@
+import Image from 'next/image';
 import { useRouter } from 'next/router';
 import React from 'react';
+import { useCookies } from 'react-cookie';
 
+import { CookieNames } from '@/utils/constants';
 import { getDynamicRoutes } from '@/utils/helper';
 import type { CtaType, SubType, TyType } from '@/utils/interfaceConstants';
 
-import { LayoutDataInterface } from '../layout';
 import Button from '../button';
-import Image from 'next/image';
+import type { LayoutDataInterface } from '../layout';
 
 interface RailInterface {
   layout: LayoutDataInterface;
@@ -18,24 +20,24 @@ const AppIcon = ({ icon }: { icon: any }) => {
   return (
     <>
       {isLoading && (
-        <div className='rounded-full overflow-hidden absolute inset-0 skeleton'></div>
+        <div className="skeleton absolute inset-0 overflow-hidden rounded-full"></div>
       )}
       <Image
-        sizes='100vw'
+        sizes="100vw"
         fill={false}
         width={0}
         height={0}
         onLoad={() => setIsLoading(false)}
         src={icon}
-        alt='icon'
-        className={`object-contain h-12 w-12`}
+        alt="icon"
+        className={`size-12 object-contain`}
       />
     </>
   );
 };
 const DefaultRail = ({ layout, isDefaultRail }: RailInterface) => {
   const router = useRouter();
-
+  const [cookies] = useCookies(CookieNames);
   const redirectToScreen = async (
     ty: TyType,
     subTy: SubType,
@@ -46,7 +48,9 @@ const DefaultRail = ({ layout, isDefaultRail }: RailInterface) => {
     //   return;
     // }
     if (ty === 'LOAN_DASHBOARD') {
-      router.push(`/loans`);
+      router.push(
+        `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${cookies?.userId}&token=${cookies?.token}&route=loans`
+      );
       return;
     }
     if (ty === 'GOLD_LOAN') {
@@ -87,20 +91,20 @@ const DefaultRail = ({ layout, isDefaultRail }: RailInterface) => {
 
   return (
     <div
-      className='flex flex-col gap-3 px-4 pb-5 text-custom-b2'
+      className="flex flex-col gap-3 px-4 pb-5 text-custom-b2"
       style={{ background: `#${layout?.bgClr || ''}` }}
     >
-      <div className='flex items-center justify-between'>
-        <div className='flex flex-col gap-0'>
-          <header className='text-sm font-medium'>{layout?.t}</header>
-          <header className='text-xs font-normal text-custom-g3'>
+      <div className="flex items-center justify-between">
+        <div className="flex flex-col gap-0">
+          <header className="text-sm font-medium">{layout?.t}</header>
+          <header className="text-xs font-normal text-custom-g3">
             {layout?.st}
           </header>
         </div>
         {layout?.showCta && (
           <Button
             btnName={layout?.ct}
-            btnType='default'
+            btnType="default"
             onClick={() => console.log('')}
           />
         )}
@@ -110,26 +114,26 @@ const DefaultRail = ({ layout, isDefaultRail }: RailInterface) => {
           layout?.cts?.length && layout?.cts?.length === 3
             ? 'grid-cols-3'
             : `grid-cols-4`
-        }  gap-3 rounded-lg bg-white-0 p-3 border border-[#EEE]`}
+        }  gap-3 rounded-lg border border-[#EEE] bg-white-0 p-3`}
       >
         {layout?.cts?.map((item) => (
           <div
             key={item?.t}
-            className='flex h-full flex-1 flex-col items-center'
+            className="flex h-full flex-1 flex-col items-center"
             onClick={() => redirectToScreen(item?.ty, item?.subTy, item?.cta)}
           >
             <div
-              className={`relative flex h-12 w-12 items-center justify-center rounded-full`}
+              className={`relative flex size-12 items-center justify-center rounded-full`}
             >
               <AppIcon icon={item?.icon} />
 
               {item?.tag && (
-                <header className='absolute -bottom-2 whitespace-nowrap rounded-full bg-custom-b1 px-1.5 py-[0.5px] text-xxs text-white-0'>
+                <header className="absolute -bottom-2 whitespace-nowrap rounded-full bg-custom-b1 px-1.5 py-[0.5px] text-xxs text-white-0">
                   {item?.tag || ''}
                 </header>
               )}
             </div>
-            <header className='mt-[0.4rem] text-center text-xs leading-4'>
+            <header className="mt-[0.4rem] text-center text-xs leading-4">
               {item?.t}
             </header>
           </div>

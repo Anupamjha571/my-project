@@ -16,6 +16,7 @@ import MyCouponSvg from '@/public/my-coupon.svg';
 import PrivacySvg from '@/public/privacy.svg';
 import RepaymentSvg from '@/public/repayment.svg';
 import TermsSvg from '@/public/terms.svg';
+import { LOG_OUT } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
 // import { LOGOUT } from '@/utils/APIConstant';
 import FetchApi from '@/utils/FetchApi';
@@ -110,16 +111,11 @@ const GlobalTemplate = (props: IMainProps) => {
 
   const onSideBarClick = async (i: { fieldName: string }) => {
     if (i.fieldName === 'Logout') {
-      // localStorage.clear();
-      // router.replace(`${process.env.NEXT_PUBLIC_MERCHANT_V2}/login`);
-      return;
-      const res = await FetchApi(LOGOUT, 'POST', {
-        Authorization: `Bearer ${localStorage.getItem('token')}`,
+      const res = await FetchApi(LOG_OUT, 'POST', {
+        Authorization: `Bearer ${cookies?.token}`,
       });
       if (res?.payload) {
-        localStorage.clear();
         sendMessageToApp({ message: 'logout' });
-        removeCookie('onboarding', { path: '/' });
         if (window.flutter_inappwebview) {
           callFlutterHandlers({
             logout: true,
