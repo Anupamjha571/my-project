@@ -1,3 +1,5 @@
+import { routes } from './constants';
+
 export const attachParams = (baseUrl: string, params: object) => {
   const url = new URL(baseUrl);
   url.search = new URLSearchParams(params).toString();
@@ -33,3 +35,10 @@ export function getCurrentURL() {
   // Return a default value or handle the case where window is undefined (e.g., server-side rendering).
   return '';
 }
+
+export const getPath = (id: string) => {
+  const obj = routes.filter((val) => {
+    return val.pageType === id;
+  });
+  return obj[0]?.path || '/';
+};

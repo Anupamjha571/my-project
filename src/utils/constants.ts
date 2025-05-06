@@ -873,3 +873,352 @@ export const HomePageSectionNames = {
     subTitle: 'Get to know all your account summary',
   },
 };
+
+export const goldLoanFormObject = [
+  {
+    label: 'Loan Amount',
+    type: 'text',
+    id: 'reqAmount',
+    placeholder: 'Enter loan amount',
+    form: {
+      required: 'Loan amount is required',
+    },
+  },
+  {
+    label: 'Gold Weight (Grams)',
+    type: 'number',
+    id: 'goldWeight',
+    required: true,
+    placeholder: 'Enter gold weight',
+    form: {
+      required: 'Gold weight is required',
+    },
+  },
+  {
+    label: 'How would you deposit your gold?',
+    type: 'radio',
+    id: 'depositMethod',
+    selectProps: [
+      { label: 'Home Pick up', value: 'HomePickUp' },
+      { label: 'Branch Visit', value: 'BranchVisit' },
+    ],
+    form: {
+      required: 'Deposit type is required',
+    },
+  },
+  {
+    label: 'Do you have any existing loan against your gold?',
+    type: 'radio',
+    id: 'existingLoan',
+    required: true,
+    selectProps: [
+      { label: 'Yes', value: true },
+      { label: 'No', value: false },
+    ],
+    form: {
+      required: 'Field is required',
+    },
+  },
+  {
+    label: 'Name as per PAN',
+    type: 'text',
+    id: 'name',
+    placeholder: 'Enter your name',
+    form: {
+      required: 'Name is required',
+    },
+  },
+  {
+    label: 'PAN Number',
+    type: 'text',
+    id: 'panNumber',
+    required: true,
+    placeholder: 'Enter your PAN Number',
+    form: {
+      required: 'PAN number is required',
+    },
+  },
+  {
+    label: 'Gender',
+    type: 'select',
+    id: 'gender',
+    required: true,
+    placeholder: 'Please select your gender',
+    selectProps: [
+      { label: 'Male', value: 'male' },
+      { label: 'Female', value: 'female' },
+      { label: 'Other', value: 'other' },
+    ],
+    form: {
+      required: 'Gender is required',
+    },
+  },
+  {
+    label: 'Date of Birth',
+    type: 'date',
+    id: 'dob',
+    placeholder: 'Enter your DOB',
+    minAge: 18,
+    form: {
+      required: 'DOB is required',
+    },
+  },
+  {
+    label: 'Current Pincode',
+    type: 'number',
+    id: 'pincode',
+    placeholder: 'Enter your pincode',
+    form: {
+      required: 'Pincode is required',
+    },
+  },
+];
+
+export const microLapFormObject = [
+  {
+    label: 'Name as per PAN',
+    type: 'text',
+    id: 'name',
+    placeholder: 'Enter your name',
+    form: {
+      required: 'Name is required',
+    },
+  },
+  {
+    label: 'PAN Number',
+    type: 'text',
+    id: 'panNumber',
+    required: true,
+    placeholder: 'Enter your PAN Number',
+    form: {
+      required: 'PAN number is required',
+    },
+  },
+  {
+    label: 'Gender',
+    type: 'radio',
+    id: 'gender',
+    selectProps: [
+      { label: 'Male', value: 'male' },
+      { label: 'Female', value: 'female' },
+      { label: 'Other', value: 'other' },
+    ],
+    form: {
+      required: 'Please select your gender',
+    },
+  },
+  {
+    label: 'Date of Birth',
+    type: 'date',
+    id: 'dob',
+    minAge: 18,
+    placeholder: 'Enter your DOB',
+    form: {
+      required: 'DOB is required',
+    },
+  },
+  { label: 'Current Address :', type: 'heading' },
+  {
+    label: 'Address',
+    type: 'text',
+    id: 'currentAddress',
+    placeholder: 'Enter address',
+    form: {
+      required: 'Address is required',
+    },
+  },
+  {
+    label: 'Pincode',
+    type: 'number',
+    id: 'currentPincode',
+    placeholder: 'Enter pincode',
+    form: {
+      required: 'Pincode is required',
+      minLength: {
+        value: 6,
+        message: 'Pincode length should be 6 digits',
+      },
+      maxLength: {
+        value: 6,
+        message: 'Pincode length should be 6 digits',
+      },
+    },
+  },
+  {
+    label: 'City',
+    type: 'text',
+    disabled: true,
+    id: 'currentCity',
+    placeholder: 'Enter city',
+  },
+  {
+    label: 'State',
+    type: 'text',
+    disabled: true,
+    id: 'currentState',
+    placeholder: 'Enter state',
+  },
+  {
+    label: 'Permanent address is same as current address',
+    type: 'checkbox',
+    id: 'isSame',
+  },
+  { label: 'Permanent Address :', type: 'heading' },
+  {
+    label: 'Address',
+    type: 'text',
+    id: 'permanentAddress',
+    placeholder: 'Enter address',
+    form: {
+      required: 'Address is required',
+    },
+  },
+  {
+    label: 'Pincode',
+    type: 'number',
+    id: 'permanentPincode',
+    placeholder: 'Enter pincode',
+    form: {
+      required: 'Pincode is required',
+      minLength: {
+        value: 6,
+        message: 'Pincode length should be 6 digits',
+      },
+      maxLength: {
+        value: 6,
+        message: 'Pincode length should be 6 digits',
+      },
+    },
+  },
+  {
+    label: 'City',
+    type: 'text',
+    disabled: true,
+    id: 'permanentCity',
+    placeholder: 'Enter city',
+  },
+  {
+    label: 'State',
+    type: 'text',
+    id: 'permanentState',
+    disabled: true,
+    placeholder: 'Enter state',
+  },
+  {
+    label: 'Employment Type',
+    type: 'radio',
+    id: 'employmentType',
+    selectProps: [
+      { label: 'Self-Employed', value: 'self-employed' },
+      { label: 'Salaried', value: 'salaried' },
+    ],
+    form: {
+      required: 'Employment is required',
+    },
+  },
+  {
+    label: 'Business Name & Type',
+    type: 'text',
+    id: 'companyName',
+    placeholder: 'Enter your Business Name',
+    form: {
+      required: 'Business name is required',
+    },
+  },
+  {
+    label: 'Annual Income',
+    type: 'number',
+    id: 'annualIncome',
+    placeholder: 'Enter your Annual Income',
+    form: {
+      required: 'Enter your annual income',
+    },
+  },
+  {
+    label: 'Property Type',
+    type: 'radio',
+    id: 'propertyType',
+    selectProps: [
+      { label: 'Residential', value: 'Residential' },
+      { label: 'Commercial', value: 'Commercial' },
+      { label: 'Industrial', value: 'Industrial' },
+    ],
+    form: {
+      required: 'Property type is required',
+    },
+  },
+  {
+    label: 'Property Address',
+    type: 'text',
+    id: 'propertyAddress',
+    placeholder: 'Enter your Annual Income',
+    form: {
+      required: 'Property address is required',
+    },
+  },
+
+  {
+    label: 'Ownership Type',
+    type: 'radio',
+    id: 'ownershipType',
+    selectProps: [
+      { label: 'Single', value: 'Single' },
+      { label: 'Joint', value: 'Joint' },
+    ],
+    form: {
+      required: 'Ownership type is required',
+    },
+  },
+  {
+    label: 'Property Value(Approximate)',
+    type: 'number',
+    id: 'propertyValue',
+    placeholder: 'Enter your Property Value',
+    form: {
+      required: 'Property Value is required',
+    },
+  },
+  {
+    label: 'Loan Amount Required',
+    type: 'number',
+    id: 'reqAmount',
+    placeholder: 'Enter your required amount',
+    form: {
+      required: 'Loan Amount is required',
+    },
+  },
+];
+
+export const routes = [
+  { pageType: 'PersonalDetails', path: '/company-details' },
+  { pageType: 'PromoterDetails', path: '/promoter-details' },
+  { pageType: 'BankStatement', path: '/bank-details' },
+  { pageType: 'Upload', path: '/bank-details' },
+  { pageType: 'ITRStatement', path: '/bank-details' },
+  { pageType: 'BankITRStatement', path: '/bank-details' },
+  { pageType: 'GstUploadScreen', path: '/upload-docs' },
+  { pageType: 'InReviewScreen', path: '/' },
+  { pageType: 'Home', path: '/' },
+  { pageType: 'LoanDetailScreen', path: '/loan-summary' },
+  { pageType: 'BankDetailScreen', path: '/bankAccountDetails' },
+  { pageType: 'Invoices', path: '/invoice-list' },
+  { pageType: 'Repayments', path: '/repayment' },
+  { pageType: 'ProcessingFeesScreen', path: '/processingfee' },
+  { pageType: 'Confirm', path: '/payment-confirm' },
+  { pageType: 'LedgerScreen', path: '/' },
+  { pageType: 'OfferScreen', path: '/offer-screen' },
+  { pageType: 'KycDetailsScreen', path: '/identityProof' },
+  { pageType: 'DigioKycWorkflow', path: '/user-kyc' },
+  { pageType: 'OfferLoadingPage', path: '/waiting-screen' },
+  {
+    pageType: 'Privacy Policy',
+    path: 'https://kredmint.com/privacy-policy/',
+  },
+  {
+    pageType: 'Terms & Conditions',
+    path: 'https://kredmint.com/terms-condition/',
+  },
+  { pageType: 'My Coupons', path: '/my-coupons' },
+  { pageType: 'Documents', path: '/documents' },
+  { pageType: 'Help & Support', path: '/history-queries' },
+];

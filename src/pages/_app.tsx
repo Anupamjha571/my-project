@@ -14,6 +14,7 @@ import useDisableRightClick from '@/hooks/useDisableRightClick';
 import useWindowDimesions from '@/hooks/useWindowDimensions';
 import MainForDesktop from '@/templates/MainForDesktop';
 import { StepperData } from '@/utils/constants';
+import { DetailsProvide } from '@/context/DetailsContext';
 
 type NextPageWithLayout = {
   getLayout?: (page: ReactElement) => ReactNode;
@@ -48,21 +49,23 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
       {/* <Script src='https://sdk.cashfree.com/js/v3/cashfree.js' /> */}
       <QueryClientProvider client={queryClient}>
         <NextTopLoader />
-        {isDesktopView ? (
-          <div className="relative hidden sm:block">
-            {isStepperRoute ? (
-              getOnBoardingLayout(<Component {...pageProps} />)
-            ) : (
+        <DetailsProvide>
+          {isDesktopView ? (
+            <div className='relative hidden sm:block'>
+              {isStepperRoute ? (
+                getOnBoardingLayout(<Component {...pageProps} />)
+              ) : (
+                <Component {...pageProps} />
+              )}
+            </div>
+          ) : (
+            <div className='block sm:hidden'>
               <Component {...pageProps} />
-            )}
-          </div>
-        ) : (
-          <div className="block sm:hidden">
-            <Component {...pageProps} />
-          </div>
-        )}
+            </div>
+          )}
+        </DetailsProvide>
         <Toaster
-          position="top-right"
+          position='top-right'
           toastOptions={{
             success: {
               style: {
@@ -79,7 +82,7 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
           }}
         />
 
-        <Script src="https://checkout.razorpay.com/v1/checkout.js" />
+        <Script src='https://checkout.razorpay.com/v1/checkout.js' />
         {/* <Script src='https://sdk.cashfree.com/js/v3/cashfree.js' /> */}
       </QueryClientProvider>
     </>

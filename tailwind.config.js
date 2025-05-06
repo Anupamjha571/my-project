@@ -35,6 +35,17 @@ module.exports = {
         popBounce: 'popBounce 0.8s ease-out',
       },
       colors: {
+        custom: {
+          g1: '#F7F7F7',
+          g2: '#F0F0F0',
+          g3: '#686868',
+          g4: '#EAEAEA',
+          b1: '#477DFF',
+          b2: '#3B3E43',
+          blue1: '#3C5CA1',
+          blue2: '#E2EAFF',
+          blue3: '#F0F4FF',
+        },
         gray: {
           0: '#70747B',
           10: '#DBDBDB',
