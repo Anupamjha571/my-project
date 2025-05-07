@@ -6,7 +6,7 @@ import Router from 'next/router';
 
 import { BASIC_TOKEN_V1, REFRESH_TOKEN_V1 } from './APIConstant';
 import { SpanValues } from './constants';
-import { SubType, TyType } from './interfaceConstants';
+import type { SubType, TyType } from './interfaceConstants';
 
 export const capitalize = (str: string) => {
   const arr = str?.split(' ');
@@ -276,7 +276,7 @@ export async function RefreshAuthToken(
     }).toString(),
   });
 
-  if (response.status === 401) {
+  if (response.status === 401 && typeof window !== 'undefined') {
     document.cookie = 'token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC';
     document.cookie =
       'refreshToken=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC';
@@ -286,15 +286,16 @@ export async function RefreshAuthToken(
   }
   const data = await response.json();
 
-  // Delete cookies
-  document.cookie = 'token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC';
-  document.cookie =
-    'refreshToken=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC';
+  if (typeof window !== 'undefined') {
+    // Delete cookies
+    document.cookie = 'token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC';
+    document.cookie =
+      'refreshToken=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC';
 
-  // Set cookies
-  document.cookie = `token=${data.access_token}; path=/;`;
-  document.cookie = `refreshToken=${data.refresh_token}; path=/;`;
-
+    // Set cookies
+    document.cookie = `token=${data.access_token}; path=/;`;
+    document.cookie = `refreshToken=${data.refresh_token}; path=/;`;
+  }
   return data;
 }
 
