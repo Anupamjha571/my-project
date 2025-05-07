@@ -80,7 +80,7 @@ const Home = () => {
             >
               <div className="grid grid-cols-3 gap-5">
                 {loaderGetProducts
-                  ? Array(4)
+                  ? Array(3)
                       .fill(0)
                       ?.map((ele: ActiveProductTypes, i: number) => (
                         <ActiveProductCard
