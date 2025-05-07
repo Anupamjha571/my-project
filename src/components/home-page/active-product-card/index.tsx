@@ -1,8 +1,12 @@
 import Image from 'next/image';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { useCookies } from 'react-cookie';
 
 import Button from '@/components/Button';
 import CircleChart from '@/components/circle-chart';
+import useNewHttp from '@/hooks/useNewHttp';
+import { GET_WALLET_BY_ACCOUNT_ID } from '@/utils/APIConstant';
+import { CookieNames } from '@/utils/constants';
 import { capitalize } from '@/utils/helper';
 import type { ActiveProductTypes } from '@/utils/interfaceConstants';
 
@@ -20,10 +24,35 @@ const ShimmerCard = () => (
 );
 
 const ActiveProductCard: React.FC<ActiveProductTypes> = ({ data, loading }) => {
+  const [cookies] = useCookies(CookieNames);
+  const [errorGetWallet, loaderGetWallet, sendGetWalletReq] = useNewHttp();
+  const [walletsData, setWalletsData] = useState();
+  // const [walletData, setWalletData] = useState({});
+
+  async function getWalletData(walletData: any) {
+    setWalletsData(walletData);
+  }
+  useEffect(() => {
+    if (loading) return;
+    sendGetWalletReq(
+      `${GET_WALLET_BY_ACCOUNT_ID}?accountId=${cookies?.userId}`,
+      'GET',
+      null,
+      getWalletData
+    );
+  }, [loading]);
+
+  // useEffect(() => {
+  //   if (!walletsData?.length) return;
+  //   setWalletData
+  // }, [walletsData?.length]);
+
   return (
     <>
-      {loading ? (
-        <ShimmerCard />
+      {loading || loaderGetWallet ? (
+        Array(3)
+          .fill(0)
+          ?.map((_, i) => <ShimmerCard key={i} />)
       ) : (
         <div className="col-span-1 w-[328px] rounded-[11px] border border-solid border-gray-c10 p-5 xl:w-[368px]">
           <div className="mb-5 flex justify-between gap-1">

@@ -26,7 +26,9 @@ const AvaliableProductcard: React.FC<AvaliableProductTypes> = ({
   return (
     <>
       {loading ? (
-        <ShimmerCard />
+        Array(4)
+          .fill(0)
+          ?.map?.((_, i) => <ShimmerCard key={i} />)
       ) : (
         <div className="col-span-1 rounded-md border border-solid border-gray-c10">
           <div className="relative h-16 bg-[#EBF7F5]">
