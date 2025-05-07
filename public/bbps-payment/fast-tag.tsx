@@ -2,8 +2,9 @@ import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
 import { useForm } from 'react-hook-form';
-import { toast } from 'react-toastify';
+import toast from 'react-hot-toast';
 
+import Button from '@/components/dynamic-layout/button';
 import Loader from '@/components/loader';
 import useEasebuzzLoadScript from '@/hooks/useLoadScript';
 import useNewHttp from '@/hooks/useNewHttp';
@@ -12,7 +13,6 @@ import DetailsTemplate from '@/templates/DetailsTemplate';
 import { BILL_SESSION, BILL_SESSION_PATCH } from '@/utils/APIConstant';
 import FetchApi from '@/utils/FetchApi';
 import { callFlutterHandlers } from '@/utils/helper';
-import Button from '@/components/dynamic-layout/button';
 
 const defaultRecharges = [100, 500, 1000, 2000, 5000];
 const BillDetails = ({
@@ -22,7 +22,7 @@ const BillDetails = ({
   label: string;
   value: string | undefined;
 }) => (
-  <div className="text-gray-g5 flex justify-between text-xs font-medium">
+  <div className="flex justify-between text-xs font-medium text-gray-c12">
     <header className="flex-1">{label}</header>
     <span>:</span>
     <header className="flex flex-1 justify-end">{value}</header>

@@ -1,17 +1,18 @@
-import DetailsTemplate from '@/templates/DetailsTemplate';
-import React, { useEffect, useState } from 'react';
-import BillFetchSvg from '@/public/bill-fetch.svg';
 import { useRouter } from 'next/router';
-import { details } from '@/context/DetailsContext';
-import { useForm } from 'react-hook-form';
-import Loader from '@/components/loader';
-import Button from '@/components/dynamicLayout/button';
-import { BILL_SESSION, BILL_SESSION_PATCH } from '@/utils/APIConstant';
-import FetchApi from '@/utils/FetchApi';
+import React, { useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
-import { toast } from 'react-toastify';
+import { useForm } from 'react-hook-form';
+import toast from 'react-hot-toast';
+
+import Button from '@/components/dynamicLayout/button';
+import Loader from '@/components/loader';
+import { details } from '@/context/DetailsContext';
 import useEasebuzzLoadScript from '@/hooks/useLoadScript';
 import useNewHttp from '@/hooks/useNewHttp';
+import BillFetchSvg from '@/public/bill-fetch.svg';
+import DetailsTemplate from '@/templates/DetailsTemplate';
+import { BILL_SESSION, BILL_SESSION_PATCH } from '@/utils/APIConstant';
+import FetchApi from '@/utils/FetchApi';
 import { callFlutterHandlers } from '@/utils/helper';
 
 const Payment = () => {
@@ -31,7 +32,7 @@ const Payment = () => {
 
   useEffect(() => {
     if (!router.isReady) return;
-    else if (!router?.query?.type) {
+    if (!router?.query?.type) {
       router.push(`/page/?id=${localStorage.getItem('page-id')}`);
     } else if (!data) {
       router.push(`/pre-bill/${router?.query?.type}`);
@@ -132,51 +133,51 @@ const Payment = () => {
     <DetailsTemplate
       img={BillFetchSvg}
       heading={data?.name}
-      headingClass='!text-xs'
-      childrenClass='overflow-hidden'
-      className='flex h-screen max-h-screen flex-col'
+      headingClass="!text-xs"
+      childrenClass="overflow-hidden"
+      className="flex h-screen max-h-screen flex-col"
       onClick={() => {
         router.push(`/pre-bill/${router?.query?.type}`);
       }}
     >
       {loader ? (
-        <div className='flex justify-center items-center h-full'>
+        <div className="flex h-full items-center justify-center">
           <Loader />
         </div>
       ) : (
-        <div className='flex flex-col gap-8 h-full'>
-          <div className='flex flex-col divide-y divide-gray-g3'>
-            <div className='flex items-center gap-2 mb-3'>
-              <div className='aspect-square h-12'>
+        <div className="flex h-full flex-col gap-8">
+          <div className="divide-gray-g3 flex flex-col divide-y">
+            <div className="mb-3 flex items-center gap-2">
+              <div className="aspect-square h-12">
                 <img
                   src={`https://static.mobikwik.com/appdata/operator_icons/op${data?.opId}.png`}
-                  alt='icon'
-                  className='flex w-full h-full items-center justify-center object-cover overflow-hidden rounded-full bg-white-0'
+                  alt="icon"
+                  className="flex size-full items-center justify-center overflow-hidden rounded-full bg-white-0 object-cover"
                 />
               </div>
-              <header className='font-medium text-sm w-full'>
+              <header className="w-full text-sm font-medium">
                 {data?.name || ''}
               </header>
             </div>
-            <div className='flex flex-col gap-2 pt-3'>
-              <header className='text-sm font-semibold'>Bill Details:</header>
+            <div className="flex flex-col gap-2 pt-3">
+              <header className="text-sm font-semibold">Bill Details:</header>
               {data?.fields?.map((field: any) => (
                 <div
                   key={field?.id}
-                  className='flex justify-between text-xs font-medium text-gray-g5'
+                  className="text-gray-g5 flex justify-between text-xs font-medium"
                 >
-                  <header className='flex-1'>{field?.name}</header>
+                  <header className="flex-1">{field?.name}</header>
                   <span>:</span>
-                  <header className='flex-1 flex justify-end'>
+                  <header className="flex flex-1 justify-end">
                     {field?.value}
                   </header>
                 </div>
               ))}
             </div>
           </div>
-          <div className='h-full'>
+          <div className="h-full">
             <form
-              className='flex flex-col justify-between h-full'
+              className="flex h-full flex-col justify-between"
               onSubmit={(e) => {
                 e.preventDefault();
                 if (Object.keys(errors).length === 0) {
@@ -184,16 +185,16 @@ const Payment = () => {
                 }
               }}
             >
-              <div className='flex flex-col'>
+              <div className="flex flex-col">
                 <div
-                  className={`mx-0 h-10 flex items-center gap-2 truncate rounded border border-solid p-2 px-3 ${
+                  className={`mx-0 flex h-10 items-center gap-2 truncate rounded border border-solid p-2 px-3 ${
                     errors?.amount ? 'border-red-100' : 'border-gray-400'
                   } w-full bg-white-0 text-sm font-normal text-custom-blue1 outline-none`}
                 >
-                  <span className='text-black-10 font-semibold text-lg'>₹</span>
+                  <span className="text-lg font-semibold text-black-10">₹</span>
                   <input
-                    className='outline-none text-base'
-                    type='number'
+                    className="text-base outline-none"
+                    type="number"
                     placeholder={'Enter Amount'}
                     onWheel={(e: any) => e.target.blur()}
                     {...register('amount', {
@@ -203,16 +204,16 @@ const Payment = () => {
                 </div>
 
                 {errors?.amount?.message && (
-                  <span className='text-xxs text-red-100'>
+                  <span className="text-xxs text-red-100">
                     {errors?.amount?.message}
                   </span>
                 )}
               </div>
               <Button
-                type='submit'
-                btnType='primary'
-                btnName='PROCEED TO PAY'
-                className='!w-full !rounded-md !bg-custom-blue1 !px-4 !py-2.5 !text-sm !font-medium !text-white-0'
+                type="submit"
+                btnType="primary"
+                btnName="PROCEED TO PAY"
+                className="!w-full !rounded-md !bg-custom-blue1 !px-4 !py-2.5 !text-sm !font-medium !text-white-0"
               />
             </form>
           </div>

@@ -1,4 +1,5 @@
 import Router from 'next/router';
+
 import { callFlutterHandlers } from './helper';
 
 const FetchApi = async (
