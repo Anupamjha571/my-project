@@ -13,7 +13,7 @@ const SideBar = ({
 }) => {
   return (
     <div
-      className="drawer-side flex h-full flex-col justify-between bg-white-0 pt-6"
+      className="flex h-full flex-col justify-between bg-white-0 pt-6"
       style={{ boxShadow: '0px 1px 20px rgba(0, 0, 0, 0.15)' }}
     >
       <ul className="menu w-60 bg-base-100 p-4 pt-0 text-base-content">
@@ -30,8 +30,12 @@ const SideBar = ({
           return (
             <>
               <li key={i} className="mt-2" onClick={() => onSideBarClick(ele)}>
-                <a className="pl-0 text-sm font-medium">
-                  <img src={ele.icon.src} alt={ele.icon} className="pl-3" />
+                <a className="pl-0 text-sm font-medium text-black-10">
+                  <img
+                    src={ele.icon.src}
+                    alt={ele.icon}
+                    className="h-5 w-7 pl-3"
+                  />
                   {ele?.fieldName}
                 </a>
               </li>
