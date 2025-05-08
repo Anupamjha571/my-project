@@ -63,6 +63,7 @@ module.exports = {
           c10: '#E6E6E6',
           c11: '#676767',
           c12: '#9E9E9E',
+          c13: '#EDEDED',
         },
         blue: {
           100: '#244CA1',
@@ -84,6 +85,8 @@ module.exports = {
           0: '#58BF68',
           100: '#86CE9D',
           1000: '#7FFFD4',
+          10000: '#E2FFDF',
+          g1: '#184A01',
         },
         yellow: {
           0: '#FF9933',

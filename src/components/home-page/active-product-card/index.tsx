@@ -94,7 +94,7 @@ const ActiveProductCard: React.FC<ActiveProductTypes> = ({
               `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${cookies?.token}&userId=${data?.userProfileId}&route=/&version=${cookies?.version}`
             );
           } else if (data?.count > 1) {
-            router.push(`/profiles/${data?.accountId}`);
+            router.push(`/loans-review/${data?.accountId}`);
           }
         }}
       />
