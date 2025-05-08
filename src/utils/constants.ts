@@ -851,20 +851,44 @@ export const HomePageSectionNames = {
     subTitle: 'Get to know all your queries',
     data: [
       {
-        ques: 'What is Kredmint?',
-        answer: `Kredmint is a Noida-based fintech startup founded in 2022, specializing in providing digital financial solutions to Micro, Small, and Medium Enterprises (MSMEs). The company offers a range of services, including working capital loans, invoice discounting, term loans, and embedded finance products, aiming to support businesses in their growth and operational needs. By leveraging transaction data and advanced analytics, Kredmint assesses the creditworthiness of businesses, enabling access to funding without the need for traditional collateral.`,
+        ques: 'How can I avail a business loan from you?',
+        answer:
+          'You can select and apply for a suitable loan for your business needs through our website or you can submit your contact details with requirement and our team will contact you.',
       },
       {
-        ques: 'Who all are our brands?',
-        answer: `Kredmint is a Noida-based fintech startup founded in 2022, specializing in providing digital financial solutions to Micro, Small, and Medium Enterprises (MSMEs). The company offers a range of services, including working capital loans, invoice discounting, term loans, and embedded finance products, aiming to support businesses in their growth and operational needs. By leveraging transaction data and advanced analytics, Kredmint assesses the creditworthiness of businesses, enabling access to funding without the need for traditional collateral.`,
+        ques: 'Where can I use this loan?',
+        answer:
+          'We offer business loan to help expand your business in multiple ways. The proceeds of these loan should only be used for business purposes like Inventory purchase, hire new staff, machinery or equipment purchase, renovation, marketing Etc.',
       },
       {
-        ques: 'What is Kredmint?',
-        answer: `Kredmint is a Noida-based fintech startup founded in 2022, specializing in providing digital financial solutions to Micro, Small, and Medium Enterprises (MSMEs). The company offers a range of services, including working capital loans, invoice discounting, term loans, and embedded finance products, aiming to support businesses in their growth and operational needs. By leveraging transaction data and advanced analytics, Kredmint assesses the creditworthiness of businesses, enabling access to funding without the need for traditional collateral.`,
+        ques: 'What documents are needed to apply?',
+        answer:
+          'You need to submit/upload your few documents:KYC – PAN, Aadhar, Address proof, MOA/Partnership deedBusiness – Bank statement for last 6-9 months, ITR for 2 years, GST Return for 1 Year',
       },
       {
-        ques: 'What is Kredmint?',
-        answer: `Kredmint is a Noida-based fintech startup founded in 2022, specializing in providing digital financial solutions to Micro, Small, and Medium Enterprises (MSMEs). The company offers a range of services, including working capital loans, invoice discounting, term loans, and embedded finance products, aiming to support businesses in their growth and operational needs. By leveraging transaction data and advanced analytics, Kredmint assesses the creditworthiness of businesses, enabling access to funding without the need for traditional collateral.`,
+        ques: 'Do I need to arrange a collateral for this loan?',
+        answer:
+          'No, we do not ask you to arrange any separate collateral for this loan. However, the underlying assets like stock, debtors, new equipment will be under hypothecation till the loan is repaid in full.',
+      },
+      {
+        ques: 'What is the interest rate and processing fee?',
+        answer:
+          'Interest is charged in range of 15% to 20% depending on type of loan taken. Interest is charged only for the number of days loan is used by you. One time processing fee is charged @2% at the time of sanction on loan.',
+      },
+      {
+        ques: 'What are the modes of payment of loan?',
+        answer:
+          'We disburse all type of loan through normal banking channels. You can nominate a bank account of either your own business or supplier to whom you need to make payment and the loan amount is disbursed to respective bank account.',
+      },
+      {
+        ques: 'What are the modes of repayment of loan?',
+        answer:
+          'You can repay your loan amount or EMI through multiple modes of payments like Bank accounts, NACH mandate, Cheques, UPI, Paytm app, Phonepe app etc.',
+      },
+      {
+        ques: 'Can repayment be done at any time?',
+        answer:
+          'Yes, You can make repayment of your limits anytime to save on interest cost. In case of loan with EMIs, you can pay additional amount anytime to save on interest cost.',
       },
     ],
   },

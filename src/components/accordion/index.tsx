@@ -1,7 +1,7 @@
 import React from 'react';
 
 type AccordinProps = {
-  data: { ques: string; answer: string }[];
+  data: { ques: string; answer: string }[] | null;
 };
 
 const Accordion: React.FC<AccordinProps> = ({ data }) => {

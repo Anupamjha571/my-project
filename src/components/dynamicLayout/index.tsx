@@ -14,7 +14,7 @@ const DynamicHomePage = ({
 }) => {
   if (isLoading) {
     return (
-      <div className='flex flex-col gap-6 bg-white-300 p-4 h-full'>
+      <div className="flex h-full flex-col gap-6 bg-white-300 p-4">
         <Loader />
       </div>
     );

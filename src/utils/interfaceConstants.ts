@@ -190,7 +190,11 @@ export type TyType =
   | 'BBPS_DEFAULT'
   | 'GOLD_LOAN'
   | 'LAP_LOAN'
-  | 'LOAN_DASHBOARD';
+  | 'LOAN_DASHBOARD'
+  | 'FAQ'
+  | 'AVAILABLE_PRODUCTS'
+  | 'ACTIVE_PRODUCTS';
+
 export type SubType =
   | 'BROADBAND'
   | 'CABLE'

@@ -1,7 +1,13 @@
 import React from 'react';
+
+import { HomePageSectionNames } from '@/utils/constants';
+import type { CtaType, SubType, TyType } from '@/utils/interfaceConstants';
+
+import Accordion from '../accordion';
+import Heading from '../home-page/heading';
 import Carousel from './carousel';
 import DefaultRail from './default-rail';
-import { CtaType, SubType, TyType } from '@/utils/interfaceConstants';
+
 export interface InnerLayoutData {
   t: string;
   st: string;
@@ -30,12 +36,12 @@ export interface LayoutDataInterface {
 }
 const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
   return (
-    <div className='flex flex-col'>
+    <div className="flex flex-col">
       {layoutData &&
         layoutData?.map((layout, ind) => {
           if (layout?.ty === 'BANNER') {
             return (
-              <div className='pt-4 pb-6 min-h-[8rem]' key={ind}>
+              <div className="min-h-32 pb-6 pt-4" key={ind}>
                 <Carousel
                   autoplay={
                     Array.isArray(layout?.cts) && layout?.cts?.length > 1
@@ -56,6 +62,33 @@ const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
                 layout={layout}
                 isDefaultRail={layout?.ty === 'DEFAULT'}
               />
+            );
+          }
+          if (layout?.ty === 'FAQ') {
+            return (
+              <Heading title={layout?.t} subTitle={layout?.st} key={ind}>
+                <Accordion
+                  data={
+                    layout?.dynamic
+                      ? HomePageSectionNames.Faq.data
+                      : layout?.cts
+                  }
+                />
+              </Heading>
+            );
+          }
+          if (layout?.ty === 'AVAILABLE_PRODUCTS') {
+            return (
+              <Heading title={layout?.t} subTitle={layout?.st} key={ind}>
+                {''}
+              </Heading>
+            );
+          }
+          if (layout?.ty === 'ACTIVE_PRODUCTS') {
+            return (
+              <Heading title={layout?.t} subTitle={layout?.st} key={ind}>
+                {''}
+              </Heading>
             );
           }
           return null;

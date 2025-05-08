@@ -1,14 +1,16 @@
+import Image from 'next/image';
+import { useRouter } from 'next/router';
 import React, { useState } from 'react';
 import Slider from 'react-slick';
-import Button from './button';
-import {
+
+import type {
   CtaActionType,
   CtaType,
   SubType,
   TyType,
 } from '@/utils/interfaceConstants';
-import { useRouter } from 'next/router';
-import Image from 'next/image';
+
+import Button from './button';
 
 type ClientType = {
   bgClr: string;
@@ -64,22 +66,22 @@ const BannerWithBtn = ({ client }: { client: ClientType }) => {
   const router = useRouter();
   return (
     <div
-      className={`w-full !flex items-center justify-between overflow-hidden text-custom-b2 rounded-lg h-full min-h-[6rem]`}
+      className={`!flex size-full min-h-24 items-center justify-between overflow-hidden rounded-lg text-custom-b2`}
       style={{ background: `#${client?.bgClr || 'FAFAFA'}` }}
     >
-      <div className='flex flex-col gap-2.5 py-3 pl-3'>
-        <div className='flex flex-col text-sm '>
-          <header className='font-normal'>{client?.t}</header>
-          <header className='font-semibold'>{client?.st}</header>
+      <div className="flex flex-col gap-2.5 py-3 pl-3">
+        <div className="flex flex-col text-sm ">
+          <header className="font-normal">{client?.t}</header>
+          <header className="font-semibold">{client?.st}</header>
         </div>
         <Button
           btnName={client?.cta?.t || 'Check Now'}
-          btnType='secondary'
-          className='!p-1 !rounded-full'
+          btnType="secondary"
+          className="!rounded-full !p-1"
           onClick={() => handleClickCarousel(client?.cta, router)}
         />
       </div>
-      <img src={client?.icon} alt='' className='h-full object-contain' />
+      <img src={client?.icon} alt="" className="h-full object-contain" />
     </div>
   );
 };
@@ -90,17 +92,17 @@ const BannerWithoutBtn = ({ client }: { client: ClientType }) => {
   return (
     <div
       onClick={() => handleClickCarousel(client?.cta, router)}
-      className={`w-full relative !flex items-center justify-between overflow-hidden h-full`}
+      className={`relative !flex size-full items-center justify-between overflow-hidden sm:h-80 sm:rounded-2xl sm:object-cover`}
       style={{ background: `#${client?.bgClr || ''}` }}
     >
       {isLoading && (
-        <div className='absolute inset-0 skeleton overflow-hidden rounded' />
+        <div className="skeleton absolute inset-0 overflow-hidden rounded" />
       )}
       <Image
         src={client?.icon}
-        alt='banner'
-        className='w-full'
-        sizes='100vw'
+        alt="banner"
+        className="w-full"
+        sizes="100vw"
         fill={false}
         width={0}
         height={0}
@@ -118,7 +120,7 @@ const Carousel = ({
   mdSlidesToShow = 3,
   isSingleData = false,
 }: CarouselInterface) => {
-  var settings = {
+  const settings = {
     dots,
     infinite: true,
     speed: 500,
@@ -136,14 +138,14 @@ const Carousel = ({
       >
         <ul
           style={{ margin: '0px' }}
-          className='flex justify-center items-center'
+          className="flex items-center justify-center"
         >
           {dots}
         </ul>
       </div>
     ),
     customPaging: () => (
-      <div className='h-1.5 w-1.5 rounded-full bg-white-0'></div>
+      <div className="size-1.5 rounded-full bg-white-0"></div>
     ),
     responsive: [
       {

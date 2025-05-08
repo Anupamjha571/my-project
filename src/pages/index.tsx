@@ -1,8 +1,6 @@
-import Image from 'next/image';
 import React, { useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
 
-import Accordion from '@/components/accordion';
 import DynamicHomePage from '@/components/dynamicLayout';
 import Header from '@/components/headerForDesktop';
 import ActiveProductCard from '@/components/home-page/active-product-card';
@@ -12,7 +10,6 @@ import Loader from '@/components/loader';
 import { useFetch } from '@/hooks/useFetch';
 import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
-import BannerSvg from '@/public/home-hero.svg';
 import GlobalTemplate from '@/templates/GlobalTemplate';
 import { ALL_PRODUCTS, HOME_PAGE_LAYOUT } from '@/utils/APIConstant';
 import { CookieNames, HomePageSectionNames } from '@/utils/constants';
@@ -101,10 +98,16 @@ const Home = () => {
           <Header />
 
           <div className="bg-white-300 px-6">
+            <DynamicHomePage
+              isLoading={isLoading}
+              pageData={pageData}
+              className="h-full overflow-auto"
+            />
+
             {/* Hero Banner */}
-            <div className="h-80 w-full py-8">
+            {/* <div className="h-80 w-full py-8">
               <Image alt="Banner" src={BannerSvg} className="size-full" />
-            </div>
+            </div> */}
 
             {/* Active Product Section */}
             <Heading
@@ -140,14 +143,6 @@ const Home = () => {
                   )
                 )}
               </div>
-            </Heading>
-
-            {/* FAQ Section */}
-            <Heading
-              title={HomePageSectionNames.Faq.title}
-              subTitle={HomePageSectionNames.Faq.subTitle}
-            >
-              <Accordion data={HomePageSectionNames.Faq.data} />
             </Heading>
           </div>
         </div>
