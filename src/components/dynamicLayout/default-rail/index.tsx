@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import React from 'react';
 import { useCookies } from 'react-cookie';
 
+import useWindowDimensions from '@/hooks/useWindowDimensions';
 import { CookieNames } from '@/utils/constants';
 import { getDynamicRoutes } from '@/utils/helper';
 import type { CtaType, SubType, TyType } from '@/utils/interfaceConstants';
@@ -36,6 +37,7 @@ const AppIcon = ({ icon }: { icon: any }) => {
   );
 };
 const DefaultRail = ({ layout, isDefaultRail }: RailInterface) => {
+  const { isDesktopView } = useWindowDimensions();
   const router = useRouter();
   const [cookies] = useCookies(CookieNames);
   const redirectToScreen = async (
@@ -48,8 +50,9 @@ const DefaultRail = ({ layout, isDefaultRail }: RailInterface) => {
     //   return;
     // }
     if (ty === 'LOAN_DASHBOARD') {
+      const route = isDesktopView ? '/' : 'loans';
       router.push(
-        `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${cookies?.userId}&token=${cookies?.token}&route=loans&version=${cookies?.version}`
+        `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${cookies?.userId}&token=${cookies?.token}&route=${route}&version=${cookies?.version}`
       );
       return;
     }

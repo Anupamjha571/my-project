@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { useCookies } from 'react-cookie';
 import Slider from 'react-slick';
 
+import useWindowDimensions from '@/hooks/useWindowDimensions';
 import { CookieNames } from '@/utils/constants';
 import type {
   CtaActionType,
@@ -36,12 +37,14 @@ interface CarouselInterface {
 const handlePageRef = (
   action: CtaActionType,
   router: any,
-  cookies?: { userId: string; token: string; version: string }
+  cookies: { userId: string; token: string; version: string },
+  isDesktopView: boolean
 ) => {
+  const route = isDesktopView ? '/' : 'loans';
   switch (action) {
     case 'LOAN_DASHBOARD':
       router.push(
-        `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${cookies?.userId}&token=${cookies?.token}&route=loans&version=${cookies?.version}`
+        `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${cookies?.userId}&token=${cookies?.token}&route=${route}&version=${cookies?.version}`
       );
       break;
     case 'OFFER_DASHBOARD':
@@ -56,12 +59,13 @@ const handlePageRef = (
 const handleClickCarousel = (
   cta: CtaType,
   router: any,
-  cookies: { userId: string; token: string; version: string }
+  cookies: { userId: string; token: string; version: string },
+  isDesktopView: boolean
 ) => {
   if (!cta) return;
   switch (cta?.acTy) {
     case 'PAGE_REF':
-      handlePageRef(cta?.action, router, cookies);
+      handlePageRef(cta?.action, router, cookies, isDesktopView);
       break;
     case 'URL':
       window.open(cta?.action, '_blank', 'noopener,noreferrer');
@@ -74,7 +78,13 @@ const handleClickCarousel = (
       break;
   }
 };
-const BannerWithBtn = ({ client, cookies }: { client: ClientType }) => {
+const BannerWithBtn = ({
+  client,
+  cookies,
+  isDesktopView,
+}: {
+  client: ClientType;
+}) => {
   const router = useRouter();
   return (
     <div
@@ -90,7 +100,9 @@ const BannerWithBtn = ({ client, cookies }: { client: ClientType }) => {
           btnName={client?.cta?.t || 'Check Now'}
           btnType="secondary"
           className="!rounded-full !p-1"
-          onClick={() => handleClickCarousel(client?.cta, router, cookies)}
+          onClick={() =>
+            handleClickCarousel(client?.cta, router, cookies, isDesktopView)
+          }
         />
       </div>
       <img src={client?.icon} alt="" className="h-full object-contain" />
@@ -98,12 +110,20 @@ const BannerWithBtn = ({ client, cookies }: { client: ClientType }) => {
   );
 };
 
-const BannerWithoutBtn = ({ client, cookies }: { client: ClientType }) => {
+const BannerWithoutBtn = ({
+  client,
+  cookies,
+  isDesktopView,
+}: {
+  client: ClientType;
+}) => {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(true);
   return (
     <div
-      onClick={() => handleClickCarousel(client?.cta, router, cookies)}
+      onClick={() =>
+        handleClickCarousel(client?.cta, router, cookies, isDesktopView)
+      }
       className={`relative !flex size-full items-center justify-between overflow-hidden sm:h-80 sm:rounded-2xl sm:object-cover`}
       style={{ background: `#${client?.bgClr || ''}` }}
     >
@@ -133,6 +153,7 @@ const Carousel = ({
   isSingleData = false,
 }: CarouselInterface) => {
   const [cookies] = useCookies(CookieNames);
+  const { isDesktopView } = useWindowDimensions();
   const settings = {
     dots,
     infinite: true,
@@ -195,11 +216,21 @@ const Carousel = ({
         content?.map((client, index) => {
           if (client?.ty === 'BANNER_WITH_BTN') {
             return (
-              <BannerWithBtn key={index} client={client} cookies={cookies} />
+              <BannerWithBtn
+                key={index}
+                client={client}
+                cookies={cookies}
+                isDesktopView={isDesktopView}
+              />
             );
           }
           return (
-            <BannerWithoutBtn key={index} client={client} cookies={cookies} />
+            <BannerWithoutBtn
+              key={index}
+              client={client}
+              cookies={cookies}
+              isDesktopView={isDesktopView}
+            />
           );
         })
       ) : (
@@ -212,6 +243,7 @@ const Carousel = ({
                     key={index}
                     client={client}
                     cookies={cookies}
+                    isDesktopView={isDesktopView}
                   />
                 </div>
               );
@@ -222,6 +254,7 @@ const Carousel = ({
                   key={index}
                   client={client}
                   cookies={cookies}
+                  isDesktopView={isDesktopView}
                 />
               </div>
             );
