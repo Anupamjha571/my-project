@@ -175,7 +175,7 @@ export interface ActiveProductTypes {
     description: string;
     type: string;
     count: number;
-    profileId: string;
+    userProfileId: string;
     accountId: string;
   };
   walletsData: WalletData[];

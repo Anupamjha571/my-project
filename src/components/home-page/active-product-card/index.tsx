@@ -91,7 +91,7 @@ const ActiveProductCard: React.FC<ActiveProductTypes> = ({
         onClick={() => {
           if (data?.count === 1) {
             router.push(
-              `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${cookies?.token}&userId=${data?.profileId}&route=/&version=${cookies?.version}`
+              `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${cookies?.token}&userId=${data?.userProfileId}&route=/&version=${cookies?.version}`
             );
           } else if (data?.count > 1) {
             router.push(`/profiles/${data?.accountId}`);
