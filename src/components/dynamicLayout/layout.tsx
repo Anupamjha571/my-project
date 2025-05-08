@@ -4,6 +4,7 @@ import { HomePageSectionNames } from '@/utils/constants';
 import type { CtaType, SubType, TyType } from '@/utils/interfaceConstants';
 
 import Accordion from '../accordion';
+import AvaliableProductcard from '../home-page/avaliable-product-card';
 import Heading from '../home-page/heading';
 import Carousel from './carousel';
 import DefaultRail from './default-rail';
@@ -80,7 +81,11 @@ const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
           if (layout?.ty === 'AVAILABLE_PRODUCTS') {
             return (
               <Heading title={layout?.t} subTitle={layout?.st} key={ind}>
-                {''}
+                <div className="grid grid-cols-4 gap-5">
+                  {layout?.cts?.map((ele, i: number) => (
+                    <AvaliableProductcard key={i} data={ele} />
+                  ))}
+                </div>
               </Heading>
             );
           }

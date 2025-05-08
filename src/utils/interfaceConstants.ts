@@ -151,9 +151,10 @@ export interface AvaliableProductTypes {
   data: {
     id: string;
     productId: string;
-    title: string;
+    t: string;
+    tag: string;
     icon: string;
-    description: string;
+    st: string;
     type: string;
   };
   loading?: boolean;

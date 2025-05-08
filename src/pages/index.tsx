@@ -4,7 +4,6 @@ import { useCookies } from 'react-cookie';
 import DynamicHomePage from '@/components/dynamicLayout';
 import Header from '@/components/headerForDesktop';
 import ActiveProductCard from '@/components/home-page/active-product-card';
-import AvaliableProductcard from '@/components/home-page/avaliable-product-card';
 import Heading from '@/components/home-page/heading';
 import Loader from '@/components/loader';
 import { useFetch } from '@/hooks/useFetch';
@@ -16,7 +15,6 @@ import { CookieNames, HomePageSectionNames } from '@/utils/constants';
 import FetchApi from '@/utils/FetchApi';
 import type {
   ActiveProductTypes,
-  AvaliableProductTypes,
   ProductTypes,
 } from '@/utils/interfaceConstants';
 import { attachParams } from '@/utils/urlHelper';
@@ -104,11 +102,6 @@ const Home = () => {
               className="h-full overflow-auto"
             />
 
-            {/* Hero Banner */}
-            {/* <div className="h-80 w-full py-8">
-              <Image alt="Banner" src={BannerSvg} className="size-full" />
-            </div> */}
-
             {/* Active Product Section */}
             <Heading
               title={HomePageSectionNames.ActiveProduct.title}
@@ -118,24 +111,6 @@ const Home = () => {
                 {productsData?.activeProducts?.map(
                   (ele: ActiveProductTypes, i: number) => (
                     <ActiveProductCard
-                      key={i}
-                      data={ele}
-                      loading={!!loaderGetProducts}
-                    />
-                  )
-                )}
-              </div>
-            </Heading>
-
-            {/* Available Product Section */}
-            <Heading
-              title={HomePageSectionNames.AvaliableProduct.title}
-              subTitle={HomePageSectionNames.AvaliableProduct.subTitle}
-            >
-              <div className="grid grid-cols-4 gap-5">
-                {productsData?.availableProducts?.map(
-                  (ele: AvaliableProductTypes, i: number) => (
-                    <AvaliableProductcard
                       key={i}
                       data={ele}
                       loading={!!loaderGetProducts}
