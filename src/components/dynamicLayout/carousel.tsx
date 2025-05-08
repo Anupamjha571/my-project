@@ -211,7 +211,7 @@ const Carousel = ({
   };
 
   return (
-    <div className={`slider-container ${isSingleData ? 'px-3' : ''}`}>
+    <div className={`slider-container ${isSingleData ? 'px-3 sm:px-0' : ''}`}>
       {isSingleData ? (
         content?.map((client, index) => {
           if (client?.ty === 'BANNER_WITH_BTN') {
