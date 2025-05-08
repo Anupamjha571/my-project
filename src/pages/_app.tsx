@@ -1,4 +1,6 @@
 import '../styles/global.css';
+import 'slick-carousel/slick/slick.css';
+import 'slick-carousel/slick/slick-theme.css';
 
 import type { AppProps } from 'next/app';
 import { usePathname } from 'next/navigation';
@@ -9,12 +11,12 @@ import { useEffect, useMemo } from 'react';
 import { Toaster } from 'react-hot-toast';
 import { QueryClient, QueryClientProvider } from 'react-query';
 
+import { DetailsProvide } from '@/context/DetailsContext';
 import { SidebarDataProvider } from '@/context/SidebarDataContext';
 import useDisableRightClick from '@/hooks/useDisableRightClick';
 import useWindowDimesions from '@/hooks/useWindowDimensions';
 import MainForDesktop from '@/templates/MainForDesktop';
 import { StepperData } from '@/utils/constants';
-import { DetailsProvide } from '@/context/DetailsContext';
 
 type NextPageWithLayout = {
   getLayout?: (page: ReactElement) => ReactNode;
@@ -51,7 +53,7 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
         <NextTopLoader />
         <DetailsProvide>
           {isDesktopView ? (
-            <div className='relative hidden sm:block'>
+            <div className="relative hidden sm:block">
               {isStepperRoute ? (
                 getOnBoardingLayout(<Component {...pageProps} />)
               ) : (
@@ -59,13 +61,13 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
               )}
             </div>
           ) : (
-            <div className='block sm:hidden'>
+            <div className="block sm:hidden">
               <Component {...pageProps} />
             </div>
           )}
         </DetailsProvide>
         <Toaster
-          position='top-right'
+          position="top-right"
           toastOptions={{
             success: {
               style: {
@@ -82,7 +84,7 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
           }}
         />
 
-        <Script src='https://checkout.razorpay.com/v1/checkout.js' />
+        <Script src="https://checkout.razorpay.com/v1/checkout.js" />
         {/* <Script src='https://sdk.cashfree.com/js/v3/cashfree.js' /> */}
       </QueryClientProvider>
     </>
