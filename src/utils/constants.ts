@@ -844,11 +844,11 @@ export const HomePageSectionNames = {
   },
   AvaliableProduct: {
     title: 'Available products',
-    subTitle: 'Get to know all your account summary',
+    subTitle: 'Get to know our all product',
   },
   Faq: {
     title: 'All your questions answered',
-    subTitle: 'Get to know all your account summary',
+    subTitle: 'Get to know all your queries',
     data: [
       {
         ques: 'What is Kredmint?',

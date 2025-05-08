@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { useCookies } from 'react-cookie';
 import toast from 'react-hot-toast';
 
+import Button from '@/components/Button';
 import KYCFileUploader from '@/components/kyc-file-upload';
 import Loader from '@/components/loader';
 import useNewHttp from '@/hooks/useNewHttp';
@@ -10,7 +11,6 @@ import useWindowDimensions from '@/hooks/useWindowDimensions';
 import { USER_PROFILE_SAVE } from '@/utils/APIConstant';
 import { CookieNames, KycConstantTest } from '@/utils/constants';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
-import Button from '@/components/Button';
 
 const KycDetails: React.FC<OnBoardingProps> = ({ data }) => {
   const { isDesktopView } = useWindowDimensions();
