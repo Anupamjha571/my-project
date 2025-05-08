@@ -1,8 +1,11 @@
 import Image from 'next/image';
+import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
+import { useCookies } from 'react-cookie';
 
 import Button from '@/components/Button';
 import CircleChart from '@/components/circle-chart';
+import { CookieNames } from '@/utils/constants';
 import { capitalize, formatCurrency } from '@/utils/helper';
 import type {
   ActiveProductTypes,
@@ -13,6 +16,8 @@ const ActiveProductCard: React.FC<ActiveProductTypes> = ({
   data,
   walletsData,
 }) => {
+  const router = useRouter();
+  const [cookies] = useCookies(CookieNames);
   const [walletData, setWalletData] = useState<WalletData>({});
   const [percentage, setPercentage] = useState(0);
   const [loader, setLoader] = useState(true);
@@ -79,7 +84,20 @@ const ActiveProductCard: React.FC<ActiveProductTypes> = ({
           <CircleChart seriesNo={[percentage]} color={`#6290FE`} />
         </div>
       </div>
-      <Button btnType="primary" btnName="Manage" loader={false} />
+      <Button
+        btnType="primary"
+        btnName="Manage"
+        loader={false}
+        onClick={() => {
+          if (data?.count === 1) {
+            router.push(
+              `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${cookies?.token}&userId=${data?.profileId}&route=/&version=${cookies?.version}`
+            );
+          } else if (data?.count > 1) {
+            router.push(`/profiles/${data?.accountId}`);
+          }
+        }}
+      />
     </div>
   );
 };
