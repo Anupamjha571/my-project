@@ -1,29 +1,19 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { useCookies } from 'react-cookie';
 
 import DynamicHomePage from '@/components/dynamicLayout';
 import Header from '@/components/headerForDesktop';
-import ActiveProductCard from '@/components/home-page/active-product-card';
-import Heading from '@/components/home-page/heading';
 import Loader from '@/components/loader';
 import { useFetch } from '@/hooks/useFetch';
-import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
 import GlobalTemplate from '@/templates/GlobalTemplate';
-import { ALL_PRODUCTS, HOME_PAGE_LAYOUT } from '@/utils/APIConstant';
-import { CookieNames, HomePageSectionNames } from '@/utils/constants';
+import { HOME_PAGE_LAYOUT } from '@/utils/APIConstant';
+import { CookieNames } from '@/utils/constants';
 import FetchApi from '@/utils/FetchApi';
-import type {
-  ActiveProductTypes,
-  ProductTypes,
-} from '@/utils/interfaceConstants';
-import { attachParams } from '@/utils/urlHelper';
 
 const Home = () => {
   const { isDesktopView } = useWindowDimensions();
   const [cookies] = useCookies(CookieNames);
-  const [errorGetProducts, loaderGetProducts, sendGetProducts] = useNewHttp();
-  const [productsData, setProductsData] = useState({});
 
   const fetchPageData = async () => {
     return FetchApi(HOME_PAGE_LAYOUT, 'GET', {
@@ -42,24 +32,6 @@ const Home = () => {
     name: ['getinvoicesTableData', String(isDesktopView)],
     fn: fetchPageData,
   });
-
-  const getProductRes = (productData: ProductTypes) => {
-    setProductsData(productData?.payload || {});
-  };
-
-  useEffect(() => {
-    const rs = pageData?.payload?.rs;
-    if (!Array.isArray(rs)) return;
-
-    const hasProducts = rs.some((ele) => ele?.t?.toLowerCase() === 'products');
-    if (!hasProducts) return;
-
-    const url = attachParams(ALL_PRODUCTS, {
-      accountId: cookies?.userId,
-    });
-
-    sendGetProducts(url.href, 'GET', null, getProductRes);
-  }, [pageData?.payload?.rs]);
 
   const isLoading = pageDataLoading || isPageDataFetching;
 
@@ -101,24 +73,6 @@ const Home = () => {
               pageData={pageData}
               className="h-full overflow-auto"
             />
-
-            {/* Active Product Section */}
-            <Heading
-              title={HomePageSectionNames.ActiveProduct.title}
-              subTitle={HomePageSectionNames.ActiveProduct.subTitle}
-            >
-              <div className="grid grid-cols-3 gap-5">
-                {productsData?.activeProducts?.map(
-                  (ele: ActiveProductTypes, i: number) => (
-                    <ActiveProductCard
-                      key={i}
-                      data={ele}
-                      loading={!!loaderGetProducts}
-                    />
-                  )
-                )}
-              </div>
-            </Heading>
           </div>
         </div>
       )}

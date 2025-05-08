@@ -4,6 +4,7 @@ import { HomePageSectionNames } from '@/utils/constants';
 import type { CtaType, SubType, TyType } from '@/utils/interfaceConstants';
 
 import Accordion from '../accordion';
+import ActiveProduct from '../home-page/active-product-card/active-product';
 import AvaliableProductcard from '../home-page/avaliable-product-card';
 import Heading from '../home-page/heading';
 import Carousel from './carousel';
@@ -90,11 +91,7 @@ const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
             );
           }
           if (layout?.ty === 'ACTIVE_PRODUCTS') {
-            return (
-              <Heading title={layout?.t} subTitle={layout?.st} key={ind}>
-                {''}
-              </Heading>
-            );
+            return <ActiveProduct key={ind} layout={layout} />;
           }
           return null;
         })}

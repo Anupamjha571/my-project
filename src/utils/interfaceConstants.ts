@@ -160,6 +160,12 @@ export interface AvaliableProductTypes {
   loading?: boolean;
 }
 
+export interface WalletData {
+  availableCredit: number;
+  creditLimit: number;
+  productType: string;
+}
+
 export interface ActiveProductTypes {
   data: {
     id: string;
@@ -169,6 +175,7 @@ export interface ActiveProductTypes {
     description: string;
     type: string;
   };
+  walletsData: WalletData[];
   loading?: boolean;
 }
 

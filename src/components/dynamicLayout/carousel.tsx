@@ -1,8 +1,10 @@
 import Image from 'next/image';
 import { useRouter } from 'next/router';
 import React, { useState } from 'react';
+import { useCookies } from 'react-cookie';
 import Slider from 'react-slick';
 
+import { CookieNames } from '@/utils/constants';
 import type {
   CtaActionType,
   CtaType,
@@ -31,10 +33,16 @@ interface CarouselInterface {
   isSingleData?: boolean;
 }
 
-const handlePageRef = (action: CtaActionType, router: any) => {
+const handlePageRef = (
+  action: CtaActionType,
+  router: any,
+  cookies?: { userId: string; token: string; version: string }
+) => {
   switch (action) {
     case 'LOAN_DASHBOARD':
-      router.push('/loans');
+      router.push(
+        `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${cookies?.userId}&token=${cookies?.token}&route=loans&version=${cookies?.version}`
+      );
       break;
     case 'OFFER_DASHBOARD':
       router.push('/offers');
@@ -45,11 +53,15 @@ const handlePageRef = (action: CtaActionType, router: any) => {
   }
   // /loans/
 };
-const handleClickCarousel = (cta: CtaType, router: any) => {
+const handleClickCarousel = (
+  cta: CtaType,
+  router: any,
+  cookies: { userId: string; token: string; version: string }
+) => {
   if (!cta) return;
   switch (cta?.acTy) {
     case 'PAGE_REF':
-      handlePageRef(cta?.action, router);
+      handlePageRef(cta?.action, router, cookies);
       break;
     case 'URL':
       window.open(cta?.action, '_blank', 'noopener,noreferrer');
@@ -62,7 +74,7 @@ const handleClickCarousel = (cta: CtaType, router: any) => {
       break;
   }
 };
-const BannerWithBtn = ({ client }: { client: ClientType }) => {
+const BannerWithBtn = ({ client, cookies }: { client: ClientType }) => {
   const router = useRouter();
   return (
     <div
@@ -78,7 +90,7 @@ const BannerWithBtn = ({ client }: { client: ClientType }) => {
           btnName={client?.cta?.t || 'Check Now'}
           btnType="secondary"
           className="!rounded-full !p-1"
-          onClick={() => handleClickCarousel(client?.cta, router)}
+          onClick={() => handleClickCarousel(client?.cta, router, cookies)}
         />
       </div>
       <img src={client?.icon} alt="" className="h-full object-contain" />
@@ -86,12 +98,12 @@ const BannerWithBtn = ({ client }: { client: ClientType }) => {
   );
 };
 
-const BannerWithoutBtn = ({ client }: { client: ClientType }) => {
+const BannerWithoutBtn = ({ client, cookies }: { client: ClientType }) => {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(true);
   return (
     <div
-      onClick={() => handleClickCarousel(client?.cta, router)}
+      onClick={() => handleClickCarousel(client?.cta, router, cookies)}
       className={`relative !flex size-full items-center justify-between overflow-hidden sm:h-80 sm:rounded-2xl sm:object-cover`}
       style={{ background: `#${client?.bgClr || ''}` }}
     >
@@ -120,6 +132,7 @@ const Carousel = ({
   mdSlidesToShow = 3,
   isSingleData = false,
 }: CarouselInterface) => {
+  const [cookies] = useCookies(CookieNames);
   const settings = {
     dots,
     infinite: true,
@@ -181,9 +194,13 @@ const Carousel = ({
       {isSingleData ? (
         content?.map((client, index) => {
           if (client?.ty === 'BANNER_WITH_BTN') {
-            return <BannerWithBtn key={index} client={client} />;
+            return (
+              <BannerWithBtn key={index} client={client} cookies={cookies} />
+            );
           }
-          return <BannerWithoutBtn key={index} client={client} />;
+          return (
+            <BannerWithoutBtn key={index} client={client} cookies={cookies} />
+          );
         })
       ) : (
         <Slider {...settings}>
@@ -191,13 +208,21 @@ const Carousel = ({
             if (client?.ty === 'BANNER_WITH_BTN') {
               return (
                 <div key={index}>
-                  <BannerWithBtn key={index} client={client} />
+                  <BannerWithBtn
+                    key={index}
+                    client={client}
+                    cookies={cookies}
+                  />
                 </div>
               );
             }
             return (
               <div key={index}>
-                <BannerWithoutBtn key={index} client={client} />
+                <BannerWithoutBtn
+                  key={index}
+                  client={client}
+                  cookies={cookies}
+                />
               </div>
             );
             // return (

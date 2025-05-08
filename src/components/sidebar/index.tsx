@@ -28,8 +28,8 @@ const SideBar = ({
         {sideBarConstant.map((ele, i: number) => {
           const route = getPath(ele?.fieldName);
           return (
-            <>
-              <li key={i} className="mt-2" onClick={() => onSideBarClick(ele)}>
+            <React.Fragment key={i}>
+              <li className="mt-2" onClick={() => onSideBarClick(ele)}>
                 <a className="pl-0 text-sm font-medium text-black-10">
                   <img
                     src={ele.icon.src}
@@ -39,7 +39,7 @@ const SideBar = ({
                   {ele?.fieldName}
                 </a>
               </li>
-            </>
+            </React.Fragment>
           );
         })}
       </ul>
