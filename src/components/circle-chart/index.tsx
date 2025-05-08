@@ -11,7 +11,6 @@ interface CircleChartProps {
 }
 
 const CircleChart: React.FC<CircleChartProps> = ({ seriesNo, color }) => {
-  const [series] = useState(seriesNo);
   const [options] = useState({
     chart: {
       height: 80, // Set the chart height to 80px
@@ -35,7 +34,7 @@ const CircleChart: React.FC<CircleChartProps> = ({ seriesNo, color }) => {
       <div id="chart">
         <ReactApexChart
           options={options}
-          series={series}
+          series={seriesNo}
           type="radialBar"
           height={350}
         />
