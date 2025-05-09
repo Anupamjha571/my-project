@@ -59,7 +59,7 @@ const Login = () => {
         router?.query?.partnerId || ''
       }&productType=${router?.query?.product || ''}&clientToken=${
         router?.query?.clientToken || ''
-      }`,
+      }&programId=${router.query?.programId || ''}`,
       'POST',
       body,
       getRes,

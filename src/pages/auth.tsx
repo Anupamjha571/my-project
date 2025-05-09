@@ -49,18 +49,10 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     };
   }
 
-  if (
-    context.query?.productId &&
-    context.query?.lenderId &&
-    context.query?.anchorId
-  ) {
+  if (context.query?.programId) {
     return {
       redirect: {
-        destination: `/login?lenderId=${
-          context.query?.productId || ''
-        }&lenderId=${context.query?.lenderId || ''}&anchorId=${
-          context.query?.anchorId || ''
-        }`,
+        destination: `/login?programId=${context.query?.programId || ''}`,
         permanent: false,
       },
     };
