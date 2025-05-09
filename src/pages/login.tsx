@@ -53,13 +53,16 @@ const Login = () => {
       medium: 'SMS',
       meta: {},
     };
+
+    if (router.query?.programId)
+      setCookie('programId', router.query?.programId, { path: '/' });
     sendPostReq?.(
       // SEND_OTP,
       `${hostUrl}/api/auth/login/?mobile=${data.phoneNumber}&partnerId=${
         router?.query?.partnerId || ''
       }&productType=${router?.query?.product || ''}&clientToken=${
         router?.query?.clientToken || ''
-      }`,
+      }&programId=${router.query?.programId || ''}`,
       'POST',
       body,
       getRes,
