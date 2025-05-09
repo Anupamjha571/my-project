@@ -6,8 +6,13 @@ import { useCookies } from 'react-cookie';
 import Loader from '@/components/loader';
 import { CookieNames } from '@/utils/constants';
 
-const Auth = (props) => {
-  const [_, setCookie, removeCookie] = useCookies(CookieNames);
+interface AuthProps {
+  token: string;
+  userid: string;
+}
+
+const Auth: React.FC<AuthProps> = (props) => {
+  const [cookies, setCookie, removeCookie] = useCookies(CookieNames);
   const router = useRouter();
 
   useEffect(() => {
@@ -34,13 +39,29 @@ const Auth = (props) => {
 export default Auth;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
-  const { token, userId } = context.query;
-
-  if (token && userId) {
+  if (context.query?.token && context.query?.userId) {
+    const { token, userId } = context.query;
     return {
       props: {
         token,
         userid: userId,
+      },
+    };
+  }
+
+  if (
+    context.query?.productId &&
+    context.query?.lenderId &&
+    context.query?.anchorId
+  ) {
+    return {
+      redirect: {
+        destination: `/login?lenderId=${
+          context.query?.productId || ''
+        }&lenderId=${context.query?.lenderId || ''}&anchorId=${
+          context.query?.anchorId || ''
+        }`,
+        permanent: false,
       },
     };
   }
