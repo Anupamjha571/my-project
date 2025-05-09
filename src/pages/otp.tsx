@@ -140,8 +140,8 @@ const Index = () => {
     setCookie('refreshToken', data?.refresh_token, { path: '/' });
     setCookie('version', data?.version, { path: '/' });
 
-    router.replace('/');
-    return;
+    // router.replace('/');
+    // return;
     if (data?.error) {
       toast.error(data?.error_description);
       return;
@@ -270,9 +270,9 @@ const Index = () => {
       subTitle={OtpScreenText.subTitle}
       headerText={OtpScreenText.headerText}
     >
-      <div className='relative'>
+      <div className="relative">
         {(loading || loader || loadingAccReq) && (
-          <div className='absolute left-2/4 top-2/4'>
+          <div className="absolute left-2/4 top-2/4">
             <Loader />
           </div>
         )}
@@ -280,74 +280,74 @@ const Index = () => {
         <div
           className={`${(loading || loader || loadingAccReq) && 'opacity-45'}`}
         >
-          <div className='flex flex-col gap-12'>
-            <div className=' flex items-center gap-3'>
+          <div className="flex flex-col gap-12">
+            <div className=" flex items-center gap-3">
               <Image
                 src={BackArrow}
-                alt='BackIcon'
-                className='hidden cursor-pointer sm:block'
+                alt="BackIcon"
+                className="hidden cursor-pointer sm:block"
                 onClick={() => router.back()}
               />
-              <p className=' hidden text-base font-medium sm:block'>Go back </p>
+              <p className=" hidden text-base font-medium sm:block">Go back </p>
             </div>
 
-            <p className=' hidden text-base font-medium sm:block'>
+            <p className=" hidden text-base font-medium sm:block">
               Enter the 4 digit OTP you received on{' '}
             </p>
           </div>
-          <p className='mt-2 text-sm font-normal'>
+          <p className="mt-2 text-sm font-normal">
             +91 {mobileNum}{' '}
             <span
-              className='cursor-pointer text-blue-100 underline'
+              className="cursor-pointer text-blue-100 underline"
               onClick={async () => router.push('/login')}
             >
               {' '}
               Edit
             </span>{' '}
           </p>
-          <div className='mt-6'></div>
+          <div className="mt-6"></div>
           <form onSubmit={handleSubmit(onSubmit)}>
-            <div className='mt-6 flex items-center justify-start gap-3'>
+            <div className="mt-6 flex items-center justify-start gap-3">
               {[0, 1, 2, 3].map((i) => (
                 <input
                   key={i}
-                  type='number'
+                  type="number"
                   id={`pin[${i}]`}
                   maxLength={1}
                   autoFocus
                   {...register(`pin[${i}]`, { required: true })}
                   onChange={(e) => handleChange(e, i)}
                   onKeyDown={(e) => handleKeyDown(e, i)}
-                  placeholder='-'
-                  className='size-11 rounded-lg border border-solid border-gray-0 text-center text-base outline-[#8CB4FB]'
+                  placeholder="-"
+                  className="size-11 rounded-lg border border-solid border-gray-0 text-center text-base outline-[#8CB4FB]"
                 />
               ))}
             </div>
 
             {timeLeft <= 0 ? (
               <>
-                <p className='mt-14 text-xs font-normal opacity-80 sm:mt-14'>
+                <p className="mt-14 text-xs font-normal opacity-80 sm:mt-14">
                   Resend OTP via WhatsApp or SMS
                 </p>
 
-                <div className='mt-4 flex w-[84%] items-center justify-between gap-4'>
+                <div className="mt-4 flex w-[84%] items-center justify-between gap-4">
                   <Button
                     btnImg={SMSSVG}
                     btnName={OtpScreenText.sms}
                     onClick={() => resendOtp('SMS')}
-                    className='flex items-center gap-1 border-yellow-10 bg-yellow-10 text-xs font-normal text-yellow-c1'
+                    className="flex items-center gap-1 border-yellow-10 bg-yellow-10 text-xs font-normal text-yellow-c1"
                   />
-                  <p className='text-xs font-normal opacity-60'>OR</p>
+                  <p className="text-xs font-normal opacity-60">OR</p>
                   <Button
                     btnImg={WhatsappSvg}
                     onClick={() => resendOtp('WHATSAPP')}
                     btnName={OtpScreenText.whatsApp}
-                    className='flex items-center gap-1 border-green-0 bg-green-0 text-xs font-normal text-green-10'
+                    className="flex items-center gap-1 border-green-0 bg-green-0 text-xs font-normal text-green-10"
                   />
                 </div>
               </>
             ) : (
-              <p className='mt-14 text-xs font-normal opacity-80 sm:mt-14'>
+              <p className="mt-14 text-xs font-normal opacity-80 sm:mt-14">
                 Didn&apos;t receive the OTP? Retry in <b>{timeLeft}</b> seconds
                 via:
               </p>
