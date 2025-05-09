@@ -148,6 +148,9 @@ const Index = () => {
     }
 
     if (data?.version === 'v2' && cookies?.programId) {
+      setCookie('userId', data?.accountId || data?.profiles?.[0]?.id, {
+        path: '/',
+      });
       await router.replace('/on-boarding');
       return;
     }
