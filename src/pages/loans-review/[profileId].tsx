@@ -2,8 +2,8 @@ import React from 'react';
 
 import Header from '@/components/header';
 
-import Card from './card';
-import OverAllLimit from './over-all-limit';
+import Card from '../../components/loans-review-components/card';
+import OverAllLimit from '../../components/loans-review-components/over-all-limit';
 
 const Profiles = () => {
   return (
