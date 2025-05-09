@@ -149,6 +149,7 @@ const Index = () => {
 
     if (data?.version === 'v2' && cookies?.programId) {
       await router.replace('/on-boarding');
+      return;
     }
 
     if (data?.version === 'v2') {
