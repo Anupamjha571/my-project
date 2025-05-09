@@ -14,7 +14,7 @@ import Heading from '@/components/home-page/heading';
 const ProductDetails = () => {
   const isLoading = false;
   return (
-    <div className={isLoading ? 'opacity-35' : ''}>
+    <div className={`pb-10 ${isLoading ? 'opacity-35' : ''}`}>
       <Header />
 
       <div className="bg-white-300 px-11 pt-9">
