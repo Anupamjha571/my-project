@@ -108,7 +108,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     }
 
     if (data?.payload?.page?.category === undefined)
-      window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${cookies?.token}&userId=${cookies?.userId}&version=${cookies?.version}`;
+      window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${cookies?.token}&userId=${cookies?.userId}&version=${cookies?.version}&route=/`;
   }, [data?.payload?.page?.category, cookies, isDesktopView]);
 
   const renderComponent = () => {
@@ -598,7 +598,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
           {renderComponent() ? (
             renderComponent()
           ) : (
-            <div className='mt-5'>
+            <div className="mt-5">
               <FormWrapper
                 btnText={'Proceed'}
                 form={fields}
