@@ -1,4 +1,3 @@
-import heading from '@/components/home-page/heading';
 import PrivacySvg from '@/public/privacy.svg';
 import RbiSvg from '@/public/RBI.svg';
 import SecureSvg from '@/public/secure2.svg';
@@ -12,6 +11,7 @@ export const CookieNames = [
   'accountId',
   'refreshToken',
   'version',
+  'programId',
 ];
 
 export const GST_ERROR_MSG = 'Enter Valid GST number';

@@ -147,6 +147,10 @@ const Index = () => {
       return;
     }
 
+    if (data?.version === 'v2' && cookies?.programId) {
+      await router.replace('/on-boarding');
+    }
+
     if (data?.version === 'v2') {
       await router.replace({
         pathname: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth`,
@@ -154,6 +158,7 @@ const Index = () => {
           token: data?.access_token,
           userId: data?.profiles?.[0]?.id,
           version: data?.version,
+          route: '/',
         },
       });
 
