@@ -64,12 +64,14 @@ module.exports = {
           c11: '#676767',
           c12: '#9E9E9E',
           c13: '#EDEDED',
+          c14: '#605F5F',
         },
         blue: {
           100: '#244CA1',
           c1: '#EDF7FF',
           c2: '#F5FAFF',
           c3: '#F0F7FF',
+          c4: '#E7F2FB',
         },
         white: {
           0: '#FFFFFF',
@@ -103,6 +105,7 @@ module.exports = {
           c2: '#E8EFFF',
           c3: '#202020',
           c4: '#000',
+          c5: '#3B3B3B',
         },
         shadow: {
           0: '0px 0px 14px rgba(0, 0, 0, 0.25)',

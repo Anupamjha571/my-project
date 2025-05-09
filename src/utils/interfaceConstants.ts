@@ -156,6 +156,7 @@ export interface AvaliableProductTypes {
     icon: string;
     st: string;
     type: string;
+    subTy: string;
   };
   loading?: boolean;
 }

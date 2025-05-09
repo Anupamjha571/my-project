@@ -1,3 +1,4 @@
+import heading from '@/components/home-page/heading';
 import PrivacySvg from '@/public/privacy.svg';
 import RbiSvg from '@/public/RBI.svg';
 import SecureSvg from '@/public/secure2.svg';
@@ -1246,3 +1247,37 @@ export const routes = [
   { pageType: 'Documents', path: '/documents' },
   { pageType: 'Help & Support', path: '/history-queries' },
 ];
+
+export const IntroductionScreenConstant = {
+  heading: 'Invoice discounting',
+  desc: `Innovative solution to help business unlock cash flow from their outstanding invoices.`,
+  label: `Why choose Kredmint’s Invoice Discounting?`,
+  ques: [
+    'Pay only what’s stated - no surprises.',
+    `No paperwork needed - apply digitally.`,
+    `Fast processing with 95% approval rate.`,
+    `Fast processing with 95% approval rate.`,
+  ],
+  BasicRequirements: {
+    title: 'Basic requirements for approval',
+    subTitle: 'Get to know all your account summary',
+    cards: [
+      { heading: '6 months bank statement', desc: 'Subtext', img: '' },
+      { heading: '6 months bank statement', desc: 'Subtext', img: '' },
+      { heading: '6 months bank statement', desc: 'Subtext', img: '' },
+      { heading: '6 months bank statement', desc: 'Subtext', img: '' },
+      { heading: '6 months bank statement', desc: 'Subtext', img: '' },
+    ],
+  },
+  HowWorks: {
+    title: 'How does it work?',
+    subTitle: 'Get to know all your account summary',
+    cards: [
+      { heading: '6 months bank statement', desc: 'Subtext', img: '' },
+      { heading: '6 months bank statement', desc: 'Subtext', img: '' },
+      { heading: '6 months bank statement', desc: 'Subtext', img: '' },
+      { heading: '6 months bank statement', desc: 'Subtext', img: '' },
+      { heading: '6 months bank statement', desc: 'Subtext', img: '' },
+    ],
+  },
+};

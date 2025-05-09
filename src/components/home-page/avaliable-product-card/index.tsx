@@ -52,7 +52,7 @@ const AvaliableProductcard: React.FC<AvaliableProductTypes> = ({
             ) : null}
 
             <Link
-              href={'#'}
+              href={`/product-details/${data?.subTy}`}
               className="flex items-center gap-2 text-xs font-medium text-blue-900"
             >
               <span>View more </span>
