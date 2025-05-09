@@ -174,6 +174,7 @@ const Index = () => {
           token: data?.access_token,
           userId: data?.id,
           version: data?.version,
+          mobile: mobileNum,
         },
       });
     }
