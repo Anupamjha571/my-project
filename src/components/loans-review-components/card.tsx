@@ -27,14 +27,14 @@ const Card = () => {
       <div className="mb-4 mt-1 flex justify-between">
         <div className="flex flex-col gap-4">
           <div className="flex items-center gap-2">
-            <div className="size-3 rounded-[50px] bg-[#D4E0FF]"></div>
+            <div className="size-3 rounded-[50px] bg-[#477DFF]"></div>
             <div className="flex flex-col gap-2">
               <p className="text-sm font-medium">₹1,00,000</p>
               <p className="text-xs font-normal opacity-60">Limit approved </p>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <div className="size-3 rounded-[50px] bg-[#477DFF]"></div>
+            <div className="size-3 rounded-[50px] bg-[#D4E0FF]"></div>
             <div className="flex flex-col gap-2">
               <p className="text-sm font-medium">₹1,00,000</p>
               <p className="text-xs font-normal opacity-60">Limit left </p>

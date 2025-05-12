@@ -370,7 +370,7 @@ export function convertToTitleCase(str: string | undefined) {
   const trimmedStr = str?.replace(/^\/|\/$/g, '');
 
   // Split the string by hyphen
-  const words = trimmedStr?.split(/[-/]/);
+  const words = trimmedStr?.split(/[_/]/);
 
   // Capitalize the first letter of each word and join them with a space
   const titleCaseStr = words
