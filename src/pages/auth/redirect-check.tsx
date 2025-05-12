@@ -68,7 +68,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       };
     }
 
-    // Case 2: One active profile – redirect to auth
+    // Case 2: One active profile – redirect to single loan journey
     if (profiles?.length === 1 && profiles[0]?.active) {
       return {
         redirect: {
