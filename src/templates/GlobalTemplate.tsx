@@ -130,6 +130,7 @@ const GlobalTemplate = (props: IMainProps) => {
           });
         }
         await router.replace('/login');
+        return;
       }
     }
     const url = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${cookies?.userId}&token=${cookies?.token}&route=${i?.pathName}&version=${cookies?.version}`;

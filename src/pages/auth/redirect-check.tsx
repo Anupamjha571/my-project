@@ -33,62 +33,72 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   const token = cookies?.token;
 
-  if (context.query?.accountId && context.query?.productType) {
-    const { accountId, productType } = context.query;
+  const { accountId, productType } = context.query || {};
 
-    try {
-      const url = attachParams(GET_PROFILE_BY_PRODUCT, {
-        accountId,
-        productType,
-      });
+  // Redirect to login if required query params are missing
+  if (!accountId || !productType) {
+    return {
+      redirect: {
+        destination: '/login',
+        permanent: false,
+      },
+    };
+  }
 
-      const getProfileRes = await fetch(url.href, {
-        method: 'GET',
-        headers: { Authorization: `Bearer ${token}` },
-      });
+  try {
+    const url = attachParams(GET_PROFILE_BY_PRODUCT, {
+      accountId,
+      productType,
+    });
 
-      const getProfileData = await getProfileRes.json();
+    const response = await fetch(url.href, {
+      method: 'GET',
+      headers: { Authorization: `Bearer ${token}` },
+    });
 
-      let route;
+    const data = await response.json();
+    const profiles = data?.payload || [];
 
-      if (getProfileData?.payload?.length > 1) {
-        route = `/loans-review/${context.query?.productType}`;
-      } else if (
-        getProfileData?.payload?.length === 1 &&
-        getProfileData?.payload?.[0]?.active
-      ) {
-        return {
-          redirect: {
-            destination: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${accountId}&token=${token}&route=loans&version=v2`,
-            permanent: false,
-          },
-        };
-      } else if (
-        getProfileData?.payload?.length === 1 &&
-        !getProfileData?.payload?.[0]?.active
-      ) {
-        route = `/on-boarding`;
-      }
-
+    // Case 1: Multiple profiles – go to review
+    if (profiles?.length > 1) {
       return {
         props: {
-          route: route || '/',
-        },
-      };
-    } catch (error) {
-      console.error('Error in fetching get profiles data:', error);
-      return {
-        props: {
-          route: '/',
+          route: `/loans-review/${productType}`,
         },
       };
     }
-  }
 
-  return {
-    redirect: {
-      destination: '/login',
-      permanent: false,
-    },
-  };
+    // Case 2: One active profile – redirect to auth
+    if (profiles?.length === 1 && profiles[0]?.active) {
+      return {
+        redirect: {
+          destination: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${accountId}&token=${token}&route=loans&version=v2`,
+          permanent: false,
+        },
+      };
+    }
+
+    // Case 3: One inactive profile – go to onboarding
+    if (profiles?.length === 1 && !profiles[0]?.active) {
+      return {
+        props: {
+          route: '/on-boarding',
+        },
+      };
+    }
+
+    // Default fallback
+    return {
+      props: {
+        route: '/',
+      },
+    };
+  } catch (error) {
+    console.error('Error fetching profile data:', error);
+    return {
+      props: {
+        route: '/',
+      },
+    };
+  }
 }
