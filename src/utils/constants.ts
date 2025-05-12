@@ -12,6 +12,8 @@ export const CookieNames = [
   'refreshToken',
   'version',
   'programId',
+  'accountId',
+  'productType',
 ];
 
 export const GST_ERROR_MSG = 'Enter Valid GST number';

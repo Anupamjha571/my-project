@@ -156,15 +156,17 @@ const Index = () => {
     }
 
     if (data?.version === 'v2') {
-      await router.replace({
-        pathname: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth`,
-        query: {
-          token: data?.access_token,
-          userId: data?.profiles?.[0]?.id,
-          version: data?.version,
-          route: '/',
-        },
-      });
+      await router.replace('/');
+
+      // await router.replace({
+      //   pathname: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth`,
+      //   query: {
+      //     token: data?.access_token,
+      //     userId: data?.profiles?.[0]?.id,
+      //     version: data?.version,
+      //     route: '/',
+      //   },
+      // });
 
       // await router.replace({
       //   pathname: `/on-boarding`,

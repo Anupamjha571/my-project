@@ -1,0 +1,104 @@
+import type { GetServerSidePropsContext } from 'next';
+import { useRouter } from 'next/router';
+import React, { useEffect } from 'react';
+
+import Loader from '@/components/loader';
+import { GET_PROFILE_BY_PRODUCT } from '@/utils/APIConstant';
+import { parseCookies } from '@/utils/helper';
+import { attachParams } from '@/utils/urlHelper';
+
+interface RedirectCheckProps {
+  route?: string;
+}
+
+const RedirectCheck: React.FC<RedirectCheckProps> = (props) => {
+  const router = useRouter();
+
+  useEffect(() => {
+    if (props?.route) {
+      router.replace(`/${props?.route}`);
+    }
+  }, [props]);
+  return (
+    <div className="flex h-screen items-center justify-center ">
+      <Loader />
+    </div>
+  );
+};
+
+export default RedirectCheck;
+
+export async function getServerSideProps(context: GetServerSidePropsContext) {
+  const cookies = parseCookies(context.req);
+
+  const token = cookies?.token;
+
+  const { accountId, productType } = context.query || {};
+
+  // Redirect to login if required query params are missing
+  if (!accountId || !productType) {
+    return {
+      redirect: {
+        destination: '/login',
+        permanent: false,
+      },
+    };
+  }
+
+  try {
+    const url = attachParams(GET_PROFILE_BY_PRODUCT, {
+      accountId,
+      productType,
+    });
+
+    const response = await fetch(url.href, {
+      method: 'GET',
+      headers: { Authorization: `Bearer ${token}` },
+    });
+
+    const data = await response.json();
+    const profiles = data?.payload || [];
+
+    // Case 1: Multiple profiles – go to review
+    if (profiles?.length > 1) {
+      return {
+        props: {
+          route: `/loans-review/${productType}`,
+        },
+      };
+    }
+
+    // Case 2: One active profile – redirect to single loan journey
+    if (profiles?.length === 1 && profiles[0]?.active) {
+      return {
+        redirect: {
+          destination: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${accountId}&token=${token}&route=loans&version=v2`,
+          permanent: false,
+        },
+      };
+    }
+
+    // Case 3: One inactive profile – go to onboarding
+    if (profiles?.length === 1 && !profiles[0]?.active) {
+      return {
+        props: {
+          route: '/on-boarding',
+        },
+      };
+    }
+
+    // Default fallback
+    return {
+      props: {
+        route: '/',
+      },
+    };
+  } catch (error) {
+    console.error('Error fetching profile data:', error);
+    return {
+      props: {
+        route: '/',
+      },
+    };
+  }
+}
