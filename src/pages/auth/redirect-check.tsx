@@ -32,11 +32,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const cookies = parseCookies(context.req);
 
   const token = cookies?.token;
-  console.log(cookies?.token, { cookies });
 
   if (context.query?.accountId && context.query?.productType) {
     const { accountId, productType } = context.query;
-    console.log({ accountId });
 
     try {
       const url = attachParams(GET_PROFILE_BY_PRODUCT, {
