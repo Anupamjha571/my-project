@@ -76,3 +76,5 @@ export const LOG_OUT = `${process.env.NEXT_PUBLIC_AUTH_V1}/auth/oauth/logout`;
 export const GET_BRAND_BY_ID = `${MASTER_CONFIG_V1}/coupon/brand/categoryId`;
 export const GET_COUPONS_BY_BRAND = `${MASTER_CONFIG_V1}/coupon/brandId`;
 export const GET_WALLET_BY_ACCOUNT_ID = `${process.env.NEXT_PUBLIC_LEAD}/lead/dashboard/wallet`;
+
+export const GET_PROFILE_BY_PRODUCT = `${process.env.NEXT_PUBLIC_LEAD}/lead/dashboard/profile/product`;

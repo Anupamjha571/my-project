@@ -9,6 +9,9 @@ import { CookieNames } from '@/utils/constants';
 interface AuthProps {
   token: string;
   userid: string;
+  productType: string;
+  accountId: string;
+  route: string;
 }
 
 const Auth: React.FC<AuthProps> = (props) => {
@@ -16,16 +19,25 @@ const Auth: React.FC<AuthProps> = (props) => {
   const router = useRouter();
 
   useEffect(() => {
-    removeCookie('userId', { path: '/' });
-    removeCookie('token', { path: '/' });
+    CookieNames.forEach((cookie) => {
+      removeCookie(cookie, { path: '/' });
+    });
+
+    setCookie('version', 'v2');
+
+    if (props?.token) setCookie('token', props.token, { path: '/' });
+    if (props?.userid) setCookie('userId', props.userid, { path: '/' });
 
     if (props?.userid && props?.token) {
-      setCookie('userId', props.userid, { path: '/' });
-      setCookie('token', props.token, { path: '/' });
-      setCookie('version', 'v2');
-
       // Redirect after cookies are set
       router.replace({ pathname: '/on-boarding', query: { pageId: '' } });
+    }
+
+    if (props?.productType && props?.accountId && props?.route) {
+      setCookie('productType', props.productType, { path: '/' });
+      setCookie('userId', props.accountId, { path: '/' });
+
+      router.replace(`/${props?.route}`);
     }
   }, [props]);
 
@@ -45,6 +57,22 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       props: {
         token,
         userid: userId,
+      },
+    };
+  }
+
+  if (
+    context.query?.token &&
+    context.query?.accountId &&
+    context.query?.productType
+  ) {
+    const { token, accountId, productType } = context.query;
+    return {
+      props: {
+        token,
+        productType,
+        accountId,
+        route: `auth/redirect-check?accountId=${accountId}&productType=${productType}`,
       },
     };
   }
