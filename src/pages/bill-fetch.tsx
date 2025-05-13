@@ -1,10 +1,11 @@
 import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
+import { useForm } from 'react-hook-form';
 import { toast } from 'react-hot-toast';
 
-import Button from '@/components/oldButton';
 import Loader from '@/components/loader';
+import Button from '@/components/oldButton';
 import CustomerCard from '@/components/payment-success-components/customer-card';
 import Seperator from '@/components/payment-success-components/seperator';
 import useEasebuzzLoadScript from '@/hooks/useLoadScript';
@@ -13,10 +14,9 @@ import BillFetchSvg from '@/public/bill-fetch.svg';
 import DetailsTemplate from '@/templates/DetailsTemplate';
 import { BILL_SESSION, BILL_SESSION_PATCH } from '@/utils/APIConstant';
 import { callFlutterHandlers, formatCurrency } from '@/utils/helper';
+
 import { formatHeading } from './bill-screen';
 import { Input } from './details-to-fetch-bills';
-import { useForm } from 'react-hook-form';
-import { CookieNames } from '@/utils/constants';
 
 const billDetails = {
   heading: 'Total Due',
@@ -29,13 +29,12 @@ export function capitalizeFirstLetter(val: string) {
 
 const BillFetch = () => {
   const router = useRouter();
-  const [_, setCookie] = useCookies(['pgTxnId']);
-  const [cookies] = useCookies(CookieNames);
+  const [cookies, setCookie] = useCookies(['pgTxnId']);
   const [renderData, setRenderData] = useState({});
   useEasebuzzLoadScript(process.env.NEXT_PUBLIC_EASEBUZZ_PG_SCRIPT);
-  const [errorPostReq, loadingPostReq, sendPostReq] = useNewHttp();
+  const [errorPostReq, sendPostReq] = useNewHttp();
   const [loader, setLoader] = useState(false);
-  const [errorPatchreq, loadingPatchReq, sendPatchReq] = useNewHttp();
+  const [errorPatchreq, sendPatchReq] = useNewHttp();
 
   const {
     register,
@@ -172,13 +171,13 @@ const BillFetch = () => {
           ? capitalizeFirstLetter(formatHeading(renderData?.subType))
           : ''
       }
-      className='pb-24'
+      className="pb-24"
       img={BillFetchSvg}
       onClick={() => router.push('/')}
     >
-      <div className='relative'>
+      <div className="relative">
         {loader && (
-          <div className='absolute top-2/4 left-2/4'>
+          <div className="absolute left-2/4 top-2/4">
             <Loader />
           </div>
         )}
@@ -191,7 +190,7 @@ const BillFetch = () => {
           }}
           className={`${loader ? 'opacity-50' : ''}`}
         >
-          <div className='mb-6'>
+          <div className="mb-6">
             {/* {(renderData?.opId || renderData?.opName) && (
               <div className='flex flex-col gap-1 items-center'>
                 {renderData?.opId && (
@@ -210,19 +209,19 @@ const BillFetch = () => {
                 )}
               </div>
             )} */}
-            <div className='mt-4 flex flex-col items-center justify-center gap-2 rounded-t-lg border border-b-0 border-solid border-purple-c1 bg-purple-c1 p-3'>
-              <p className='text-xs font-normal text-black-c1'>
+            <div className="border-purple-c1 bg-purple-c1 mt-4 flex flex-col items-center justify-center gap-2 rounded-t-lg border border-b-0 border-solid p-3">
+              <p className="text-xs font-normal text-black-c1">
                 {billDetails.heading}
               </p>
-              <h1 className='text-2xl font-medium text-black-c1'>
+              <h1 className="text-2xl font-medium text-black-c1">
                 ₹
                 {renderData?.billData?.billAmount
                   ? formatCurrency(renderData?.billData?.billAmount)
                   : 0}
               </h1>
             </div>
-            <div className='flex flex-col items-center justify-center gap-2 rounded-b-lg border  border-solid border-purple-c2 bg-purple-c2 py-[6px]'>
-              <label className='text-xs font-medium text-black-c1'>
+            <div className="border-purple-c2 bg-purple-c2 flex flex-col items-center justify-center gap-2  rounded-b-lg border border-solid py-[6px]">
+              <label className="text-xs font-medium text-black-c1">
                 Bill due on {renderData?.billData?.dueDate}
               </label>
             </div>
@@ -230,15 +229,15 @@ const BillFetch = () => {
           <Seperator />
           {renderData?.subType === 'FAST_TAG' && (
             <>
-              <div className='flex flex-col gap-1 my-2'>
-                <header className='text-xs'>Enter Amount</header>
+              <div className="my-2 flex flex-col gap-1">
+                <header className="text-xs">Enter Amount</header>
                 <Input
                   register={register}
                   label={'Enter Amount'}
                   type={'number'}
-                  inputType='number'
-                  id='amount'
-                  placeholder='Enter Amount'
+                  inputType="number"
+                  id="amount"
+                  placeholder="Enter Amount"
                   form={{
                     required: 'Enter Amount',
                     min: {
@@ -249,7 +248,7 @@ const BillFetch = () => {
                     },
                   }}
                   errors={errors}
-                  errorFields={!!errors['amount']}
+                  errorFields={!!errors.amount}
                   watch={watch}
                 />
               </div>
@@ -261,8 +260,9 @@ const BillFetch = () => {
             ctaText={'Proceed'}
             btnType={''}
             disabled={
-              renderData?.subType !== 'FAST_TAG' &&
-              !renderData?.billData?.billAmount
+              (renderData?.subType !== 'FAST_TAG' &&
+                !renderData?.billData?.billAmount) ||
+              !Math.round(Number(renderData?.billData?.billAmount || 0))
             }
             type={renderData?.subType === 'FAST_TAG' ? 'submit' : 'button'}
             onClick={() => {

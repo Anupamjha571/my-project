@@ -1,18 +1,14 @@
-import type { GetServerSidePropsContext } from 'next';
 import { useRouter } from 'next/router';
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useCookies } from 'react-cookie';
 
-import CreateNewElectricityBill from '@/components/electricity-components/new-electricity-bill';
-import useNewHttp from '@/hooks/useNewHttp';
-import BillFetchSvg from '@/public/bill-fetch.svg';
-import DetailsTemplate from '@/templates/DetailsTemplate';
-import { GET_ALL_OPERATORS, GET_PREV_BILLS } from '@/utils/APIConstant';
-import { fetchWithAuth } from '@/utils/helper';
 import PendingBills from '@/components/electricity-components/pending-bills';
 import Loader from '@/components/loader';
 import Button from '@/components/oldButton';
-import { useCookies } from 'react-cookie';
-import { CookieNames } from '@/utils/constants';
+import useNewHttp from '@/hooks/useNewHttp';
+import BillFetchSvg from '@/public/bill-fetch.svg';
+import DetailsTemplate from '@/templates/DetailsTemplate';
+import { GET_PREV_BILLS } from '@/utils/APIConstant';
 
 export function formatHeading(text: string) {
   return text
@@ -22,11 +18,11 @@ export function formatHeading(text: string) {
 }
 const BillScreen = () => {
   const router = useRouter();
+  const [cookies] = useCookies();
   const [heading, setHeading] = useState('');
-  const [errorDelete, loadingDelete, sendGetReq] = useNewHttp();
+  const [errorGet, sendGetReq] = useNewHttp();
   const [prevBillData, setPrevBillData] = useState([]);
   const [loader, setLoader] = useState(true);
-  const [cookies] = useCookies(CookieNames);
 
   async function getRes(data: type) {
     if (data?.payload && data?.payload?.length > 0) {
@@ -65,13 +61,13 @@ const BillScreen = () => {
       onClick={() => router.push('/')}
     >
       {loader ? (
-        <div className='h-full justify-center items-center flex'>
+        <div className="flex h-full items-center justify-center">
           <Loader />
         </div>
       ) : (
-        <div className='flex flex-col'>
-          <div className='h-full overflow-auto  pb-24'>
-            <PendingBills apiData={prevBillData || []} />
+        <div className="flex flex-col">
+          <div className="h-full overflow-auto  pb-24">
+            <PendingBills apiData={prevBillData || []} setLoader={setLoader} />
           </div>
           <Button
             className={'!capitalize'}

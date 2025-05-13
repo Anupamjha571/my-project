@@ -4,7 +4,7 @@ import { useCookies } from 'react-cookie';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
 
-import Button from '@/components/dynamicLayout/button';
+import Button from '@/components/dynamic-layout/button';
 import Loader from '@/components/loader';
 import { details } from '@/context/DetailsContext';
 import useEasebuzzLoadScript from '@/hooks/useLoadScript';
@@ -199,6 +199,12 @@ const Payment = () => {
                     onWheel={(e: any) => e.target.blur()}
                     {...register('amount', {
                       required: 'Amount is required',
+                      min: {
+                        value: router?.query?.type === 'DONATION' ? 11 : 1,
+                        message: `Amount must be at least ${
+                          router?.query?.type === 'DONATION' ? 11 : 1
+                        } rupees`,
+                      },
                     })}
                   />
                 </div>
