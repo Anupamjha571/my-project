@@ -1,6 +1,6 @@
 // src/components/ProductDetails.tsx
 import { useRouter } from 'next/router';
-import React from 'react';
+import React, { useState } from 'react';
 import { useCookies } from 'react-cookie';
 
 import Accordion from '@/components/accordion';
@@ -132,6 +132,7 @@ const ProductDetails = () => {
   const router = useRouter();
   const [errorGetProfileReq, loadingGetProfileReq, sendGetProfileReq] =
     useNewHttp();
+  const [loader, setLoader] = useState(false);
 
   const fetchPageData = async (view: string) => {
     return FetchApi(
@@ -157,13 +158,15 @@ const ProductDetails = () => {
   });
 
   const isLoading =
-    pageDataLoading || isPageDataFetching || loadingGetProfileReq;
+    pageDataLoading || isPageDataFetching || loadingGetProfileReq || loader;
 
   async function getProfileRes(data) {
+    setLoader(true);
     if (data?.payload) {
       setCookie('profileId', data?.payload, { path: '/' });
       await router.push('/on-boarding');
     }
+    setLoader(false);
   }
 
   const onApplyNow = () => {
