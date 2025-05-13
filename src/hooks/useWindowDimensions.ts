@@ -1,26 +1,21 @@
 import { useEffect, useState } from 'react';
 
 const getWindowDimensions = () => {
-  if (typeof window !== 'undefined') {
-    const { innerWidth: width, innerHeight: height } = window;
-    return { width, height };
-  }
-  return { width: 0, height: 0 };
+  return {
+    width: window.innerWidth,
+    height: window.innerHeight,
+  };
 };
 
 const useWindowDimensions = () => {
-  const isClient = typeof window !== 'undefined';
-
-  const [windowDimensions, setWindowDimensions] = useState(() =>
-    isClient ? getWindowDimensions() : { width: 0, height: 0 }
-  );
-
-  const [isDesktopView, setIsDesktopView] = useState(() =>
-    isClient ? getWindowDimensions().width > 768 : false
-  );
+  const [windowDimensions, setWindowDimensions] = useState({
+    width: 0,
+    height: 0,
+  });
+  const [isDesktopView, setIsDesktopView] = useState(false);
 
   useEffect(() => {
-    if (!isClient) return;
+    if (typeof window === 'undefined') return;
 
     const handleResize = () => {
       const newDimensions = getWindowDimensions();
@@ -28,12 +23,12 @@ const useWindowDimensions = () => {
       setIsDesktopView(newDimensions.width > 768);
     };
 
-    // Set initial size
+    // Initialize on mount
     handleResize();
 
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
-  }, [isClient]);
+  }, []);
 
   return { windowDimensions, isDesktopView };
 };
