@@ -1,11 +1,11 @@
-import { IntroductionScreenConstant } from '@/utils/constants';
 import Image from 'next/image';
 
 import IntroStrokeSvg from '@/public/intro-stroke.svg';
+import { IntroductionScreenConstant } from '@/utils/constants';
 
 const IntroSection = () => (
-  <div className="text-center flex flex-col gap-2">
-    <div className="flex justify-center flex-col items-center">
+  <div className="flex flex-col gap-2 text-center">
+    <div className="flex flex-col items-center justify-center">
       <label className="text-xs font-normal">Introducing</label>
       <Image src={IntroStrokeSvg} alt="IntroStrokeSvg" />
     </div>
