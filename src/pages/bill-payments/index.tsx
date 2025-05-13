@@ -1,13 +1,14 @@
+import React from 'react';
+import { useCookies } from 'react-cookie';
+
 import DynamicHomePage from '@/components/dynamicLayout';
 import { useFetch } from '@/hooks/useFetch';
 import GlobalTemplate from '@/templates/GlobalTemplate';
 import { HOME_PAGE_LAYOUT } from '@/utils/APIConstant';
 import FetchApi from '@/utils/FetchApi';
 import { getWindowDimensions } from '@/utils/helper';
-import React from 'react';
-import { useCookies } from 'react-cookie';
 
-const index = () => {
+const Index = () => {
   const [cookies] = useCookies(['token', 'id', 'onboarding']);
   const fetchPageData = async (isMobileView: boolean) => {
     if (!isMobileView) return;
@@ -39,16 +40,16 @@ const index = () => {
       className={'!m-0 !bg-white-300 !p-0 '}
       headerBgColor={'bg-blue-900'}
       bodyClassName={'!bg-white-300 flex flex-col'}
-      tColor='text-white-0'
+      tColor="text-white-0"
       isShowTabHidden={true}
     >
       <DynamicHomePage
         isLoading={pageDataLoading || isPageDataFetching}
         pageData={pageData}
-        className='h-full overflow-auto'
+        className="h-full overflow-auto"
       />
     </GlobalTemplate>
   );
 };
 
-export default index;
+export default Index;
