@@ -117,18 +117,20 @@ const MobileView = () => (
   </div>
 );
 
-const ProductDetails = () => {
+interface MobileViewProps {}
+
+const ProductDetails: React.FC<MobileViewProps> = () => {
   const { isDesktopView } = useWindowDimensions();
   const [cookies] = useCookies(CookieNames);
   const router = useRouter();
 
-  const fetchPageData = async () => {
+  const fetchPageData = async (view: string) => {
     return FetchApi(
       `${HOME_PAGE_LAYOUT}/type?type=${router?.query?.productId}`,
       'GET',
       {
         Authorization: `Bearer ${cookies?.token}`,
-        os: 'WEB',
+        os: view === 'true' ? 'WEB' : 'MWEB',
         dt: 'BROWSER',
         bn: '3',
       }
@@ -141,7 +143,7 @@ const ProductDetails = () => {
     isFetching: isPageDataFetching,
   } = useFetch({
     name: ['getinvoicesTableData', String(isDesktopView)],
-    fn: fetchPageData,
+    fn: () => fetchPageData(String(isDesktopView)),
     enabled: !!router?.isReady,
   });
 
