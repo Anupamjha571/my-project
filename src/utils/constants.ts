@@ -14,6 +14,7 @@ export const CookieNames = [
   'programId',
   'accountId',
   'productType',
+  'source',
 ];
 
 export const GST_ERROR_MSG = 'Enter Valid GST number';
@@ -561,11 +562,11 @@ export const DirectorDetailsConstants = [
     },
   },
   {
-    label: 'Date of birth',
+    label: 'DOB as per PAN',
     type: 'date',
     inputType: 'date',
     id: 'dob',
-    placeholder: 'date of birth',
+    placeholder: 'DOB as per PAN',
     form: {
       required: 'DOB is required',
     },

@@ -1,3 +1,4 @@
+import type { GetServerSidePropsContext } from 'next';
 import React from 'react';
 import { useCookies } from 'react-cookie';
 
@@ -10,6 +11,7 @@ import GlobalTemplate from '@/templates/GlobalTemplate';
 import { HOME_PAGE_LAYOUT } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
 import FetchApi from '@/utils/FetchApi';
+import { parseCookies } from '@/utils/helper';
 
 const Home = () => {
   const { isDesktopView } = useWindowDimensions();
@@ -110,3 +112,20 @@ export default Home;
 //     props: {},
 //   };
 // }
+
+export async function getServerSideProps(context: GetServerSidePropsContext) {
+  const cookies = parseCookies(context.req);
+
+  const destination = cookies?.token
+    ? `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${
+        cookies?.token || ''
+      }&userId=${cookies?.userId || ''}&version=${cookies?.version || ''}`
+    : '/login';
+
+  return {
+    redirect: {
+      destination,
+      permanent: false,
+    },
+  };
+}

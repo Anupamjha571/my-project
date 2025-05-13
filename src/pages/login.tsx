@@ -62,7 +62,7 @@ const Login = () => {
         router?.query?.partnerId || ''
       }&productType=${router?.query?.product || ''}&clientToken=${
         router?.query?.clientToken || ''
-      }&programId=${router.query?.programId || ''}`,
+      }&programId=${router.query?.programId || ''}&medium=SMS`,
       'POST',
       body,
       getRes,
