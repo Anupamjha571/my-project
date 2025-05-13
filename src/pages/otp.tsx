@@ -265,7 +265,7 @@ const Index = () => {
       meta: {},
     };
     sendPostReq?.(
-      `${hostUrl}/api/auth/login/?mobile=${mobileNum}`,
+      `${hostUrl}/api/auth/login/?mobile=${mobileNum}&medium=${medium}`,
       'POST',
       body,
       getRes
