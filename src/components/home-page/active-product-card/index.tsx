@@ -56,7 +56,7 @@ const ActiveProductCard: React.FC<ActiveProductTypes> = ({
   return (
     <div className="col-span-1 w-[328px] rounded-[11px] border border-solid border-gray-c10 p-5 xl:w-[368px]">
       <div className="mb-5 flex justify-between gap-1">
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-2">
           <Image
             src={data?.icon}
             alt="ProductSvg"
@@ -64,7 +64,7 @@ const ActiveProductCard: React.FC<ActiveProductTypes> = ({
             height={69}
             className="h-[69px] w-[63px]"
           />
-          <h1 className="text-base font-medium text-black-c4">
+          <h1 className="text-sm font-medium text-black-c4">
             {data?.title ? capitalize(data?.title) : ''}
           </h1>
           <p className="text-sm font-normal text-gray-c11">
