@@ -12,6 +12,7 @@ interface AuthProps {
   productType: string;
   accountId: string;
   route: string;
+  source: string;
 }
 
 const Auth: React.FC<AuthProps> = (props) => {
@@ -27,6 +28,7 @@ const Auth: React.FC<AuthProps> = (props) => {
 
     if (props?.token) setCookie('token', props.token, { path: '/' });
     if (props?.userid) setCookie('userId', props.userid, { path: '/' });
+    if (props?.source) setCookie('source', props?.source, { path: '/' });
 
     if (props?.userid && props?.token) {
       // Redirect after cookies are set
@@ -73,6 +75,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         productType,
         accountId,
         route: `auth/redirect-check?accountId=${accountId}&productType=${productType}`,
+        source: context.query?.source || '',
       },
     };
   }

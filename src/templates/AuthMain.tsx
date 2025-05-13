@@ -1,9 +1,11 @@
 import Image from 'next/image';
 import { useRouter } from 'next/router';
-import type { ReactNode } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
+import { useCookies } from 'react-cookie';
 
 import Header from '@/components/header';
 import useWindowDimesions from '@/hooks/useWindowDimensions';
+import { CookieNames } from '@/utils/constants';
 
 import AuthMainForDesktop from './AuthMainForDesktop';
 
@@ -24,11 +26,20 @@ type IAuthMainProps = {
 const AuthMain = (props: IAuthMainProps) => {
   const { isDesktopView } = useWindowDimesions();
   const router = useRouter();
+  const [cookies] = useCookies(CookieNames);
+
+  const [isFlutterWebView, setIsFlutterWebView] = useState(false);
+
+  useEffect(() => {
+    if (cookies?.source === 'mobile_app') setIsFlutterWebView(true);
+    else setIsFlutterWebView(false);
+  }, [cookies?.source]);
+
   return (
     <>
       {!isDesktopView ? (
         <div className="block sm:hidden">
-          {props?.hideHeader ? null : (
+          {props?.hideHeader || isFlutterWebView ? null : (
             <Header headerText={props.headerText} onBack={props.onBack} />
           )}
           <div className="flex h-screen flex-col gap-8 overflow-auto p-4">
