@@ -1,20 +1,26 @@
 import Image from 'next/image';
 import React from 'react';
-import CardSvg from '@/public/basic-requirement-card.svg';
 
 interface CardProps {
   ele: {
-    heading: string;
-    desc: string;
+    t: string;
+    st: string;
+    icon: string;
   };
 }
 
 const Card: React.FC<CardProps> = ({ ele }) => {
   return (
-    <div className="bg-white-0 rounded-2xl py-6 px-5 flex gap-2 flex-col w-60 xl:w-80">
-      <Image src={CardSvg} alt="CardSvg" />
-      <h4 className="text-sm font-medium text-black-1000">{ele?.heading}</h4>
-      <p className="text-xs font-normal text-gray-c14">{ele?.desc}</p>
+    <div className="flex w-60 flex-col gap-2 rounded-2xl bg-white-0 px-5 py-6 xl:w-80">
+      <Image
+        src={ele?.icon}
+        alt="CardSvg"
+        className="size-11"
+        width={44}
+        height={44}
+      />
+      <h4 className="text-sm font-medium text-black-1000">{ele?.t}</h4>
+      <p className="text-xs font-normal text-gray-c14">{ele?.st}</p>
     </div>
   );
 };

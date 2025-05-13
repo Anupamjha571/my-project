@@ -1,22 +1,30 @@
 import React from 'react';
+
 import Heading from '../home-page/heading';
-import { IntroductionScreenConstant } from '@/utils/constants';
 import Card from './card';
 
-const BasicRequirements = () => {
+interface BasicRequirementsProps {
+  ele: {
+    st: string;
+    t: string;
+    cts: {
+      ty: string;
+      t: string;
+      st: string;
+      icon: string;
+    }[];
+  };
+}
+
+const BasicRequirements: React.FC<BasicRequirementsProps> = ({ ele }) => {
   return (
-    <div>
-      <Heading
-        title={IntroductionScreenConstant.BasicRequirements.title}
-        subTitle={IntroductionScreenConstant.BasicRequirements.subTitle}
-        className={'!py-0'}
-      >
+    <div className="py-11">
+      <Heading title={ele?.t} subTitle={ele?.st} className={'!py-0'}>
         <div className="flex gap-5">
-          {IntroductionScreenConstant.BasicRequirements.cards?.map(
-            (ele, i: number) => (
-              <Card key={i} ele={ele} />
-            )
-          )}
+          {ele?.cts?.map((cardData, i: number) => {
+            if (cardData?.ty === 'CARD') return <Card key={i} ele={cardData} />;
+            return null;
+          })}
         </div>
       </Heading>
     </div>
