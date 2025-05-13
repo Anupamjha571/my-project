@@ -42,7 +42,7 @@ const KfsSign: React.FC<OnBoardingProps> = ({ data }) => {
       };
 
       sendSubmitRequest?.(
-        `${USER_PROFILE_SAVE}${cookies?.userId}`,
+        `${USER_PROFILE_SAVE}${cookies?.profileId || cookies?.userId}`,
         'POST',
         body,
         getPostRes
@@ -70,7 +70,7 @@ const KfsSign: React.FC<OnBoardingProps> = ({ data }) => {
           documentId: data?.payload?.esignUrl?.split('/')[6],
         };
         sendPatchRequest?.(
-          UPDATE_KFS_ESIGN + cookies?.userId,
+          UPDATE_KFS_ESIGN + cookies?.profileId || cookies?.userId,
           'PATCH',
           body,
           getPatchRes,

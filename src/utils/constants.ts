@@ -15,6 +15,7 @@ export const CookieNames = [
   'accountId',
   'productType',
   'source',
+  'profileId',
 ];
 
 export const GST_ERROR_MSG = 'Enter Valid GST number';

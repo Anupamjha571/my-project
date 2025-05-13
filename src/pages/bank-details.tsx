@@ -126,7 +126,7 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
     };
 
     sendPostRequest?.(
-      `${USER_PROFILE_SAVE}${cookies?.userId}`,
+      `${USER_PROFILE_SAVE}${cookies?.profileId || cookies?.userId}`,
       'POST',
       body,
       getPostRes
@@ -150,7 +150,7 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
     if (file && file.size < MAX_FILE_SIZE) {
       setFileUploadLoader(true);
       const docUploadUrl = attachParams(DOC_UPLOAD_URL, {
-        userId: cookies?.userId,
+        userId: cookies?.profileId || cookies?.userId,
       });
       try {
         const makeRequest = async (authToken?: string | null) => {
@@ -269,7 +269,7 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
     if (router?.query?.txnId === '' || router?.query?.status || '') return;
     setFileUploadLoader(true);
     sendNetBankingReq?.(
-      `${NET_BANKING}${cookies?.userId}`,
+      `${NET_BANKING}${cookies?.profileId || cookies?.userId}`,
       'GET',
       null,
       getNetBankingRes
@@ -281,7 +281,7 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
 
     const getUrl = attachParams(DELETE_DOC_URL, {
       id: documentId,
-      uid: cookies?.userId,
+      uid: cookies?.profileId || cookies?.userId,
     });
     async function getRes() {
       const newArr = [...form].map((ele) => {

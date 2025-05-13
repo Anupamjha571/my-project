@@ -67,7 +67,7 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
   ) => {
     const url = attachParams(UPDATE_KYC, {
       status,
-      userId: cookies?.userId,
+      userId: cookies?.profileId || cookies?.userId,
       success,
       kid: data?.payload?.digioKycResponse?.access_token?.entity_id,
     });
@@ -84,7 +84,7 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
         };
         setKyc(false);
         sendPatchRequest?.(
-          `${USER_PROFILE_SAVE}${cookies?.userId}`,
+          `${USER_PROFILE_SAVE}${cookies?.profileId || cookies?.userId}`,
           'POST',
           body,
           getPostRes

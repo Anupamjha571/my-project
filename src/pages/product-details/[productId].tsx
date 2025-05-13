@@ -16,14 +16,16 @@ import GrowthList from '@/components/product-details-components/mobile-screen/gr
 import IntroSection from '@/components/product-details-components/mobile-screen/intro-section';
 import RequirementGrid from '@/components/product-details-components/mobile-screen/requirement-card';
 import { useFetch } from '@/hooks/useFetch';
+import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
-import { HOME_PAGE_LAYOUT } from '@/utils/APIConstant';
+import { CREATE_PROFILE, HOME_PAGE_LAYOUT } from '@/utils/APIConstant';
 import {
   CookieNames,
   HomePageSectionNames,
   IntroductionScreenConstant,
 } from '@/utils/constants';
 import FetchApi from '@/utils/FetchApi';
+import { attachParams } from '@/utils/urlHelper';
 
 const Title = ({ title }: { title: string }) => (
   <header className="py-4 text-sm font-medium">{title}</header>
@@ -35,15 +37,17 @@ interface DesktopViewProps {
     t: string;
     st: string;
   }[];
+  onApplyNow: () => void;
 }
 
-const DesktopView: React.FC<DesktopViewProps> = ({ data }) => {
+const DesktopView: React.FC<DesktopViewProps> = ({ data, onApplyNow }) => {
   return (
     <>
       <Header />
       <div className="bg-white-300 px-11 pt-9">
         {data?.map((ele, index: number) => {
-          if (ele?.ty === 'HERO') return <Intro key={index} ele={ele} />;
+          if (ele?.ty === 'HERO')
+            return <Intro key={index} ele={ele} onApplyNow={onApplyNow} />;
           if (ele?.ty === 'CARD')
             return <BasicRequirements ele={ele} key={index} />;
           if (ele?.ty === 'FAQ')
@@ -64,7 +68,11 @@ const DesktopView: React.FC<DesktopViewProps> = ({ data }) => {
   );
 };
 
-const MobileView = () => (
+interface MobileViewProps {
+  onApplyNow: () => void;
+}
+
+const MobileView: React.FC<MobileViewProps> = ({ onApplyNow }) => (
   <div className="bg-custom-g2 pb-5">
     <MobileHeader headerText={IntroductionScreenConstant.HowWorks.title} />
     <div className="mx-4 my-6">
@@ -79,6 +87,7 @@ const MobileView = () => (
           btnType="primary"
           loader={false}
           className="my-4"
+          onClick={onApplyNow}
         />
       </div>
 
@@ -117,12 +126,12 @@ const MobileView = () => (
   </div>
 );
 
-interface MobileViewProps {}
-
-const ProductDetails: React.FC<MobileViewProps> = () => {
+const ProductDetails = () => {
   const { isDesktopView } = useWindowDimensions();
-  const [cookies] = useCookies(CookieNames);
+  const [cookies, setCookie] = useCookies(CookieNames);
   const router = useRouter();
+  const [errorGetProfileReq, loadingGetProfileReq, sendGetProfileReq] =
+    useNewHttp();
 
   const fetchPageData = async (view: string) => {
     return FetchApi(
@@ -147,7 +156,24 @@ const ProductDetails: React.FC<MobileViewProps> = () => {
     enabled: !!router?.isReady,
   });
 
-  const isLoading = pageDataLoading || isPageDataFetching;
+  const isLoading =
+    pageDataLoading || isPageDataFetching || loadingGetProfileReq;
+
+  async function getProfileRes(data) {
+    if (data?.payload) {
+      setCookie('profileId', data?.payload, { path: '/' });
+      await router.push('/on-boarding');
+    }
+  }
+
+  const onApplyNow = () => {
+    if (!router?.query?.productId) return;
+    const url = attachParams(CREATE_PROFILE, {
+      accId: cookies?.accountId,
+      productType: router?.query?.productId,
+    });
+    sendGetProfileReq(url.href, 'POST', null, getProfileRes);
+  };
 
   return (
     <div className="relative">
@@ -158,9 +184,9 @@ const ProductDetails: React.FC<MobileViewProps> = () => {
       )}
       <div className={`pb-10 ${isLoading ? 'opacity-35' : ''}`}>
         {isDesktopView ? (
-          <DesktopView data={pageData?.payload?.rs} />
+          <DesktopView data={pageData?.payload?.rs} onApplyNow={onApplyNow} />
         ) : (
-          <MobileView />
+          <MobileView onApplyNow={onApplyNow} />
         )}
       </div>
     </div>

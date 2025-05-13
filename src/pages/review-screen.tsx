@@ -22,7 +22,7 @@ const ReviewScreen = () => {
       pathname: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth`,
       query: {
         token: cookies?.token,
-        userId: cookies?.userId,
+        userId: cookies?.profileId || cookies?.userId,
         version: cookies?.version,
         route: '/',
       },

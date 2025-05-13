@@ -142,7 +142,7 @@ input[type='range']::-webkit-slider-runnable-track {
 
 input[type="date"] {
   appearance: none;
-  background: url('/calendar.svg') no-repeat right 0px center;
+  background: url('/calendar.svg') no-repeat right 0px bottom 6px;
 }
 
 input[type="date"]::-webkit-calendar-picker-indicator {

@@ -66,7 +66,7 @@ const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
     };
 
     sendPostRequest?.(
-      `${USER_PROFILE_SAVE}${cookies?.userId}`,
+      `${USER_PROFILE_SAVE}${cookies?.profileId || cookies?.userId}`,
       'POST',
       body,
       getPostRes
@@ -95,7 +95,7 @@ const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
     const body = {
       type: 'EMAIL',
       reportType: 'GST',
-      userId: cookies?.userId,
+      userId: cookies?.profileId || cookies?.userId,
       request: {
         type: 'EMAIL',
         gstin: [data?.payload?.meta?.gst], // For Now Kredmint Gst Hardcoded

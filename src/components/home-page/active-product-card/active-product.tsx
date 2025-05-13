@@ -65,6 +65,12 @@ const ActiveProduct: React.FC<ActiveProductProps> = ({ layout }) => {
 
   return (
     <>
+      {(loaderGetProducts || loaderGetWallet) && (
+        <div className={`flex animate-pulse flex-col gap-3 py-8 `}>
+          <div className="h-6 w-3/4 rounded-md bg-gray-200" />
+          <div className="h-4 w-2/3 rounded-md bg-gray-200" />
+        </div>
+      )}
       <div
         className={`${
           (loaderGetProducts || loaderGetWallet) &&
@@ -74,7 +80,7 @@ const ActiveProduct: React.FC<ActiveProductProps> = ({ layout }) => {
         {(loaderGetProducts || loaderGetWallet) &&
           Array(3)
             .fill(0)
-            ?.map((_, i) => <ShimmerCard key={i} />)}
+            .map((_, i) => <ShimmerCard key={i} />)}
       </div>
 
       {productsData?.length ? (

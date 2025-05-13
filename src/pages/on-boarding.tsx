@@ -108,7 +108,11 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     }
 
     if (data?.payload?.page?.category === undefined)
-      window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${cookies?.token}&userId=${cookies?.userId}&version=${cookies?.version}&route=/`;
+      window.location.href = `${
+        process.env.NEXT_PUBLIC_MERCHANT_V1
+      }/auth?token=${cookies?.token}&userId=${
+        cookies?.profileId || cookies?.userId
+      }&version=${cookies?.version}&route=/`;
   }, [data?.payload?.page?.category, cookies, isDesktopView]);
 
   const renderComponent = () => {
@@ -326,7 +330,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
       // return;
 
       sendPostRequest?.(
-        `${USER_PROFILE_SAVE}${cookies?.userId}`,
+        `${USER_PROFILE_SAVE}${cookies?.profileId || cookies?.userId}`,
         'POST',
         body,
         getPostRes
@@ -480,7 +484,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     if (file && file.size < MAX_FILE_SIZE) {
       setFileUploadLoader(true);
       const docUploadUrl = attachParams(DOC_UPLOAD_URL, {
-        userId: cookies?.userId,
+        userId: cookies?.profileId || cookies?.userId,
       });
       try {
         const makeRequest = async (authToken?: string | null) => {
@@ -563,7 +567,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 
     const getUrl = attachParams(DELETE_DOC_URL, {
       id: documentId,
-      uid: cookies?.userId,
+      uid: cookies?.profileId || cookies?.userId,
     });
     async function getRes() {
       const newArr = [...fields].map((ele) => {
@@ -682,7 +686,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const cookies = parseCookies(context.req);
 
   const url = attachParams(GET_PAGE, {
-    userProfileId: cookies?.userId,
+    userProfileId: cookies?.profileId || cookies?.userId,
     pageId: context.query?.pageId || '',
   });
 

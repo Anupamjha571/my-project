@@ -15,9 +15,10 @@ interface IntroProps {
       t: string;
     }[];
   };
+  onApplyNow: () => void;
 }
 
-const Intro: React.FC<IntroProps> = ({ ele }) => {
+const Intro: React.FC<IntroProps> = ({ ele, onApplyNow }) => {
   return (
     <div className="flex justify-between rounded-[22px] bg-white-0 p-6 text-black-c5">
       <div>
@@ -48,7 +49,12 @@ const Intro: React.FC<IntroProps> = ({ ele }) => {
           })}
         </div>
         <div className="mt-14 w-80">
-          <Button btnName="Apply Now" btnType="primary" loader={false} />
+          <Button
+            btnName="Apply Now"
+            btnType="primary"
+            loader={false}
+            onClick={onApplyNow}
+          />
         </div>
       </div>
     </div>

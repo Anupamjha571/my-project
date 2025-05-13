@@ -73,7 +73,7 @@ const LoiSummary: React.FC<OnBoardingProps> = ({ data }) => {
     setLoader(true);
     const updateUrl = attachParams(UPDATE_LOI_STATUS, {
       status: 'Accepted',
-      userId: cookies?.userId,
+      userId: cookies?.profileId || cookies?.userId,
     });
 
     async function getLoiData(submitData: any) {
@@ -92,7 +92,7 @@ const LoiSummary: React.FC<OnBoardingProps> = ({ data }) => {
       };
 
       sendSubmitApi?.(
-        `${USER_PROFILE_SAVE}${cookies?.userId}`,
+        `${USER_PROFILE_SAVE}${cookies?.profileId || cookies?.userId}`,
         'POST',
         body,
         getPostRes
