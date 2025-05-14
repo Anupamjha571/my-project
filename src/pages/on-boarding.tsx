@@ -436,10 +436,12 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                   k?.toLowerCase().includes('company_type') ||
                   k?.toLowerCase().includes('business_type')
                 ) {
-                  updatedValues[k] =
-                    apiData?.payload?.constitutionOfBusiness ||
-                    apiData?.payload?.constitution_of_business ||
-                    apiData?.payload?.businessType;
+                  const businessType =
+                    apiData?.payload?.constitutionOfBusiness?.toLowerCase() ??
+                    apiData?.payload?.constitution_of_business?.toLowerCase() ??
+                    apiData?.payload?.businessType?.toLowerCase();
+
+                  updatedValues[k] = businessType;
                 }
               });
             }
