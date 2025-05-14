@@ -425,14 +425,16 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 
             if (apiData?.payload?.valid === true) {
               Object.keys(filedValues).forEach((k) => {
-                if (k.includes('pan_')) {
+                if (k?.toLowerCase().includes('pan_')) {
                   updatedValues[k] = gstValue.slice(2, 12);
-                } else if (k.includes('name'?.toLowerCase())) {
+                } else if (k?.toLowerCase().includes('name'?.toLowerCase())) {
                   updatedValues[k] =
                     apiData?.payload?.tradeName || apiData?.payload?.trade_name;
                 } else if (
-                  k.includes('businesstype'?.toLowerCase()) ||
-                  k.includes('companytype'?.toLowerCase())
+                  k?.toLowerCase().includes('businesstype') ||
+                  k?.toLowerCase().includes('companytype') ||
+                  k?.toLowerCase().includes('company_type') ||
+                  k?.toLowerCase().includes('business_type')
                 ) {
                   updatedValues[k] =
                     apiData?.payload?.constitutionOfBusiness ||
