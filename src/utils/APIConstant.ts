@@ -79,3 +79,4 @@ export const GET_WALLET_BY_ACCOUNT_ID = `${process.env.NEXT_PUBLIC_LEAD}/lead/da
 
 export const GET_PROFILE_BY_PRODUCT = `${process.env.NEXT_PUBLIC_LEAD}/lead/dashboard/profile/product`;
 export const CREATE_PROFILE = `${LEAD_SERVICE}/userProfile/default`;
+export const GET_PROFILE_DATA = `${process.env.NEXT_PUBLIC_LEAD}/lead/dashboard/profile`;
