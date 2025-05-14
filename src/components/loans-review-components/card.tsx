@@ -7,80 +7,79 @@ import Button from '@/components/Button';
 import CircleChart from '@/components/circle-chart';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
 import MotherDairySvg from '@/public/mother-dairy.svg';
+import { CookieNames } from '@/utils/constants';
 import { formatCurrency } from '@/utils/helper';
 
 const Card = ({ data }) => {
   const { isDesktopView } = useWindowDimensions();
-  const [cookies] = useCookies(['token', 'userId', 'version']);
+  const [cookies, setCookie] = useCookies(CookieNames);
   const router = useRouter();
   return (
-    <div
-      className="rounded-xl border border-solid border-gray-c13 p-4"
-      style={{ boxShadow: '0px 0px 10.4px 0px #F5F5F5' }}
-    >
-      <>
-        {data?.map((d, i) => (
-          <div key={i}>
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-5">
-                <div className="flex size-9 items-center justify-center rounded-[50px] border border-solid border-gray-c13">
-                  <Image src={MotherDairySvg} alt="ProfileImage" />
-                </div>
-                <h6 className="text-xs font-medium">Mother Dairy</h6>
+    <>
+      {data?.map((d, i) => (
+        <div
+          key={i}
+          className="mb-4 rounded-xl border border-solid border-gray-c13 p-4"
+          style={{ boxShadow: '0px 0px 10.4px 0px #F5F5F5' }}
+        >
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-5">
+              <div className="flex size-9 items-center justify-center rounded-[50px] border border-solid border-gray-c13">
+                <Image src={MotherDairySvg} alt="ProfileImage" />
               </div>
-              <p className="rounded-2xl bg-[#E2FFDF] px-2 py-1 text-xxs font-medium text-[#184A01]">
-                Active
-              </p>
+              <h6 className="text-xs font-medium">Mother Dairy</h6>
             </div>
-            <hr className="my-3" />
-
-            <div className="mb-4 mt-1 flex justify-between">
-              <div className="flex flex-col gap-4">
-                <div className="flex items-center gap-2">
-                  <div className="size-3 rounded-[50px] bg-[#477DFF]"></div>
-                  <div className="flex flex-col gap-2">
-                    <p className="text-sm font-medium">
-                      ₹{formatCurrency(d?.wallet?.creditLimit) ?? '--'}
-                    </p>
-                    <p className="text-xs font-normal opacity-60">
-                      Limit approved{' '}
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-2">
-                  <div className="size-3 rounded-[50px] bg-[#D4E0FF]"></div>
-                  <div className="flex flex-col gap-2">
-                    <p className="text-sm font-medium">
-                      {' '}
-                      ₹{formatCurrency(d?.wallet?.availableCredit) ?? '--'}
-                    </p>
-                    <p className="text-xs font-normal opacity-60">
-                      Limit left{' '}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="w-28">
-                <CircleChart seriesNo={[50]} color={`#6290FE`} />
-              </div>
-            </div>
-
-            <Button
-              btnName={'Access >'}
-              btnType="primary"
-              loader={false}
-              onClick={() => {
-                const route = isDesktopView ? '/' : 'loans';
-                router.push(
-                  `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${cookies?.profileId}&token=${cookies?.token}&route=${route}&version=${cookies?.version}`
-                );
-              }}
-            />
+            <p className="rounded-2xl bg-[#E2FFDF] px-2 py-1 text-xxs font-medium text-[#184A01]">
+              Active
+            </p>
           </div>
-        ))}
-      </>
-    </div>
+          <hr className="my-3" />
+
+          <div className="mb-4 mt-1 flex justify-between">
+            <div className="flex flex-col gap-4">
+              <div className="flex items-center gap-2">
+                <div className="size-3 rounded-[50px] bg-[#477DFF]"></div>
+                <div className="flex flex-col gap-2">
+                  <p className="text-sm font-medium">
+                    ₹{formatCurrency(d?.wallet?.creditLimit) ?? '--'}
+                  </p>
+                  <p className="text-xs font-normal opacity-60">
+                    Limit approved{' '}
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="size-3 rounded-[50px] bg-[#D4E0FF]"></div>
+                <div className="flex flex-col gap-2">
+                  <p className="text-sm font-medium">
+                    {' '}
+                    ₹{formatCurrency(d?.wallet?.availableCredit) ?? '--'}
+                  </p>
+                  <p className="text-xs font-normal opacity-60">Limit left </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="w-28">
+              <CircleChart seriesNo={[50]} color={`#6290FE`} />
+            </div>
+          </div>
+
+          <Button
+            btnName={'Access >'}
+            btnType="primary"
+            loader={false}
+            onClick={() => {
+              setCookie('profileId', d?.id, { path: '/' });
+              const route = isDesktopView ? '/' : 'loans';
+              router.push(
+                `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${d?.id}&token=${cookies?.token}&route=${route}&version=${cookies?.version}`
+              );
+            }}
+          />
+        </div>
+      ))}
+    </>
   );
 };
 

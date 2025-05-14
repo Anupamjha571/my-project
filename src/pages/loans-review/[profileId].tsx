@@ -8,13 +8,14 @@ import LoanDocumentationPending from '@/components/loans-review-components/loanD
 import LoanMsgBanner from '@/components/loans-review-components/loanMsgBanner';
 import useNewHttp from '@/hooks/useNewHttp';
 import { GET_PROFILE_DATA } from '@/utils/APIConstant';
+import { CookieNames } from '@/utils/constants';
 import { convertToTitleCase } from '@/utils/helper';
 
 import Card from '../../components/loans-review-components/card';
 import OverAllLimit from '../../components/loans-review-components/over-all-limit';
 
 const Profiles = () => {
-  const [cookies] = useCookies(['token', 'accountId']);
+  const [cookies, setCookie] = useCookies(CookieNames);
   const [errorGetProfiles, loaderGetProfiles, sendGetProfileReq] = useNewHttp();
   const pathName = usePathname();
   const [productName, setProductName] = useState('');
@@ -22,7 +23,6 @@ const Profiles = () => {
 
   async function getProfileRes(profileData) {
     setLimitData(profileData?.payload);
-
   }
 
   function getProfilesData(name: string) {
@@ -53,7 +53,10 @@ const Profiles = () => {
           />
           {limitData?.pendingProfiles?.length > 0 && (
             <div className="bg-gray-c2">
-              <LoanDocumentationPending />
+              <LoanDocumentationPending
+                totalSteps={limitData?.pendingProfiles?.length}
+                data={limitData?.pendingProfiles}
+              />
             </div>
           )}
           {limitData?.activeProfiles?.length > 0 ? (
