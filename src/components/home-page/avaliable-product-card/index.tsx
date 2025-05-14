@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
 import RightVector from '@/public/right-vector.svg';
 import { capitalize } from '@/utils/helper';
@@ -20,50 +20,79 @@ const ShimmerCard = () => (
 );
 
 const AvaliableProductcard: React.FC<AvaliableProductTypes> = ({
-  data,
   loading,
+  allProducts,
+  loaderGetProducts,
+  layout,
 }) => {
+  const [avaliableProducts, setAvaliableProducts] = useState([]);
+  const [renderData, setRenderData] = useState([]);
+
+  useEffect(() => {
+    setAvaliableProducts(allProducts?.availableProducts);
+  }, [allProducts]);
+
+  useEffect(() => {
+    if (avaliableProducts?.length) {
+      const merged = avaliableProducts.map((item1) => {
+        const match = layout?.cts?.find((item2) => item2.subTy === item1.type);
+        return match ? { ...item1, ...match } : item1;
+      });
+
+      setRenderData(merged);
+    } else {
+      setRenderData(layout?.cts);
+    }
+  }, [avaliableProducts]);
+
   return (
-    <>
-      {loading ? (
+    <div className="grid grid-cols-4 gap-5">
+      {loading || loaderGetProducts ? (
         Array(4)
           .fill(0)
           ?.map?.((_, i) => <ShimmerCard key={i} />)
       ) : (
-        <div className="relative col-span-1 rounded-md border border-solid border-gray-c10">
-          <div className="relative h-16 bg-[#EBF7F5]">
-            <Image
-              src={data?.icon}
-              width={63}
-              height={69}
-              alt="ProductSvg"
-              className="absolute left-4 top-7 h-[69px] w-[63px]"
-            />
-          </div>
-          <div className="!mt-7 flex flex-col gap-3 p-4">
-            <h4 className="text-base font-medium text-black-c4">
-              {data?.t ? capitalize(data?.t) : ''}
-            </h4>
-            <p className="text-sm font-normal text-gray-c9">{data?.st}</p>
-            {data?.tag ? (
-              <header className="absolute left-1 top-1 whitespace-nowrap rounded-full bg-custom-b1 px-1.5 py-[0.5px] text-xxs text-white-0">
-                {data?.tag || ''}
-              </header>
-            ) : null}
-
-            <Link
-              href={`/product-details/${data?.subTy}`}
-              className="flex items-center gap-2 text-xs font-medium text-blue-900"
+        <>
+          {renderData?.map((data, index) => (
+            <div
+              className="relative col-span-1 rounded-md border border-solid border-gray-c10"
+              key={index}
             >
-              <span>View more </span>
-              <span>
-                <Image src={RightVector} alt="RightVector" />
-              </span>
-            </Link>
-          </div>
-        </div>
+              <div className="relative h-16 bg-[#EBF7F5]">
+                <Image
+                  src={data?.icon}
+                  width={63}
+                  height={69}
+                  alt="ProductSvg"
+                  className="absolute left-4 top-7 h-[69px] w-[63px]"
+                />
+              </div>
+              <div className="!mt-7 flex flex-col gap-3 p-4">
+                <h4 className="text-base font-medium text-black-c4">
+                  {data?.t ? capitalize(data?.t) : ''}
+                </h4>
+                <p className="text-sm font-normal text-gray-c9">{data?.st}</p>
+                {data?.tag ? (
+                  <header className="absolute left-1 top-1 whitespace-nowrap rounded-full bg-custom-b1 px-1.5 py-[0.5px] text-xxs text-white-0">
+                    {data?.tag || ''}
+                  </header>
+                ) : null}
+
+                <Link
+                  href={`/product-details/${data?.subTy}`}
+                  className="flex items-center gap-2 text-xs font-medium text-blue-900"
+                >
+                  <span>View more </span>
+                  <span>
+                    <Image src={RightVector} alt="RightVector" />
+                  </span>
+                </Link>
+              </div>
+            </div>
+          ))}
+        </>
       )}
-    </>
+    </div>
   );
 };
 

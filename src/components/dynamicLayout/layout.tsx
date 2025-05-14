@@ -1,7 +1,12 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { useCookies } from 'react-cookie';
 
-import { HomePageSectionNames } from '@/utils/constants';
+import useNewHttp from '@/hooks/useNewHttp';
+import useWindowDimensions from '@/hooks/useWindowDimensions';
+import { ALL_PRODUCTS } from '@/utils/APIConstant';
+import { CookieNames, HomePageSectionNames } from '@/utils/constants';
 import type { CtaType, SubType, TyType } from '@/utils/interfaceConstants';
+import { attachParams } from '@/utils/urlHelper';
 
 import Accordion from '../accordion';
 import ActiveProduct from '../home-page/active-product-card/active-product';
@@ -37,6 +42,30 @@ export interface LayoutDataInterface {
   cts: InnerLayoutData[] | null;
 }
 const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
+  let counter = 0;
+  const { isDesktopView } = useWindowDimensions();
+  const [cookies] = useCookies(CookieNames);
+  const [errorGetProducts, loaderGetProducts, sendGetProducts] = useNewHttp();
+  const [allProducts, setAllProducts] = useState({});
+
+  async function getAllProducts() {
+    const url = attachParams(ALL_PRODUCTS, {
+      accountId: cookies?.userId,
+    });
+    counter = 1;
+
+    function getRes(apidata) {
+      setAllProducts(apidata?.payload);
+    }
+
+    await sendGetProducts(url.href, 'GET', null, getRes);
+  }
+
+  useEffect(() => {
+    if (counter !== 0 || !isDesktopView) return;
+    getAllProducts();
+  }, [counter, isDesktopView]);
+
   return (
     <div className="flex flex-col">
       {layoutData &&
@@ -80,18 +109,27 @@ const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
             );
           }
           if (layout?.ty === 'AVAILABLE_PRODUCTS') {
+            // setAllProducts(getAllProducts());
             return (
               <Heading title={layout?.t} subTitle={layout?.st} key={ind}>
-                <div className="grid grid-cols-4 gap-5">
-                  {layout?.cts?.map((ele, i: number) => (
-                    <AvaliableProductcard key={i} data={ele} />
-                  ))}
-                </div>
+                <AvaliableProductcard
+                  layout={layout}
+                  allProducts={allProducts}
+                  loaderGetProducts={loaderGetProducts}
+                />
               </Heading>
             );
           }
           if (layout?.ty === 'ACTIVE_PRODUCTS') {
-            return <ActiveProduct key={ind} layout={layout} />;
+            // setAllProducts(getAllProducts());
+            return (
+              <ActiveProduct
+                key={ind}
+                layout={layout}
+                allProducts={allProducts}
+                loaderGetProducts={loaderGetProducts}
+              />
+            );
           }
           return null;
         })}

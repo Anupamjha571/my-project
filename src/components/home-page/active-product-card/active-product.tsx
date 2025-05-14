@@ -2,10 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
 
 import useNewHttp from '@/hooks/useNewHttp';
-import { ALL_PRODUCTS, GET_WALLET_BY_ACCOUNT_ID } from '@/utils/APIConstant';
+import { GET_WALLET_BY_ACCOUNT_ID } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
-import type { ProductTypes } from '@/utils/interfaceConstants';
-import { attachParams } from '@/utils/urlHelper';
 
 import Heading from '../heading';
 import ActiveProductCard from '.';
@@ -30,24 +28,19 @@ const ShimmerCard = () => (
   </div>
 );
 
-const ActiveProduct: React.FC<ActiveProductProps> = ({ layout }) => {
+const ActiveProduct: React.FC<ActiveProductProps> = ({
+  layout,
+  allProducts,
+  loaderGetProducts,
+}) => {
   const [cookies] = useCookies(CookieNames);
-  const [errorGetProducts, loaderGetProducts, sendGetProducts] = useNewHttp();
   const [errorGetWallet, loaderGetWallet, sendGetWalletReq] = useNewHttp();
   const [productsData, setProductsData] = useState([]);
   const [walletsData, setWalletsData] = useState();
 
-  const getProductRes = (productData: ProductTypes) => {
-    setProductsData(productData?.payload?.activeProducts || []);
-  };
-
   useEffect(() => {
-    const url = attachParams(ALL_PRODUCTS, {
-      accountId: cookies?.userId,
-    });
-
-    sendGetProducts(url.href, 'GET', null, getProductRes);
-  }, []);
+    setProductsData(allProducts?.activeProducts);
+  }, [allProducts]);
 
   async function getWalletData(walletData: any) {
     setWalletsData(walletData?.payload);
