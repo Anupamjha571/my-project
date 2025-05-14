@@ -81,9 +81,40 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   }
 
   if (context.query?.programId) {
+    const loginPageUrl = `/login?programId=${context.query?.programId || ''}`;
+    let destination;
+
+    if (context.query?.mobile) {
+      const body = {
+        username: context.query?.mobile,
+        medium: 'SMS',
+        meta: {},
+      };
+
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_AUTH_V1}/auth/otp?mobile=${
+          context.query.mobile || ''
+        }&pcId=${context.query?.programId || ''}&medium=SMS`,
+        {
+          method: 'POST',
+          body: JSON.stringify(body),
+          headers: {
+            Authorization: 'Basic b2F1dGhfY2xpZW50X2lkOnNlY3JldC1hcHA=',
+          },
+        }
+      );
+      if (response?.ok)
+        destination = `/otp?programId=${
+          context.query?.programId || ''
+        }&mobile=${context.query?.mobile || ''}`;
+      else destination = loginPageUrl;
+    } else {
+      destination = loginPageUrl;
+    }
+
     return {
       redirect: {
-        destination: `/login?programId=${context.query?.programId || ''}`,
+        destination: destination || loginPageUrl,
         permanent: false,
       },
     };
