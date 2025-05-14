@@ -78,3 +78,5 @@ export const GET_COUPONS_BY_BRAND = `${MASTER_CONFIG_V1}/coupon/brandId`;
 export const GET_WALLET_BY_ACCOUNT_ID = `${process.env.NEXT_PUBLIC_LEAD}/lead/dashboard/wallet`;
 
 export const GET_PROFILE_BY_PRODUCT = `${process.env.NEXT_PUBLIC_LEAD}/lead/dashboard/profile/product`;
+export const GET_PROFILE_DATA = `${process.env.NEXT_PUBLIC_LEAD}/lead/dashboard/profile`;
+

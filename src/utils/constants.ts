@@ -1283,3 +1283,21 @@ export const IntroductionScreenConstant = {
     ],
   },
 };
+export const loanMsgBanner = [
+  {
+    heading: 'Faster access to working capital',
+    msg: 'Enjoy clear and transparent pricing with no hidden charges, so you always know what to expect.',
+  },
+  {
+    heading: 'Zero collateral required',
+    msg: 'Easily access the credit you need—no collateral, no hassle, just straightforward financial support tailored to your needs.',
+  },
+  {
+    heading: 'Flexible repayment terms',
+    msg: 'Enjoy simple, stress-free repayment options that are designed to align seamlessly with your business’s cash flow.',
+  },
+  {
+    heading: 'Transparent pricing, no hidden fees',
+    msg: 'Enjoy clear and transparent pricing with no hidden charges, ensuring full financial clarity',
+  },
+];

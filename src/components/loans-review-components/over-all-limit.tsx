@@ -1,17 +1,22 @@
 import React from 'react';
 
 import ProgressBar from '@/components/progress-bar';
+import { formatCurrency } from '@/utils/helper';
 
-const OverAllLimit = () => {
+const OverAllLimit = ({ data }) => {
   return (
-    <div className="flex flex-col gap-4 px-4 py-5">
+    <div className="m-5 flex flex-col gap-4 rounded-xl bg-[#F2F6FF] px-4 py-5">
       <div className="flex justify-between">
         <p className="text-xs font-normal opacity-60">Overall approved limit</p>
-        <p className="text-sm font-medium">₹1,00,000</p>
+        <p className="text-sm font-medium">
+          ₹{formatCurrency(data?.creditLimit) ?? '--'}
+        </p>
       </div>
       <div className="flex justify-between text-black-1000">
         <p className="text-xs font-normal opacity-60">Overall limit left</p>
-        <p className="text-sm font-medium">₹1,00,000</p>
+        <p className="text-sm font-medium">
+          ₹{formatCurrency(data?.availableCredit) ?? '--'}
+        </p>
       </div>
 
       <ProgressBar bgColor={'#477DFF'} progress={50} />
