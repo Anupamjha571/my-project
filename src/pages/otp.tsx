@@ -322,7 +322,8 @@ const Index = () => {
             </span>{' '}
           </p>
           <div className="mt-6"></div>
-          <form onSubmit={handleSubmit(onSubmit)}>
+          {/* <form onSubmit={handleSubmit(onSubmit)}> */}
+          <form onSubmit={(e) => e.preventDefault()}>
             <div className="mt-6 flex items-center justify-start gap-3">
               {[0, 1, 2, 3].map((i) => (
                 <input
