@@ -133,7 +133,11 @@ const Index = () => {
     //   // toast.success('OTP verified successfully');
     // } else
 
-    setCookie('userId', data?.profiles?.[0]?.id || data?.id, { path: '/' });
+    setCookie(
+      'userId',
+      data?.accountId || data?.profiles?.[0]?.id || data?.id,
+      { path: '/' }
+    );
     setCookie('accountId', data?.accountId, { path: '/' });
 
     setCookie('token', data?.access_token, { path: '/' });
@@ -160,7 +164,7 @@ const Index = () => {
         pathname: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth`,
         query: {
           token: data?.access_token,
-          userId: data?.profiles?.[0]?.id,
+          userId: data?.accountId || data?.profiles?.[0]?.id,
           version: data?.version,
           mobile: mobileNum,
         },
