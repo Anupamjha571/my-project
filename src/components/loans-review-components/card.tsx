@@ -10,13 +10,23 @@ import MotherDairySvg from '@/public/mother-dairy.svg';
 import { CookieNames } from '@/utils/constants';
 import { formatCurrency } from '@/utils/helper';
 
-const Card = ({ data }) => {
+interface CardProps {
+  data: {
+    id: string;
+    wallet: {
+      creditLimit: number;
+      availableCredit: number;
+    };
+  }[];
+}
+
+const Card: React.FC<CardProps> = ({ data }) => {
   const { isDesktopView } = useWindowDimensions();
   const [cookies, setCookie] = useCookies(CookieNames);
   const router = useRouter();
   return (
     <>
-      {data?.map((d, i) => (
+      {data?.map((d, i: number) => (
         <div
           key={i}
           className="mb-4 rounded-xl border border-solid border-gray-c13 p-4"

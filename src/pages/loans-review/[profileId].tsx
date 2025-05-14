@@ -35,8 +35,9 @@ const Profiles = () => {
   }
   useEffect(() => {
     if (pathName) {
-      setProductName(pathName?.split('/')?.[2]);
-      getProfilesData(pathName?.split('/')?.[2]);
+      const name = pathName?.split('/')?.[2];
+      setProductName(name || '');
+      getProfilesData(name || '');
     }
   }, [pathName]);
 

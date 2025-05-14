@@ -50,7 +50,7 @@ const LoanDocumentationPending: React.FC<LoanDocumentationPendingProps> = ({
     <div className="bg-gray-c2 p-4">
       <div className="flex items-center gap-3 rounded-xl border bg-white-0 px-4 py-3">
         <Image
-          src={data[currentStep - 1]?.logo}
+          src={data?.[currentStep - 1]?.logo}
           alt="Pending"
           width={34}
           height={34}
@@ -58,10 +58,10 @@ const LoanDocumentationPending: React.FC<LoanDocumentationPendingProps> = ({
 
         <div className="text-left">
           <h3 className="text-sm font-semibold text-[#1F3262]">
-            {data[currentStep - 1]?.title}
+            {data?.[currentStep - 1]?.title}
           </h3>
           <p className="text-xs text-gray-500">
-            {data[currentStep - 1]?.subtitle}
+            {data?.[currentStep - 1]?.subtitle}
           </p>
         </div>
         <div>
@@ -69,7 +69,10 @@ const LoanDocumentationPending: React.FC<LoanDocumentationPendingProps> = ({
             btnName="Continue"
             btnType="primary"
             onClick={() =>
-              onContinue(data[currentStep - 1].cta, data[currentStep - 1].id)
+              onContinue(
+                data?.[currentStep - 1].cta,
+                data?.[currentStep - 1].id
+              )
             }
             loader={false}
             className="rounded-md !py-2 text-xxs"
