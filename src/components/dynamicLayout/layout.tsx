@@ -109,19 +109,16 @@ const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
             );
           }
           if (layout?.ty === 'AVAILABLE_PRODUCTS') {
-            // setAllProducts(getAllProducts());
             return (
-              <Heading title={layout?.t} subTitle={layout?.st} key={ind}>
-                <AvaliableProductcard
-                  layout={layout}
-                  allProducts={allProducts}
-                  loaderGetProducts={loaderGetProducts}
-                />
-              </Heading>
+              <AvaliableProductcard
+                key={ind}
+                layout={layout}
+                allProducts={allProducts}
+                loaderGetProducts={loaderGetProducts}
+              />
             );
           }
           if (layout?.ty === 'ACTIVE_PRODUCTS') {
-            // setAllProducts(getAllProducts());
             return (
               <ActiveProduct
                 key={ind}
