@@ -69,59 +69,85 @@ const DesktopView: React.FC<DesktopViewProps> = ({ data, onApplyNow }) => {
 };
 
 interface MobileViewProps {
+  data: {
+    ty: string;
+    t: string;
+    st: string;
+    cts: {
+      icon: string;
+      st: string;
+      subTy: string;
+      t: string;
+      ty: string;
+    }[];
+  }[];
   onApplyNow: () => void;
 }
 
-const MobileView: React.FC<MobileViewProps> = ({ onApplyNow }) => (
+const MobileView: React.FC<MobileViewProps> = ({ data, onApplyNow }) => (
   <div className="bg-custom-g2 pb-5">
     <MobileHeader headerText={IntroductionScreenConstant.HowWorks.title} />
     <div className="mx-4 my-6">
-      <div
-        className="rounded-lg bg-white-0 p-4"
-        style={{ boxShadow: '0px 0px 10.4px 0px #EFEFEF' }}
-      >
-        <IntroSection />
-        <GrowthList />
-        <Button
-          btnName="Apply Now"
-          btnType="primary"
-          loader={false}
-          className="my-4"
-          onClick={onApplyNow}
-        />
-      </div>
+      {data?.map((ele, ind) => {
+        if (ele?.ty === 'HERO')
+          return (
+            <div
+              key={ind}
+              className="rounded-lg bg-white-0 p-4"
+              style={{ boxShadow: '0px 0px 10.4px 0px #EFEFEF' }}
+            >
+              <IntroSection ele={ele} />
+              <GrowthList ele={ele?.cts} />
+              <Button
+                btnName="Apply Now"
+                btnType="primary"
+                loader={false}
+                className="my-4"
+                onClick={onApplyNow}
+              />
+            </div>
+          );
 
-      <Title title={'Benefits for you'} />
-      <div
-        className="rounded-lg bg-white-0 p-4"
-        style={{ boxShadow: '0px 0px 10.4px 0px #EFEFEF' }}
-      >
-        <BenefitCardList />
-      </div>
+        if (ele?.ty === 'BENEFITS')
+          return (
+            <React.Fragment key={ind}>
+              <Title title={ele?.t} />
+              <div
+                className="rounded-lg bg-white-0 p-4"
+                style={{ boxShadow: '0px 0px 10.4px 0px #EFEFEF' }}
+              >
+                <BenefitCardList ele={ele} />
+              </div>
+            </React.Fragment>
+          );
 
-      <Title title={'Basic requirements for loan'} />
-      <div
-        className="rounded-lg bg-white-0 p-4"
-        style={{ boxShadow: '0px 0px 10.4px 0px #EFEFEF' }}
-      >
-        <h3 className="mb-4 text-xs font-medium text-gray-c15">
-          Minimum eligibility
-        </h3>
-        <RequirementGrid />
-      </div>
+        if (ele?.ty === 'CARD')
+          return (
+            <React.Fragment key={ind}>
+              <Title title={ele?.t} />
+              <div
+                className="rounded-lg bg-white-0 p-4"
+                style={{ boxShadow: '0px 0px 10.4px 0px #EFEFEF' }}
+              >
+                <h3 className="mb-4 text-xs font-medium text-gray-c15">
+                  {ele?.st}
+                </h3>
+                <RequirementGrid ele={ele} />
+              </div>
+            </React.Fragment>
+          );
 
-      <div
-        className="mt-4 rounded-lg bg-white-0 p-4"
-        style={{ boxShadow: '0px 0px 10.4px 0px #EFEFEF' }}
-      >
-        <h3 className="mb-4 text-xs font-medium text-gray-c15">
-          Documents required
-        </h3>
-        <RequirementGrid />
-      </div>
+        if (ele?.ty === 'FAQ') {
+          return (
+            <React.Fragment key={ind}>
+              <Title title={ele?.t} />
+              <Accordion data={HomePageSectionNames.Faq.data} />
+            </React.Fragment>
+          );
+        }
 
-      <Title title={'FAQ'} />
-      <Accordion data={HomePageSectionNames.Faq.data} />
+        return null;
+      })}
     </div>
   </div>
 );
@@ -179,7 +205,7 @@ const ProductDetails = () => {
   };
 
   return (
-    <div className="relative">
+    <div className={`relative ${isLoading && 'h-screen'}`}>
       {isLoading && (
         <div className="absolute left-1/2 top-1/2">
           <Loader />
@@ -189,7 +215,7 @@ const ProductDetails = () => {
         {isDesktopView ? (
           <DesktopView data={pageData?.payload?.rs} onApplyNow={onApplyNow} />
         ) : (
-          <MobileView onApplyNow={onApplyNow} />
+          <MobileView data={pageData?.payload?.rs} onApplyNow={onApplyNow} />
         )}
       </div>
     </div>

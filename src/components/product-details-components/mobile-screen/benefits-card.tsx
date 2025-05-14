@@ -1,20 +1,27 @@
 import Image from 'next/image';
 
-import GrowthSvg from '@/public/growth.svg';
+interface BenefitCardListProps {
+  ele: {
+    cts: {
+      t: string;
+      icon: string;
+    }[];
+  };
+}
 
-const BenefitCardList = ({ count = 4 }) => (
+const BenefitCardList: React.FC<BenefitCardListProps> = ({ ele }) => (
   <div className="flex flex-col gap-4">
-    {[...Array(count)].map((_, i) => (
+    {ele?.cts?.map((data, i: number) => (
       <div key={i} className="flex flex-col gap-4">
         <div className="flex items-center gap-4">
           <Image
-            src={GrowthSvg}
+            src={data?.icon}
             alt="GrowthSvg"
+            width={22}
+            height={21}
             className="h-[21px] w-[22px]"
           />
-          <p className="text-xs font-normal">
-            Fast processing with 95% approval rate.
-          </p>
+          <p className="text-xs font-normal">{data?.t}</p>
         </div>
         <hr />
       </div>

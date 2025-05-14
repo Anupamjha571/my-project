@@ -1,13 +1,24 @@
 import Image from 'next/image';
 
-import GrowthSvg from '@/public/growth.svg';
+interface GrowthListProps {
+  ele: {
+    icon: string;
+    t: string;
+  }[];
+}
 
-const GrowthList = ({ count = 3 }) => (
+const GrowthList: React.FC<GrowthListProps> = ({ ele }) => (
   <div className="my-4 flex justify-between">
-    {[...Array(count)].map((_, i) => (
+    {ele?.map((data, i: number) => (
       <div key={i}>
-        <Image src={GrowthSvg} alt="GrowthSvg" className="size-10" />
-        <p className="mt-1 text-xs font-normal">Growth</p>
+        <Image
+          src={data?.icon}
+          alt="GrowthSvg"
+          className="size-10"
+          width={40}
+          height={40}
+        />
+        <p className="mt-1 text-xs font-normal">{data?.t}</p>
       </div>
     ))}
   </div>
