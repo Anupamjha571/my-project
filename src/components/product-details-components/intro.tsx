@@ -58,6 +58,7 @@ const Intro: React.FC<IntroProps> = ({ ele, onApplyNow }) => {
           width={100}
           height={100}
           className="size-full"
+          loading="lazy"
         />
       </div>
     </div>
