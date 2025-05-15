@@ -47,7 +47,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   try {
     const url = attachParams(GET_PROFILE_BY_PRODUCT, {
-      accountId,
+      accId: accountId,
       productType,
     });
 
@@ -69,19 +69,26 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
 
     // Case 2: One active profile – redirect to single loan journey
-    if (profiles?.length === 1 && profiles[0]?.active) {
+    if (
+      profiles?.length === 1 &&
+      profiles[0]?.state?.toLowerCase() === 'active'
+    ) {
       return {
         redirect: {
-          destination: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${accountId}&token=${token}&route=loans&version=v2`,
+          destination: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${profiles[0]?.id}&token=${token}&route=loans&version=v2`,
           permanent: false,
         },
       };
     }
 
     // Case 3: One inactive profile – go to onboarding
-    if (profiles?.length === 1 && !profiles[0]?.active) {
+    if (
+      profiles?.length === 1 &&
+      profiles[0]?.state?.toLowerCase() !== 'active'
+    ) {
       return {
         props: {
+          profileId: profiles[0]?.id,
           route: 'on-boarding',
         },
       };

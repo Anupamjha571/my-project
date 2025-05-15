@@ -4,7 +4,9 @@ import React, { useState } from 'react';
 import { useCookies } from 'react-cookie';
 import Slider from 'react-slick';
 
+import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
+import { GET_PROFILE_BY_PRODUCT } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
 import type {
   CtaActionType,
@@ -12,6 +14,7 @@ import type {
   SubType,
   TyType,
 } from '@/utils/interfaceConstants';
+import { attachParams } from '@/utils/urlHelper';
 
 import Button from './button';
 
@@ -38,9 +41,43 @@ const handlePageRef = (
   action: CtaActionType,
   router: any,
   cookies: { userId: string; token: string; version: string },
-  isDesktopView: boolean
+  isDesktopView: boolean,
+  subTy,
+  callApi,
+  setCookie
 ) => {
   const route = isDesktopView ? '/' : 'loans';
+
+  if (action === 'LOAN_DASHBOARD' && subTy) {
+    const url = attachParams(GET_PROFILE_BY_PRODUCT, {
+      accId: cookies?.userId,
+      productType: subTy,
+    });
+    callApi(url.href, 'GET', null, (res: { payload: [] }) => {
+      if (res?.payload?.length > 1) {
+        router.push(`loans-review/${subTy}`);
+      } else if (
+        res?.payload?.length === 1 &&
+        res?.payload?.[0]?.state?.toLowerCase() === 'active'
+      ) {
+        router.push(
+          `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${res?.payload?.[0]?.id}&token=${cookies?.token}&route=loans&version=v2`
+        );
+      } else if (
+        res?.payload?.length === 1 &&
+        res?.payload?.[0]?.state?.toLowerCase() !== 'active'
+      ) {
+        setCookie('profileId', res?.payload?.[0]?.id, { path: '/' });
+        router.push('/on-boarding');
+      }
+    });
+
+    // const route = isDesktopView ? '/' : 'loans';
+    // router.push(
+    //   `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${cookies?.userId}&token=${cookies?.token}&route=${route}&version=${cookies?.version}`
+    // );
+    return;
+  }
   switch (action) {
     case 'LOAN_DASHBOARD':
       router.push(
@@ -60,12 +97,23 @@ const handleClickCarousel = (
   cta: CtaType,
   router: any,
   cookies: { userId: string; token: string; version: string },
-  isDesktopView: boolean
+  isDesktopView: boolean,
+  subTy,
+  callApi,
+  setCookie
 ) => {
   if (!cta) return;
   switch (cta?.acTy) {
     case 'PAGE_REF':
-      handlePageRef(cta?.action, router, cookies, isDesktopView);
+      handlePageRef(
+        cta?.action,
+        router,
+        cookies,
+        isDesktopView,
+        subTy,
+        callApi,
+        setCookie
+      );
       break;
     case 'URL':
       window.open(cta?.action, '_blank', 'noopener,noreferrer');
@@ -82,6 +130,9 @@ const BannerWithBtn = ({
   client,
   cookies,
   isDesktopView,
+  subTy,
+  callApi,
+  setCookie,
 }: {
   client: ClientType;
 }) => {
@@ -101,7 +152,15 @@ const BannerWithBtn = ({
           btnType="secondary"
           className="!rounded-full !p-1"
           onClick={() =>
-            handleClickCarousel(client?.cta, router, cookies, isDesktopView)
+            handleClickCarousel(
+              client?.cta,
+              router,
+              cookies,
+              isDesktopView,
+              subTy,
+              callApi,
+              setCookie
+            )
           }
         />
       </div>
@@ -114,6 +173,9 @@ const BannerWithoutBtn = ({
   client,
   cookies,
   isDesktopView,
+  subTy,
+  callApi,
+  setCookie,
 }: {
   client: ClientType;
 }) => {
@@ -122,7 +184,15 @@ const BannerWithoutBtn = ({
   return (
     <div
       onClick={() =>
-        handleClickCarousel(client?.cta, router, cookies, isDesktopView)
+        handleClickCarousel(
+          client?.cta,
+          router,
+          cookies,
+          isDesktopView,
+          subTy,
+          callApi,
+          setCookie
+        )
       }
       className={`relative !flex size-full items-center justify-between overflow-hidden sm:h-56 sm:rounded-2xl sm:object-cover`}
       style={{ background: `#${client?.bgClr || ''}` }}
@@ -152,8 +222,10 @@ const Carousel = ({
   mdSlidesToShow = 3,
   isSingleData = false,
 }: CarouselInterface) => {
-  const [cookies] = useCookies(CookieNames);
+  const [cookies, setCookie] = useCookies(CookieNames);
   const { isDesktopView } = useWindowDimensions();
+  const [errorLoadReq, loadingGetReq, sendGetReq] = useNewHttp();
+
   const settings = {
     dots,
     infinite: true,
@@ -221,6 +293,9 @@ const Carousel = ({
                 client={client}
                 cookies={cookies}
                 isDesktopView={isDesktopView}
+                subTy={client?.subTy}
+                callApi={sendGetReq}
+                setCookie={setCookie}
               />
             );
           }
@@ -230,6 +305,9 @@ const Carousel = ({
               client={client}
               cookies={cookies}
               isDesktopView={isDesktopView}
+              subTy={client?.subTy}
+              callApi={sendGetReq}
+              setCookie={setCookie}
             />
           );
         })
@@ -244,6 +322,9 @@ const Carousel = ({
                     client={client}
                     cookies={cookies}
                     isDesktopView={isDesktopView}
+                    subTy={client?.subTy}
+                    callApi={sendGetReq}
+                    setCookie={setCookie}
                   />
                 </div>
               );
@@ -255,6 +336,9 @@ const Carousel = ({
                   client={client}
                   cookies={cookies}
                   isDesktopView={isDesktopView}
+                  subTy={client?.subTy}
+                  callApi={sendGetReq}
+                  setCookie={setCookie}
                 />
               </div>
             );

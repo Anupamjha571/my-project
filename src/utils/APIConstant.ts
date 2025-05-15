@@ -77,6 +77,6 @@ export const GET_BRAND_BY_ID = `${MASTER_CONFIG_V1}/coupon/brand/categoryId`;
 export const GET_COUPONS_BY_BRAND = `${MASTER_CONFIG_V1}/coupon/brandId`;
 export const GET_WALLET_BY_ACCOUNT_ID = `${process.env.NEXT_PUBLIC_LEAD}/lead/dashboard/wallet`;
 
-export const GET_PROFILE_BY_PRODUCT = `${process.env.NEXT_PUBLIC_LEAD}/lead/dashboard/profile/product`;
+export const GET_PROFILE_BY_PRODUCT = `${process.env.NEXT_PUBLIC_LEAD}/lead/userProfile/all/product`;
 export const CREATE_PROFILE = `${LEAD_SERVICE}/userProfile/default`;
 export const GET_PROFILE_DATA = `${process.env.NEXT_PUBLIC_LEAD}/lead/dashboard/profile`;

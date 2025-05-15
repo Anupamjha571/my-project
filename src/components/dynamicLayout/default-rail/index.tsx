@@ -3,10 +3,13 @@ import { useRouter } from 'next/router';
 import React from 'react';
 import { useCookies } from 'react-cookie';
 
+import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
+import { GET_PROFILE_BY_PRODUCT } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
 import { getDynamicRoutes } from '@/utils/helper';
 import type { CtaType, SubType, TyType } from '@/utils/interfaceConstants';
+import { attachParams } from '@/utils/urlHelper';
 
 import Button from '../button';
 import type { LayoutDataInterface } from '../layout';
@@ -39,7 +42,8 @@ const AppIcon = ({ icon }: { icon: any }) => {
 const DefaultRail = ({ layout, isDefaultRail }: RailInterface) => {
   const { isDesktopView } = useWindowDimensions();
   const router = useRouter();
-  const [cookies] = useCookies(CookieNames);
+  const [cookies, setCookie] = useCookies(CookieNames);
+  const [errorLoadReq, loadingGetReq, sendGetReq] = useNewHttp();
   const redirectToScreen = async (
     ty: TyType,
     subTy: SubType,
@@ -49,11 +53,42 @@ const DefaultRail = ({ layout, isDefaultRail }: RailInterface) => {
     //   router.push(`/fee-payment`);
     //   return;
     // }
-    if (ty === 'LOAN_DASHBOARD') {
+    if (ty === 'LOAN_DASHBOARD' && !subTy) {
       const route = isDesktopView ? '/' : 'loans';
       router.push(
         `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${cookies?.userId}&token=${cookies?.token}&route=${route}&version=${cookies?.version}`
       );
+      return;
+    }
+
+    if (ty === 'LOAN_DASHBOARD' && subTy) {
+      const url = attachParams(GET_PROFILE_BY_PRODUCT, {
+        accId: cookies?.userId,
+        productType: subTy,
+      });
+      sendGetReq(url.href, 'GET', null, (res: { payload: [] }) => {
+        if (res?.payload?.length > 1) {
+          router.push(`loans-review/${subTy}`);
+        } else if (
+          res?.payload?.length === 1 &&
+          res?.payload?.[0]?.state?.toLowerCase() === 'active'
+        ) {
+          router.push(
+            `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${res?.payload?.[0]?.id}&token=${cookies?.token}&route=loans&version=v2`
+          );
+        } else if (
+          res?.payload?.length === 1 &&
+          res?.payload?.[0]?.state?.toLowerCase() !== 'active'
+        ) {
+          setCookie('profileId', res?.payload?.[0]?.id, { path: '/' });
+          router.push('/on-boarding');
+        }
+      });
+
+      // const route = isDesktopView ? '/' : 'loans';
+      // router.push(
+      //   `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${cookies?.userId}&token=${cookies?.token}&route=${route}&version=${cookies?.version}`
+      // );
       return;
     }
     if (ty === 'GOLD_LOAN') {
