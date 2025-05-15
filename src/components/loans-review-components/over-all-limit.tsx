@@ -19,7 +19,10 @@ const OverAllLimit = ({ data }) => {
         </p>
       </div>
 
-      <ProgressBar bgColor={'#477DFF'} progress={50} />
+      <ProgressBar
+        bgColor={'#477DFF'}
+        progress={(data.availableCredit / data.creditLimit) * 100}
+      />
     </div>
   );
 };

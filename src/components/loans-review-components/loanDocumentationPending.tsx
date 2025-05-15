@@ -1,9 +1,10 @@
 import Image from 'next/image';
 import router from 'next/router';
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { useCookies } from 'react-cookie';
 
 import Button from '@/components/Button';
+import { useStepper } from '@/hooks/useStepper';
 import { CookieNames } from '@/utils/constants';
 
 interface LoanDocumentationPendingProps {
@@ -18,46 +19,28 @@ const LoanDocumentationPending: React.FC<LoanDocumentationPendingProps> = ({
 }) => {
   const [cookies, setCookie] = useCookies(CookieNames);
 
-  const [currentStep, setCurrentStep] = useState(1);
-  const [isIncreasing, setIsIncreasing] = useState(true);
+  const currentStep = useStepper(data);
+
   const onContinue = (ctaType: string, profileId: string) => {
     setCookie('profileId', profileId, { path: '/' });
     router.push('/on-boarding');
   };
-  useEffect(() => {
-    if (totalSteps > 1) {
-      const interval = setInterval(() => {
-        setCurrentStep((prevStep) => {
-          if (isIncreasing) {
-            if (prevStep < data?.length) {
-              return prevStep + 1;
-            }
-            setIsIncreasing(false);
-            return prevStep - 1;
-          }
-          if (prevStep > 1) {
-            return prevStep - 1;
-          }
-          setIsIncreasing(true);
-          return prevStep + 1;
-        });
-      }, 3000);
 
-      return () => clearInterval(interval);
-    }
-  }, [isIncreasing, data?.length]);
   return (
     <div className="bg-gray-c2 p-4">
-      <div className="flex items-center gap-3 rounded-xl border bg-white-0 px-4 py-3">
-        <Image
-          src={data?.[currentStep - 1]?.logo}
-          alt="Pending"
-          width={34}
-          height={34}
-        />
+      <div className="flex min-h-20 items-center justify-between gap-3 rounded-xl border bg-white-0 px-4 py-3">
+        <div className="flex size-[34px] shrink-0">
+          <Image
+            src={data?.[currentStep - 1]?.logo}
+            alt="logo"
+            width={34}
+            height={34}
+            className="object-contain"
+          />
+        </div>
 
         <div className="text-left">
-          <h3 className="text-sm font-semibold text-[#1F3262]">
+          <h3 className="text-xs font-semibold text-[#1F3262]">
             {data?.[currentStep - 1]?.title}
           </h3>
           <p className="text-xs text-gray-500">
