@@ -45,7 +45,7 @@ const FormWrapper = (props) => {
   } = props;
   return (
     <form
-      className="relative"
+      className='relative'
       onSubmit={(e) => {
         e.preventDefault();
         if (Object.keys(errors).length === 0) {
@@ -55,14 +55,14 @@ const FormWrapper = (props) => {
         }
       }}
     >
-      <div className="grid w-full grid-cols-1 gap-x-4 sm:grid-cols-6">
+      <div className='grid w-full grid-cols-1 gap-x-4 sm:grid-cols-6'>
         {form?.map((item, index: number) => {
           const errorById = !!errors[item.id];
 
           if (item.inputType === 'heading') {
             return (
               <div key={index} className={`mb-3 ${getColSpanValue(item.span)}`}>
-                <h3 className="mt-4 text-sm font-medium text-black-1000">
+                <h3 className='mt-4 text-sm font-medium text-black-1000'>
                   {item.label}
                 </h3>
               </div>
@@ -105,7 +105,7 @@ const FormWrapper = (props) => {
           ) {
             return (
               <div className={`col-span-6 mb-5`} key={index}>
-                <h3 className="mb-2 mt-4 text-sm font-medium text-black-1000">
+                <h3 className='mb-2 mt-4 text-sm font-medium text-black-1000'>
                   {`Co-applicant ${
                     item?.id?.toLowerCase()?.includes('pan')
                       ? 'PAN '
@@ -113,7 +113,7 @@ const FormWrapper = (props) => {
                   }`}
                   Upload
                 </h3>
-                <div className="flex justify-center gap-6">
+                <div className='flex justify-center gap-6'>
                   <KYCFileUploader
                     setAllFiles={setAllFiles}
                     placeholderText2={
@@ -167,10 +167,10 @@ const FormWrapper = (props) => {
           ) {
             return (
               <div className={`col-span-6 mb-5`} key={index}>
-                <h3 className="mb-2 mt-4 text-sm font-medium text-black-1000">
+                <h3 className='mb-2 mt-4 text-sm font-medium text-black-1000'>
                   Co-applicant Selfie
                 </h3>
-                <div className="flex justify-center gap-6">
+                <div className='flex justify-center gap-6'>
                   <KYCFileUploader
                     setAllFiles={setAllFiles}
                     selfieUpload={true}
@@ -230,6 +230,7 @@ const FormWrapper = (props) => {
           }
 
           if (item?.inputType === 'select') {
+            const value = watch(item?.id);
             return (
               <div
                 key={item?.id || index}
@@ -237,32 +238,54 @@ const FormWrapper = (props) => {
                   isDesktopView ? getColSpanValue(item?.span) : 'col-span-6'
                 }`}
               >
-                <select
-                  className={`w-full rounded-lg border border-solid bg-white-0 p-3 text-xs leading-5 text-black-1000 outline-none ${
+                <div
+                  className={`${
+                    isDesktopView ? getColSpanValue(item?.span) : 'col-span-6'
+                  }  w-full overflow-hidden h-10 rounded-lg border border-solid bg-white-0 ${
+                    value ? '' : 'p-3'
+                  } text-xs text-black-1000 outline-none ${
                     errorById ? 'border-[#FF0000]' : 'border-gray-100'
                   }`}
-                  id={item?.id}
-                  {...register(item?.id, {
-                    required: item?.form?.required || false,
-                    validate: (value) => {
-                      if (item?.form?.required && !value) {
-                        return item?.form?.required;
-                      }
-                      return true;
-                    },
-                  })}
                 >
-                  <option value="">
-                    {`Select ${item?.label}${item?.form?.required ? ' *' : ''}`}
-                  </option>
-                  {item?.options?.map((option) => (
-                    <option key={option?.value} value={option?.value}>
-                      {option?.name}
+                  {value && (
+                    <span className={`text-xxs pl-3 text-gray-c7`}>
+                      {item?.label}
+                      {form?.required ? (
+                        <span className='text-red-100'>{` *`}</span>
+                      ) : (
+                        ''
+                      )}
+                    </span>
+                  )}
+                  <select
+                    className={`w-full ${
+                      value ? 'px-2' : ''
+                    } border-none outline-none`}
+                    id={item?.id}
+                    {...register(item?.id, {
+                      required: item?.form?.required || false,
+                      validate: (value) => {
+                        if (item?.form?.required && !value) {
+                          return item?.form?.required;
+                        }
+                        return true;
+                      },
+                    })}
+                  >
+                    <option value=''>
+                      {`${item?.placeholder}${
+                        item?.form?.required ? ' *' : ''
+                      }`}
                     </option>
-                  ))}
-                </select>
-                <div className="mt-1 text-xxs text-red-100">
-                  {errors?.[item?.id]?.message}
+                    {item?.options?.map((option) => (
+                      <option key={option?.value} value={option?.value}>
+                        {option?.name}
+                      </option>
+                    ))}
+                  </select>
+                  <div className='mt-1 text-xxs text-red-100'>
+                    {errors?.[item?.id]?.message}
+                  </div>
                 </div>
               </div>
             );
@@ -285,7 +308,7 @@ const FormWrapper = (props) => {
 
       {verifyBank ? (
         <p
-          className="inline-block cursor-pointer text-left text-xs text-blue-900 underline"
+          className='inline-block cursor-pointer text-left text-xs text-blue-900 underline'
           onClick={handleVerification}
         >
           Verify bank details
@@ -305,29 +328,29 @@ const FormWrapper = (props) => {
         ''
       )}
 
-      {forgotPass && <p className="text-blue-100">Forgot Password?</p>}
+      {forgotPass && <p className='text-blue-100'>Forgot Password?</p>}
       <div
         className={`flex h-[18vh] flex-col justify-end ${btnDivClass}  ${
           formBtn && 'sticky bottom-0'
         }`}
       >
         {router.pathname === '/login' ? (
-          <p className="mt-16 text-xs font-normal text-gray-0">
+          <p className='mt-16 text-xs font-normal text-gray-0'>
             {`${LoginScreenText.byContinuing}`}
             <Link
               href={'https://www.kredmint.com/terms-condition/'}
-              className="cursor-pointer text-blue-100"
+              className='cursor-pointer text-blue-100'
             >{`${LoginScreenText.termsAndCond}`}</Link>
             and
             <Link
               href={'https://www.kredmint.com/privacy-policy/'}
-              className="cursor-pointer text-blue-100"
+              className='cursor-pointer text-blue-100'
             >
               {`${LoginScreenText.privacy}`}
             </Link>
           </p>
         ) : null}
-        <div className="mt-5"></div>
+        <div className='mt-5'></div>
         {!hidebtn && (
           <Button
             btnName={btnText}

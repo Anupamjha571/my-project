@@ -118,8 +118,6 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   const renderComponent = () => {
     const category = data?.payload?.page?.category?.toLowerCase();
 
-    console.log(data?.payload);
-
     if (category?.includes('promoter')) {
       return <DirectorDetails data={data} />;
     }
@@ -205,6 +203,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 docCount: rest?.docCount,
                 minCount: rest?.minCount,
                 regex: rest?.regex ? new RegExp(rest?.regex) : '',
+                regexMessage: rest?.regexMessage || '',
               },
             ];
         }
@@ -604,7 +603,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
           {renderComponent() ? (
             renderComponent()
           ) : (
-            <div className="mt-5">
+            <div className='mt-5'>
               <FormWrapper
                 btnText={'Proceed'}
                 form={fields}
