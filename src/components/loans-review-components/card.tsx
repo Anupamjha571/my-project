@@ -7,11 +7,13 @@ import Button from '@/components/Button';
 import CircleChart from '@/components/circle-chart';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
 import { CookieNames } from '@/utils/constants';
-import { formatCurrency } from '@/utils/helper';
+import { capitalize, formatCurrency } from '@/utils/helper';
 
 interface CardProps {
   data: {
     id: string;
+    logo: string;
+    title: string;
     wallet: {
       creditLimit: number;
       availableCredit: number;
@@ -36,7 +38,9 @@ const Card: React.FC<CardProps> = ({ data }) => {
               <div className="flex size-9 items-center justify-center rounded-[50px] border border-solid border-gray-c13">
                 <Image src={d?.logo} alt="ProfileImage" width={16} height={8} />
               </div>
-              <h6 className="text-xs font-medium">{d?.title}</h6>
+              <h6 className="text-xs font-medium">
+                {d?.title ? capitalize(d?.title) : ''}
+              </h6>
             </div>
             <p className="rounded-2xl bg-[#E2FFDF] px-2 py-1 text-xxs font-medium text-[#184A01]">
               Active
@@ -72,8 +76,8 @@ const Card: React.FC<CardProps> = ({ data }) => {
             <div className="w-28">
               <CircleChart
                 seriesNo={[
-                  (d.wallet.creditLimit /
-                    (d.wallet.availableCredit + d.wallet.creditLimit)) *
+                  (d?.wallet?.creditLimit /
+                    (d?.wallet?.availableCredit + d?.wallet?.creditLimit)) *
                     100,
                 ]}
                 color={`#6290FE`}
