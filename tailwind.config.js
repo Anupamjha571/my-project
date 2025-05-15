@@ -124,10 +124,6 @@ module.exports = {
         h1: '52px',
         100: '38vh',
       },
-      zIndex: {
-        100: 100,
-        200: 200,
-      },
     },
     screens: {
       sm: '768px', // Small screens and up
