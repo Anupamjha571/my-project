@@ -12,7 +12,9 @@ const Header = (props) => {
       <Image
         src={BackIcon}
         alt="BackIcon"
-        className="cursor-pointer"
+        className={`cursor-pointer ${
+          typeof props?.cookies?.prevPgId === 'undefined' ? 'opacity-35' : ''
+        } ${props?.className}`}
         onClick={() => (props?.onBack ? props?.onBack() : router.back())}
       />
       <header className="text-center text-sm font-medium text-black-1000">

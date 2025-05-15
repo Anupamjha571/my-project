@@ -27,13 +27,13 @@ const ProcessingFees: React.FC<OnBoardingProps> = ({ data }) => {
     const renderData = {
       'Credit Limit':
         res?.creditLimit !== null
-          ? `RS  ${formatCurrency(res.creditLimit)}`
+          ? `RS  ${formatCurrency(res?.creditLimit)}`
           : '-',
       'Processing Fees (%)':
-        res?.processingFee !== null ? `${res.processingFee} %` : '-',
+        res?.processingFee !== null ? `${res?.processingFee} %` : '-',
       'Total Payable':
         res?.totalPayable !== null
-          ? `Rs  ${formatCurrency(res.totalPayable)}`
+          ? `Rs  ${formatCurrency(res?.totalPayable)}`
           : '-',
     };
     setPgData(res?.pgOrderRequest);
@@ -160,6 +160,7 @@ const ProcessingFees: React.FC<OnBoardingProps> = ({ data }) => {
           btnName={'Pay Now'}
           btnType={'primary'}
           onClick={payNowHandler}
+          formBtn={true}
         />
       </div>
     </div>

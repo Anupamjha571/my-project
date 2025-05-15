@@ -21,6 +21,7 @@ type IAuthMainProps = {
   hideHeader?: boolean;
   onBack?: () => void;
   isLoginPage?: { logo: any; title: string; subTitle: string }[];
+  className?: string;
 };
 
 const AuthMain = (props: IAuthMainProps) => {
@@ -40,7 +41,12 @@ const AuthMain = (props: IAuthMainProps) => {
       {!isDesktopView ? (
         <div className="block sm:hidden">
           {props?.hideHeader || isFlutterWebView ? null : (
-            <Header headerText={props.headerText} onBack={props.onBack} />
+            <Header
+              headerText={props.headerText}
+              onBack={props.onBack}
+              cookies={cookies}
+              className={props.className}
+            />
           )}
           <div className="flex h-screen flex-col gap-8 overflow-auto p-4">
             <div className="h-full">

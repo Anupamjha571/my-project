@@ -292,6 +292,7 @@ const Index = () => {
       title={OtpScreenText.title}
       subTitle={OtpScreenText.subTitle}
       headerText={OtpScreenText.headerText}
+      className={'!opacity-100'}
     >
       <div className="relative">
         {(loading || loader || loadingAccReq) && (

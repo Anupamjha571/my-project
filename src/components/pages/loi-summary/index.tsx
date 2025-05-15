@@ -110,7 +110,7 @@ const LoiSummary: React.FC<OnBoardingProps> = ({ data }) => {
           <Loader />
         </div>
       )}
-      <div className={`mt-4 ${loaders && 'opacity-25'}`}>
+      <div className={`mt-4 pb-10 ${loaders && 'opacity-25'}`}>
         <div className="text-black-10">
           {Object.keys(loanData).map((el, index) => {
             return (
@@ -147,6 +147,7 @@ const LoiSummary: React.FC<OnBoardingProps> = ({ data }) => {
             btnType={checkbox ? 'primary' : 'secondary'}
             className="!w-1/3"
             onClick={handleClick}
+            formBtn={true}
           />
         </div>
       </div>
