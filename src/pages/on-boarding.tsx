@@ -410,6 +410,14 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
           'GET',
           null,
           (apiData) => {
+            if (apiData?.errorCode === 429) {
+              setError(gstKey, {
+                type: 'custom',
+                message: apiData?.appErrorTitle,
+              });
+              return;
+            }
+
             const updatedValues = { ...filedValues };
             if (apiData?.payload?.valid === false) {
               setError(gstKey, {
@@ -603,7 +611,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
           {renderComponent() ? (
             renderComponent()
           ) : (
-            <div className='mt-5'>
+            <div className="mt-5">
               <FormWrapper
                 btnText={'Proceed'}
                 form={fields}
