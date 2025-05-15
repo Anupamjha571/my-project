@@ -63,7 +63,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     if (profiles?.length > 1) {
       return {
         props: {
-          route: `/loans-review/${productType}`,
+          route: `loans-review/${productType}`,
         },
       };
     }
@@ -82,7 +82,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     if (profiles?.length === 1 && !profiles[0]?.active) {
       return {
         props: {
-          route: '/on-boarding',
+          route: 'on-boarding',
         },
       };
     }

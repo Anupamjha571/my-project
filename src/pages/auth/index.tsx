@@ -13,6 +13,7 @@ interface AuthProps {
   accountId: string;
   route: string;
   source: string;
+  profileId: string;
 }
 
 const Auth: React.FC<AuthProps> = (props) => {
@@ -29,7 +30,8 @@ const Auth: React.FC<AuthProps> = (props) => {
     if (props?.token) setCookie('token', props.token, { path: '/' });
     if (props?.userid) setCookie('userId', props.userid, { path: '/' });
     if (props?.source) setCookie('source', props?.source, { path: '/' });
-
+    if (props?.profileId)
+      setCookie('profileId', props?.profileId, { path: '/' });
     if (props?.userid && props?.token) {
       // Redirect after cookies are set
       router.replace({ pathname: '/on-boarding', query: { pageId: '' } });
@@ -53,6 +55,16 @@ const Auth: React.FC<AuthProps> = (props) => {
 export default Auth;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
+  if (context.query?.token && context.query?.profileId) {
+    return {
+      props: {
+        token: context.query?.token,
+        profileId: context.query?.profileId,
+        route: 'on-boarding',
+      },
+    };
+  }
+
   if (context.query?.token && context.query?.userId) {
     const { token, userId } = context.query;
     return {
