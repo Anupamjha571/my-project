@@ -56,50 +56,23 @@ const Navbar = ({ className }: { className?: string }) => {
           height: '89px',
         }}
       >
-        {buttons.map((ele, i) => {
-          if (i !== 1)
-            return (
-              <Link href={ele.key} key={i}>
-                <Image
-                  src={pathname !== ele.key ? ele.icon : ele.iconSelected}
-                  alt={ele.name}
-                />
-                <span
-                  className={`${
-                    pathname === ele.key
-                      ? 'font-semibold text-blue-800'
-                      : '!text-gray-700'
-                  }`}
-                >
-                  {ele.name}
-                </span>
-              </Link>
-            );
-          return (
-            <div
-              onClick={() =>
-                router.push(
-                  `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${cookies?.userId}&token=${cookies?.token}&route=loans&version=${cookies?.version}`
-                )
-              }
-              key={i}
+        {buttons.map((ele, i) => (
+          <Link href={ele.key} key={i}>
+            <Image
+              src={pathname !== ele.key ? ele.icon : ele.iconSelected}
+              alt={ele.name}
+            />
+            <span
+              className={`${
+                pathname === ele.key
+                  ? 'font-semibold text-blue-800'
+                  : '!text-gray-700'
+              }`}
             >
-              <Image
-                src={pathname !== ele.key ? ele.icon : ele.iconSelected}
-                alt={ele.name}
-              />
-              <span
-                className={`${
-                  pathname === ele.key
-                    ? 'font-semibold text-blue-800'
-                    : '!text-gray-700'
-                }`}
-              >
-                {ele.name}
-              </span>
-            </div>
-          );
-        })}
+              {ele.name}
+            </span>
+          </Link>
+        ))}
       </div>
     </div>
   );

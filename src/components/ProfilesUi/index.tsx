@@ -17,6 +17,7 @@ import OverAllLimit from '../loans-review-components/over-all-limit';
 
 interface UiProps {
   productType?: string;
+  hideHeader?: boolean;
 }
 interface Wallet {
   id?: string;
@@ -40,7 +41,7 @@ interface LimitDataType {
   wallet?: Wallet;
 }
 
-const ProfilesUi: React.FC<UiProps> = ({ productType }) => {
+const ProfilesUi: React.FC<UiProps> = ({ productType, hideHeader }) => {
   const { isDesktopView } = useWindowDimensions();
   const [cookies, setCookie] = useCookies(CookieNames);
   const [errorGetProfiles, loaderGetProfiles, sendGetProfileReq] = useNewHttp();
@@ -56,7 +57,7 @@ const ProfilesUi: React.FC<UiProps> = ({ productType }) => {
     if (typeof sendGetProfileReq === 'function') {
       sendGetProfileReq(
         `${GET_PROFILE_DATA}?accountId=${cookies.accountId}&productType=${
-          name || productType
+          name || productType || ''
         }`,
         'GET',
         null,
@@ -83,7 +84,7 @@ const ProfilesUi: React.FC<UiProps> = ({ productType }) => {
         </div>
       ) : (
         <div className="text-black-1000">
-          {!isDesktopView && (
+          {!isDesktopView && !hideHeader && (
             <Header
               headerText={productName ? convertToTitleCase(productName) : ''}
             />

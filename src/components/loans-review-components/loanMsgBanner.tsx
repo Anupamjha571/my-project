@@ -20,7 +20,9 @@ function LoanMsgBanner() {
                 <h1 className="text-xs font-semibold text-[#1F3262]">
                   {item.heading}
                 </h1>
-                <p className="text-xs text-[#1F3262] opacity-60">{item.msg}</p>
+                <p className="!my-1 text-xs text-[#1F3262] opacity-60">
+                  {item.msg}
+                </p>
               </div>
             </div>
           </div>

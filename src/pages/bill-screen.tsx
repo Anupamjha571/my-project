@@ -20,7 +20,7 @@ const BillScreen = () => {
   const router = useRouter();
   const [cookies] = useCookies();
   const [heading, setHeading] = useState('');
-  const [errorGet, sendGetReq] = useNewHttp();
+  const [errorGet, loadGet, sendGetReq] = useNewHttp();
   const [prevBillData, setPrevBillData] = useState([]);
   const [loader, setLoader] = useState(true);
 
