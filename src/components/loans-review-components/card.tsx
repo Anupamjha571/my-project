@@ -6,7 +6,6 @@ import { useCookies } from 'react-cookie';
 import Button from '@/components/Button';
 import CircleChart from '@/components/circle-chart';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
-import MotherDairySvg from '@/public/mother-dairy.svg';
 import { CookieNames } from '@/utils/constants';
 import { formatCurrency } from '@/utils/helper';
 
@@ -33,11 +32,11 @@ const Card: React.FC<CardProps> = ({ data }) => {
           style={{ boxShadow: '0px 0px 10.4px 0px #F5F5F5' }}
         >
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-5">
+            <div className="flex items-center gap-3">
               <div className="flex size-9 items-center justify-center rounded-[50px] border border-solid border-gray-c13">
-                <Image src={MotherDairySvg} alt="ProfileImage" />
+                <Image src={d?.logo} alt="ProfileImage" width={16} height={8} />
               </div>
-              <h6 className="text-xs font-medium">Mother Dairy</h6>
+              <h6 className="text-xs font-medium">{d?.title}</h6>
             </div>
             <p className="rounded-2xl bg-[#E2FFDF] px-2 py-1 text-xxs font-medium text-[#184A01]">
               Active
@@ -71,7 +70,14 @@ const Card: React.FC<CardProps> = ({ data }) => {
             </div>
 
             <div className="w-28">
-              <CircleChart seriesNo={[50]} color={`#6290FE`} />
+              <CircleChart
+                seriesNo={[
+                  (d.wallet.creditLimit /
+                    (d.wallet.availableCredit + d.wallet.creditLimit)) *
+                    100,
+                ]}
+                color={`#6290FE`}
+              />
             </div>
           </div>
 

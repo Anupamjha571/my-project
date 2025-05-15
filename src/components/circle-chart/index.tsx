@@ -19,7 +19,7 @@ const CircleChart: React.FC<CircleChartProps> = ({ seriesNo, color }) => {
     plotOptions: {
       radialBar: {
         hollow: {
-          size: '40%',
+          size: '50%',
         },
         dataLabels: {
           show: false, // Hide the text in the center
