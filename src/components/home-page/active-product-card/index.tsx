@@ -7,6 +7,7 @@ import Button from '@/components/Button';
 import CircleChart from '@/components/circle-chart';
 import ProfilesUi from '@/components/ProfilesUi';
 import SideModal from '@/components/sideModal';
+import useWindowDimensions from '@/hooks/useWindowDimensions';
 import { CookieNames } from '@/utils/constants';
 import { capitalize, formatCurrency } from '@/utils/helper';
 import type {
@@ -18,6 +19,7 @@ const ActiveProductCard: React.FC<ActiveProductTypes> = ({
   data,
   walletsData,
 }) => {
+  const { isDesktopView } = useWindowDimensions();
   const router = useRouter();
   const [cookies] = useCookies(CookieNames);
   const [walletData, setWalletData] = useState<WalletData>({});
@@ -97,8 +99,8 @@ const ActiveProductCard: React.FC<ActiveProductTypes> = ({
                 `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${cookies?.token}&userId=${data?.userProfileId}&route=/&version=${cookies?.version}`
               );
             } else if (data?.count > 1) {
-              // router.push(`/loans-review/${data?.type}`);
-              setSideModal(true);
+              if (isDesktopView) setSideModal(true);
+              else router.push(`/loans-review/${data?.type}`);
             }
           }}
         />
