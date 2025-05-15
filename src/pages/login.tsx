@@ -55,7 +55,7 @@ const Login = () => {
     };
 
     if (router.query?.programId)
-      setCookie('programId', router.query?.programId, { path: '/' });
+      setCookie('programId', router.query?.programId || '', { path: '/' });
     sendPostReq?.(
       // SEND_OTP,
       `${hostUrl}/api/auth/login/?mobile=${data.phoneNumber}&partnerId=${

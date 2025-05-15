@@ -33,12 +33,16 @@ const Index = () => {
 
   useEffect(() => {
     if (router.isReady) {
-      setCookie('programId', router.query?.programId || '', { path: '/' });
+      setCookie(
+        'programId',
+        router.query?.programId || cookies?.programId || '',
+        { path: '/' }
+      );
       if (router.query?.mobile || cookies?.mobile) {
         setMobileNum(router.query?.mobile || cookies.mobile);
       }
     }
-  }, [router.isReady, cookies?.mobile]);
+  }, [router.isReady, cookies?.mobile, cookies?.programId]);
 
   useEffect(() => {
     if (timeLeft === 0) return;
