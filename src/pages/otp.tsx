@@ -33,7 +33,7 @@ const Index = () => {
 
   useEffect(() => {
     if (router.isReady) {
-      setCookie('programId', router.query?.programId, { path: '/' });
+      setCookie('programId', router.query?.programId || '', { path: '/' });
       if (router.query?.mobile || cookies?.mobile) {
         setMobileNum(router.query?.mobile || cookies.mobile);
       }

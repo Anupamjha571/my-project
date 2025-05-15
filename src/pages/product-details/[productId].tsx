@@ -198,7 +198,7 @@ const ProductDetails = () => {
   const onApplyNow = () => {
     if (!router?.query?.productId) return;
     const url = attachParams(CREATE_PROFILE, {
-      accId: cookies?.accountId,
+      accId: cookies?.userId,
       productType: router?.query?.productId,
     });
     sendGetProfileReq(url.href, 'POST', null, getProfileRes);
