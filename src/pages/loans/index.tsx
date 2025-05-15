@@ -3,7 +3,7 @@ import React from 'react';
 import ProfilesUi from '@/components/ProfilesUi';
 import GlobalTemplate from '@/templates/GlobalTemplate';
 
-const Index = () => {
+const Loans = () => {
   return (
     <GlobalTemplate
       meta={null}
@@ -17,4 +17,4 @@ const Index = () => {
   );
 };
 
-export default Index;
+export default Loans;
