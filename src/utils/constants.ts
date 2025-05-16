@@ -914,6 +914,7 @@ export const goldLoanFormObject = [
     form: {
       required: 'Loan amount is required',
     },
+    span: 'col-span-1',
   },
   {
     label: 'Gold Weight (Grams)',

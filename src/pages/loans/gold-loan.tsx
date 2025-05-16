@@ -9,7 +9,9 @@ import Loader from '@/components/loader';
 import MobileFormWrapper from '@/components/mobileFormWrapper';
 import { useFetch } from '@/hooks/useFetch';
 import useNewHttp from '@/hooks/useNewHttp';
+import useWindowDimensions from '@/hooks/useWindowDimensions';
 import DetailsTemplate from '@/templates/DetailsTemplate';
+import MainForDesktop from '@/templates/MainForDesktop';
 // import DetailsTemplate from '@/templates/DetailsTemplate';
 import {
   CREATE_LEAD,
@@ -22,8 +24,9 @@ import { attachParams } from '@/utils/urlHelper';
 
 const GoldLoan = () => {
   const router = useRouter();
+  const { isDesktopView } = useWindowDimensions();
   const [loader, setLoader] = useState(true);
-  const [errorGet, sendGetRequest] = useNewHttp();
+  const [errorGet, loaderGetReq, sendGetRequest] = useNewHttp();
   const [cookies] = useCookies(['token', 'id', 'onboarding', 'mobile']);
   const {
     register,
@@ -141,42 +144,84 @@ const GoldLoan = () => {
     }
   }, [existingLeadData]);
   return (
-    <DetailsTemplate
-      heading={'Gold loan'}
-      className={'flex flex-col'}
-      childrenClass={'!overflow-auto'}
-      onClick={() => router.push('/')}
-    >
-      {loader || isLeadDataLoading || isLeadDataFetching ? (
-        <div className="flex h-full items-center justify-center">
-          <Loader />
-        </div>
-      ) : (
-        <form
-          className="flex h-full flex-col"
-          onSubmit={(e: React.SyntheticEvent) => {
-            e.preventDefault();
-            if (Object.keys(errors).length === 0) {
-              handleSubmit(submitForm)(e);
-            }
-          }}
+    <>
+      {!isDesktopView ? (
+        <DetailsTemplate
+          heading={'Gold loan'}
+          className={'flex flex-col'}
+          childrenClass={'!overflow-auto'}
+          onClick={() => router.push('/')}
         >
-          <div className="flex h-full flex-col gap-4 overflow-auto">
-            <MobileFormWrapper
-              errors={errors}
-              register={register}
-              formObject={goldLoanFormObject}
-            />
-          </div>
-          <Button
-            type="submit"
-            btnName="Submit"
-            btnType="primary"
-            className="mt-3 !w-full !text-base"
-          />
-        </form>
+          {loader || isLeadDataLoading || isLeadDataFetching ? (
+            <div className="flex h-full items-center justify-center">
+              <Loader />
+            </div>
+          ) : (
+            <form
+              className="flex h-full flex-col"
+              onSubmit={(e: React.SyntheticEvent) => {
+                e.preventDefault();
+                if (Object.keys(errors).length === 0) {
+                  handleSubmit(submitForm)(e);
+                }
+              }}
+            >
+              <div className="flex h-full flex-col gap-4 overflow-auto">
+                <MobileFormWrapper
+                  errors={errors}
+                  register={register}
+                  formObject={goldLoanFormObject}
+                />
+              </div>
+              <Button
+                type="submit"
+                btnName="Submit"
+                btnType="primary"
+                className="mt-3 !w-full !text-base"
+              />
+            </form>
+          )}
+        </DetailsTemplate>
+      ) : (
+        <MainForDesktop
+          title={{
+            headerText: 'Gold Loan',
+            subTitle: 'Provide your details to get gold loan',
+          }}
+          loader={Boolean(loader || isLeadDataLoading || isLeadDataFetching)}
+        >
+          {loader || isLeadDataLoading || isLeadDataFetching ? (
+            <div className="flex h-full items-center justify-center">
+              <Loader />
+            </div>
+          ) : (
+            <form
+              className="grid h-[60vh]"
+              onSubmit={(e: React.SyntheticEvent) => {
+                e.preventDefault();
+                if (Object.keys(errors).length === 0) {
+                  handleSubmit(submitForm)(e);
+                }
+              }}
+            >
+              <div className="grid h-full grid-cols-2 flex-col gap-x-4 overflow-auto">
+                <MobileFormWrapper
+                  errors={errors}
+                  register={register}
+                  formObject={goldLoanFormObject}
+                />
+              </div>
+              <Button
+                type="submit"
+                btnName="Submit"
+                btnType="primary"
+                className="float-right mt-3 !h-11 !w-full !text-base"
+              />
+            </form>
+          )}
+        </MainForDesktop>
       )}
-    </DetailsTemplate>
+    </>
   );
 };
 
