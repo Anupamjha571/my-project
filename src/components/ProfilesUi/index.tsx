@@ -56,7 +56,7 @@ const ProfilesUi: React.FC<UiProps> = ({ productType, hideHeader }) => {
   function getProfilesData(name: string) {
     if (typeof sendGetProfileReq === 'function') {
       sendGetProfileReq(
-        `${GET_PROFILE_DATA}?accountId=${cookies.accountId}&productType=${
+        `${GET_PROFILE_DATA}?accountId=${cookies.userId}&productType=${
           name || productType || ''
         }`,
         'GET',
@@ -66,12 +66,13 @@ const ProfilesUi: React.FC<UiProps> = ({ productType, hideHeader }) => {
     }
   }
   useEffect(() => {
-    if (pathName) {
+    if (pathName && cookies.userId) {
       const name = pathName?.split('/')?.[2];
       setProductName(name || '');
       getProfilesData(name || '');
     }
-  }, [pathName]);
+  }, [pathName, cookies.userId]);
+
   const pendingProfiles = limitData?.pendingProfiles;
   const activeProfiles = limitData?.activeProfiles;
   const walletData = limitData?.wallet;
