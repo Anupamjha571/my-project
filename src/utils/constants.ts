@@ -238,7 +238,9 @@ export const AddressConstants = [
     id: 'pincode',
     placeholder: 'Pincode',
     form: {
-      required: 'pincode is required',
+      required: 'Pincode is required',
+      minLength: { value: 6, message: 'Pincode must be 6 digits' },
+      maxLength: { value: 6, message: 'Pincode must be 6 digits' },
     },
     span: 'two',
   },
