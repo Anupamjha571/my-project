@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import React from 'react';
+import React, { useRef } from 'react';
 
 import useWindowDimesions from '@/hooks/useWindowDimensions';
 import { KycConstantTest, LoginScreenText } from '@/utils/constants';
@@ -43,26 +43,33 @@ const FormWrapper = (props) => {
     setKycErrors,
     kycErrors,
   } = props;
+  const formRef = useRef();
   return (
     <form
-      className='relative'
+      className="relative"
+      ref={formRef}
       onSubmit={(e) => {
         e.preventDefault();
         if (Object.keys(errors).length === 0) {
           handleSubmit(submitHandler)(e);
         } else if (Object.keys(errors).length > 0) {
+          formRef?.current?.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start',
+            inline: 'nearest',
+          });
           setFocus(Object.keys(errors)?.[0]);
         }
       }}
     >
-      <div className='grid w-full grid-cols-1 gap-x-4 sm:grid-cols-6'>
+      <div className="grid w-full grid-cols-1 gap-x-4 sm:grid-cols-6">
         {form?.map((item, index: number) => {
           const errorById = !!errors[item.id];
 
           if (item.inputType === 'heading') {
             return (
               <div key={index} className={`mb-3 ${getColSpanValue(item.span)}`}>
-                <h3 className='mt-4 text-sm font-medium text-black-1000'>
+                <h3 className="mt-4 text-sm font-medium text-black-1000">
                   {item.label}
                 </h3>
               </div>
@@ -105,7 +112,7 @@ const FormWrapper = (props) => {
           ) {
             return (
               <div className={`col-span-6 mb-5`} key={index}>
-                <h3 className='mb-2 mt-4 text-sm font-medium text-black-1000'>
+                <h3 className="mb-2 mt-4 text-sm font-medium text-black-1000">
                   {`Co-applicant ${
                     item?.id?.toLowerCase()?.includes('pan')
                       ? 'PAN '
@@ -113,7 +120,7 @@ const FormWrapper = (props) => {
                   }`}
                   Upload
                 </h3>
-                <div className='flex justify-center gap-6'>
+                <div className="flex justify-center gap-6">
                   <KYCFileUploader
                     setAllFiles={setAllFiles}
                     placeholderText2={
@@ -167,10 +174,10 @@ const FormWrapper = (props) => {
           ) {
             return (
               <div className={`col-span-6 mb-5`} key={index}>
-                <h3 className='mb-2 mt-4 text-sm font-medium text-black-1000'>
+                <h3 className="mb-2 mt-4 text-sm font-medium text-black-1000">
                   Co-applicant Selfie
                 </h3>
-                <div className='flex justify-center gap-6'>
+                <div className="flex justify-center gap-6">
                   <KYCFileUploader
                     setAllFiles={setAllFiles}
                     selfieUpload={true}
@@ -241,17 +248,17 @@ const FormWrapper = (props) => {
                 <div
                   className={`${
                     isDesktopView ? getColSpanValue(item?.span) : 'col-span-6'
-                  }  w-full overflow-hidden h-10 rounded-lg border border-solid bg-white-0 ${
+                  }  h-10 w-full overflow-hidden rounded-lg border border-solid bg-white-0 ${
                     value ? '' : 'p-3'
                   } text-xs text-black-1000 outline-none ${
                     errorById ? 'border-[#FF0000]' : 'border-gray-100'
                   }`}
                 >
                   {value && (
-                    <span className={`text-xxs pl-3 text-gray-c7`}>
+                    <span className={`pl-3 text-xxs text-gray-c7`}>
                       {item?.label}
                       {form?.required ? (
-                        <span className='text-red-100'>{` *`}</span>
+                        <span className="text-red-100">{` *`}</span>
                       ) : (
                         ''
                       )}
@@ -272,7 +279,7 @@ const FormWrapper = (props) => {
                       },
                     })}
                   >
-                    <option value=''>
+                    <option value="">
                       {`${item?.placeholder}${
                         item?.form?.required ? ' *' : ''
                       }`}
@@ -283,7 +290,7 @@ const FormWrapper = (props) => {
                       </option>
                     ))}
                   </select>
-                  <div className='mt-1 text-xxs text-red-100'>
+                  <div className="mt-1 text-xxs text-red-100">
                     {errors?.[item?.id]?.message}
                   </div>
                 </div>
@@ -308,7 +315,7 @@ const FormWrapper = (props) => {
 
       {verifyBank ? (
         <p
-          className='inline-block cursor-pointer text-left text-xs text-blue-900 underline'
+          className="inline-block cursor-pointer text-left text-xs text-blue-900 underline"
           onClick={handleVerification}
         >
           Verify bank details
@@ -328,29 +335,29 @@ const FormWrapper = (props) => {
         ''
       )}
 
-      {forgotPass && <p className='text-blue-100'>Forgot Password?</p>}
+      {forgotPass && <p className="text-blue-100">Forgot Password?</p>}
       <div
         className={`flex h-[18vh] flex-col justify-end ${btnDivClass}  ${
           formBtn && 'sticky bottom-0'
         }`}
       >
         {router.pathname === '/login' ? (
-          <p className='mt-16 text-xs font-normal text-gray-0'>
+          <p className="mt-16 text-xs font-normal text-gray-0">
             {`${LoginScreenText.byContinuing}`}
             <Link
               href={'https://www.kredmint.com/terms-condition/'}
-              className='cursor-pointer text-blue-100'
+              className="cursor-pointer text-blue-100"
             >{`${LoginScreenText.termsAndCond}`}</Link>
             and
             <Link
               href={'https://www.kredmint.com/privacy-policy/'}
-              className='cursor-pointer text-blue-100'
+              className="cursor-pointer text-blue-100"
             >
               {`${LoginScreenText.privacy}`}
             </Link>
           </p>
         ) : null}
-        <div className='mt-5'></div>
+        <div className="mt-5"></div>
         {!hidebtn && (
           <Button
             btnName={btnText}
