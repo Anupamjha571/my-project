@@ -91,7 +91,11 @@ const AvaliableProductcard: React.FC<AvaliableProductTypes> = ({
                     ) : null}
 
                     <Link
-                      href={`/product-details/${data?.subTy}`}
+                      href={
+                        data?.subTy !== 'GOLD_LOAN'
+                          ? `/product-details/${data?.subTy}`
+                          : '/loans/gold-loan'
+                      }
                       className="flex items-center gap-2 text-xs font-medium text-blue-900"
                     >
                       <span>View more </span>
