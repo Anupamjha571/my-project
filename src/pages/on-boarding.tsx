@@ -647,7 +647,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
             headerText={OnBoardingDetailsScreenText.headerText}
             onBack={() => {
               if (!data?.payload?.prvPageId) {
-                window.parent.postMessage('close', 'true');
+                window?.parent?.postMessage('close', '*');
                 return;
               }
 
