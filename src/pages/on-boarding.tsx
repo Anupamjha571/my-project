@@ -746,7 +746,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const cookies = parseCookies(context.req);
 
   const url = attachParams(GET_PAGE, {
-    userProfileId: cookies?.profileId || cookies?.userId,
+    userProfileId: cookies?.profileId || '',
     pageId: context.query?.pageId || '',
     pcId: cookies?.programId || '',
     accId: cookies?.userId || '',
