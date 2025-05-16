@@ -8,7 +8,7 @@ import HeadphoneIcon from '@/public/HeadphoneIcon.svg';
 const Header = (props) => {
   const router = useRouter();
   return (
-    <div className="flex items-center justify-between bg-white-0 px-4 py-3 shadow-sm">
+    <div className="sticky inset-x-0 top-0 z-50 flex items-center justify-between bg-white-0 px-4 py-3 shadow-sm">
       <Image
         src={BackIcon}
         alt="BackIcon"

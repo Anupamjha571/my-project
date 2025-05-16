@@ -42,11 +42,12 @@ const FormWrapper = (props) => {
     allFiles,
     setKycErrors,
     kycErrors,
+    pageData,
   } = props;
   const formRef = useRef();
   return (
     <form
-      className="relative"
+      className="relative pb-10"
       ref={formRef}
       onSubmit={(e) => {
         e.preventDefault();
@@ -357,6 +358,13 @@ const FormWrapper = (props) => {
             </Link>
           </p>
         ) : null}
+        {/* {pageData?.allowSkip ? (
+          <a href="#" className="text-sm font-medium">
+            Skip Details
+          </a>
+        ) : (
+          ''
+        )} */}
         <div className="mt-5"></div>
         {!hidebtn && (
           <Button

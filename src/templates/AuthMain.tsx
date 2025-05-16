@@ -39,7 +39,7 @@ const AuthMain = (props: IAuthMainProps) => {
   return (
     <>
       {!isDesktopView ? (
-        <div className="block sm:hidden">
+        <div className="relative block sm:hidden">
           {props?.hideHeader || isFlutterWebView ? null : (
             <Header
               headerText={props.headerText}
@@ -52,7 +52,7 @@ const AuthMain = (props: IAuthMainProps) => {
             <div className="h-full">
               <div className="flex flex-col gap-8">
                 <div
-                  className={`my-5 flex flex-row-reverse items-start justify-between gap-20 text-gray-700 antialiased`}
+                  className={`flex flex-row-reverse items-start justify-between gap-20 pb-5 pt-10 text-gray-700 antialiased`}
                 >
                   <div className="flex flex-col items-center gap-2">
                     <Image

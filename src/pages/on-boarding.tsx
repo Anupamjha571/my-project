@@ -642,6 +642,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 allFiles={allFiles}
                 setKycErrors={setKycErrors}
                 kycErrors={kycErrors}
+                pageData={data?.payload}
               />
             </div>
           )}
@@ -693,6 +694,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                   allFiles={allFiles}
                   setKycErrors={setKycErrors}
                   kycErrors={kycErrors}
+                  pageData={data?.payload}
                 />
               </div>
             )}
