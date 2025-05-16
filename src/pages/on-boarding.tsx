@@ -646,8 +646,10 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
             subTitle={headings.subTitle}
             headerText={OnBoardingDetailsScreenText.headerText}
             onBack={() => {
-              if (!data?.payload?.prvPageId)
+              if (!data?.payload?.prvPageId) {
                 window.parent.postMessage('close', 'true');
+                return;
+              }
 
               router.push({
                 pathname: '/on-boarding',
