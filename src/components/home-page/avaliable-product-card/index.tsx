@@ -5,6 +5,7 @@ import React, { useEffect, useState } from 'react';
 import RightVector from '@/public/right-vector.svg';
 import { capitalize } from '@/utils/helper';
 import type { AvaliableProductTypes } from '@/utils/interfaceConstants';
+
 import Heading from '../heading';
 
 const ShimmerCard = () => (
