@@ -99,6 +99,11 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   );
 
   useEffect(() => {
+    if (data?.payload?.profileId)
+      setCookie('profileId', data?.payload?.profileId, { path: '/' });
+  }, [data?.payload?.profileId]);
+
+  useEffect(() => {
     if (data?.payload?.page?.category === 'Success') {
       window.location.href = isDesktopView
         ? `${process.env.NEXT_PUBLIC_MERCHANT_V1}/`
@@ -157,6 +162,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 
   useEffect(() => {
     const apiFields = data?.payload?.page?.fields;
+    console.log(data?.payload);
 
     if (!apiFields?.length) return;
 
