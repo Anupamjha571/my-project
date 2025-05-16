@@ -419,6 +419,15 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
             }
 
             const updatedValues = { ...filedValues };
+
+            if (apiData?.payload?.gstInStatus === 'Cancelled') {
+              setError(gstKey, {
+                type: 'custom',
+                message: 'GST status cancelled',
+              });
+              return;
+            }
+
             if (apiData?.payload?.valid === false) {
               setError(gstKey, {
                 type: 'custom',
