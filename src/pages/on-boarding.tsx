@@ -99,12 +99,11 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   );
 
   useEffect(() => {
-    if (isDesktopView && data?.payload?.page?.category === 'Success') {
-      window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/`;
+    if (data?.payload?.page?.category === 'Success') {
+      window.location.href = isDesktopView
+        ? `${process.env.NEXT_PUBLIC_MERCHANT_V1}/`
+        : `${process.env.NEXT_PUBLIC_MERCHANT_V1}/loans`;
       return;
-    }
-    if (!isDesktopView && data?.payload?.page?.category === 'Success') {
-      window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/loans`;
     }
 
     if (data?.payload?.product === 'CASH_ADVANCE') {
@@ -743,10 +742,12 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const url = attachParams(GET_PAGE, {
     userProfileId: cookies?.profileId || cookies?.userId,
     pageId: context.query?.pageId || '',
+    pcId: cookies?.programId || '',
+    accId: cookies?.userId || '',
   });
 
   const data = await fetchWithAuth(url.href, '', context);
-  console.log({ data: data?.props?.data?.payload?.page?.category });
+  console.log({ data: data?.props?.data?.payload?.page?.category, url });
 
   return data;
 }
