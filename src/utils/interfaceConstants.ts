@@ -143,6 +143,8 @@ export interface OnBoardingProps {
         businessCategory: string;
         liabilityInterestDays: number;
       };
+      profileId: string;
+      product: string;
     };
   };
 }

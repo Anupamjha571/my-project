@@ -107,6 +107,12 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
       window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/loans`;
     }
 
+    if (data?.payload?.product === 'CASH_ADVANCE') {
+      const route = isDesktopView ? 'use-limit' : '/';
+      window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${cookies?.token}&userId=${data?.payload?.profileId}&version=${cookies?.version}&route=${route}&productType=CASH_ADVANCE`;
+      return;
+    }
+
     if (data?.payload?.page?.category === undefined)
       window.location.href = `${
         process.env.NEXT_PUBLIC_MERCHANT_V1
@@ -327,6 +333,28 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
       // console.log({ kycDocs, kycFields });
 
       // return;
+
+      sendPostRequest?.(
+        `${USER_PROFILE_SAVE}${cookies?.profileId || cookies?.userId}`,
+        'POST',
+        body,
+        getPostRes
+      );
+    },
+    [loader, fields, data, cookies, sendPostRequest, getPostRes]
+  );
+
+  const onSkipHandeler = useCallback(
+    (skipPage: boolean) => {
+      if (loader) return;
+
+      const body = {
+        data: null,
+        pageId: data?.payload?.pageId,
+        pageCategory: data?.payload?.page?.category,
+        prvPageId: data?.payload?.page?.prvPageId,
+        skipPage,
+      };
 
       sendPostRequest?.(
         `${USER_PROFILE_SAVE}${cookies?.profileId || cookies?.userId}`,
@@ -643,6 +671,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 setKycErrors={setKycErrors}
                 kycErrors={kycErrors}
                 pageData={data?.payload}
+                onSkipHandeler={onSkipHandeler}
               />
             </div>
           )}
@@ -695,6 +724,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                   setKycErrors={setKycErrors}
                   kycErrors={kycErrors}
                   pageData={data?.payload}
+                  onSkipHandeler={onSkipHandeler}
                 />
               </div>
             )}

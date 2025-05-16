@@ -1,6 +1,6 @@
 /* eslint-disable no-nested-ternary */
 import { useRouter } from 'next/router';
-import React, { useEffect } from 'react';
+import React, { useCallback, useEffect } from 'react';
 import { useCookies } from 'react-cookie';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
@@ -123,6 +123,28 @@ const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
     }
   }, [data?.payload?.meta]);
 
+  const onSkipHandeler = useCallback(
+    (skipPage: boolean) => {
+      if (loader) return;
+
+      const body = {
+        data: null,
+        pageId: data?.payload?.pageId,
+        pageCategory: data?.payload?.page?.category,
+        prvPageId: data?.payload?.page?.prvPageId,
+        skipPage,
+      };
+
+      sendPostRequest?.(
+        `${USER_PROFILE_SAVE}${cookies?.profileId || cookies?.userId}`,
+        'POST',
+        body,
+        getPostRes
+      );
+    },
+    [loader, data, cookies, sendPostRequest, getPostRes]
+  );
+
   return (
     <div className="relative">
       {loading && (
@@ -154,6 +176,8 @@ const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
                 btnDivClass={'h-[1vh]'}
                 setFocus={setFocus}
                 hidebtn={true}
+                pageData={data?.payload}
+                onSkipHandeler={onSkipHandeler}
               />
             </div>
             <ButtonForUpload
@@ -187,6 +211,8 @@ const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
                 btnDivClass={'!h-[0vh]'}
                 setFocus={setFocus}
                 hidebtn={true}
+                pageData={data?.payload}
+                onSkipHandeler={onSkipHandeler}
               />
             </div>
             <ButtonForUpload

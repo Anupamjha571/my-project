@@ -1,7 +1,7 @@
 /* eslint-disable no-nested-ternary */
 import Image from 'next/image';
 import { useRouter } from 'next/router';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useCookies } from 'react-cookie';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
@@ -112,7 +112,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
       mobile: data?.mobile,
       name: data?.name,
       pan: data?.pan,
-      residence: data?.address?.residence,
+      residence: data?.address?.residence || data?.residence,
       addressLine1: data?.address?.addressLine1 || data?.addressLine1,
       addressLine2: data?.address?.addressLine2 || data?.addressLine2,
       addressLine3: data?.address?.addressLine3 || data?.addressLine3,
@@ -128,8 +128,9 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
       pcity: data?.permanentAddress?.city || data?.pcity,
       pstate: data?.permanentAddress?.state || data?.pstate,
       pPincode: data?.permanentAddress?.pincode || data?.pPincode,
-      checkbox: data?.isSameAsCurrentAddress,
+      checkbox: data?.isSameAsCurrentAddress || data?.checkbox,
     };
+    console.log({ data, newData });
 
     reset(newData);
     directorAddHandeler();
@@ -327,6 +328,28 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
     setFocus('name');
   }, [fields, setFocus]);
 
+  const onSkipHandeler = useCallback(
+    (skipPage: boolean) => {
+      if (loader) return;
+
+      const body = {
+        data: null,
+        pageId: data?.payload?.pageId,
+        pageCategory: data?.payload?.page?.category,
+        prvPageId: data?.payload?.page?.prvPageId,
+        skipPage,
+      };
+
+      sendPostRequest?.(
+        `${USER_PROFILE_SAVE}${cookies?.profileId || cookies?.userId}`,
+        'POST',
+        body,
+        getPostRes
+      );
+    },
+    [loader, fields, data, cookies, sendPostRequest, getPostRes]
+  );
+
   return (
     <div className="relative overflow-y-auto">
       {loader && (
@@ -370,6 +393,8 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
                   setFocus={setFocus}
                   btnType={DirectorDetailsScreenText.btnType}
                   formBtn={true}
+                  pageData={data?.payload}
+                  onSkipHandeler={onSkipHandeler}
                 />
               </div>
             </div>

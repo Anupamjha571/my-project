@@ -1,6 +1,6 @@
 /* eslint-disable no-nested-ternary */
 import { useRouter } from 'next/router';
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
@@ -304,6 +304,28 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
     sendDeleteReq?.(getUrl.href, 'DELETE', null, getRes);
   };
 
+  const onSkipHandeler = useCallback(
+    (skipPage: boolean) => {
+      if (loader) return;
+
+      const body = {
+        data: null,
+        pageId: data?.payload?.pageId,
+        pageCategory: data?.payload?.page?.category,
+        prvPageId: data?.payload?.page?.prvPageId,
+        skipPage,
+      };
+
+      sendPostRequest?.(
+        `${USER_PROFILE_SAVE}${cookies?.profileId || cookies?.userId}`,
+        'POST',
+        body,
+        getPostRes
+      );
+    },
+    [loader, data, cookies, sendPostRequest, getPostRes]
+  );
+
   const commonElements = () => {
     return (
       <>
@@ -350,6 +372,8 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
             fileDeleteHandeler={fileDeleteHandeler}
             btnType={'primary'}
             formBtn={true}
+            pageData={data?.payload}
+            onSkipHandeler={onSkipHandeler}
           />
         )}
       </>

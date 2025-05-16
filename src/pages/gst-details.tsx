@@ -1,6 +1,6 @@
 /* eslint-disable no-nested-ternary */
 import { useRouter } from 'next/router';
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { useCookies } from 'react-cookie';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
@@ -106,6 +106,28 @@ const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
     sendFetchGstReq(`${GST_ANALYSIS}/report`, 'POST', body, getGstRes);
   };
 
+  const onSkipHandeler = useCallback(
+    (skipPage: boolean) => {
+      if (loader) return;
+
+      const body = {
+        data: null,
+        pageId: data?.payload?.pageId,
+        pageCategory: data?.payload?.page?.category,
+        prvPageId: data?.payload?.page?.prvPageId,
+        skipPage,
+      };
+
+      sendPostRequest?.(
+        `${USER_PROFILE_SAVE}${cookies?.profileId || cookies?.userId}`,
+        'POST',
+        body,
+        getPostRes
+      );
+    },
+    [loader, data, cookies, sendPostRequest, getPostRes]
+  );
+
   return (
     <div className="relative">
       {loading && (
@@ -137,6 +159,8 @@ const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
                 hidebtn={true}
                 btnDivClass={'!h-[0vh]'}
                 setFocus={setFocus}
+                pageData={data?.payload}
+                onSkipHandeler={onSkipHandeler}
               />
               {/* <p>Your email has been automatically fetched.</p> */}
             </div>
@@ -171,6 +195,8 @@ const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
                 btnDivClass={'!h-[0vh]'}
                 setFocus={setFocus}
                 hidebtn={true}
+                pageData={data?.payload}
+                onSkipHandeler={onSkipHandeler}
               />
               {/* <p>Your email has been automatically fetched.</p> */}
             </div>
