@@ -5,6 +5,7 @@ import { useCookies } from 'react-cookie';
 
 import Button from '@/components/Button';
 import { useStepper } from '@/hooks/useStepper';
+import useWindowDimensions from '@/hooks/useWindowDimensions';
 import { CookieNames } from '@/utils/constants';
 
 interface LoanDocumentationPendingProps {
@@ -17,6 +18,7 @@ const LoanDocumentationPending: React.FC<LoanDocumentationPendingProps> = ({
   totalSteps = 0,
   data,
 }) => {
+  const { isDesktopView } = useWindowDimensions();
   const [cookies, setCookie] = useCookies(CookieNames);
 
   const currentStep = useStepper(data);
@@ -28,43 +30,43 @@ const LoanDocumentationPending: React.FC<LoanDocumentationPendingProps> = ({
 
   return (
     <div className="bg-gray-c2 p-4">
-      <div className="flex min-h-20 items-center justify-between gap-3 rounded-xl border bg-white-0 px-4 py-3">
-        <div className="flex size-[34px] shrink-0">
-          <Image
-            src={data?.[currentStep - 1]?.logo}
-            alt="logo"
-            width={34}
-            height={34}
-            className="object-contain"
-          />
-        </div>
+      <div className="flex w-full gap-4 overflow-auto  sm:flex-col">
+        {data?.map((ele, i: number) => (
+          <div
+            className="flex min-h-20 !min-w-[333px] items-center justify-between gap-3 rounded-xl border bg-white-0 px-4 py-3"
+            key={i}
+          >
+            <div className="flex size-[34px] shrink-0">
+              <Image
+                src={ele?.logo}
+                alt="logo"
+                width={34}
+                height={34}
+                className="object-contain"
+              />
+            </div>
 
-        <div className="text-left">
-          <h3 className="text-xs font-semibold text-[#1F3262]">
-            {data?.[currentStep - 1]?.title}
-          </h3>
-          <p className="text-xs text-gray-500">
-            {data?.[currentStep - 1]?.subtitle}
-          </p>
-        </div>
-        <div>
-          <Button
-            btnName="Continue"
-            btnType="primary"
-            onClick={() =>
-              onContinue(
-                data?.[currentStep - 1].cta,
-                data?.[currentStep - 1].id
-              )
-            }
-            loader={false}
-            className="rounded-md !py-2 text-xxs"
-            borderColor="border-[#244CA1]"
-          />
-        </div>
+            <div className="text-left">
+              <h3 className="text-xs font-semibold text-[#1F3262]">
+                {ele?.title}
+              </h3>
+              <p className="text-xs text-gray-500">{ele?.subtitle}</p>
+            </div>
+            <div>
+              <Button
+                btnName="Continue"
+                btnType="primary"
+                onClick={() => onContinue(ele?.cta, ele?.id)}
+                loader={false}
+                className="rounded-md !py-2 text-xxs"
+                borderColor="border-[#244CA1]"
+              />
+            </div>
+          </div>
+        ))}
       </div>
-      {totalSteps > 1 && (
-        <div className="mb-5 mt-2 flex items-center justify-center gap-2">
+      {!isDesktopView && totalSteps > 1 && (
+        <div className="mt-2 flex items-center justify-center gap-2">
           {Array.from({ length: totalSteps }).map((_, index) => (
             <div
               key={index}
