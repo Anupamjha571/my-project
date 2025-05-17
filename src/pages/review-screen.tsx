@@ -23,7 +23,7 @@ const ReviewScreen = () => {
       query: {
         token: cookies?.token,
         userId: cookies?.profileId || cookies?.userId,
-        version: cookies?.version,
+        version: 'v2',
         route: '/',
       },
     });
