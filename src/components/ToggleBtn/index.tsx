@@ -14,7 +14,7 @@ const ToggleButton: React.FC<ToggleButtonProps> = ({
   return (
     <div className="flex flex-col gap-2">
       <label htmlFor={id} className="text-xs font-normal text-gray-c6">
-        Your residence is -
+        Your residence is - <span className="text-red-100">*</span>
       </label>
 
       <div className={`mb-1 mt-2 flex items-center gap-5 ${mainClass}`}>
