@@ -304,28 +304,6 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
     sendDeleteReq?.(getUrl.href, 'DELETE', null, getRes);
   };
 
-  const onSkipHandeler = useCallback(
-    (skipPage: boolean) => {
-      if (loader) return;
-
-      const body = {
-        data: null,
-        pageId: data?.payload?.pageId,
-        pageCategory: data?.payload?.page?.category,
-        prvPageId: data?.payload?.page?.prvPageId,
-        skipPage,
-      };
-
-      sendPostRequest?.(
-        `${USER_PROFILE_SAVE}${cookies?.profileId || cookies?.userId}`,
-        'POST',
-        body,
-        getPostRes
-      );
-    },
-    [loader, data, cookies, sendPostRequest, getPostRes]
-  );
-
   const commonElements = () => {
     return (
       <>
@@ -372,8 +350,6 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
             fileDeleteHandeler={fileDeleteHandeler}
             btnType={'primary'}
             formBtn={true}
-            pageData={data?.payload}
-            onSkipHandeler={onSkipHandeler}
           />
         )}
       </>

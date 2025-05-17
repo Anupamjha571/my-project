@@ -650,6 +650,16 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
           title={headings}
           loader={Boolean(loader || fileUploadLoader)}
         >
+          {data?.payload?.allowSkip ? (
+            <a
+              onClick={() => onSkipHandeler(true)}
+              className="flex justify-end text-sm font-medium underline mt-4"
+            >
+              Skip
+            </a>
+          ) : (
+            ''
+          )}
           {renderComponent() ? (
             renderComponent()
           ) : (
@@ -675,8 +685,6 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 allFiles={allFiles}
                 setKycErrors={setKycErrors}
                 kycErrors={kycErrors}
-                pageData={data?.payload}
-                onSkipHandeler={onSkipHandeler}
               />
             </div>
           )}
@@ -701,6 +709,16 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
               });
             }}
           >
+            {data?.payload?.allowSkip ? (
+              <a
+                onClick={() => onSkipHandeler(true)}
+                className="flex justify-end text-sm font-medium underline"
+              >
+                Skip
+              </a>
+            ) : (
+              ''
+            )}
             {renderComponent() ? (
               renderComponent()
             ) : (
@@ -728,8 +746,6 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                   allFiles={allFiles}
                   setKycErrors={setKycErrors}
                   kycErrors={kycErrors}
-                  pageData={data?.payload}
-                  onSkipHandeler={onSkipHandeler}
                 />
               </div>
             )}

@@ -145,6 +145,7 @@ export interface OnBoardingProps {
       };
       profileId: string;
       product: string;
+      allowSkip: boolean;
     };
   };
 }

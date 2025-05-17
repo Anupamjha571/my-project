@@ -328,28 +328,6 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
     setFocus('name');
   }, [fields, setFocus]);
 
-  const onSkipHandeler = useCallback(
-    (skipPage: boolean) => {
-      if (loader) return;
-
-      const body = {
-        data: null,
-        pageId: data?.payload?.pageId,
-        pageCategory: data?.payload?.page?.category,
-        prvPageId: data?.payload?.page?.prvPageId,
-        skipPage,
-      };
-
-      sendPostRequest?.(
-        `${USER_PROFILE_SAVE}${cookies?.profileId || cookies?.userId}`,
-        'POST',
-        body,
-        getPostRes
-      );
-    },
-    [loader, fields, data, cookies, sendPostRequest, getPostRes]
-  );
-
   return (
     <div className="relative overflow-y-auto">
       {loader && (
@@ -393,8 +371,6 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
                   setFocus={setFocus}
                   btnType={DirectorDetailsScreenText.btnType}
                   formBtn={true}
-                  pageData={data?.payload}
-                  onSkipHandeler={onSkipHandeler}
                 />
               </div>
             </div>
