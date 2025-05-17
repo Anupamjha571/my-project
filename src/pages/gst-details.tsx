@@ -165,7 +165,7 @@ const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
                 register={register}
                 handleSubmit={handleSubmit}
                 watch={watch}
-                submitHandler={submitHandler}
+                submitHandler={onFetchGstSubmit}
                 setValue={setValue}
                 btnClass={OnBoardingCardBtnClass}
                 btnDivClass={'!h-[0vh]'}
