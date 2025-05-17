@@ -220,6 +220,7 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
         setForm([...newArr]);
       } catch (e) {
       } finally {
+        e.target.value = '';
         setFileUploadLoader(false);
       }
     }
