@@ -21,7 +21,7 @@ const ActiveProductCard: React.FC<ActiveProductTypes> = ({
 }) => {
   const { isDesktopView } = useWindowDimensions();
   const router = useRouter();
-  const [cookies] = useCookies(CookieNames);
+  const [cookies, setCookie] = useCookies(CookieNames);
   const [walletData, setWalletData] = useState<WalletData>({});
   const [percentage, setPercentage] = useState(0);
   const [loader, setLoader] = useState(true);
@@ -95,6 +95,7 @@ const ActiveProductCard: React.FC<ActiveProductTypes> = ({
           loader={false}
           onClick={() => {
             if (data?.count === 1) {
+              setCookie('profileId', data?.userProfileId, { path: '/' });
               router.push(
                 `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${cookies?.token}&userId=${data?.userProfileId}&route=/&version=${cookies?.version}`
               );
