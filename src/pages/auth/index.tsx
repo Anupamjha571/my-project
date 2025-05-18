@@ -28,7 +28,7 @@ const Auth: React.FC<AuthProps> = (props) => {
     setCookie('version', 'v2');
 
     if (props?.token) setCookie('token', props.token, { path: '/' });
-    if (props?.userid) setCookie('userId', props.userid, { path: '/' });
+    if (props?.userid) setCookie('profileId', props.userid, { path: '/' });
     if (props?.source) setCookie('source', props?.source, { path: '/' });
     if (props?.profileId)
       setCookie('profileId', props?.profileId, { path: '/' });
