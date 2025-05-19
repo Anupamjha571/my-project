@@ -11,7 +11,7 @@ import SuccesSvg from '@/public/success_msg.svg';
 import SuccessGradMob from '@/public/success-grad-mob.svg';
 import SuccessGrad from '@/public/succsss-gradient.svg';
 import { USER_PROFILE_SAVE } from '@/utils/APIConstant';
-import { CookieNames } from '@/utils/constants';
+import { CookieNames, SuccessText } from '@/utils/constants';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 
 const SuccessCard: React.FC<OnBoardingProps> = ({ data }) => {
@@ -55,7 +55,7 @@ const SuccessCard: React.FC<OnBoardingProps> = ({ data }) => {
         </div>
       )}
 
-      <div className="relative flex h-screen items-center  justify-center bg-[#f7f7f7]">
+      <div className="relative flex h-screen items-center  justify-center bg-gray-c2">
         <div className=" h-full rounded-md  bg-white-0 text-center sm:h-fit sm:w-1/2">
           <div className="h-fit rounded-md">
             <Image
@@ -71,11 +71,10 @@ const SuccessCard: React.FC<OnBoardingProps> = ({ data }) => {
                 <Image src={SuccesSvg} alt="icon" className="!z-50" />
               </div>
               <h1 className="mt-32 font-['Inter'] text-base font-medium text-zinc-700 sm:mt-0 sm:text-xl">
-                Congratulations! You're Ready to Go!
+                {SuccessText?.heading}
               </h1>
               <h2 className="font-['Inter'] text-sm font-normal leading-snug text-[#868686] sm:text-lg sm:leading-7">
-                Loan onboarding is successfully completed, and you can now use
-                your credit limit.
+                {SuccessText?.desc}
               </h2>
             </div>
             <div className="ml-0 mt-16 flex w-full justify-center">

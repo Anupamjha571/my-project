@@ -837,3 +837,8 @@ export const KycConstantTest = {
     'KYC_SELFIE',
   ],
 };
+
+export const SuccessText = {
+  heading: `Congratulations! You're Ready to Go!`,
+  desc: `Loan onboarding is successfully completed, and you can now use your credit limit.`,
+};
