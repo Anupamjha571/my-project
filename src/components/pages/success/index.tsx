@@ -8,6 +8,7 @@ import Loader from '@/components/loader';
 import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
 import SuccesSvg from '@/public/success_msg.svg';
+import SuccessGradMob from '@/public/success-grad-mob.svg';
 import SuccessGrad from '@/public/succsss-gradient.svg';
 import { USER_PROFILE_SAVE } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
@@ -54,40 +55,39 @@ const SuccessCard: React.FC<OnBoardingProps> = ({ data }) => {
         </div>
       )}
 
-      <div
-        className={`relative flex h-[95vh] items-center justify-center bg-gray-c2 ${
-          loader && 'opacity-50'
-        }`}
-      >
-        <div className="h-fit w-1/2  rounded-md bg-white-0 text-center">
-          <div className="rounded-md">
+      <div className="relative flex h-screen items-center  justify-center bg-[#f7f7f7]">
+        <div className=" h-full rounded-md  bg-white-0 text-center sm:h-fit sm:w-1/2">
+          <div className="h-fit rounded-md">
             <Image
-              src={SuccessGrad}
+              src={isDesktopView ? SuccessGrad : SuccessGradMob}
               alt="success-grad"
-              className="w-full rounded-md"
+              className="rounded-md"
+              height={600}
             />
           </div>
-          <div className="-mt-20 flex flex-col justify-between px-28 pb-9">
+          <div className="-mt-20 flex h-full flex-col justify-between p-2 sm:px-28 sm:pb-9">
             <div>
               <div className=" mb-10 flex w-full justify-center">
                 <Image src={SuccesSvg} alt="icon" className="!z-50" />
               </div>
-              <h1 className="font-['Inter'] text-xl font-medium text-zinc-700">
+              <h1 className="mt-32 font-['Inter'] text-base font-medium text-zinc-700 sm:mt-0 sm:text-xl">
                 Congratulations! You're Ready to Go!
               </h1>
-              <h2 className="font-['Inter'] text-lg font-normal leading-7 text-zinc-500">
+              <h2 className="font-['Inter'] text-sm font-normal leading-snug text-[#868686] sm:text-lg sm:leading-7">
                 Loan onboarding is successfully completed, and you can now use
                 your credit limit.
               </h2>
             </div>
-
-            <Button
-              btnType={'primary'}
-              btnName={'Continue'}
-              className="mt-16 !rounded-md"
-              onClick={submitHandler}
-              loader={Boolean(loader)}
-            />
+            <div className="ml-0 mt-16 flex w-full justify-center">
+              <Button
+                btnType={'primary'}
+                btnName={'Continue'}
+                formBtn={true}
+                className="!rounded-md"
+                onClick={submitHandler}
+                loader={Boolean(loader)}
+              />
+            </div>
           </div>
         </div>
       </div>
