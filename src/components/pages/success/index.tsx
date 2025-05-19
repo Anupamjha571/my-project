@@ -21,8 +21,11 @@ const SuccessCard: React.FC<OnBoardingProps> = ({ data }) => {
 
   async function getPostRes(apiRes: any) {
     if (apiRes?.payload) {
-      const route = isDesktopView ? '/' : '/loans';
-      window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}${route}`;
+      if (isDesktopView) {
+        window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/`;
+        return;
+      }
+      window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/loans`;
       return;
     }
     if (apiRes?.errorMessage) toast.error(apiRes?.errorMessage);
