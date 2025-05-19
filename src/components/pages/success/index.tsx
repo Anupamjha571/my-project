@@ -1,12 +1,15 @@
+import Lottie from 'lottie-web';
 import Image from 'next/image';
-import React, { useCallback } from 'react';
+import React, { useCallback, useEffect, useRef } from 'react';
 import { useCookies } from 'react-cookie';
 import toast from 'react-hot-toast';
 
 import Button from '@/components/Button';
+import Header from '@/components/headerForDesktop';
 import Loader from '@/components/loader';
 import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
+import SuccessAnimation from '@/public/animations/success.json';
 import SuccesSvg from '@/public/success_msg.svg';
 import SuccessGradMob from '@/public/success-grad-mob.svg';
 import SuccessGrad from '@/public/succsss-gradient.svg';
@@ -15,6 +18,7 @@ import { CookieNames, SuccessText } from '@/utils/constants';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 
 const SuccessCard: React.FC<OnBoardingProps> = ({ data }) => {
+  const lottieContainerRef = useRef<HTMLDivElement | null>(null);
   const { isDesktopView } = useWindowDimensions();
   const [cookies] = useCookies(CookieNames);
   const [errorSendReq, loader, sendPostRequest] = useNewHttp();
@@ -52,6 +56,18 @@ const SuccessCard: React.FC<OnBoardingProps> = ({ data }) => {
     );
   }, [loader, cookies, isDesktopView]);
 
+  useEffect(() => {
+    const anim = Lottie.loadAnimation({
+      container: lottieContainerRef.current,
+      renderer: 'svg',
+      loop: false,
+      autoplay: true,
+      animationData: SuccessAnimation,
+    });
+
+    return () => anim.destroy();
+  }, []);
+
   return (
     <div className="relative">
       {loader && (
@@ -59,7 +75,11 @@ const SuccessCard: React.FC<OnBoardingProps> = ({ data }) => {
           <Loader />
         </div>
       )}
-
+      <Header />
+      <div
+        ref={lottieContainerRef}
+        className="absolute inset-x-0 top-0 z-10 h-4/5"
+      ></div>
       <div className="relative flex h-screen items-center  justify-center bg-gray-c2">
         <div className=" h-full rounded-md  bg-white-0 text-center sm:h-fit sm:w-1/2">
           <div className="h-fit rounded-md">
@@ -82,7 +102,7 @@ const SuccessCard: React.FC<OnBoardingProps> = ({ data }) => {
                 {SuccessText?.desc}
               </h2>
             </div>
-            <div className="ml-0 mt-16 flex w-full justify-center">
+            <div className="z-[799] ml-0 mt-16 flex w-full justify-center">
               <Button
                 btnType={'primary'}
                 btnName={'Continue'}

@@ -69,7 +69,7 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
     'Upload bank statment',
   ]);
   const [fileUploadLoader, setFileUploadLoader] = useState(false);
-  const [toggleValue, setToggleValue] = useState('Netbanking');
+  const [toggleValue, setToggleValue] = useState('Upload bank statment');
   const [form, setForm] = useState(BankStatements);
   const [errorSendReq, loader, sendPostRequest] = useNewHttp();
   const [errorNetBankingReq, loaderNetBanking, sendNetBankingReq] =
