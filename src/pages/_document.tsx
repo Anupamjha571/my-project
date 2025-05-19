@@ -9,10 +9,14 @@ class MyDocument extends Document {
       <Html lang={AppConfig.locale}>
         <Head>
           <meta
-            httpEquiv='Content-Security-Policy'
+            httpEquiv="Content-Security-Policy"
             content="frame-ancestors 'none';"
           />
-          <script src='https://sdk.cashfree.com/js/v3/cashfree.js' />
+          <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+          />
+          <script src="https://sdk.cashfree.com/js/v3/cashfree.js" />
         </Head>
         <body>
           <Main />
