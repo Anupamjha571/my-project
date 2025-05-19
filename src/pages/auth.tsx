@@ -14,6 +14,7 @@ interface AuthProps {
   route: string;
   source: string;
   profileId: string;
+  refreshToken: string;
 }
 
 const Auth: React.FC<AuthProps> = (props) => {
@@ -30,6 +31,8 @@ const Auth: React.FC<AuthProps> = (props) => {
     if (props?.token) setCookie('token', props.token, { path: '/' });
     if (props?.userid) setCookie('userId', props.userid, { path: '/' });
     if (props?.source) setCookie('source', props?.source, { path: '/' });
+    if (props?.refreshToken)
+      setCookie('refreshToken', props?.refreshToken, { path: '/' });
     if (props?.profileId)
       setCookie('profileId', props?.profileId, { path: '/' });
     if (props?.userid && props?.token) {
@@ -61,6 +64,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         token: context.query?.token,
         profileId: context.query?.profileId,
         route: 'on-boarding',
+        refreshToken: context.query?.refreshToken || '',
       },
     };
   }
@@ -71,6 +75,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       props: {
         token,
         userid: userId,
+        refreshToken: context.query?.refreshToken || '',
       },
     };
   }
@@ -88,6 +93,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         accountId,
         route: `auth/redirect-check?accountId=${accountId}&productType=${productType}`,
         source: context.query?.source || '',
+        refreshToken: context.query?.refreshToken || '',
       },
     };
   }
