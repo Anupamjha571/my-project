@@ -20,6 +20,7 @@ import KfsSign from '@/components/pages/kfs-sign';
 import LoiSummary from '@/components/pages/loi-summary';
 import MandateSign from '@/components/pages/mandate-sign';
 import ProcessingFees from '@/components/pages/processing-fees';
+import SuccessCard from '@/components/pages/success';
 import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimesions from '@/hooks/useWindowDimensions';
 import BusinessSvg from '@/public/business-img.svg';
@@ -99,14 +100,6 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   );
 
   useEffect(() => {
-    if (isDesktopView && data?.payload?.page?.category === 'Success') {
-      window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/`;
-      return;
-    }
-    if (!isDesktopView && data?.payload?.page?.category === 'Success') {
-      window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/loans`;
-    }
-
     if (data?.payload?.page?.category === undefined)
       window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${cookies?.token}&userId=${cookies?.userId}&version=${cookies?.version}&route=/`;
   }, [data?.payload?.page?.category, cookies, isDesktopView]);
@@ -587,6 +580,10 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     }
     sendPostRequest?.(getUrl.href, 'DELETE', null, getRes);
   };
+
+  if (data?.payload?.page?.category === 'Success') {
+    return <SuccessCard data={data} />;
+  }
 
   return (
     <>
