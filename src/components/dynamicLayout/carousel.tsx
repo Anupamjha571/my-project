@@ -56,6 +56,8 @@ const handlePageRef = (
     callApi(url.href, 'GET', null, (res: { payload: [] }) => {
       if (res?.payload?.length > 1) {
         router.push(`loans-review/${subTy}`);
+      } else if (res?.payload?.length === 0) {
+        router.push(`product-details/${subTy}`);
       } else if (
         res?.payload?.length === 1 &&
         res?.payload?.[0]?.state?.toLowerCase() === 'active'
