@@ -56,54 +56,53 @@ const AvaliableProductcard: React.FC<AvaliableProductTypes> = ({
         </div>
       )}
       <Heading title={layout?.t} subTitle={layout?.st}>
-        <div className="grid grid-cols-4 gap-5">
+        <div className="grid grid-cols-3 gap-5">
           {loading || loaderGetProducts ? (
-            Array(4)
+            Array(3)
               .fill(0)
               ?.map?.((_, i) => <ShimmerCard key={i} />)
           ) : (
             <>
               {renderData?.map((data, index) => (
                 <div
-                  className="relative col-span-1 rounded-md border border-solid border-gray-c10"
                   key={index}
+                  className="rounded-[22px] border border-solid border-gray-c10 p-5"
                 >
-                  <div className="relative h-16 bg-[#EBF7F5]">
+                  <div className="flex items-center justify-between">
                     <Image
                       src={data?.icon}
-                      width={63}
-                      height={69}
+                      width={43}
+                      height={40}
                       alt="ProductSvg"
-                      className="absolute left-4 top-7 h-[69px] w-[63px]"
+                      className="h-[40px] w-[43px]"
                     />
+                    {data?.tag ? (
+                      <header className="flex h-5 items-center justify-center whitespace-nowrap rounded-full bg-[#4E7EEF] px-2 py-1 text-xs font-normal text-white-0">
+                        {data?.tag || ''}
+                      </header>
+                    ) : null}
                   </div>
-                  <div className="!mt-7 flex flex-col gap-3 p-4">
+                  <div className="pt-6">
                     <h4 className="text-base font-medium text-black-c4">
                       {data?.t ? capitalize(data?.t) : ''}
                     </h4>
                     <p className="text-sm font-normal text-gray-c9">
                       {data?.st}
                     </p>
-                    {data?.tag ? (
-                      <header className="absolute left-1 top-1 whitespace-nowrap rounded-full bg-custom-b1 px-1.5 py-[0.5px] text-xxs text-white-0">
-                        {data?.tag || ''}
-                      </header>
-                    ) : null}
-
-                    <Link
-                      href={
-                        data?.subTy !== 'GOLD_LOAN'
-                          ? `/product-details/${data?.subTy}`
-                          : '/loans/gold-loan'
-                      }
-                      className="flex items-center gap-2 text-xs font-medium text-blue-900"
-                    >
-                      <span>View more </span>
-                      <span>
-                        <Image src={RightVector} alt="RightVector" />
-                      </span>
-                    </Link>
                   </div>
+                  <Link
+                    href={
+                      data?.subTy !== 'GOLD_LOAN'
+                        ? `/product-details/${data?.subTy}`
+                        : '/loans/gold-loan'
+                    }
+                    className="flex items-center gap-2 pt-6 text-xs font-medium text-blue-900"
+                  >
+                    <span>View more </span>
+                    <span>
+                      <Image src={RightVector} alt="RightVector" />
+                    </span>
+                  </Link>
                 </div>
               ))}
             </>
