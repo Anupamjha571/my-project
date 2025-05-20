@@ -59,31 +59,46 @@ const ActiveProductCard: React.FC<ActiveProductTypes> = ({
 
   return (
     <>
-      <div className="col-span-1 w-[328px] rounded-[11px] border border-solid border-gray-c10 p-5 xl:w-[368px]">
-        <div className="mb-5 flex justify-between gap-1">
-          <div className="flex flex-col gap-2">
-            <Image
-              src={data?.icon}
-              alt="ProductSvg"
-              width={63}
-              height={69}
-              className="h-[69px] w-[63px]"
-            />
-            <h1 className="text-sm font-medium text-black-c4">
-              {data?.title ? capitalize(data?.title) : ''}
-            </h1>
-            <p className="text-sm font-normal text-gray-c11">
-              Total Limit: ₹
-              {walletData?.creditLimit
-                ? formatCurrency(walletData?.creditLimit)
-                : 0}
-            </p>
-            <p className="text-sm font-normal text-gray-c11">
-              Avaliable Limit: ₹
-              {walletData?.availableCredit
-                ? formatCurrency(walletData?.availableCredit)
-                : 0}
-            </p>
+      <div className="col-span-1 rounded-[22px] border border-solid border-gray-c10 p-5">
+        <div className="flex items-center gap-4">
+          <Image
+            src={data?.icon}
+            alt="ProductSvg"
+            width={31}
+            height={31}
+            className="size-[31px]"
+          />
+          <h1 className="text-sm font-medium text-black-c4">
+            {data?.title ? capitalize(data?.title) : ''}
+          </h1>
+        </div>
+
+        <div className="flex items-center justify-between gap-1">
+          <div className="flex flex-col gap-3">
+            <div className="flex items-center gap-2">
+              <div className="size-3 rounded-[50px] bg-[#D4E0FF]"></div>
+              <div className="flex flex-col gap-2">
+                <p className="text-sm font-medium">
+                  ₹{' '}
+                  {walletData?.creditLimit
+                    ? formatCurrency(walletData?.creditLimit)
+                    : 0}
+                </p>
+                <p className="text-xs font-normal opacity-60">Limit Approved</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="size-3 rounded-[50px] bg-[#477DFF]"></div>
+              <div className="flex flex-col gap-2">
+                <p className="text-sm font-medium">
+                  ₹{' '}
+                  {walletData?.availableCredit
+                    ? formatCurrency(walletData?.availableCredit)
+                    : 0}
+                </p>
+                <p className="text-xs font-normal opacity-60">Limit Left </p>
+              </div>
+            </div>
           </div>
           <div className="w-36">
             <CircleChart seriesNo={[percentage]} color={`#6290FE`} />
