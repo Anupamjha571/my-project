@@ -68,7 +68,16 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       };
     }
 
-    // Case 2: One active profile – redirect to single loan journey
+    // Case 2: Not a single profile – redirect to product overview to create profile Id
+    if (profiles?.length === 0) {
+      return {
+        props: {
+          route: `product-details/${productType}`,
+        },
+      };
+    }
+
+    // Case 3: One active profile – redirect to single loan journey
     if (
       profiles?.length === 1 &&
       profiles[0]?.state?.toLowerCase() === 'active'
@@ -81,7 +90,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       };
     }
 
-    // Case 3: One inactive profile – go to onboarding
+    // Case 4: One inactive profile – go to onboarding
     if (
       profiles?.length === 1 &&
       profiles[0]?.state?.toLowerCase() !== 'active'
