@@ -1306,3 +1306,7 @@ export const loanMsgBanner = [
     msg: 'Enjoy clear and transparent pricing with no hidden charges, ensuring full financial clarity',
   },
 ];
+export const SuccessText = {
+  heading: `Congratulations! You're Ready to Go!`,
+  desc: `Loan onboarding is successfully completed, and you can now use your credit limit.`,
+};
