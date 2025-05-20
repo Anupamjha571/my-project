@@ -20,6 +20,7 @@ import KfsSign from '@/components/pages/kfs-sign';
 import LoiSummary from '@/components/pages/loi-summary';
 import MandateSign from '@/components/pages/mandate-sign';
 import ProcessingFees from '@/components/pages/processing-fees';
+import SuccessCard from '@/components/pages/success';
 import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimesions from '@/hooks/useWindowDimensions';
 import BusinessSvg from '@/public/business-img.svg';
@@ -101,29 +102,24 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   useEffect(() => {
     if (data?.payload?.profileId)
       setCookie('profileId', data?.payload?.profileId, { path: '/' });
-  }, [data?.payload?.profileId]);
-
-  useEffect(() => {
-    if (data?.payload?.page?.category === 'Success') {
-      window.location.href = isDesktopView
-        ? `${process.env.NEXT_PUBLIC_MERCHANT_V1}/`
-        : `${process.env.NEXT_PUBLIC_MERCHANT_V1}/loans`;
-      return;
-    }
 
     if (data?.payload?.product === 'CASH_ADVANCE') {
       const route = isDesktopView ? 'use-limit' : '/';
       window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${cookies?.token}&userId=${data?.payload?.profileId}&version=${cookies?.version}&route=${route}&productType=CASH_ADVANCE`;
       return;
     }
-
     if (data?.payload?.page?.category === undefined)
       window.location.href = `${
         process.env.NEXT_PUBLIC_MERCHANT_V1
       }/auth?token=${cookies?.token}&userId=${
         cookies?.profileId || cookies?.userId
       }&version=${cookies?.version}&route=/`;
-  }, [data?.payload?.page?.category, cookies, isDesktopView]);
+  }, [
+    data?.payload?.page?.category,
+    cookies,
+    isDesktopView,
+    data?.payload?.profileId,
+  ]);
 
   const renderComponent = () => {
     const category = data?.payload?.page?.category?.toLowerCase();
@@ -643,6 +639,10 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     sendPostRequest?.(getUrl.href, 'DELETE', null, getRes);
   };
 
+  if (data?.payload?.page?.category === 'Success') {
+    return <SuccessCard data={data} />;
+  }
+
   return (
     <>
       {isDesktopView ? (
@@ -653,7 +653,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
           {data?.payload?.allowSkip ? (
             <a
               onClick={() => onSkipHandeler(true)}
-              className="flex justify-end text-sm font-medium underline mt-4"
+              className="mt-4 flex justify-end text-sm font-medium underline"
             >
               Skip
             </a>
