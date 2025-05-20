@@ -59,10 +59,6 @@ div {
   scrollbar-width: none;
 } */
 
-.rdrDateInput input::placeholder {
-  color: #000;
-}
-
 input[type='range'] {
   font-size: 1.5rem;
   width: 100%;
@@ -142,11 +138,15 @@ input[type='range']::-webkit-slider-runnable-track {
 
 input[type="date"] {
   background: url('/calendar.svg') no-repeat right 0px bottom 6px;
-  /* padding-right: 30px; */
 }
 
 input[type="date"]::-webkit-calendar-picker-indicator {
-  opacity: 0;
+  opacity: 0.0001;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
   cursor: pointer;
 }
 
