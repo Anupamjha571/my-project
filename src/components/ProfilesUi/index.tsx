@@ -13,7 +13,6 @@ import { CookieNames } from '@/utils/constants';
 import { convertToTitleCase } from '@/utils/helper';
 
 import Card from '../loans-review-components/card';
-import OverAllLimit from '../loans-review-components/over-all-limit';
 
 interface UiProps {
   productType?: string;
@@ -101,12 +100,10 @@ const ProfilesUi: React.FC<UiProps> = ({ productType, hideHeader }) => {
           )}
           {activeProfiles && activeProfiles?.length > 0 ? (
             <div>
-              <OverAllLimit data={walletData} />
+              {/* <OverAllLimit data={walletData} /> */}
 
               <div className="flex flex-col gap-3 bg-white-0 p-4">
-                <header className="text-sm font-medium">
-                  Ongoing limits ({activeProfiles?.length}){' '}
-                </header>
+                <header className="text-sm font-medium">Ongoing limits</header>
                 <div className="flex flex-col gap-2">
                   <Card data={activeProfiles} />
                 </div>
