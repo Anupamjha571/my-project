@@ -24,19 +24,34 @@ const LoiSummary: React.FC<OnBoardingProps> = ({ data }) => {
     const response = data?.payload?.loiSummary;
     const renderData = {
       'Financial Partner':
-        response?.lenderName !== null ? response?.lenderName : '-',
+        response?.lenderName !== null || response?.lenderName !== undefined
+          ? response?.lenderName
+          : '-',
       'Borrower Name': response?.borrowerName || '-',
       'Loan Amount':
-        response?.loanAmount !== null ? `Rs. ${response?.loanAmount}` : '0',
+        response?.loanAmount !== null || response?.loanAmount !== undefined
+          ? `Rs. ${response?.loanAmount}`
+          : '0',
       'Tenure (Months)': response?.tenure || '0',
       'Interest Rate':
-        response?.interestRate !== null ? `${response?.interestRate}%` : '0%',
+        response?.interestRate !== null || response?.interestRate !== undefined
+          ? `${response?.interestRate}%`
+          : '0%',
       'Processing Fee (One Time)':
-        response?.processingFee !== null ? `${response?.processingFee}%` : '0%',
-      APR: response?.apr !== null ? `${response?.apr}%` : '0%',
+        response?.processingFee !== null ||
+        response?.processingFee !== undefined
+          ? `${response?.processingFee}%`
+          : '0%',
+      APR:
+        response?.apr !== null || response?.apr !== undefined
+          ? `${response?.apr}%`
+          : '0%',
       'Debit Frequency': response?.durationType || '-',
       'Penal Interest':
-        response?.penalInterest !== null ? `${response?.penalInterest}%` : '0%',
+        response?.penalInterest !== null ||
+        response?.penalInterest !== undefined
+          ? `${response?.penalInterest}%`
+          : '0%',
       Security: response?.primarySecurity || '-',
       'Guarantee Personal': response?.guaranteePersonal || '-',
       'Security Cheques': response?.securityCheques || '-',
