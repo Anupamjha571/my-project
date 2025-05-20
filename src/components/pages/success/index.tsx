@@ -49,7 +49,7 @@ const SuccessCard: React.FC<OnBoardingProps> = ({ data }) => {
     };
 
     sendPostRequest?.(
-      `${USER_PROFILE_SAVE}${cookies?.userId}`,
+      `${USER_PROFILE_SAVE}${cookies?.profileId || cookies?.userId}`,
       'POST',
       body,
       getPostRes
