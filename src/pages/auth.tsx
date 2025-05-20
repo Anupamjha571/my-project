@@ -99,7 +99,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   }
 
   if (context.query?.programId) {
-    const loginPageUrl = `/login?programId=${context.query?.programId || ''}`;
+    const loginPageUrl = `/login?programId=${
+      context.query?.programId || ''
+    }&sourceBy=${context.query?.sourceBy || ''}&sourceType=${
+      context.query?.sourceType || ''
+    }`;
     let destination;
 
     if (context.query?.mobile) {
@@ -112,7 +116,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_AUTH_V1}/auth/otp?mobile=${
           context.query.mobile || ''
-        }&pcId=${context.query?.programId || ''}&medium=SMS`,
+        }&pcId=${context.query?.programId || ''}&medium=SMS&sourceType=${
+          context.query?.sourceType || ''
+        }`,
         {
           method: 'POST',
           body: JSON.stringify(body),

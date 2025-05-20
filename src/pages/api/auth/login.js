@@ -6,7 +6,9 @@ export default async function handler(req, res) {
           req.query.mobile
         }&partnerId=${req.query.partnerId || ''}&productType=${
           req.query.productType || ''
-        }&pcId=${req.query.programId || ''}`,
+        }&pcId=${req.query.programId || ''}&sourceBy=${
+          req.query?.sourceBy || ''
+        }&sourceType=${req.query?.sourceType || ''}`,
         {
           method: 'POST',
           body: JSON.stringify(req.body),
