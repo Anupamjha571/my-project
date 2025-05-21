@@ -78,15 +78,32 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   if (
     context.query?.token &&
     context.query?.accountId &&
-    context.query?.productType
+    context.query?.productType &&
+    context.query?.subProductType
   ) {
-    const { token, accountId, productType } = context.query;
+    const { token, accountId, productType, subProductType } = context.query;
+
+    if (!subProductType) {
+      return {
+        redirect: {
+          destination: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${
+            context.query?.token
+          }&userId=${
+            context.query?.accountId || context.query?.userId || ''
+          }&version=${context.query?.version || ''}&route=loans&refreshToken=${
+            context.query?.refreshToken || ''
+          }`,
+          permanent: false,
+        },
+      };
+    }
+
     return {
       props: {
         token,
         productType,
         accountId,
-        route: `auth/redirect-check?accountId=${accountId}&productType=${productType}&refreshToken=${
+        route: `auth/redirect-check?accountId=${accountId}&productType=${subProductType}&refreshToken=${
           context.query?.refreshToken || ''
         }`,
         source: context.query?.source || '',
