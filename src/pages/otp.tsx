@@ -191,6 +191,7 @@ const Index = () => {
           userId: data?.id,
           version: data?.version,
           mobile: mobileNum,
+          refreshToken: data?.refresh_token,
         },
       });
     }

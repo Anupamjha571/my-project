@@ -86,7 +86,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         token,
         productType,
         accountId,
-        route: `auth/redirect-check?accountId=${accountId}&productType=${productType}`,
+        route: `auth/redirect-check?accountId=${accountId}&productType=${productType}&refreshToken=${
+          context.query?.refreshToken || ''
+        }`,
         source: context.query?.source || '',
       },
     };

@@ -133,7 +133,7 @@ const GlobalTemplate = (props: IMainProps) => {
         return;
       }
     }
-    const url = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${cookies?.userId}&token=${cookies?.token}&route=${i?.pathName}&version=${cookies?.version}`;
+    const url = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${cookies?.userId}&token=${cookies?.token}&route=${i?.pathName}&version=${cookies?.version}&refreshToken=${cookies?.refreshToken}`;
     if (i?.pathName === '/') await router.push('/');
     else if (i.fieldName === 'Privacy Policy') await router.push(i?.pathName);
     else if (i.fieldName === 'Terms & Conditions')

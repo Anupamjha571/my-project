@@ -56,7 +56,7 @@ const DefaultRail = ({ layout, isDefaultRail }: RailInterface) => {
     if (ty === 'LOAN_DASHBOARD' && !subTy) {
       const route = isDesktopView ? '/' : 'loans';
       router.push(
-        `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${cookies?.userId}&token=${cookies?.token}&route=${route}&version=${cookies?.version}`
+        `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${cookies?.userId}&token=${cookies?.token}&route=${route}&version=${cookies?.version}&refreshToken=${cookies?.refreshToken}`
       );
       return;
     }
@@ -76,7 +76,7 @@ const DefaultRail = ({ layout, isDefaultRail }: RailInterface) => {
           res?.payload?.[0]?.state?.toLowerCase() === 'active'
         ) {
           router.push(
-            `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${res?.payload?.[0]?.id}&token=${cookies?.token}&route=loans&version=v2`
+            `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${res?.payload?.[0]?.id}&token=${cookies?.token}&route=loans&version=v2&refreshToken=${cookies?.refreshToken}`
           );
         } else if (
           res?.payload?.length === 1 &&

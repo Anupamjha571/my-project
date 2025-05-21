@@ -112,7 +112,7 @@ const ActiveProductCard: React.FC<ActiveProductTypes> = ({
             if (data?.count === 1) {
               setCookie('profileId', data?.userProfileId, { path: '/' });
               router.push(
-                `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${cookies?.token}&userId=${data?.userProfileId}&route=/&version=${cookies?.version}`
+                `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${cookies?.token}&userId=${data?.userProfileId}&route=/&version=${cookies?.version}&refreshToken=${cookies?.refreshToken}`
               );
             } else if (data?.count > 1) {
               if (isDesktopView) setSideModal(true);

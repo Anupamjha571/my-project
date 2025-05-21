@@ -105,7 +105,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 
     if (data?.payload?.product === 'CASH_ADVANCE') {
       const route = isDesktopView ? 'use-limit' : '/';
-      window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${cookies?.token}&userId=${data?.payload?.profileId}&version=${cookies?.version}&route=${route}&productType=CASH_ADVANCE`;
+      window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${cookies?.token}&userId=${data?.payload?.profileId}&version=${cookies?.version}&route=${route}&productType=CASH_ADVANCE&refreshToken=${cookies?.refreshToken}`;
       return;
     }
     if (data?.payload?.page?.category === undefined)

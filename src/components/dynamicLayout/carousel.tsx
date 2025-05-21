@@ -40,7 +40,12 @@ interface CarouselInterface {
 const handlePageRef = (
   action: CtaActionType,
   router: any,
-  cookies: { userId: string; token: string; version: string },
+  cookies: {
+    userId: string;
+    token: string;
+    version: string;
+    refreshToken: string;
+  },
   isDesktopView: boolean,
   subTy,
   callApi,
@@ -63,7 +68,7 @@ const handlePageRef = (
         res?.payload?.[0]?.state?.toLowerCase() === 'active'
       ) {
         router.push(
-          `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${res?.payload?.[0]?.id}&token=${cookies?.token}&route=loans&version=v2`
+          `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${res?.payload?.[0]?.id}&token=${cookies?.token}&route=loans&version=v2&refreshToken=${cookies?.refreshToken}`
         );
       } else if (
         res?.payload?.length === 1 &&
@@ -83,7 +88,7 @@ const handlePageRef = (
   switch (action) {
     case 'LOAN_DASHBOARD':
       router.push(
-        `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${cookies?.userId}&token=${cookies?.token}&route=${route}&version=${cookies?.version}`
+        `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${cookies?.userId}&token=${cookies?.token}&route=${route}&version=${cookies?.version}&refreshToken=${cookies?.refreshToken}`
       );
       break;
     case 'OFFER_DASHBOARD':

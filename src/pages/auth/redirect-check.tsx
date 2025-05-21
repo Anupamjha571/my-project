@@ -84,7 +84,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     ) {
       return {
         redirect: {
-          destination: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${profiles[0]?.id}&token=${token}&route=loans&version=v2`,
+          destination: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${
+            profiles[0]?.id
+          }&token=${token}&route=loans&version=v2&refreshToken=${
+            context.query?.refreshToken || ''
+          }`,
           permanent: false,
         },
       };
