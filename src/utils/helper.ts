@@ -334,8 +334,8 @@ export async function fetchWithAuth(
       if (refreshed?.access_token) {
         // Set new tokens in cookie (server-side)
         res.setHeader('Set-Cookie', [
-          `token=${refreshed.access_token}; Path=/; HttpOnly`,
-          `refreshToken=${refreshed.refresh_token}; Path=/; HttpOnly`,
+          `token=${refreshed.access_token}; Path=/;`,
+          `refreshToken=${refreshed.refresh_token}; Path=/;`,
         ]);
 
         // Retry with new token
