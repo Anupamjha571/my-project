@@ -302,46 +302,77 @@ export async function RefreshAuthToken(
 export async function fetchWithAuth(
   endpoint: string,
   token: string | undefined,
-  context: GetServerSidePropsContext
+  context: GetServerSidePropsContext,
+  customHeaders?: any
 ) {
-  const cookies = parseCookies(context.req);
-  const userLoginToken = cookies.token || null;
+  const { req, res } = context;
 
-  if (!userLoginToken) {
-    return {
-      redirect: {
-        destination: '/login',
-        permanent: false,
+  const cookies = parseCookies(req);
+  const { refreshToken } = cookies;
+
+  const makeRequest = async (authToken?: string) => {
+    return fetch(endpoint, {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${authToken || token}`,
+        ...customHeaders,
       },
+    });
+  };
+
+  try {
+    let response = await makeRequest();
+
+    if (response.status === 401) {
+      // Refresh token flow
+      const refreshed = await RefreshAuthToken(
+        token,
+        refreshToken,
+        REFRESH_TOKEN_V1
+      );
+
+      if (refreshed?.access_token) {
+        // Set new tokens in cookie (server-side)
+        res.setHeader('Set-Cookie', [
+          `token=${refreshed.access_token}; Path=/; HttpOnly`,
+          `refreshToken=${refreshed.refresh_token}; Path=/; HttpOnly`,
+        ]);
+
+        // Retry with new token
+        response = await makeRequest(refreshed.access_token);
+      } else {
+        const destination = '/login';
+
+        return {
+          redirect: {
+            destination,
+            permanent: false,
+          },
+        };
+      }
+    }
+
+    if (!response.ok) {
+      const destination = '/login';
+
+      return {
+        redirect: {
+          destination,
+          permanent: false,
+        },
+      };
+    }
+
+    const data = await response.json();
+    return {
+      props: { data },
+    };
+  } catch (error) {
+    console.error('Fetch failed:', error);
+    return {
+      props: { data: null, error: 'Fetch failed' },
     };
   }
-
-  const res = await fetch(endpoint, {
-    method: 'GET',
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  });
-
-  if (res.status === 401 && !context.req) {
-    // If it's a client-side redirect
-    Router.replace('/login');
-    return { props: {} }; // Return empty props to prevent flickering
-  }
-  if (res.status === 401) {
-    await RefreshAuthToken(
-      cookies?.token,
-      cookies?.refreshToken,
-      REFRESH_TOKEN_V1
-    );
-  }
-
-  const data = await res.json();
-  return {
-    props: {
-      data,
-    },
-  };
 }
 
 export const flattenObject = (obj, parentKey = '', res = {}) => {
