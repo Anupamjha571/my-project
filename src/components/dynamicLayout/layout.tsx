@@ -14,6 +14,8 @@ import AvaliableProductcard from '../home-page/avaliable-product-card';
 import Heading from '../home-page/heading';
 import Carousel from './carousel';
 import DefaultRail from './default-rail';
+import NotificationRail from './notification-rail';
+import BannerRail from './banner-rail';
 
 export interface InnerLayoutData {
   t: string;
@@ -41,6 +43,68 @@ export interface LayoutDataInterface {
   dynamic: boolean;
   cts: InnerLayoutData[] | null;
 }
+
+export const getSliderSetting = (layout: LayoutDataInterface) => {
+  var settings = {
+    dots: false,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 6,
+    slidesToScroll: 1,
+    initialSlide: 0,
+    arrows: false,
+    autoplay: Array.isArray(layout?.cts) && layout?.cts?.length > 1,
+    appendDots: (dots: any) => (
+      <div
+        style={{
+          top: '87%',
+          position: 'absolute',
+        }}
+      >
+        <ul
+          style={{ margin: '0px' }}
+          className='flex justify-center items-center'
+        >
+          {dots}
+        </ul>
+      </div>
+    ),
+    customPaging: () => (
+      <div
+        className='h-1.5 w-1.5 rounded-full bg-white-0'
+        id='banner-dot'
+      ></div>
+    ),
+    responsive: [
+      {
+        breakpoint: 1024,
+        settings: {
+          slidesToShow: 3,
+          slidesToScroll: 3,
+          infinite: true,
+          dots: true,
+        },
+      },
+      {
+        breakpoint: 600,
+        settings: {
+          slidesToShow: 2,
+          slidesToScroll: 2,
+          initialSlide: 2,
+        },
+      },
+      {
+        breakpoint: 480,
+        settings: {
+          slidesToShow: 1,
+          slidesToScroll: 1,
+          dots: true,
+        },
+      },
+    ],
+  };
+  return settings;
+};
 const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
   let counter = 0;
   const { isDesktopView } = useWindowDimensions();
@@ -67,24 +131,26 @@ const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
   }, [counter, isDesktopView]);
 
   return (
-    <div className="flex flex-col">
+    <div className='flex flex-col'>
       {layoutData &&
         layoutData?.map((layout, ind) => {
           if (layout?.ty === 'BANNER') {
+            let isSingleData = layout.cts?.length === 1;
+            const settings = getSliderSetting(layout);
             return (
-              <div className="min-h-32 pb-6 pt-4" key={ind}>
-                <Carousel
-                  autoplay={
-                    Array.isArray(layout?.cts) && layout?.cts?.length > 1
-                  }
-                  content={layout.cts || []}
-                  isSingleData={layout.cts?.length === 1}
-                />
+              <div className='min-h-32 pb-6 pt-4' key={ind}>
+                <Carousel isSingleData={isSingleData}>
+                  <BannerRail
+                    settings={settings}
+                    content={layout.cts || []}
+                    isSingleData={isSingleData}
+                  />
+                </Carousel>
               </div>
             );
           }
           if (layout?.ty === 'NOTIFICATION') {
-            return null;
+            return <NotificationRail layout={layout} key={ind} />;
           }
           if (layout?.ty === 'DEFAULT_BG' || layout?.ty === 'DEFAULT') {
             return (

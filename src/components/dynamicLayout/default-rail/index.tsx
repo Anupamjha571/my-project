@@ -19,22 +19,28 @@ interface RailInterface {
   isDefaultRail: boolean;
 }
 
-const AppIcon = ({ icon }: { icon: any }) => {
+export const AppIcon = ({
+  icon,
+  className,
+}: {
+  icon: any;
+  className?: string;
+}) => {
   const [isLoading, setIsLoading] = React.useState(true);
   return (
     <>
       {isLoading && (
-        <div className="skeleton absolute inset-0 overflow-hidden rounded-full"></div>
+        <div className='skeleton absolute inset-0 overflow-hidden rounded-full'></div>
       )}
       <Image
-        sizes="100vw"
+        sizes='100vw'
         fill={false}
         width={0}
         height={0}
         onLoad={() => setIsLoading(false)}
         src={icon}
-        alt="icon"
-        className={`size-12 object-contain`}
+        alt='icon'
+        className={`size-12 object-contain ${className || ''}`}
       />
     </>
   );
@@ -131,20 +137,20 @@ const DefaultRail = ({ layout, isDefaultRail }: RailInterface) => {
 
   return (
     <div
-      className="flex flex-col gap-3 px-4 pb-5 text-custom-b2"
+      className='flex flex-col gap-3 px-4 pb-5 text-custom-b2'
       style={{ background: `#${layout?.bgClr || ''}` }}
     >
-      <div className="flex items-center justify-between">
-        <div className="flex flex-col gap-0">
-          <header className="text-sm font-medium">{layout?.t}</header>
-          <header className="text-xs font-normal text-custom-g3">
+      <div className='flex items-center justify-between'>
+        <div className='flex flex-col gap-0'>
+          <header className='text-sm font-medium'>{layout?.t}</header>
+          <header className='text-xs font-normal text-custom-g3'>
             {layout?.st}
           </header>
         </div>
         {layout?.showCta && (
           <Button
             btnName={layout?.ct}
-            btnType="default"
+            btnType='default'
             onClick={() => console.log('')}
           />
         )}
@@ -159,7 +165,7 @@ const DefaultRail = ({ layout, isDefaultRail }: RailInterface) => {
         {layout?.cts?.map((item) => (
           <div
             key={item?.t}
-            className="flex h-full flex-1 flex-col items-center"
+            className='flex h-full flex-1 flex-col items-center'
             onClick={() => redirectToScreen(item?.ty, item?.subTy, item?.cta)}
           >
             <div
@@ -168,12 +174,12 @@ const DefaultRail = ({ layout, isDefaultRail }: RailInterface) => {
               <AppIcon icon={item?.icon} />
 
               {item?.tag && (
-                <header className="absolute -bottom-2 whitespace-nowrap rounded-full bg-custom-b1 px-1.5 py-[0.5px] text-xxs text-white-0">
+                <header className='absolute -bottom-2 whitespace-nowrap rounded-full bg-custom-b1 px-1.5 py-[0.5px] text-xxs text-white-0'>
                   {item?.tag || ''}
                 </header>
               )}
             </div>
-            <header className="mt-[0.4rem] text-center text-xs leading-4">
+            <header className='mt-[0.4rem] text-center text-xs leading-4'>
               {item?.t}
             </header>
           </div>

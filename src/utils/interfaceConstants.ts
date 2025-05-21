@@ -252,3 +252,11 @@ export type CtaType = {
   action?: CtaActionType;
   acTy?: 'DEEPLINK' | 'URL' | 'PAGE_REF' | 'PAGE_API';
 };
+
+export type NotificationDetails = {
+  title: string;
+  subTitle: string;
+  icon: string;
+  type: 'LOAN_APPLICATION';
+  profileId: string;
+};
