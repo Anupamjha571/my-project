@@ -352,16 +352,16 @@ export async function fetchWithAuth(
       }
     }
 
-    if (!response.ok) {
-      const destination = '/login';
+    // if (!response.ok) {
+    //   const destination = '/login';
 
-      return {
-        redirect: {
-          destination,
-          permanent: false,
-        },
-      };
-    }
+    //   return {
+    //     redirect: {
+    //       destination,
+    //       permanent: false,
+    //     },
+    //   };
+    // }
 
     const data = await response.json();
     return {

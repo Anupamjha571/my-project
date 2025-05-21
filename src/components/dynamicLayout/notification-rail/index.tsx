@@ -16,7 +16,7 @@ import { AppIcon } from '../default-rail';
 import type { LayoutDataInterface } from '../layout';
 
 const NotificationRail = ({ layout }: { layout: LayoutDataInterface }) => {
-  const [cookies] = useCookies(CookieNames);
+  const [cookies, setCookie] = useCookies(CookieNames);
 
   const router = useRouter();
   const getNotificationData = async (isDynamic: boolean) => {
@@ -93,14 +93,11 @@ const NotificationRail = ({ layout }: { layout: LayoutDataInterface }) => {
     };
   }, [invoicesData]);
 
-  const handleClick = (notification: NotificationDetails) => {
-    router.push({
-      pathname: `/auth`,
-      query: {
-        profileId: notification?.profileId,
-        token: cookies?.token || localStorage.getItem('token'),
-      },
-    });
+  const handleClick = async (notification: NotificationDetails) => {
+    if (notification?.type === 'LOAN_APPLICATION') {
+      setCookie('profileId', notification?.profileId, { path: '/' });
+      await router.push('/on-boarding');
+    }
   };
 
   if (
