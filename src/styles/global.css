@@ -201,3 +201,33 @@ div {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+
+.slick-slide > div {
+  margin: 0 16px;
+}
+
+.slick-dots li {
+  height: auto !important;
+  width: auto !important;
+}
+
+ul > .slick-active {
+  margin: 0 !important;
+}
+.slick-initialized {
+  position: relative;
+}
+
+
+.slick-dots li.slick-active #banner-dot {
+  background-color: #fff; /* Change to your desired active color */
+  width: 18px; /* Slightly larger for emphasis */
+  height: 5px;
+}
+.slick-dots li.slick-active #notification-dot {
+  border: none;
+  background-color: #5c8cff; /* Change to your desired active color */
+  width: 8px; /* Slightly larger for emphasis */
+  height: 8px;
+}
