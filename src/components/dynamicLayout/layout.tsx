@@ -12,10 +12,10 @@ import Accordion from '../accordion';
 import ActiveProduct from '../home-page/active-product-card/active-product';
 import AvaliableProductcard from '../home-page/avaliable-product-card';
 import Heading from '../home-page/heading';
+import BannerRail from './banner-rail';
 import Carousel from './carousel';
 import DefaultRail from './default-rail';
 import NotificationRail from './notification-rail';
-import BannerRail from './banner-rail';
 
 export interface InnerLayoutData {
   t: string;
@@ -45,7 +45,7 @@ export interface LayoutDataInterface {
 }
 
 export const getSliderSetting = (layout: LayoutDataInterface) => {
-  var settings = {
+  const settings = {
     dots: false,
     infinite: true,
     speed: 500,
@@ -63,17 +63,14 @@ export const getSliderSetting = (layout: LayoutDataInterface) => {
       >
         <ul
           style={{ margin: '0px' }}
-          className='flex justify-center items-center'
+          className="flex items-center justify-center"
         >
           {dots}
         </ul>
       </div>
     ),
     customPaging: () => (
-      <div
-        className='h-1.5 w-1.5 rounded-full bg-white-0'
-        id='banner-dot'
-      ></div>
+      <div className="size-1.5 rounded-full bg-white-0" id="banner-dot"></div>
     ),
     responsive: [
       {
@@ -86,15 +83,7 @@ export const getSliderSetting = (layout: LayoutDataInterface) => {
         },
       },
       {
-        breakpoint: 600,
-        settings: {
-          slidesToShow: 2,
-          slidesToScroll: 2,
-          initialSlide: 2,
-        },
-      },
-      {
-        breakpoint: 480,
+        breakpoint: 768,
         settings: {
           slidesToShow: 1,
           slidesToScroll: 1,
@@ -131,14 +120,14 @@ const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
   }, [counter, isDesktopView]);
 
   return (
-    <div className='flex flex-col'>
+    <div className="flex flex-col">
       {layoutData &&
         layoutData?.map((layout, ind) => {
           if (layout?.ty === 'BANNER') {
-            let isSingleData = layout.cts?.length === 1;
+            const isSingleData = layout.cts?.length === 1;
             const settings = getSliderSetting(layout);
             return (
-              <div className='min-h-32 pb-6 pt-4' key={ind}>
+              <div className="min-h-32 pb-6 pt-4" key={ind}>
                 <Carousel isSingleData={isSingleData}>
                   <BannerRail
                     settings={settings}

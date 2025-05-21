@@ -1,17 +1,19 @@
-import React, { useMemo } from 'react';
-import { LayoutDataInterface } from '../layout';
-import Button from '../button';
-import { useFetch } from '@/hooks/useFetch';
-import FetchApi from '@/utils/FetchApi';
-import { AppIcon } from '../default-rail';
-import { NotificationDetails } from '@/utils/interfaceConstants';
-import Carousel from '../carousel';
-import Slider from 'react-slick';
-import { attachParams } from '@/utils/urlHelper';
-import { NOTIFICATION_LEADS } from '@/utils/APIConstant';
 import { useRouter } from 'next/router';
+import React, { useMemo } from 'react';
 import { useCookies } from 'react-cookie';
+import Slider from 'react-slick';
+
+import { useFetch } from '@/hooks/useFetch';
+import { NOTIFICATION_LEADS } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
+import FetchApi from '@/utils/FetchApi';
+import type { NotificationDetails } from '@/utils/interfaceConstants';
+import { attachParams } from '@/utils/urlHelper';
+
+import Button from '../button';
+import Carousel from '../carousel';
+import { AppIcon } from '../default-rail';
+import type { LayoutDataInterface } from '../layout';
 
 const NotificationRail = ({ layout }: { layout: LayoutDataInterface }) => {
   const [cookies] = useCookies(CookieNames);
@@ -37,7 +39,7 @@ const NotificationRail = ({ layout }: { layout: LayoutDataInterface }) => {
     name: ['getNotification', layout?.dynamic],
     fn: () => getNotificationData(layout?.dynamic),
   });
-  var settings = useMemo(() => {
+  const settings = useMemo(() => {
     return {
       dots: false,
       infinite: true,
@@ -57,7 +59,7 @@ const NotificationRail = ({ layout }: { layout: LayoutDataInterface }) => {
         >
           <ul
             style={{ margin: 0 }}
-            className='flex justify-center items-center !mt-2'
+            className="!mt-2 flex items-center justify-center"
           >
             {dots}
           </ul>
@@ -65,8 +67,8 @@ const NotificationRail = ({ layout }: { layout: LayoutDataInterface }) => {
       ),
       customPaging: () => (
         <div
-          className='h-2 w-2 rounded-full border border-[#B7CDFF]'
-          id='notification-dot'
+          className="size-2 rounded-full border border-[#B7CDFF]"
+          id="notification-dot"
         ></div>
       ),
       responsive: [
@@ -80,15 +82,7 @@ const NotificationRail = ({ layout }: { layout: LayoutDataInterface }) => {
           },
         },
         {
-          breakpoint: 600,
-          settings: {
-            slidesToShow: 2,
-            slidesToScroll: 2,
-            initialSlide: 2,
-          },
-        },
-        {
-          breakpoint: 480,
+          breakpoint: 768,
           settings: {
             slidesToShow: 1,
             slidesToScroll: 1,
@@ -118,26 +112,26 @@ const NotificationRail = ({ layout }: { layout: LayoutDataInterface }) => {
   }
   return (
     <div
-      className='flex flex-col gap-3 pb-5 text-custom-b2'
+      className="flex flex-col gap-3 pb-5 text-custom-b2"
       style={{ background: `#${layout?.bgClr || 'red'}` }}
     >
-      <div className='flex px-4  items-center justify-between'>
-        <div className='flex flex-col gap-0'>
-          <header className='text-sm font-medium'>{layout?.t}</header>
-          <header className='text-xs font-normal text-custom-g3'>
+      <div className="flex items-center  justify-between px-4">
+        <div className="flex flex-col gap-0">
+          <header className="text-sm font-medium">{layout?.t}</header>
+          <header className="text-xs font-normal text-custom-g3">
             {layout?.st}
           </header>
         </div>
         {layout?.showCta && (
           <Button
             btnName={layout?.ct}
-            btnType='default'
+            btnType="default"
             onClick={() => console.log('')}
           />
         )}
       </div>
       {invoicesDataLoading || isInvoicesDataFetching ? (
-        <div className='h-20 bg-gray-200 skeleton  mx-4 rounded-lg' />
+        <div className="skeleton mx-4 h-20  rounded-lg bg-gray-200" />
       ) : (
         <Carousel isSingleData={(invoicesData?.payload || [])?.length <= 1}>
           {(invoicesData?.payload || [])?.length > 1 ? (
@@ -145,27 +139,27 @@ const NotificationRail = ({ layout }: { layout: LayoutDataInterface }) => {
               {invoicesData?.payload?.map(
                 (notification: NotificationDetails, ind: number) => (
                   <div
-                    className='!flex justify-between px-4 items-center rounded-lg bg-white-0 p-3 border border-[#EEE]'
+                    className="!flex items-center justify-between rounded-lg border border-[#EEE] bg-white-0 p-3 px-4"
                     key={ind}
                   >
-                    <div className='flex gap-3 items-center'>
+                    <div className="flex items-center gap-3">
                       <AppIcon
                         icon={notification?.icon}
-                        className='!h-8 !w-8'
+                        className="!h-8 !w-8"
                       />
                       <div>
-                        <header className='text-[13px] font-medium text-[#1F3262]'>
+                        <header className="text-[13px] font-medium text-[#1F3262]">
                           {notification?.title}
                         </header>
-                        <header className='text-[11px] font-normal text-[#1F3262] leading-4'>
+                        <header className="text-[11px] font-normal leading-4 text-[#1F3262]">
                           {notification?.subTitle}
                         </header>
                       </div>
                     </div>
                     <Button
-                      btnName='Continue'
-                      btnType='primary'
-                      className='!p-[7px] h-fit'
+                      btnName="Continue"
+                      btnType="primary"
+                      className="h-fit !p-[7px]"
                       onClick={() => handleClick(notification)}
                     />
                   </div>
@@ -176,24 +170,24 @@ const NotificationRail = ({ layout }: { layout: LayoutDataInterface }) => {
             invoicesData?.payload?.map(
               (notification: NotificationDetails, ind: number) => (
                 <div
-                  className='flex justify-between px-4 mx-4  items-center rounded-lg bg-white-0 p-3 border border-[#EEE]'
+                  className="mx-4 flex items-center justify-between  rounded-lg border border-[#EEE] bg-white-0 p-3 px-4"
                   key={ind}
                 >
-                  <div className='flex gap-3 items-center relative'>
-                    <AppIcon icon={notification?.icon} className='!h-8 !w-8' />
+                  <div className="relative flex items-center gap-3">
+                    <AppIcon icon={notification?.icon} className="!h-8 !w-8" />
                     <div>
-                      <header className='text-[13px] font-medium text-[#1F3262]'>
+                      <header className="text-[13px] font-medium text-[#1F3262]">
                         {notification?.title}
                       </header>
-                      <header className='text-[11px] font-normal text-[#1F3262] leading-4'>
+                      <header className="text-[11px] font-normal leading-4 text-[#1F3262]">
                         {notification?.subTitle}
                       </header>
                     </div>
                   </div>
                   <Button
-                    btnName='Continue'
-                    btnType='primary'
-                    className='!p-[7px] h-fit'
+                    btnName="Continue"
+                    btnType="primary"
+                    className="h-fit !p-[7px]"
                     onClick={() => handleClick(notification)}
                   />
                 </div>
