@@ -108,12 +108,14 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
       window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${cookies?.token}&userId=${data?.payload?.profileId}&version=${cookies?.version}&route=${route}&productType=CASH_ADVANCE&refreshToken=${cookies?.refreshToken}`;
       return;
     }
-    if (data?.payload?.page?.category === undefined)
-      window.location.href = `${
-        process.env.NEXT_PUBLIC_MERCHANT_V1
-      }/auth?token=${cookies?.token}&userId=${
-        cookies?.profileId || cookies?.userId
-      }&version=${cookies?.version}&route=/`;
+    if (data?.payload?.page?.category === undefined) router.push('/');
+    return;
+
+    window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${
+      cookies?.token
+    }&userId=${cookies?.profileId || cookies?.userId}&version=${
+      cookies?.version
+    }&route=/`;
   }, [
     data?.payload?.page?.category,
     cookies,
