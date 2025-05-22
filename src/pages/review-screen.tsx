@@ -18,6 +18,7 @@ const ReviewScreen = () => {
         userId: cookies?.userId,
         version: cookies?.version,
         route: '/',
+        refreshToken: cookies?.refreshToken || '',
       },
     });
     // else router.push('/');

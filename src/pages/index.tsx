@@ -15,7 +15,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const destination = cookies?.token
     ? `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${
         cookies?.token || ''
-      }&userId=${cookies?.userId || ''}&version=${cookies?.version || ''}`
+      }&userId=${cookies?.userId || ''}&version=${
+        cookies?.version || ''
+      }&refreshToken=${cookies?.refreshToken || ''}`
     : '/login';
 
   return {
