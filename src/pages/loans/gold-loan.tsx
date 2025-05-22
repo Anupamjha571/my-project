@@ -132,8 +132,8 @@ const GoldLoan = () => {
     fn: () => getExistingLead(),
   });
   useEffect(() => {
+    setLoader(false);
     if (existingLeadData?.payload === null || existingLeadData?.errorMessage) {
-      setLoader(false);
       return;
     }
     if (existingLeadData?.payload) {
