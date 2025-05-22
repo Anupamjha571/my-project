@@ -242,6 +242,16 @@ const GlobalTemplate = (props: IMainProps) => {
           sideBarConstant={sideBarConstant}
         />
       </div>
+      {showSideBar ? (
+        <div
+          className="fixed inset-0 bg-black-10 opacity-25"
+          onClick={() => {
+            if (showSideBar) setShowSideBar(false);
+          }}
+        ></div>
+      ) : (
+        ''
+      )}
     </>
   );
 };
