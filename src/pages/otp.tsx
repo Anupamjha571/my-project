@@ -32,10 +32,11 @@ const Index = () => {
   const watchedFields = watch(['pin[0]', 'pin[1]', 'pin[2]', 'pin[3]']);
 
   useEffect(() => {
-    if (cookies?.mobile) {
-      setMobileNum(cookies.mobile);
+    if (!router.isReady) return;
+    if (cookies?.mobile || router?.query?.mobile) {
+      setMobileNum(cookies.mobile || router?.query?.mobile);
     }
-  }, [cookies?.mobile]);
+  }, [cookies?.mobile, router.isReady]);
 
   useEffect(() => {
     if (timeLeft === 0) return;
