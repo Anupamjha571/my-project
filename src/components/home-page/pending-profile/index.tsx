@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
 
@@ -26,6 +27,7 @@ interface CardTypes {
 }
 
 const PendingProfiles = ({ layout }) => {
+  const router = useRouter();
   const [cookies, setCookie] = useCookies(CookieNames);
   const [profilesData, setProfilesData] = useState([]);
   const [
@@ -100,16 +102,17 @@ const PendingProfiles = ({ layout }) => {
                 <div className="mt-6">
                   <Button
                     btnType="primary"
-                    btnName={`${ele?.cta?.label}`}
+                    btnName={`${ele?.cta?.label || ''}`}
                     loader={false}
                     className={`${
                       ele?.cta?.disable
                         ? '!bg-[#E8E8E8] !text-[#94979C]'
                         : '!bg-blue-c5 !text-blue-100'
                     }`}
-                    onClick={() => {
+                    onClick={async () => {
                       if (ele?.cta?.disable) return;
                       setCookie('profileId', ele?.id, { path: '/' });
+                      await router?.push('/on-boarding');
                     }}
                   />
                 </div>
