@@ -110,9 +110,10 @@ const PendingProfiles = ({ layout }) => {
                         : '!bg-blue-c5 !text-blue-100'
                     }`}
                     onClick={async () => {
-                      if (ele?.cta?.disable) return;
-                      setCookie('profileId', ele?.id, { path: '/' });
-                      await router?.push('/on-boarding');
+                      if (ele?.cta?.disable === false) {
+                        setCookie('profileId', ele?.id, { path: '/' });
+                        await router?.push('/on-boarding');
+                      }
                     }}
                   />
                 </div>
