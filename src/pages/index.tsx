@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useCookies } from 'react-cookie';
 
 import DynamicHomePage from '@/components/dynamicLayout';
@@ -10,10 +10,19 @@ import GlobalTemplate from '@/templates/GlobalTemplate';
 import { HOME_PAGE_LAYOUT } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
 import FetchApi from '@/utils/FetchApi';
+import { callFlutterHandlers } from '@/utils/helper';
 
 const Home = () => {
   const { isDesktopView } = useWindowDimensions();
   const [cookies] = useCookies(CookieNames);
+
+  useEffect(() => {
+    if (window.flutter_inappwebview) {
+      callFlutterHandlers({
+        proceedToDashboard: true,
+      });
+    }
+  }, []);
 
   const fetchPageData = async () => {
     return FetchApi(HOME_PAGE_LAYOUT, 'GET', {
