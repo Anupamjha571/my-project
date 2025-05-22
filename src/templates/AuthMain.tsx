@@ -39,7 +39,7 @@ const AuthMain = (props: IAuthMainProps) => {
   return (
     <>
       {!isDesktopView ? (
-        <div className='relative block sm:hidden'>
+        <div className="relative block sm:hidden">
           {props?.hideHeader || isFlutterWebView ? null : (
             <Header
               headerText={props.headerText}
@@ -48,16 +48,18 @@ const AuthMain = (props: IAuthMainProps) => {
               className={props.className}
             />
           )}
-          <div className='flex h-screen flex-col gap-8 overflow-auto p-4'>
-            <div className='h-full'>
-              <div className='flex flex-col gap-8'>
+          <div className="flex h-screen flex-col gap-8 overflow-auto p-4">
+            <div className="h-full">
+              <div className="flex flex-col gap-8">
                 <div
-                  className={`flex flex-row-reverse items-start justify-between gap-20 pb-5 pt-10 text-gray-700 antialiased`}
+                  className={`flex flex-row-reverse items-start justify-between pb-5 pt-10 text-gray-700 antialiased ${
+                    router?.pathname === '/login' ? 'gap-0' : 'gap-20'
+                  }`}
                 >
-                  <div className='flex flex-col items-center gap-2'>
+                  <div className="flex flex-col items-center gap-2">
                     <Image
                       src={props.img}
-                      alt='MainSvg'
+                      alt="MainSvg"
                       width={100}
                       height={150}
                       className={`h-24 ${
@@ -65,16 +67,16 @@ const AuthMain = (props: IAuthMainProps) => {
                       }`}
                     />
                     {props.eclipiseSvg ? (
-                      <Image src={props.eclipiseSvg} alt='ShadowSvg' />
+                      <Image src={props.eclipiseSvg} alt="ShadowSvg" />
                     ) : (
                       ''
                     )}
                   </div>
 
-                  <div className='flex flex-col gap-2 text-black-1000'>
+                  <div className="flex flex-col gap-2 text-black-1000">
                     <Image
                       src={props.logo}
-                      alt='logo'
+                      alt="logo"
                       className={`${router?.pathname !== '/login' && 'hidden'}`}
                     />
                     <h1
@@ -89,7 +91,7 @@ const AuthMain = (props: IAuthMainProps) => {
                         router?.pathname !== '/login' && 'hidden'
                       }`}
                     >
-                      <h1 className='whitespace text-xl font-medium tracking-[0.08px]'>
+                      <h1 className="whitespace text-xl font-medium tracking-[0.08px]">
                         {props.title}
                       </h1>{' '}
                       <div
@@ -99,7 +101,7 @@ const AuthMain = (props: IAuthMainProps) => {
                       >
                         <Image
                           src={props.img}
-                          alt='MainSvg'
+                          alt="MainSvg"
                           width={router?.pathname === '/login' ? 150 : 100}
                           height={150}
                         />
@@ -117,7 +119,7 @@ const AuthMain = (props: IAuthMainProps) => {
                       ''
                     )}
                     {props.subTitle2 ? (
-                      <h5 className='text-xs font-thin !text-[#767676]'>
+                      <h5 className="text-xs font-thin !text-[#767676]">
                         {props.subTitle2}
                       </h5>
                     ) : (
@@ -129,18 +131,18 @@ const AuthMain = (props: IAuthMainProps) => {
               {props.children}
             </div>
             {props?.isLoginPage?.length && (
-              <div className='bottom-6 flex w-full items-center justify-between gap-3 sm:hidden'>
+              <div className="bottom-6 flex w-full items-center justify-between gap-3 sm:hidden">
                 {props?.isLoginPage?.map((ele, i) => (
-                  <div className='flex flex-1 flex-col items-center' key={i}>
+                  <div className="flex flex-1 flex-col items-center" key={i}>
                     <Image
                       src={ele?.logo}
                       alt={`${ele?.logo}`}
-                      className='mb-2'
+                      className="mb-2"
                     />
-                    <h3 className='text-[7px] font-thin text-[#767676]'>
+                    <h3 className="text-[7px] font-thin text-[#767676]">
                       {ele?.title}
                     </h3>
-                    <h3 className='text-[9px] font-thin text-black-10'>
+                    <h3 className="text-[9px] font-thin text-black-10">
                       {ele?.subTitle}
                     </h3>
                   </div>
