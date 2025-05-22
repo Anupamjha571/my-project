@@ -73,6 +73,7 @@ module.exports = {
           c2: '#F5FAFF',
           c3: '#F0F7FF',
           c4: '#E7F2FB',
+          c5: '#E9F0FF',
         },
         white: {
           0: '#FFFFFF',
@@ -97,6 +98,8 @@ module.exports = {
           100: 'rgba(255, 153, 51, 0.1)',
           1000: 'rgba(226, 22, 22, 0.1)',
           c1: '#91740C',
+          c2: '#FFF9E4',
+          c3: '#6B560E',
         },
         black: {
           10: '#202224',

@@ -208,7 +208,8 @@ export type TyType =
   | 'LOAN_DASHBOARD'
   | 'FAQ'
   | 'AVAILABLE_PRODUCTS'
-  | 'ACTIVE_PRODUCTS';
+  | 'ACTIVE_PRODUCTS'
+  | 'PENDING_PROFILES';
 
 export type SubType =
   | 'BROADBAND'

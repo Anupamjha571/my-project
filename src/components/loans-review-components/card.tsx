@@ -76,9 +76,16 @@ const Card: React.FC<CardProps> = ({ data }) => {
             <div className="w-28">
               <CircleChart
                 seriesNo={[
-                  (d?.wallet?.creditLimit /
-                    (d?.wallet?.availableCredit + d?.wallet?.creditLimit)) *
-                    100,
+                  Math.round(
+                    100 -
+                      Number(
+                        `${
+                          ((walletData?.availableCredit || 0) /
+                            (walletData?.creditLimit || 0)) *
+                          100
+                        }`
+                      ) || 0
+                  ),
                 ]}
                 color={`#6290FE`}
               />

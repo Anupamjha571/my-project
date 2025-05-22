@@ -12,6 +12,7 @@ import Accordion from '../accordion';
 import ActiveProduct from '../home-page/active-product-card/active-product';
 import AvaliableProductcard from '../home-page/avaliable-product-card';
 import Heading from '../home-page/heading';
+import PendingProfiles from '../home-page/pending-profile';
 import BannerRail from './banner-rail';
 import Carousel from './carousel';
 import DefaultRail from './default-rail';
@@ -163,6 +164,11 @@ const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
               </Heading>
             );
           }
+
+          if (layout?.ty === 'PENDING_PROFILES') {
+            return <PendingProfiles key={ind} layout={layout} />;
+          }
+
           if (layout?.ty === 'AVAILABLE_PRODUCTS') {
             return (
               <AvaliableProductcard
