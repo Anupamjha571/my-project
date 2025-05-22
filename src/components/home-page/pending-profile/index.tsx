@@ -6,13 +6,27 @@ import Button from '@/components/Button';
 import useNewHttp from '@/hooks/useNewHttp';
 import { GET_PROFILE_DATA } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
-import { capitalize } from '@/utils/helper';
+import { capitalize, formatCurrency } from '@/utils/helper';
 
 import Heading from '../heading';
 import { ShimmerCard } from '../shimmer-card';
 
+interface CardTypes {
+  logo: string;
+  title: string;
+  programName: string;
+  requestedLimit: number;
+  approvedLimit: number;
+  id: string;
+  cta: {
+    label: string;
+    value: string;
+    disable: boolean;
+  };
+}
+
 const PendingProfiles = ({ layout }) => {
-  const [cookies] = useCookies([CookieNames]);
+  const [cookies, setCookie] = useCookies(CookieNames);
   const [profilesData, setProfilesData] = useState([]);
   const [
     errorGetPendingProfiles,
@@ -50,7 +64,7 @@ const PendingProfiles = ({ layout }) => {
       {profilesData?.length ? (
         <Heading title={layout?.t} subTitle={layout?.st}>
           <div className="grid grid-cols-3 gap-5 xl:grid-cols-4">
-            {profilesData?.map((ele, index) => (
+            {profilesData?.map((ele: CardTypes, index: number) => (
               <div
                 key={index}
                 className="rounded-[22px] border border-solid border-gray-c10 p-5"
@@ -71,18 +85,32 @@ const PendingProfiles = ({ layout }) => {
                 </div>
                 <div className="pt-6">
                   <h4 className="text-base font-medium text-black-c4">
-                    Business loan
+                    {ele?.programName ? capitalize(ele?.programName) : ''}
                   </h4>
                   <p className="text-sm font-normal text-gray-c9">
-                    Capital requested: ₹20,00,000
+                    {ele?.approvedLimit
+                      ? `Approved limit: ₹${formatCurrency(
+                          ele?.approvedLimit || 0
+                        )}`
+                      : `Capital requested: ₹${formatCurrency(
+                          ele?.requestedLimit || 0
+                        )}`}
                   </p>
                 </div>
                 <div className="mt-6">
                   <Button
                     btnType="primary"
-                    btnName="Continue to application"
+                    btnName={`${ele?.cta?.label}`}
                     loader={false}
-                    className={'!bg-blue-c5 !text-blue-100'}
+                    className={`${
+                      ele?.cta?.disable
+                        ? '!bg-[#E8E8E8] !text-[#94979C]'
+                        : '!bg-blue-c5 !text-blue-100'
+                    }`}
+                    onClick={() => {
+                      if (ele?.cta?.disable) return;
+                      setCookie('profileId', ele?.id, { path: '/' });
+                    }}
                   />
                 </div>
               </div>

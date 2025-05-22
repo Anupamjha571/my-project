@@ -13,7 +13,7 @@ interface CardProps {
   data: {
     id: string;
     logo: string;
-    title: string;
+    programName: string;
     wallet: {
       creditLimit: number;
       availableCredit: number;
@@ -39,7 +39,7 @@ const Card: React.FC<CardProps> = ({ data }) => {
                 <Image src={d?.logo} alt="ProfileImage" width={16} height={8} />
               </div>
               <h6 className="text-xs font-medium">
-                {d?.title ? capitalize(d?.title) : ''}
+                {d?.programName ? capitalize(d?.programName) : ''}
               </h6>
             </div>
             <p className="rounded-2xl bg-[#E2FFDF] px-2 py-1 text-xxs font-medium text-[#184A01]">
