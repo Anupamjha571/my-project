@@ -30,7 +30,7 @@ const LoanDocumentationPending: React.FC<LoanDocumentationPendingProps> = ({
 
   return (
     <div className="bg-gray-c2 p-4">
-      <div className="flex w-full gap-4 overflow-auto  sm:flex-col">
+      <div className="flex w-full gap-4 overflow-auto sm:flex-col">
         {data?.map((ele, i: number) => (
           <div
             className="flex min-h-20 !min-w-[333px] items-center justify-between gap-3 rounded-xl border bg-white-0 px-4 py-3"
