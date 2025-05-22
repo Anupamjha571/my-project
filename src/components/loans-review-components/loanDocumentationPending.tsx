@@ -50,7 +50,7 @@ const LoanDocumentationPending: React.FC<LoanDocumentationPendingProps> = ({
               <h3 className="text-xs font-semibold text-[#1F3262]">
                 {ele?.title}
               </h3>
-              <p className="text-xs text-gray-500">{ele?.subtitle}</p>
+              <p className="!m-0 text-xs text-gray-500">{ele?.subtitle}</p>
             </div>
             <div>
               <Button
