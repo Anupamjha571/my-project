@@ -108,92 +108,101 @@ const NotificationRail = ({ layout }: { layout: LayoutDataInterface }) => {
     return <></>;
   }
   return (
-    <div
-      className="flex flex-col gap-3 pb-5 text-custom-b2"
-      style={{ background: `#${layout?.bgClr || 'red'}` }}
-    >
-      <div className="flex items-center  justify-between px-4">
-        <div className="flex flex-col gap-0">
-          <header className="text-sm font-medium">{layout?.t}</header>
-          <header className="text-xs font-normal text-custom-g3">
-            {layout?.st}
-          </header>
-        </div>
-        {layout?.showCta && (
-          <Button
-            btnName={layout?.ct}
-            btnType="default"
-            onClick={() => console.log('')}
-          />
-        )}
-      </div>
-      {invoicesDataLoading || isInvoicesDataFetching ? (
-        <div className="skeleton mx-4 h-20  rounded-lg bg-gray-200" />
-      ) : (
-        <Carousel isSingleData={(invoicesData?.payload || [])?.length <= 1}>
-          {(invoicesData?.payload || [])?.length > 1 ? (
-            <Slider {...settings}>
-              {invoicesData?.payload?.map(
-                (notification: NotificationDetails, ind: number) => (
-                  <div
-                    className="!flex items-center justify-between rounded-lg border border-[#EEE] bg-white-0 p-3 px-4"
-                    key={ind}
-                  >
-                    <div className="flex items-center gap-3">
-                      <AppIcon
-                        icon={notification?.icon}
-                        className="!h-8 !w-8"
-                      />
-                      <div>
-                        <header className="text-[13px] font-medium text-[#1F3262]">
-                          {notification?.title}
-                        </header>
-                        <header className="text-[11px] font-normal leading-4 text-[#1F3262]">
-                          {notification?.subTitle}
-                        </header>
+    <>
+      {invoicesData?.payload?.length ? (
+        <div
+          className="flex flex-col gap-3 pb-5 text-custom-b2"
+          style={{ background: `#${layout?.bgClr || 'red'}` }}
+        >
+          <div className="flex items-center  justify-between px-4">
+            <div className="flex flex-col gap-0">
+              <header className="text-sm font-medium">{layout?.t}</header>
+              <header className="text-xs font-normal text-custom-g3">
+                {layout?.st}
+              </header>
+            </div>
+            {layout?.showCta && (
+              <Button
+                btnName={layout?.ct}
+                btnType="default"
+                onClick={() => console.log('')}
+              />
+            )}
+          </div>
+          {invoicesDataLoading || isInvoicesDataFetching ? (
+            <div className="skeleton mx-4 h-20  rounded-lg bg-gray-200" />
+          ) : (
+            <Carousel isSingleData={(invoicesData?.payload || [])?.length <= 1}>
+              {(invoicesData?.payload || [])?.length > 1 ? (
+                <Slider {...settings}>
+                  {invoicesData?.payload?.map(
+                    (notification: NotificationDetails, ind: number) => (
+                      <div
+                        className="!flex items-center justify-between rounded-lg border border-[#EEE] bg-white-0 p-3 px-4"
+                        key={ind}
+                      >
+                        <div className="flex items-center gap-3">
+                          <AppIcon
+                            icon={notification?.icon}
+                            className="!h-8 !w-8"
+                          />
+                          <div>
+                            <header className="text-[13px] font-medium text-[#1F3262]">
+                              {notification?.title}
+                            </header>
+                            <header className="text-[11px] font-normal leading-4 text-[#1F3262]">
+                              {notification?.subTitle}
+                            </header>
+                          </div>
+                        </div>
+                        <Button
+                          btnName="Continue"
+                          btnType="primary"
+                          className="h-fit !p-[7px]"
+                          onClick={() => handleClick(notification)}
+                        />
                       </div>
+                    )
+                  )}
+                </Slider>
+              ) : (
+                invoicesData?.payload?.map(
+                  (notification: NotificationDetails, ind: number) => (
+                    <div
+                      className="mx-4 flex items-center justify-between  rounded-lg border border-[#EEE] bg-white-0 p-3 px-4"
+                      key={ind}
+                    >
+                      <div className="relative flex items-center gap-3">
+                        <AppIcon
+                          icon={notification?.icon}
+                          className="!h-8 !w-8"
+                        />
+                        <div>
+                          <header className="text-[13px] font-medium text-[#1F3262]">
+                            {notification?.title}
+                          </header>
+                          <header className="text-[11px] font-normal leading-4 text-[#1F3262]">
+                            {notification?.subTitle}
+                          </header>
+                        </div>
+                      </div>
+                      <Button
+                        btnName="Continue"
+                        btnType="primary"
+                        className="h-fit !p-[7px]"
+                        onClick={() => handleClick(notification)}
+                      />
                     </div>
-                    <Button
-                      btnName="Continue"
-                      btnType="primary"
-                      className="h-fit !p-[7px]"
-                      onClick={() => handleClick(notification)}
-                    />
-                  </div>
+                  )
                 )
               )}
-            </Slider>
-          ) : (
-            invoicesData?.payload?.map(
-              (notification: NotificationDetails, ind: number) => (
-                <div
-                  className="mx-4 flex items-center justify-between  rounded-lg border border-[#EEE] bg-white-0 p-3 px-4"
-                  key={ind}
-                >
-                  <div className="relative flex items-center gap-3">
-                    <AppIcon icon={notification?.icon} className="!h-8 !w-8" />
-                    <div>
-                      <header className="text-[13px] font-medium text-[#1F3262]">
-                        {notification?.title}
-                      </header>
-                      <header className="text-[11px] font-normal leading-4 text-[#1F3262]">
-                        {notification?.subTitle}
-                      </header>
-                    </div>
-                  </div>
-                  <Button
-                    btnName="Continue"
-                    btnType="primary"
-                    className="h-fit !p-[7px]"
-                    onClick={() => handleClick(notification)}
-                  />
-                </div>
-              )
-            )
+            </Carousel>
           )}
-        </Carousel>
+        </div>
+      ) : (
+        ''
       )}
-    </div>
+    </>
   );
 };
 
