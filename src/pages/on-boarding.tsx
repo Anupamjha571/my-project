@@ -770,7 +770,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     accId: cookies?.userId || '',
   });
 
-  const data = await fetchWithAuth(url.href, '', context);
+  const data = await fetchWithAuth(url.href, cookies?.token, context);
   console.log({ data: data?.props?.data?.payload?.page?.category, url });
 
   return data;
