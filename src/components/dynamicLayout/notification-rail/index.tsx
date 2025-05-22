@@ -22,11 +22,10 @@ const NotificationRail = ({ layout }: { layout: LayoutDataInterface }) => {
   const getNotificationData = async (isDynamic: boolean) => {
     if (!isDynamic) return;
     const url = attachParams(NOTIFICATION_LEADS, {
-      accId:
-        cookies?.userId || cookies?.accountId || localStorage.getItem('id'),
+      accId: cookies?.userId || cookies?.accountId,
     });
     const data = await FetchApi(url.href, 'GET', {
-      Authorization: `Bearer ${localStorage.getItem('token')}`,
+      Authorization: `Bearer ${cookies?.token}`,
     });
     return data;
   };

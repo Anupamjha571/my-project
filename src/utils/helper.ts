@@ -701,3 +701,9 @@ export function formatText(str: string) {
     ?.replace(/_/g, ' ') // Replace underscores with spaces
     ?.replace(/\b\w/g, (char) => char.toUpperCase()); // Capitalize first letter of each word
 }
+
+export function getCookieValue(name: string) {
+  const cookies = document.cookie.split('; ');
+  const cookie = cookies.find((c) => c.startsWith(`${name}=`));
+  return cookie ? decodeURIComponent(cookie.split('=')[1]) : null;
+}
