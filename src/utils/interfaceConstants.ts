@@ -99,6 +99,8 @@ export interface OnBoardingProps {
         mobile: string;
         pan: string;
         gst: string;
+        name: string;
+        email: string;
       };
       page: {
         heading: {

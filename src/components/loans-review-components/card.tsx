@@ -53,10 +53,10 @@ const Card: React.FC<CardProps> = ({ data }) => {
               <div className="flex items-center gap-2">
                 <div className="size-3 rounded-[50px] bg-[#477DFF]"></div>
                 <div className="flex flex-col gap-2">
-                  <p className="text-sm font-medium">
+                  <p className="!m-0 text-sm font-medium">
                     ₹{formatCurrency(d?.wallet?.creditLimit) ?? '--'}
                   </p>
-                  <p className="text-xs font-normal opacity-60">
+                  <p className="!m-0 text-xs font-normal opacity-60">
                     Limit approved{' '}
                   </p>
                 </div>
@@ -64,11 +64,13 @@ const Card: React.FC<CardProps> = ({ data }) => {
               <div className="flex items-center gap-2">
                 <div className="size-3 rounded-[50px] bg-[#D4E0FF]"></div>
                 <div className="flex flex-col gap-2">
-                  <p className="text-sm font-medium">
+                  <p className="!m-0 text-sm  font-medium">
                     {' '}
                     ₹{formatCurrency(d?.wallet?.availableCredit) ?? '--'}
                   </p>
-                  <p className="text-xs font-normal opacity-60">Limit left </p>
+                  <p className="!m-0 text-xs font-normal opacity-60">
+                    Limit left{' '}
+                  </p>
                 </div>
               </div>
             </div>
@@ -76,16 +78,9 @@ const Card: React.FC<CardProps> = ({ data }) => {
             <div className="w-28">
               <CircleChart
                 seriesNo={[
-                  Math.round(
-                    100 -
-                      Number(
-                        `${
-                          ((walletData?.availableCredit || 0) /
-                            (walletData?.creditLimit || 0)) *
-                          100
-                        }`
-                      ) || 0
-                  ),
+                  (d?.wallet?.creditLimit /
+                    (d?.wallet?.availableCredit + d?.wallet?.creditLimit)) *
+                    100,
                 ]}
                 color={`#6290FE`}
               />

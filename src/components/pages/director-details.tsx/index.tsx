@@ -1,7 +1,7 @@
 /* eslint-disable no-nested-ternary */
 import Image from 'next/image';
 import { useRouter } from 'next/router';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useCookies } from 'react-cookie';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
@@ -291,11 +291,18 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   }, [filedValues?.pan, filedValues?.name]);
 
   useEffect(() => {
-    if (data?.payload?.meta?.mobile || data?.payload?.meta?.pan) {
+    if (
+      data?.payload?.meta?.mobile ||
+      data?.payload?.meta?.pan ||
+      data?.payload?.meta?.name ||
+      data?.payload?.meta?.email
+    ) {
       reset({
         ...filedValues,
         mobile: data?.payload?.meta?.mobile,
         pan: data?.payload?.meta?.pan,
+        name: data?.payload?.meta?.name,
+        email: data?.payload?.meta?.email,
       });
     }
   }, [data?.payload?.meta]);
