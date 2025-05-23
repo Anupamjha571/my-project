@@ -102,7 +102,13 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 
   useEffect(() => {
     if (data?.payload?.product === 'AGRO') {
-      window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${cookies?.token}&userId=${cookies?.userId}&refreshToken=${cookies?.refreshToken}&version=${cookies?.version}&route=/farmer-details`;
+      window.location.href = `${
+        process.env.NEXT_PUBLIC_MERCHANT_V1
+      }/auth?token=${cookies?.token}&userId=${
+        cookies?.profileId || cookies?.userId
+      }&refreshToken=${cookies?.refreshToken}&version=${
+        cookies?.version
+      }&route=/farmer-details`;
     }
 
     if (data?.payload?.page?.category === undefined)
@@ -697,7 +703,17 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   });
 
   const data = await fetchWithAuth(url.href, '', context);
+
   console.log({ data: data?.props?.data, url: url.href });
+
+  if (data?.props?.data?.payload?.product === 'AGRO') {
+    return {
+      redirect: {
+        destination: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${cookies?.token}&userId=${cookies?.userId}&refreshToken=${cookies?.refreshToken}&version=${cookies?.version}&route=/farmer-details`,
+        permanent: false,
+      },
+    };
+  }
 
   return data;
 }

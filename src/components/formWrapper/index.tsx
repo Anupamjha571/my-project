@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import React from 'react';
+import React, { useRef } from 'react';
 
 import useWindowDimesions from '@/hooks/useWindowDimensions';
 import { KycConstantTest, LoginScreenText } from '@/utils/constants';
@@ -43,14 +43,21 @@ const FormWrapper = (props) => {
     setKycErrors,
     kycErrors,
   } = props;
+  const formRef = useRef();
   return (
     <form
+      ref={formRef}
       className="relative"
       onSubmit={(e) => {
         e.preventDefault();
         if (Object.keys(errors).length === 0) {
           handleSubmit(submitHandler)(e);
         } else if (Object.keys(errors).length > 0) {
+          formRef?.current?.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start',
+            inline: 'nearest',
+          });
           setFocus(Object.keys(errors)?.[0]);
         }
       }}
@@ -230,6 +237,7 @@ const FormWrapper = (props) => {
           }
 
           if (item?.inputType === 'select') {
+            const value = watch(item?.id);
             return (
               <div
                 key={item?.id || index}
@@ -237,32 +245,54 @@ const FormWrapper = (props) => {
                   isDesktopView ? getColSpanValue(item?.span) : 'col-span-6'
                 }`}
               >
-                <select
-                  className={`w-full rounded-lg border border-solid bg-white-0 p-3 text-xs leading-5 text-black-1000 outline-none ${
+                <div
+                  className={`${
+                    isDesktopView ? getColSpanValue(item?.span) : 'col-span-6'
+                  }  h-10 w-full overflow-hidden rounded-lg border border-solid bg-white-0 ${
+                    value ? '' : 'p-3'
+                  } text-xs text-black-1000 outline-none ${
                     errorById ? 'border-[#FF0000]' : 'border-gray-100'
                   }`}
-                  id={item?.id}
-                  {...register(item?.id, {
-                    required: item?.form?.required || false,
-                    validate: (value) => {
-                      if (item?.form?.required && !value) {
-                        return item?.form?.required;
-                      }
-                      return true;
-                    },
-                  })}
                 >
-                  <option value="">
-                    {`Select ${item?.label}${item?.form?.required ? ' *' : ''}`}
-                  </option>
-                  {item?.options?.map((option) => (
-                    <option key={option?.value} value={option?.value}>
-                      {option?.name}
+                  {value && (
+                    <span className={`pl-3 text-xxs text-gray-c7`}>
+                      {item?.label}
+                      {form?.required ? (
+                        <span className="text-red-100">{` *`}</span>
+                      ) : (
+                        ''
+                      )}
+                    </span>
+                  )}
+                  <select
+                    className={`w-full ${
+                      value ? 'px-2' : ''
+                    } border-none outline-none`}
+                    id={item?.id}
+                    {...register(item?.id, {
+                      required: item?.form?.required || false,
+                      validate: (value) => {
+                        if (item?.form?.required && !value) {
+                          return item?.form?.required;
+                        }
+                        return true;
+                      },
+                    })}
+                  >
+                    <option value="">
+                      {`${item?.placeholder}${
+                        item?.form?.required ? ' *' : ''
+                      }`}
                     </option>
-                  ))}
-                </select>
-                <div className="mt-1 text-xxs text-red-100">
-                  {errors?.[item?.id]?.message}
+                    {item?.options?.map((option) => (
+                      <option key={option?.value} value={option?.value}>
+                        {option?.name}
+                      </option>
+                    ))}
+                  </select>
+                  <div className="mt-1 text-xxs text-red-100">
+                    {errors?.[item?.id]?.message}
+                  </div>
                 </div>
               </div>
             );

@@ -14,6 +14,7 @@ import WelcomeSvg from '@/public/welcome.svg';
 import WelcomeEclipiseSvg from '@/public/welcome-eclipise.svg';
 import WhatsappSvg from '@/public/whatsapp.svg';
 import { AuthMain } from '@/templates/AuthMain';
+import { GET_PROFILE_DATA } from '@/utils/APIConstant';
 import { CookieNames, OtpScreenText } from '@/utils/constants';
 import { getCurrentURL } from '@/utils/urlHelper';
 
@@ -28,15 +29,22 @@ const Index = () => {
   const [_, loading, sendPostReq] = useNewHttp();
   const [error, loader, sendOtpReq] = useNewHttp();
   const [errorMsg, loadingAccReq, sendCheckAccountReq] = useNewHttp();
+  const [errorProfiles, loadingProfiles, sendPofilesReq] = useNewHttp();
 
   const watchedFields = watch(['pin[0]', 'pin[1]', 'pin[2]', 'pin[3]']);
 
   useEffect(() => {
-    if (!router.isReady) return;
-    if (cookies?.mobile || router?.query?.mobile) {
-      setMobileNum(cookies.mobile || router?.query?.mobile);
+    if (router.isReady) {
+      setCookie(
+        'programId',
+        router.query?.programId || cookies?.programId || '',
+        { path: '/' }
+      );
+      if (router.query?.mobile || cookies?.mobile) {
+        setMobileNum(router.query?.mobile || cookies.mobile);
+      }
     }
-  }, [cookies?.mobile, router.isReady]);
+  }, [router.isReady, cookies?.mobile, cookies?.programId]);
 
   useEffect(() => {
     if (timeLeft === 0) return;
@@ -152,11 +160,32 @@ const Index = () => {
       return;
     }
 
+    async function getProfileRes(data: any) {
+      const profileId = data?.payload?.pendingProfiles?.filter(
+        (ele) => ele?.pcId === cookies?.programId
+      );
+
+      if (profileId?.length) {
+        setCookie('profileId', profileId?.[0]?.id || '', { path: '/' });
+
+        await router.replace('/on-boarding');
+      } else {
+        await router.replace('/');
+      }
+    }
     if (data?.version === 'v2' && cookies?.programId) {
       setCookie('userId', data?.accountId || data?.profiles?.[0]?.id, {
         path: '/',
       });
-      await router.replace('/on-boarding');
+      sendPofilesReq(
+        `${GET_PROFILE_DATA}?accountId=${
+          data?.accountId || data?.profiles?.[0]?.id
+        }`,
+        'GET',
+        null,
+        getProfileRes
+      );
+
       return;
     }
 
@@ -288,14 +317,17 @@ const Index = () => {
       headerText={OtpScreenText.headerText}
     >
       <div className="relative">
-        {(loading || loader || loadingAccReq) && (
+        {(loading || loader || loadingAccReq || loadingProfiles) && (
           <div className="absolute left-2/4 top-2/4">
             <Loader />
           </div>
         )}
 
         <div
-          className={`${(loading || loader || loadingAccReq) && 'opacity-45'}`}
+          className={`${
+            (loading || loader || loadingAccReq || loadingProfiles) &&
+            'opacity-45'
+          }`}
         >
           <div className="flex flex-col gap-12">
             <div className=" flex items-center gap-3">
