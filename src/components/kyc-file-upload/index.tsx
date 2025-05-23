@@ -16,7 +16,7 @@ import {
 } from '@/utils/APIConstant';
 import { FileUploadApi } from '@/utils/apiUtils';
 import { CookieNames } from '@/utils/constants';
-import { RefreshAuthToken } from '@/utils/helper';
+import { callFlutterHandlers, RefreshAuthToken } from '@/utils/helper';
 import { attachParams } from '@/utils/urlHelper';
 
 import Loader from '../loader';
@@ -109,6 +109,12 @@ const KYCFileUploader = ({
 
       const res = await rawRes;
       if (res.status === 401) {
+        if (window.flutter_inappwebview) {
+          callFlutterHandlers({
+            logout: true,
+          });
+          return;
+        }
         const refreshed = await RefreshAuthToken(
           cookies?.token,
           cookies?.refreshToken,
