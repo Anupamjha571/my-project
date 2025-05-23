@@ -74,34 +74,30 @@ const ActiveProductCard: React.FC<ActiveProductTypes> = ({
         </div>
 
         <div className="flex items-center justify-between gap-1">
+          <div className="w-36">
+            <CircleChart seriesNo={[percentage]} color={`#6290FE`} />
+          </div>
           <div className="flex flex-col gap-3">
             <div className="flex items-center gap-2">
               <div className="size-3 rounded-[50px] bg-[#D4E0FF]"></div>
-              <div className="flex flex-col gap-2">
-                <p className="text-sm font-medium">
-                  ₹{' '}
-                  {walletData?.creditLimit
-                    ? formatCurrency(walletData?.creditLimit)
-                    : 0}
-                </p>
-                <p className="text-xs font-normal opacity-60">Limit Approved</p>
-              </div>
+              <p className="text-xs font-normal opacity-60">Limit Approved</p>
+              <p className="text-sm font-medium">
+                ₹
+                {walletData?.creditLimit
+                  ? formatCurrency(walletData?.creditLimit)
+                  : 0}
+              </p>
             </div>
             <div className="flex items-center gap-2">
               <div className="size-3 rounded-[50px] bg-[#477DFF]"></div>
-              <div className="flex flex-col gap-2">
-                <p className="text-sm font-medium">
-                  ₹{' '}
-                  {walletData?.availableCredit
-                    ? formatCurrency(walletData?.availableCredit)
-                    : 0}
-                </p>
-                <p className="text-xs font-normal opacity-60">Limit Left </p>
-              </div>
+              <p className="text-xs font-normal opacity-60">Limit Left </p>
+              <p className="text-sm font-medium">
+                ₹
+                {walletData?.availableCredit
+                  ? formatCurrency(walletData?.availableCredit)
+                  : 0}
+              </p>
             </div>
-          </div>
-          <div className="w-36">
-            <CircleChart seriesNo={[percentage]} color={`#6290FE`} />
           </div>
         </div>
         <Button
