@@ -49,7 +49,7 @@ const NameDetails = () => {
             token: cookies?.token,
             userId: cookies?.userId,
             version: cookies?.version,
-            refreshToken: cookies?.refreshToken,
+            refreshToken: cookies?.refreshToken || '',
           },
         });
       else if (res?.errorMessage) toast.error(res?.errorMessage);

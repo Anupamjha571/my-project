@@ -46,6 +46,7 @@ import {
   OnBoardingDetailsScreenText,
 } from '@/utils/constants';
 import {
+  callFlutterHandlers,
   fetchWithAuth,
   formatObBoardingBody,
   parseCookies,
@@ -102,6 +103,16 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   useEffect(() => {
     if (data?.payload?.profileId)
       setCookie('profileId', data?.payload?.profileId, { path: '/' });
+
+    if (data?.payload?.product === 'AGRO') {
+      window.location.href = `${
+        process.env.NEXT_PUBLIC_MERCHANT_V1
+      }/auth?token=${cookies?.token}&userId=${
+        cookies?.profileId || cookies?.userId
+      }&refreshToken=${cookies?.refreshToken}&version=${
+        cookies?.version
+      }&route=/farmer-details`;
+    }
 
     if (data?.payload?.product === 'CASH_ADVANCE') {
       const route = isDesktopView ? 'use-limit' : '/';
@@ -563,6 +574,12 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
           return;
         }
         if (res.status === 401) {
+          if (window.flutter_inappwebview) {
+            callFlutterHandlers({
+              logout: true,
+            });
+            return;
+          }
           const refreshed = await RefreshAuthToken(
             cookies?.token,
             cookies?.refreshToken,
@@ -772,6 +789,15 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   const data = await fetchWithAuth(url.href, cookies?.token, context);
   console.log({ data: data?.props?.data?.payload?.page?.category, url });
+
+  if (data?.props?.data?.payload?.product === 'AGRO') {
+    return {
+      redirect: {
+        destination: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${cookies?.token}&userId=${cookies?.userId}&refreshToken=${cookies?.refreshToken}&version=${cookies?.version}&route=/farmer-details`,
+        permanent: false,
+      },
+    };
+  }
 
   return data;
 }
