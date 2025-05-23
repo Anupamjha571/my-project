@@ -15,7 +15,7 @@ const AuthBenefits = () => (
         <span className="ml-2 inline-block bg-[url('/seamless.svg')] bg-cover bg-center px-2">
           seamless
         </span>{' '}
-        supply chain loan.
+        loan.
       </h1>
     </div>
     <div className="mt-16 rounded-lg border border-solid border-white-0 bg-blue-c2 p-4">
