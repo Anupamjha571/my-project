@@ -256,7 +256,7 @@ export async function RefreshAuthToken(
   endpoint: string
 ): Promise<any> {
   if (!token || !refreshToken) {
-    throw new Error('Missing token or refreshToken');
+    return null;
   }
 
   // const refreshTokenBody = {
