@@ -46,6 +46,7 @@ import {
   OnBoardingDetailsScreenText,
 } from '@/utils/constants';
 import {
+  callFlutterHandlers,
   fetchWithAuth,
   formatObBoardingBody,
   parseCookies,
@@ -100,8 +101,12 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   );
 
   useEffect(() => {
+    if (data?.payload?.product === 'AGRO') {
+      window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${cookies?.token}&userId=${cookies?.userId}&refreshToken=${cookies?.refreshToken}&version=${cookies?.version}&route=/farmer-details`;
+    }
+
     if (data?.payload?.page?.category === undefined)
-      window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${cookies?.token}&userId=${cookies?.userId}&version=${cookies?.version}&route=/`;
+      window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${cookies?.token}&userId=${cookies?.userId}&refreshToken=${cookies?.refreshToken}&version=${cookies?.version}&route=/`;
   }, [data?.payload?.page?.category, cookies, isDesktopView]);
 
   const renderComponent = () => {
@@ -503,6 +508,12 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
           return;
         }
         if (res.status === 401) {
+          if (window.flutter_inappwebview) {
+            callFlutterHandlers({
+              logout: true,
+            });
+            return;
+          }
           const refreshed = await RefreshAuthToken(
             cookies?.token,
             cookies?.refreshToken,
@@ -679,12 +690,14 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const cookies = parseCookies(context.req);
 
   const url = attachParams(GET_PAGE, {
-    userProfileId: cookies?.userId,
+    userProfileId: cookies?.profileId || cookies?.userId || '',
     pageId: context.query?.pageId || '',
+    pcId: cookies?.programId || '',
+    // accId: cookies?.userId || '',
   });
 
   const data = await fetchWithAuth(url.href, '', context);
-  console.log({ data: data?.props?.data });
+  console.log({ data: data?.props?.data, url: url.href });
 
   return data;
 }

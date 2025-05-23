@@ -27,7 +27,7 @@ import {
   CookieNames,
   OnBoardingCardBtnClass,
 } from '@/utils/constants';
-import { RefreshAuthToken } from '@/utils/helper';
+import { callFlutterHandlers, RefreshAuthToken } from '@/utils/helper';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 import { attachParams } from '@/utils/urlHelper';
 
@@ -180,6 +180,12 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
           return;
         }
         if (res.status === 401) {
+          if (window.flutter_inappwebview) {
+            callFlutterHandlers({
+              logout: true,
+            });
+            return;
+          }
           const refreshed = await RefreshAuthToken(
             cookies?.token,
             cookies?.refreshToken,

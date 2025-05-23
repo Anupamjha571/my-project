@@ -4,7 +4,7 @@ import { useCookies } from 'react-cookie';
 
 import { REFRESH_TOKEN_V1 } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
-import { RefreshAuthToken } from '@/utils/helper';
+import { callFlutterHandlers, RefreshAuthToken } from '@/utils/helper';
 
 const useNewHttp = () => {
   const [errorMessage, setErrorMessage] = useState(null);
@@ -51,6 +51,12 @@ const useNewHttp = () => {
       let response = await makeRequest();
 
       if (response.status === 401) {
+        if (window.flutter_inappwebview) {
+          callFlutterHandlers({
+            logout: true,
+          });
+          return;
+        }
         const refreshed = await RefreshAuthToken(
           cookies?.token,
           cookies?.refreshToken,
