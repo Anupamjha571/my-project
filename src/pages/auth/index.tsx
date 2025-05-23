@@ -43,6 +43,7 @@ const Auth: React.FC<AuthProps> = (props) => {
 
       router.replace(`/${props?.route}`);
     }
+    if (props?.route) router.replace(`/${props?.route}`);
   }, [props]);
 
   return (
@@ -153,6 +154,16 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       redirect: {
         destination: destination || loginPageUrl,
         permanent: false,
+      },
+    };
+  }
+
+  if (context.query?.token && context.query?.refreshToken) {
+    return {
+      props: {
+        token: context.query?.token || '',
+        refreshToken: context.query?.refreshToken || '',
+        route: context.query?.route || '/',
       },
     };
   }
