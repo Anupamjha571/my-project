@@ -1,4 +1,5 @@
 import Router from 'next/router';
+
 import { callFlutterHandlers } from './helper';
 
 const FetchApi = async (
@@ -20,12 +21,12 @@ const FetchApi = async (
 
   if (response.status === 401) {
     localStorage.clear();
-    Router.replace('/login');
     if (window.flutter_inappwebview) {
       callFlutterHandlers({
         logout: true,
       });
     }
+    Router.replace('/login');
     return undefined;
   }
   const result = await response?.json();

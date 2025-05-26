@@ -115,6 +115,8 @@ const KYCFileUploader = ({
           });
           return;
         }
+        await router.replace('/login');
+        return;
         const refreshed = await RefreshAuthToken(
           cookies?.token,
           cookies?.refreshToken,
