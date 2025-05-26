@@ -702,9 +702,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     // accId: cookies?.userId || '',
   });
 
-  const data = await fetchWithAuth(url.href, '', context);
+  const data = await fetchWithAuth(url.href, cookies.token, context);
 
-  console.log({ data: data?.props?.data, url: url.href });
+  console.log({ data: data?.props?.data, url: url.href, token: cookies.token });
 
   if (data?.props?.data?.payload?.product === 'AGRO') {
     return {

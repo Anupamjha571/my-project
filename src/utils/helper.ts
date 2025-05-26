@@ -4,7 +4,7 @@ import moment from 'moment';
 import type { GetServerSidePropsContext } from 'next';
 import Router from 'next/router';
 
-import { BASIC_TOKEN_V1, REFRESH_TOKEN_V1 } from './APIConstant';
+import { BASIC_TOKEN_V1 } from './APIConstant';
 import { SpanValues } from './constants';
 
 export const capitalize = (str: string) => {
@@ -327,11 +327,13 @@ export async function fetchWithAuth(
     return { props: {} }; // Return empty props to prevent flickering
   }
   if (res.status === 401) {
-    await RefreshAuthToken(
-      cookies?.token,
-      cookies?.refreshToken,
-      REFRESH_TOKEN_V1
-    );
+    return {
+      props: {
+        data: {
+          res: 401,
+        },
+      },
+    };
   }
 
   const data = await res.json();

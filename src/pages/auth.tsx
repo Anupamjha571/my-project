@@ -46,6 +46,8 @@ const Auth: React.FC<AuthProps> = (props) => {
 
       router.replace(`/${props?.route}`);
     }
+
+    if (props?.route) router.replace(`/${props?.route}`);
   }, [props]);
 
   return (
@@ -65,6 +67,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         profileId: context.query?.profileId,
         route: 'on-boarding',
         refreshToken: context.query?.refreshToken || '',
+        userid: context.query?.userId || '',
+        accountId: context.query?.accountId || '',
       },
     };
   }
