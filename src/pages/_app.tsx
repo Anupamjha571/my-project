@@ -53,7 +53,7 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
         <NextTopLoader />
         <DetailsProvide>
           {isDesktopView ? (
-            <div className="relative hidden sm:block">
+            <div className="relative m-auto hidden w-full max-w-[1600px] sm:block">
               {isStepperRoute ? (
                 getOnBoardingLayout(<Component {...pageProps} />)
               ) : (
