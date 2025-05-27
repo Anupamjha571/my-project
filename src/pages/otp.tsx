@@ -183,7 +183,9 @@ const Index = () => {
         }`,
         'GET',
         null,
-        getProfileRes
+        getProfileRes,
+        null,
+        `Bearer ${data?.access_token}`
       );
 
       return;
