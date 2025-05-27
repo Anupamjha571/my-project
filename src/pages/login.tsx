@@ -11,7 +11,6 @@ import WelcomeSvg from '@/public/login.svg';
 import Logo from '@/public/login_logo.svg';
 import { AuthMain } from '@/templates/AuthMain';
 import { CookieNames, LoginScreenText } from '@/utils/constants';
-import { callFlutterHandlers } from '@/utils/helper';
 import { getCurrentURL } from '@/utils/urlHelper';
 
 // privacy RBI secure2
@@ -35,12 +34,12 @@ const Login = () => {
       removeCookie(cookie, { path: '/' });
     });
 
-    if (window.flutter_inappwebview) {
-      callFlutterHandlers({
-        logout: true,
-      });
-      return;
-    }
+    // if (window.flutter_inappwebview) {
+    //   callFlutterHandlers({
+    //     logout: true,
+    //   });
+    //   return;
+    // }
 
     setFocus('phoneNumber');
   }, []);
