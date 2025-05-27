@@ -17,6 +17,7 @@ import CKyc from '@/components/pages/c-kyc';
 import DirectorDetails from '@/components/pages/director-details.tsx';
 import ESign from '@/components/pages/e-sign';
 import KfsSign from '@/components/pages/kfs-sign';
+import KycDetails from '@/components/pages/kyc-details';
 import LoiSummary from '@/components/pages/loi-summary';
 import MandateSign from '@/components/pages/mandate-sign';
 import ProcessingFees from '@/components/pages/processing-fees';
@@ -119,6 +120,10 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     const category = data?.payload?.page?.category?.toLowerCase();
 
     console.log(data?.payload);
+
+    if (category?.includes('promoter') && !data?.payload?.digioKycResponse) {
+      return <KycDetails data={data} />;
+    }
 
     if (category?.includes('promoter')) {
       return <DirectorDetails data={data} />;
