@@ -1,4 +1,5 @@
-import React, { FC, useState } from 'react';
+import type { FC } from 'react';
+import React, { useState } from 'react';
 
 interface TermsNConditionProps {
   data: string | undefined | null;
@@ -17,7 +18,7 @@ const TermsNCondition: FC<TermsNConditionProps> = ({
         Terms and Condition applied*
       </h1>
       {viewTerms && (
-        <ul>
+        <ul className="pb-24">
           {data?.points?.map((ele: string, i: number) => (
             <li className="my-3 text-xs font-normal text-gray-0" key={i}>
               {ele}

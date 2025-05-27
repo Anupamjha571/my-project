@@ -136,7 +136,7 @@ const Offers: React.FC<OffersProps> = ({ data }) => {
               <h1 className="my-3 text-xs font-semibold text-black-10">
                 Top Categories
               </h1>
-              <div className="grid grid-cols-4 rounded-xl border border-[#EEE] bg-gray-50 px-2 py-3">
+              <div className="grid grid-cols-4 rounded-xl border border-[#EEE] bg-white-0 px-2 py-3">
                 {ele?.contents?.map((item: any, j: number) => (
                   <CategoryCard ele={item} key={j} />
                 ))}
@@ -170,12 +170,14 @@ const Offers: React.FC<OffersProps> = ({ data }) => {
       // tColor={'#000000'}
       pageTitle={'Offers'}
       showHeader={true}
-      bodyClassName="!bg-white-0"
+      bodyClassName="!bg-white-300"
     >
       <div className="pb-20">
         <SearchInput
           placeholder={'Please search your categories & coupons.'}
           handleOnChange={searchHandle}
+          className="bg-white-c1"
+          inputClass="bg-white-c1"
         />
         {renderContent}
       </div>
@@ -215,7 +217,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const { token, userId } = context.req.cookies;
 
   return fetchWithAuth(
-    `${GET_ALL_COUPONS}?query=${searchQuery}&userId=${userId}`,
+    `${GET_ALL_COUPONS}?query=${searchQuery}&userId=${
+      userId || context.req.cookies?.accountId
+    }`,
     token,
     context
   );
