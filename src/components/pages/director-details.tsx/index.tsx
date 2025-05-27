@@ -292,10 +292,11 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
 
   useEffect(() => {
     if (
-      data?.payload?.meta?.mobile ||
-      data?.payload?.meta?.pan ||
-      data?.payload?.meta?.name ||
-      data?.payload?.meta?.email
+      directors?.length === 0 &&
+      (data?.payload?.meta?.mobile ||
+        data?.payload?.meta?.pan ||
+        data?.payload?.meta?.name ||
+        data?.payload?.meta?.email)
     ) {
       reset({
         ...filedValues,
@@ -305,7 +306,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
         email: data?.payload?.meta?.email,
       });
     }
-  }, [data?.payload?.meta]);
+  }, [data?.payload?.meta, directors]);
 
   useEffect(() => {
     if (filedValues?.checkbox === true) {
