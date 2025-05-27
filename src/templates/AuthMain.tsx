@@ -1,9 +1,11 @@
 import Image from 'next/image';
 import { useRouter } from 'next/router';
 import type { ReactNode } from 'react';
+import { useCookies } from 'react-cookie';
 
 import Header from '@/components/header';
 import useWindowDimesions from '@/hooks/useWindowDimensions';
+import { CookieNames } from '@/utils/constants';
 
 import AuthMainForDesktop from './AuthMainForDesktop';
 
@@ -24,12 +26,17 @@ type IAuthMainProps = {
 const AuthMain = (props: IAuthMainProps) => {
   const { isDesktopView } = useWindowDimesions();
   const router = useRouter();
+  const [cookies] = useCookies(CookieNames);
   return (
     <>
       {!isDesktopView ? (
         <div className="block sm:hidden">
           {props?.hideHeader ? null : (
-            <Header headerText={props.headerText} onBack={props.onBack} />
+            <Header
+              headerText={props.headerText}
+              cookies={cookies}
+              onBack={props.onBack}
+            />
           )}
           <div className="flex h-screen flex-col gap-8 overflow-auto p-4">
             <div className="h-full">
