@@ -10,7 +10,7 @@ import SearchInput from '@/components/searchInput';
 // import Button from '@/components/button';
 import GlobalTemplate from '@/templates/GlobalTemplate';
 import { GET_ALL_COUPONS } from '@/utils/APIConstant';
-import { fetchWithAuth } from '@/utils/helper';
+import { capitalize, fetchWithAuth } from '@/utils/helper';
 // import { getPath } from '@/utils/urlHelper';
 
 interface OffersProps {
@@ -52,7 +52,7 @@ const Offers: React.FC<OffersProps> = ({ data }) => {
       if (newValue)
         router.replace({
           pathname: router.pathname,
-          query: { query: newValue },
+          query: { query: newValue ? capitalize(newValue) : '' },
         });
       else
         router.replace({
