@@ -94,22 +94,19 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
     await sendPatchRequest?.(url.href, 'PATCH', { digioRes: response }, getRes);
   };
 
-  const handleDigioSubmit = () => {
+  const handleDigioSubmit = async () => {
     if (loadingPatchReq) return;
     if (typeof window !== 'undefined' && (window as any).Digio) {
       const options = {
         // Use the environment variable for dynamic configuration
-        //   environment: process.env.NEXT_PUBLIC_DIGIO_ENV, Uncomment this line when setting up for development
+        //   environment: process.env.NEXT_PUBLIC_DIGIO_ENV,  Uncomment this line when setting up for development
 
         // Remove this hardcoded line once the environment variable is properly set up
         environment: 'production',
         callback(response: any) {
           if (response.hasOwnProperty('error_code')) {
             sendUpdateReq('Rejected', false, response);
-            console.error('Error occurred in process:', response.message);
           } else {
-            console.log('Signing completed successfully:', response?.message);
-
             sendUpdateReq('Accepted', true, response);
           }
         },
@@ -124,7 +121,7 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
 
       const digio = new (window as any).Digio(options);
 
-      if (!window.flutter_inappwebview) digio.init();
+      digio.init();
 
       if (typeof digio.on === 'function') {
         digio.on('digioEvent', (event: any) => {
@@ -139,13 +136,28 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
       const identifier = data?.payload?.digioKycResponse?.customer_identifier;
       const tokenId = data?.payload?.digioKycResponse?.access_token?.id;
 
-      const url = `${process.env.NEXT_PUBLIC_DIGIO_SDK}/document/esign?requestId=${requestId}&identifier=${identifier}&tokenId=${tokenId}`;
+      const url = `${process.env.NEXT_PUBLIC_DIGIO_SDK}/sdk/v10/digio.js/document/esign?requestId=${requestId}&identifier=${identifier}&tokenId=${tokenId}`;
 
+      let isFlutterSuccess = false;
       if (window.flutter_inappwebview) {
-        callFlutterHandlers({
+        const response = await callFlutterHandlers({
           digioUrl: url,
         });
-        console.log('Sent KYC URL to Flutter:', url);
+
+        if (!response) {
+          toast.error('no response found');
+          return;
+        }
+        if (response?.error_code) {
+          sendUpdateReq('Rejected', false, response);
+        } else {
+          isFlutterSuccess = true;
+          sendUpdateReq('Accepted', true, response);
+        }
+      }
+
+      if (isFlutterSuccess) {
+        toast.success('Details Submitted Successfully');
       }
 
       digio.submit(requestId, identifier, tokenId);
