@@ -102,6 +102,7 @@ export interface OnBoardingProps {
       };
       digioKycResponse: {
         customer_identifier: string;
+        id: string;
         access_token: {
           id: string;
           entity_id: string;

@@ -20,6 +20,7 @@ const KYCSection = (props) => (
         className="mb-6"
         btnType="primary"
         btnName={'Proceed'}
+        loader={false}
         onClick={props.handleDigioSubmit}
       />
       <label className="flex justify-center gap-2 text-xs font-normal sm:text-sm sm:font-medium">
@@ -136,31 +137,32 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
       const identifier = data?.payload?.digioKycResponse?.customer_identifier;
       const tokenId = data?.payload?.digioKycResponse?.access_token?.id;
 
-      const url =
-        cookies?.source !== 'mobile_app'
-          ? `${
-              process.env.NEXT_PUBLIC_DIGIO_SDK
-            }/sdk/v10/digio.js/document/esign?requestId=${requestId}&identifier=${identifier}&tokenId=${tokenId}&isKyc=${true}`
-          : `${
-              process.env.NEXT_PUBLIC_DIGIO_SDK
-            }/sdk/v10/digio.js//document/esign?requestId=${requestId}&identifier=${identifier}&tokenId=${tokenId}&isKyc=${true}`;
-
+      const url = `${process.env.NEXT_PUBLIC_DIGIO_SDK}/sdk/v10/digio.js/document/esign?requestId=${requestId}&identifier=${identifier}&tokenId=${tokenId}`;
       let isFlutterSuccess = false;
       if (window.flutter_inappwebview) {
-        const response = await callFlutterHandlers({
-          digioUrl: url,
-        });
-
-        // if (!response) {
-        //   toast.error('no response found');
-        //   return;
-        // }
-        if (response?.error_code) {
-          sendUpdateReq('Rejected', false, response);
+        if (cookies.source) {
+          const response = await callFlutterHandlers({
+            digioUrl: url,
+            documentId: data?.payload?.digioKycResponse?.id,
+          });
+          if (response?.error_code) {
+            sendUpdateReq('Rejected', false, response);
+          } else if (response) {
+            isFlutterSuccess = true;
+            sendUpdateReq('Accepted', true, response);
+          }
         } else {
-          isFlutterSuccess = true;
-          sendUpdateReq('Accepted', true, response);
+          const response = await callFlutterHandlers({
+            digioUrl: url,
+          });
+          if (response?.error_code) {
+            sendUpdateReq('Rejected', false, response);
+          } else if (response) {
+            isFlutterSuccess = true;
+            sendUpdateReq('Accepted', true, response);
+          }
         }
+        return;
       }
 
       if (isFlutterSuccess) {
