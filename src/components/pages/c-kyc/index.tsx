@@ -136,7 +136,12 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
       const identifier = data?.payload?.digioKycResponse?.customer_identifier;
       const tokenId = data?.payload?.digioKycResponse?.access_token?.id;
 
-      const url = `${process.env.NEXT_PUBLIC_DIGIO_SDK}/sdk/v10/digio.js/document/esign?requestId=${requestId}&identifier=${identifier}&tokenId=${tokenId}`;
+      const url =
+        cookies?.source !== 'mobile_app'
+          ? `${process.env.NEXT_PUBLIC_DIGIO_SDK}/sdk/v10/digio.js/document/esign?requestId=${requestId}&identifier=${identifier}&tokenId=${tokenId}`
+          : `${
+              process.env.NEXT_PUBLIC_DIGIO_SDK
+            }/sdk/v10/digio.js//document/esign?requestId=${requestId}&identifier=${identifier}&tokenId=${tokenId}&isKyc=${true}`;
 
       let isFlutterSuccess = false;
       if (window.flutter_inappwebview) {
