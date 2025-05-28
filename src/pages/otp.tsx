@@ -254,12 +254,6 @@ const Index = () => {
     }
   }, [otp]);
 
-  useEffect(() => {
-    setTimeout(() => {
-      setFocus('pin[0]');
-    }, 0);
-  }, [setFocus]);
-
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement>,
     index: number
@@ -310,6 +304,12 @@ const Index = () => {
       getRes
     );
   };
+
+  useEffect(() => {
+    setTimeout(() => {
+      setFocus('pin[0]');
+    }, 0);
+  }, [setFocus]);
 
   return (
     <AuthMain

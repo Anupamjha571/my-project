@@ -17,6 +17,7 @@ import CKyc from '@/components/pages/c-kyc';
 import DirectorDetails from '@/components/pages/director-details.tsx';
 import ESign from '@/components/pages/e-sign';
 import KfsSign from '@/components/pages/kfs-sign';
+import KycDetails from '@/components/pages/kyc-details';
 import LoiSummary from '@/components/pages/loi-summary';
 import MandateSign from '@/components/pages/mandate-sign';
 import ProcessingFees from '@/components/pages/processing-fees';
@@ -136,6 +137,12 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 
   const renderComponent = () => {
     const category = data?.payload?.page?.category?.toLowerCase();
+
+    console.log(data?.payload);
+
+    if (category?.includes('promoter') && !data?.payload?.digioKycResponse) {
+      return <KycDetails data={data} />;
+    }
 
     if (category?.includes('promoter')) {
       return <DirectorDetails data={data} />;
@@ -787,8 +794,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     accId: cookies?.userId || '',
   });
 
-  const data = await fetchWithAuth(url.href, cookies?.token, context);
-  console.log({ data: data?.props?.data?.payload?.page?.category, url });
+  const data = await fetchWithAuth(url.href, cookies.token, context);
+
+  console.log({ data: data?.props?.data, url: url.href, token: cookies.token });
 
   if (data?.props?.data?.payload?.product === 'AGRO') {
     return {

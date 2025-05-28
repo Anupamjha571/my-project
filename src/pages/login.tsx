@@ -33,6 +33,14 @@ const Login = () => {
     CookieNames.forEach((cookie) => {
       removeCookie(cookie, { path: '/' });
     });
+
+    // if (window.flutter_inappwebview) {
+    //   callFlutterHandlers({
+    //     logout: true,
+    //   });
+    //   return;
+    // }
+
     setFocus('phoneNumber');
   }, []);
 

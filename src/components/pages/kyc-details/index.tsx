@@ -33,7 +33,7 @@ const KycDetails: React.FC<OnBoardingProps> = ({ data }) => {
       data: null,
       pageId: data?.payload?.pageId,
       pageCategory: data?.payload?.page?.category,
-      refId: submitData?.payload?.refId || null,
+      // refId: submitData?.payload?.refId || null,
       prvPageId: data?.payload?.page?.prvPageId,
     };
 
