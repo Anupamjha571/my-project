@@ -99,7 +99,7 @@ const KycDetails: React.FC<OnBoardingProps> = ({ data }) => {
           <KYCFileUploader
             setAllFiles={setAllFiles}
             placeholderText2="JPG or PNG (Max 2MB)"
-            docType="KYC_PAN_FRONT"
+            docType="KYC_AADHAR_FRONT"
             allFiles={allFiles}
             errors={errors}
             setErrors={setErrors}
@@ -108,7 +108,7 @@ const KycDetails: React.FC<OnBoardingProps> = ({ data }) => {
           <KYCFileUploader
             setAllFiles={setAllFiles}
             placeholderText2="JPG or PNG (Max 2MB)"
-            docType="KYC_PAN_BACK"
+            docType="KYC_AADHAR_BACK"
             allFiles={allFiles}
             errors={errors}
             placeholderText="Back side of aadhar"
