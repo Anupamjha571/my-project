@@ -99,7 +99,7 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
     if (typeof window !== 'undefined' && (window as any).Digio) {
       const options = {
         // Use the environment variable for dynamic configuration
-        //   environment: process.env.NEXT_PUBLIC_DIGIO_ENV, Uncomment this line when setting up for development
+        //   environment: process.env.NEXT_PUBLIC_DIGIO_ENV,  Uncomment this line when setting up for development
 
         // Remove this hardcoded line once the environment variable is properly set up
         environment: 'production',
@@ -121,7 +121,7 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
 
       const digio = new (window as any).Digio(options);
 
-      if (!window.flutter_inappwebview) digio.init();
+      digio.init();
 
       if (typeof digio.on === 'function') {
         digio.on('digioEvent', (event: any) => {
@@ -136,7 +136,8 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
       const identifier = data?.payload?.digioKycResponse?.customer_identifier;
       const tokenId = data?.payload?.digioKycResponse?.access_token?.id;
 
-      const url = `${process.env.NEXT_PUBLIC_DIGIO_SDK}/document/esign?requestId=${requestId}&identifier=${identifier}&tokenId=${tokenId}`;
+      const url = `${process.env.NEXT_PUBLIC_DIGIO_SDK}/sdk/v10/digio.js/document/esign?requestId=${requestId}&identifier=${identifier}&tokenId=${tokenId}`;
+
       let isFlutterSuccess = false;
       if (window.flutter_inappwebview) {
         const response = await callFlutterHandlers({
@@ -157,6 +158,10 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
 
       if (isFlutterSuccess) {
         toast.success('Details Submitted Successfully');
+      }
+
+      if (isFlutterSuccess) {
+        toast.success('Details Submitted Successfully');
         router.replace({
           pathname: `/on-boarding`,
           query: { pageId: '' },
@@ -170,7 +175,7 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
   };
 
   useEffect(() => {
-    if (window.flutter_inappwebview) return;
+    // if (window.flutter_inappwebview) return;
     setTimeout(() => {
       handleDigioSubmit();
     }, 500);

@@ -373,6 +373,35 @@ export async function fetchWithAuth(
       props: { data: null, error: 'Fetch failed' },
     };
   }
+
+  const res = await fetch(endpoint, {
+    method: 'GET',
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  if (res.status === 401 && !context.req) {
+    // If it's a client-side redirect
+    Router.replace('/login');
+    return { props: {} }; // Return empty props to prevent flickering
+  }
+  if (res.status === 401) {
+    return {
+      props: {
+        data: {
+          res: 401,
+        },
+      },
+    };
+  }
+
+  const data = await res.json();
+  return {
+    props: {
+      data,
+    },
+  };
 }
 
 export const flattenObject = (obj, parentKey = '', res = {}) => {

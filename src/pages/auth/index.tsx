@@ -62,6 +62,10 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         token: context.query?.token,
         profileId: context.query?.profileId,
         route: 'on-boarding',
+        refreshToken: context.query?.refreshToken || '',
+        userid: context.query?.userId || '',
+        accountId: context.query?.accountId || '',
+        source: context.query?.source || '',
       },
     };
   }

@@ -42,12 +42,16 @@ const FetchApi = async (
 
   // Handle unauthorized
   if (response.status === 401) {
-    // Try refresh token flow
-    const refreshed = await RefreshAuthToken(
-      token,
-      refreshToken,
-      REFRESH_TOKEN_V1
-    );
+    localStorage.clear();
+    if (window.flutter_inappwebview) {
+      callFlutterHandlers({
+        logout: true,
+      });
+    }
+    Router.replace('/login');
+    return undefined;
+  }
+  const result = await response?.json();
 
     if (refreshed?.access_token) {
       // Save new tokens
