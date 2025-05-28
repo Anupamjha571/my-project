@@ -80,6 +80,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         token,
         userid: userId,
         refreshToken: context.query?.refreshToken || '',
+        source: context.query?.source || '',
       },
     };
   }
