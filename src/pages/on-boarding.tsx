@@ -140,7 +140,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 
     console.log(data?.payload);
 
-    if (category?.includes('KycDetail') && !data?.payload?.digioKycResponse) {
+    if (category?.includes('kycdetail') && !data?.payload?.digioKycResponse) {
       return <KycDetails data={data} />;
     }
 
