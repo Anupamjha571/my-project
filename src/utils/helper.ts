@@ -374,19 +374,19 @@ export async function fetchWithAuth(
     };
   }
 
-  const res = await fetch(endpoint, {
+  const apiRes = await fetch(endpoint, {
     method: 'GET',
     headers: {
       Authorization: `Bearer ${token}`,
     },
   });
 
-  if (res.status === 401 && !context.req) {
+  if (apiRes.status === 401 && !context.req) {
     // If it's a client-side redirect
     Router.replace('/login');
     return { props: {} }; // Return empty props to prevent flickering
   }
-  if (res.status === 401) {
+  if (apiRes.status === 401) {
     return {
       props: {
         data: {
@@ -396,7 +396,7 @@ export async function fetchWithAuth(
     };
   }
 
-  const data = await res.json();
+  const data = await apiRes.json();
   return {
     props: {
       data,
