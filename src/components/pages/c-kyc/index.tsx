@@ -138,7 +138,9 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
 
       const url =
         cookies?.source !== 'mobile_app'
-          ? `${process.env.NEXT_PUBLIC_DIGIO_SDK}/sdk/v10/digio.js/document/esign?requestId=${requestId}&identifier=${identifier}&tokenId=${tokenId}`
+          ? `${
+              process.env.NEXT_PUBLIC_DIGIO_SDK
+            }/sdk/v10/digio.js/document/esign?requestId=${requestId}&identifier=${identifier}&tokenId=${tokenId}&isKyc=${true}`
           : `${
               process.env.NEXT_PUBLIC_DIGIO_SDK
             }/sdk/v10/digio.js//document/esign?requestId=${requestId}&identifier=${identifier}&tokenId=${tokenId}&isKyc=${true}`;
@@ -149,10 +151,10 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
           digioUrl: url,
         });
 
-        if (!response) {
-          toast.error('no response found');
-          return;
-        }
+        // if (!response) {
+        //   toast.error('no response found');
+        //   return;
+        // }
         if (response?.error_code) {
           sendUpdateReq('Rejected', false, response);
         } else {
