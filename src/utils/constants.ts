@@ -564,11 +564,11 @@ export const DirectorDetailsConstants = [
     },
   },
   {
-    label: 'Date of birth',
+    label: 'DOB As Per PAN',
     type: 'date',
     inputType: 'date',
     id: 'dob',
-    placeholder: 'date of birth',
+    placeholder: 'DOB As Per PAN',
     form: {
       required: 'DOB is required',
     },
