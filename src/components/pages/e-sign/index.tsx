@@ -86,7 +86,7 @@ const ESign: React.FC<OnBoardingProps> = ({ data }) => {
   }, []);
 
   async function handleDigioSubmit() {
-    if (cookies.source) {
+    if (window.flutter_inappwebview && cookies.source) {
       const digioRes = await callFlutterHandlers({
         digioUrl: data?.payload?.esignUrl,
         documentId: data?.payload?.esignUrl?.split('/')[6],
@@ -132,7 +132,7 @@ const ESign: React.FC<OnBoardingProps> = ({ data }) => {
           (loadingPatch || loadingSubmitData) && 'opacity-35'
         }`}
       >
-        {cookies?.source === 'mobile_app' ? (
+        {cookies?.source === 'mobile_app' && window.flutter_inappwebview ? (
           <KYCSection handleDigioSubmit={handleDigioSubmit} />
         ) : (
           <iframe

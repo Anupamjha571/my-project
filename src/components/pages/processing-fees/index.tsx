@@ -87,7 +87,7 @@ const ProcessingFees: React.FC<OnBoardingProps> = ({ data }) => {
       false
     );
 
-    if (cookies?.source === 'mobile_app') {
+    if (window.flutter_inappwebview && cookies?.source === 'mobile_app') {
       const { pgName, pgSessionId, orderId, meta, name, orderAmount } =
         paymentInitRes?.payload;
       const response = await callFlutterHandlers({
