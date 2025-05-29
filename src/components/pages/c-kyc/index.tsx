@@ -12,14 +12,14 @@ import { callFlutterHandlers } from '@/utils/helper';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 import { attachParams } from '@/utils/urlHelper';
 
-const KYCSection = (props) => (
+export const KYCSection = (props) => (
   <div className="mt-[35%] flex h-[55vh] flex-col items-center justify-between sm:mt-[20%] sm:h-[43vh]">
     {/* <Image src={RedirectGif} alt="RedirectGif" /> */}
     <div className="w-full">
       <Button
         className="mb-6"
         btnType="primary"
-        btnName={'Proceed'}
+        btnName={props?.btnName ? props?.btnName : 'Proceed'}
         loader={false}
         onClick={props.handleDigioSubmit}
       />
@@ -175,7 +175,7 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
   };
 
   useEffect(() => {
-    if (cookies?.source) return;
+    if (cookies?.source === 'mobile_app') return;
     setTimeout(() => {
       handleDigioSubmit();
     }, 500);
