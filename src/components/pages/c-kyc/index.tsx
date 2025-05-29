@@ -97,6 +97,38 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
 
   const handleDigioSubmit = async () => {
     if (loadingPatchReq) return;
+    const requestId = data?.payload?.digioKycResponse?.access_token?.entity_id;
+    const identifier = data?.payload?.digioKycResponse?.customer_identifier;
+    const tokenId = data?.payload?.digioKycResponse?.access_token?.id;
+
+    const url = `${process.env.NEXT_PUBLIC_DIGIO_SDK}/sdk/v10/digio.js/document/esign?requestId=${requestId}&identifier=${identifier}&tokenId=${tokenId}`;
+    let isFlutterSuccess = false;
+    if (window.flutter_inappwebview) {
+      if (cookies.source) {
+        const response = await callFlutterHandlers({
+          digioUrl: url,
+          documentId: data?.payload?.digioKycResponse?.access_token?.entity_id,
+        });
+
+        if (response?.code !== 1001) {
+          sendUpdateReq('Rejected', false, response);
+        } else if (response) {
+          isFlutterSuccess = true;
+          sendUpdateReq('Accepted', true, response);
+        }
+      } else {
+        const response = await callFlutterHandlers({
+          digioUrl: url,
+        });
+        if (response?.code !== 1001) {
+          sendUpdateReq('Rejected', false, response);
+        } else if (response) {
+          isFlutterSuccess = true;
+          sendUpdateReq('Accepted', true, response);
+        }
+      }
+      return;
+    }
     if (typeof window !== 'undefined' && (window as any).Digio) {
       const options = {
         // Use the environment variable for dynamic configuration
@@ -111,7 +143,7 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
             sendUpdateReq('Accepted', true, response);
           }
         },
-        is_iframe: true,
+        is_iframe: !cookies?.source,
         Is_redirection_approach: false,
         logo: 'https://kredmint-public.s3.ap-south-1.amazonaws.com/kredmint_icon.jpg',
         theme: {
@@ -132,39 +164,6 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
         console.error('Event listener method not found in Digio SDK');
       }
 
-      const requestId =
-        data?.payload?.digioKycResponse?.access_token?.entity_id;
-      const identifier = data?.payload?.digioKycResponse?.customer_identifier;
-      const tokenId = data?.payload?.digioKycResponse?.access_token?.id;
-
-      const url = `${process.env.NEXT_PUBLIC_DIGIO_SDK}/sdk/v10/digio.js/document/esign?requestId=${requestId}&identifier=${identifier}&tokenId=${tokenId}`;
-      let isFlutterSuccess = false;
-      if (window.flutter_inappwebview) {
-        if (cookies.source) {
-          const response = await callFlutterHandlers({
-            digioUrl: url,
-            documentId: data?.payload?.digioKycResponse?.id,
-          });
-          if (response?.error_code) {
-            sendUpdateReq('Rejected', false, response);
-          } else if (response) {
-            isFlutterSuccess = true;
-            sendUpdateReq('Accepted', true, response);
-          }
-        } else {
-          const response = await callFlutterHandlers({
-            digioUrl: url,
-          });
-          if (response?.error_code) {
-            sendUpdateReq('Rejected', false, response);
-          } else if (response) {
-            isFlutterSuccess = true;
-            sendUpdateReq('Accepted', true, response);
-          }
-        }
-        return;
-      }
-
       if (isFlutterSuccess) {
         toast.success('Details Submitted Successfully');
       }
@@ -176,7 +175,7 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
   };
 
   useEffect(() => {
-    if (window.flutter_inappwebview) return;
+    if (cookies?.source) return;
     setTimeout(() => {
       handleDigioSubmit();
     }, 500);

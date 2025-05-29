@@ -495,15 +495,17 @@ export function getQuarterGstName() {
   return lastTwoQuarter;
 }
 
-export function callFlutterHandlers(data) {
-  window.flutter_inappwebview
-    .callHandler('flutterSide')
-    .then((result) => {
-      window.flutter_inappwebview.callHandler('javascriptSide', data, result);
-    })
-    .catch((err) => {
-      console.log(err);
-    });
+export async function callFlutterHandlers(data) {
+  try {
+    const response = await window.flutter_inappwebview.callHandler(
+      'javascriptSide',
+      data
+    );
+    return response;
+  } catch (err) {
+    console.log(err);
+    return '';
+  }
 }
 
 export function LoadScriptForRazorPay(src) {

@@ -4,12 +4,19 @@ import { useCookies } from 'react-cookie';
 
 import CongratsUser from '@/components/congratsUser';
 import { CookieNames } from '@/utils/constants';
+import { callFlutterHandlers } from '@/utils/helper';
 
 const ReviewScreen = () => {
   const router = useRouter();
   const [cookies] = useCookies(CookieNames);
 
   const handleClick = async () => {
+    if (window.flutter_inappwebview) {
+      callFlutterHandlers({
+        proceedToDashboard: true,
+      });
+      return;
+    }
     // if (cookies?.version === 'v1')
     await router.push({
       pathname: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth`,
