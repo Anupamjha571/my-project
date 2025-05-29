@@ -61,7 +61,7 @@ const DirectorCard: React.FC<DirectorCardProps> = ({
                   PAN Number
                 </div>
                 <div className="text-xs font-bold text-black-1000">
-                  {data?.pan}
+                  {data?.pan ? data?.pan?.toUpperCase() : ''}
                 </div>
               </div>
               <div className="flex flex-col">
