@@ -175,7 +175,7 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
   };
 
   useEffect(() => {
-    if (cookies?.source === 'mobile_app') return;
+    if (cookies?.source === 'mobile_app' && window.flutter_inappwebview) return;
     setTimeout(() => {
       handleDigioSubmit();
     }, 500);

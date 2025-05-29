@@ -146,7 +146,7 @@ const MandateSign: React.FC<OnBoardingProps> = ({ data }) => {
           (loadingPatch || loadingSubmitData) && 'opacity-35'
         }`}
       >
-        {cookies?.source === 'mobile_app' ? (
+        {cookies?.source === 'mobile_app' && window.flutter_inappwebview ? (
           <KYCSection
             handleDigioSubmit={handleDigioSubmit}
             btnName="Proceed To Pay"
