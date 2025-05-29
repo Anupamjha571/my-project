@@ -184,7 +184,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 label,
                 type,
                 inputType: type,
-                id: fieldId,
+                id: fieldId || rest?.id,
                 placeholder,
                 form: {
                   required:
