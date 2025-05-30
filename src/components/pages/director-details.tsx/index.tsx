@@ -70,15 +70,19 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
     setFormModal(false);
   }, [data?.payload?.staticPageRes]);
 
-  const submitHandler = async (data: any) => {
-    const isIdPresent = directors.some((ele) => ele?.id === data?.id);
+  const submitHandler = async (submitData: any) => {
+    const isIdPresent = directors.some((ele) => ele?.id === submitData?.id);
 
     if (isIdPresent) {
       setDirectors((prev) =>
-        prev.map((ele) => (ele?.id === data?.id ? { ...data } : ele))
+        prev.map((ele) =>
+          ele?.id === submitData?.id ? { ...submitData } : ele
+        )
       );
     } else {
-      const isPanDuplicate = directors.some((ele) => ele?.pan === data?.pan);
+      const isPanDuplicate = directors.some(
+        (ele) => ele?.pan === submitData?.pan
+      );
 
       if (isPanDuplicate) {
         setError('pan', {
@@ -90,7 +94,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
       clearErrors('pan');
 
       const isMobileDuplicate = directors.some(
-        (ele) => ele?.mobile === data?.mobile
+        (ele) => ele?.mobile === submitData?.mobile
       );
 
       if (isMobileDuplicate) {
@@ -104,7 +108,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
 
       const newDirector = {
         id: Date.now(),
-        ...data,
+        ...submitData,
       };
       setDirectors((prev) => [...prev, newDirector]);
     }
