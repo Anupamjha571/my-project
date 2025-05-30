@@ -41,7 +41,7 @@ const LoiSummary: React.FC<OnBoardingProps> = ({ data }) => {
 
   useEffect(() => {
     const response: any = data?.payload?.loiSummary;
-    const renderData = Object.keys(summaryDetailsHeaders).reduce(
+    const renderData = Object.keys(summaryDetailsHeaders || {}).reduce(
       (acc: any, cur) => {
         if (Array.isArray(response[cur])) {
           acc[summaryDetailsHeaders[cur]] = response[cur].join(' ,') || '-';
@@ -161,48 +161,48 @@ const LoiSummary: React.FC<OnBoardingProps> = ({ data }) => {
   const loaders = loader || LoaderSubmitAPI || loading;
 
   return (
-    <div className='relative'>
+    <div className="relative">
       {loaders && (
-        <div className='absolute left-2/4 top-2/4'>
+        <div className="absolute left-2/4 top-2/4">
           <Loader />
         </div>
       )}
       <div className={`mt-4 pb-10 ${loaders && 'opacity-25'}`}>
-        <div className='text-black-10'>
+        <div className="text-black-10">
           {Object.keys(loanData).map((el, index) => {
             return (
               <div
                 key={index}
-                className='mb-2 flex justify-between pb-2 text-sm'
+                className="mb-2 flex justify-between pb-2 text-sm"
               >
-                <div className='text-xs font-normal'> {el}</div>
-                <div className='text-right text-xs font-semibold'>
+                <div className="text-xs font-normal"> {el}</div>
+                <div className="text-right text-xs font-semibold">
                   {loanData[el] || '-'}
                 </div>
               </div>
             );
           })}
         </div>
-        <div className='flex items-center'>
+        <div className="flex items-center">
           <input
-            id='loanCheckbox'
-            type='checkbox'
-            value=''
+            id="loanCheckbox"
+            type="checkbox"
+            value=""
             onClick={() => setCheckbox(!checkbox)}
-            className='size-4 cursor-pointer rounded border-gray-300 bg-gray-100 text-blue-600 focus:ring-2 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700 dark:ring-offset-gray-800 dark:focus:ring-blue-600'
+            className="size-4 cursor-pointer rounded border-gray-300 bg-gray-100 text-blue-600 focus:ring-2 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700 dark:ring-offset-gray-800 dark:focus:ring-blue-600"
           />
           <label
-            htmlFor='loanCheckBox'
-            className='ml-2 text-sm font-normal text-black-10'
+            htmlFor="loanCheckBox"
+            className="ml-2 text-sm font-normal text-black-10"
           >
             I accept above loan letter of Intent
           </label>
         </div>
-        <div className='my-4 flex justify-end'>
+        <div className="my-4 flex justify-end">
           <Button
-            btnName='Proceed'
+            btnName="Proceed"
             btnType={checkbox ? 'primary' : 'secondary'}
-            className='!w-1/3'
+            className="!w-1/3"
             onClick={handleClick}
             formBtn={true}
           />

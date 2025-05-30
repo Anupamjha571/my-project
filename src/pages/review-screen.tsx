@@ -15,20 +15,19 @@ const ReviewScreen = () => {
       await callFlutterHandlers({
         proceedToDashboard: true,
       });
-      return;
     }
     // if (cookies?.version === 'v1')
-    await router.push({
-      pathname: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth`,
-      query: {
-        token: cookies?.token,
-        userId: cookies?.profileId || cookies?.userId,
-        version: 'v2',
-        route: '/',
-        refreshToken: cookies?.refreshToken || '',
-      },
-    });
-    // else router.push('/');
+    // await router.push({
+    //   pathname: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth`,
+    //   query: {
+    //     token: cookies?.token,
+    //     userId: cookies?.profileId || cookies?.userId,
+    //     version: 'v2',
+    //     route: '/',
+    //     refreshToken: cookies?.refreshToken || '',
+    //   },
+    // });
+    else await router.push('/');
   };
 
   return <CongratsUser handleClick={handleClick} />;
