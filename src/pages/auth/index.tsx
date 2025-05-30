@@ -36,7 +36,7 @@ const Auth: React.FC<AuthProps> = (props) => {
       // Redirect after cookies are set
       router.replace({ pathname: '/on-boarding', query: { pageId: '' } });
     }
-
+    if (props?.accountId) setCookie('userId', props.accountId, { path: '/' });
     if (props?.productType && props?.accountId && props?.route) {
       setCookie('productType', props.productType, { path: '/' });
       setCookie('userId', props.accountId, { path: '/' });
@@ -76,6 +76,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       props: {
         token,
         userid: userId,
+        refreshToken: context.query?.refreshToken || '',
+        source: context.query?.source || '',
+        accountId: context.query?.accountId || '',
       },
     };
   }

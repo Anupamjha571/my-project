@@ -1,3 +1,4 @@
+import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
 import toast from 'react-hot-toast';
@@ -6,12 +7,17 @@ import Button from '@/components/Button';
 import useNewHttp from '@/hooks/useNewHttp';
 import { PAYMENTS_API } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
-import { formatCurrency, LoadScript } from '@/utils/helper';
+import {
+  callFlutterHandlers,
+  formatCurrency,
+  LoadScript,
+} from '@/utils/helper';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 
 let cashfree;
 
 const ProcessingFees: React.FC<OnBoardingProps> = ({ data }) => {
+  const router = useRouter();
   const [cookies] = useCookies(CookieNames);
   const [processingData, setProcessingData] = useState({});
   const [pgData, setPgData] = useState({});
@@ -51,6 +57,23 @@ const ProcessingFees: React.FC<OnBoardingProps> = ({ data }) => {
     };
   }, []);
 
+  const redirectionHandler = (
+    pgName: string,
+    pgSessionId: string,
+    orderId?: string
+  ) => {
+    console.log('redirection');
+
+    router.replace({
+      pathname: '/payment-success',
+      query: {
+        pgName: pgName || '',
+        pgSessionId: pgSessionId || '',
+        orderId: orderId || '',
+      },
+    });
+  };
+
   const payNowHandler = async () => {
     const paymentInitRes = await sendPaymentReq?.(
       `${PAYMENTS_API}`,
@@ -64,7 +87,55 @@ const ProcessingFees: React.FC<OnBoardingProps> = ({ data }) => {
       false
     );
 
-    if (paymentInitRes?.payload?.pgName === 'CASH_FREE') {
+    if (window.flutter_inappwebview && cookies?.source === 'mobile_app') {
+      const { pgName, pgSessionId, orderId, meta, name, orderAmount } =
+        paymentInitRes?.payload;
+      const response = await callFlutterHandlers({
+        pgData: {
+          pgName,
+          pgSessionId,
+          orderId,
+          pgOptions: {
+            key: meta?.key, // Enter the Key ID generated from the Dashboard
+            amount: orderAmount,
+            currency: 'INR',
+            name: meta?.name || 'Kredmint',
+            description: meta?.description || 'Payment',
+            image:
+              'https://kredmint-public.s3.ap-south-1.amazonaws.com/kredmint-logo.png',
+            pgSessionId, // This is a sample Order ID. Pass the `id` obtained in the response of Step 1
+            orderId,
+            handler(response) {
+              window.location.href = `${window.location.origin}/repayment-payment-details?pgName=ORA&pgOrderId=${response.razorpay_order_id}&paymentSignature=${response.razorpay_signature}&pgSessionId=${response.razorpay_payment_id}&orderId=${orderId}`;
+              // router.push({
+              //   pathname: `/repayment-payment-details`,
+              //   query: {
+              //     // razorpay_payment_id: response.razorpay_payment_id,
+              //     pgOrderId: response.razorpay_order_id,
+              //     paymentSignature: response.razorpay_signature,
+              //     pgSessionId: response.razorpay_payment_id,
+              //     pgName: "ORA",
+              //     orderId: data.orderId,
+              //   },
+              // });
+            },
+            prefill: {
+              name,
+              email: '',
+              contact: cookies?.mobile,
+            },
+            theme: {
+              color: '#0A4492',
+            },
+          },
+        },
+      });
+      // console.log('response?.message', response?.message);
+      await redirectionHandler(pgName, pgSessionId, orderId);
+      if (response?.message !== 'failure') {
+        await redirectionHandler(pgName, pgSessionId, orderId);
+      }
+    } else if (paymentInitRes?.payload?.pgName === 'CASH_FREE') {
       // console.log("paymentInitRes", paymentInitRes, cashfree);
       if (paymentInitRes?.payload?.pgSessionId) {
         const checkoutOptions = {

@@ -12,7 +12,7 @@ const ReviewScreen = () => {
 
   const handleClick = async () => {
     if (window.flutter_inappwebview) {
-      await callFlutterHandlers({
+      callFlutterHandlers({
         proceedToDashboard: true,
       });
     }

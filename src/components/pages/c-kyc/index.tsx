@@ -12,14 +12,15 @@ import { callFlutterHandlers } from '@/utils/helper';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 import { attachParams } from '@/utils/urlHelper';
 
-const KYCSection = (props) => (
+export const KYCSection = (props) => (
   <div className="mt-[35%] flex h-[55vh] flex-col items-center justify-between sm:mt-[20%] sm:h-[43vh]">
     {/* <Image src={RedirectGif} alt="RedirectGif" /> */}
     <div className="w-full">
       <Button
         className="mb-6"
         btnType="primary"
-        btnName={'Proceed'}
+        btnName={props?.btnName ? props?.btnName : 'Proceed'}
+        loader={false}
         onClick={props.handleDigioSubmit}
       />
       <label className="flex justify-center gap-2 text-xs font-normal sm:text-sm sm:font-medium">
@@ -96,6 +97,38 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
 
   const handleDigioSubmit = async () => {
     if (loadingPatchReq) return;
+    const requestId = data?.payload?.digioKycResponse?.access_token?.entity_id;
+    const identifier = data?.payload?.digioKycResponse?.customer_identifier;
+    const tokenId = data?.payload?.digioKycResponse?.access_token?.id;
+
+    const url = `${process.env.NEXT_PUBLIC_DIGIO_SDK}/sdk/v10/digio.js/document/esign?requestId=${requestId}&identifier=${identifier}&tokenId=${tokenId}`;
+    let isFlutterSuccess = false;
+    if (window.flutter_inappwebview) {
+      if (cookies.source) {
+        const response = await callFlutterHandlers({
+          digioUrl: url,
+          documentId: data?.payload?.digioKycResponse?.access_token?.entity_id,
+        });
+
+        if (response?.code !== 1001) {
+          sendUpdateReq('Rejected', false, response);
+        } else if (response) {
+          isFlutterSuccess = true;
+          sendUpdateReq('Accepted', true, response);
+        }
+      } else {
+        const response = await callFlutterHandlers({
+          digioUrl: url,
+        });
+        if (response?.code !== 1001) {
+          sendUpdateReq('Rejected', false, response);
+        } else if (response) {
+          isFlutterSuccess = true;
+          sendUpdateReq('Accepted', true, response);
+        }
+      }
+      return;
+    }
     if (typeof window !== 'undefined' && (window as any).Digio) {
       const options = {
         // Use the environment variable for dynamic configuration
@@ -110,7 +143,7 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
             sendUpdateReq('Accepted', true, response);
           }
         },
-        is_iframe: true,
+        is_iframe: !cookies?.source,
         Is_redirection_approach: false,
         logo: 'https://kredmint-public.s3.ap-south-1.amazonaws.com/kredmint_icon.jpg',
         theme: {
@@ -129,31 +162,6 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
         });
       } else {
         console.error('Event listener method not found in Digio SDK');
-      }
-
-      const requestId =
-        data?.payload?.digioKycResponse?.access_token?.entity_id;
-      const identifier = data?.payload?.digioKycResponse?.customer_identifier;
-      const tokenId = data?.payload?.digioKycResponse?.access_token?.id;
-
-      const url = `${process.env.NEXT_PUBLIC_DIGIO_SDK}/sdk/v10/digio.js/document/esign?requestId=${requestId}&identifier=${identifier}&tokenId=${tokenId}`;
-
-      let isFlutterSuccess = false;
-      if (window.flutter_inappwebview) {
-        const response = await callFlutterHandlers({
-          digioUrl: url,
-        });
-
-        if (!response) {
-          toast.error('no response found');
-          return;
-        }
-        if (response?.error_code) {
-          sendUpdateReq('Rejected', false, response);
-        } else {
-          isFlutterSuccess = true;
-          sendUpdateReq('Accepted', true, response);
-        }
       }
 
       if (isFlutterSuccess) {
@@ -175,7 +183,7 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
   };
 
   useEffect(() => {
-    // if (window.flutter_inappwebview) return;
+    if (cookies?.source === 'mobile_app' && window.flutter_inappwebview) return;
     setTimeout(() => {
       handleDigioSubmit();
     }, 500);

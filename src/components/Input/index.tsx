@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { useState } from 'react';
+import toast from 'react-hot-toast';
 
 import useWindowDimesions from '@/hooks/useWindowDimensions';
 import DeleteIconSvg from '@/public/delete-icon.svg';
@@ -276,6 +277,10 @@ export const FileInput = ({
   register,
   form,
   style,
+  passwordOption,
+  password,
+  setFilePassword,
+  fileUploadHandeler,
 }: any) => {
   const fileNameClass = `text-base truncate ${name && 'px-1'}`;
   return (
@@ -299,44 +304,93 @@ export const FileInput = ({
           />
         </div>
       ))}
-      <div
-        key={key}
-        className={`mb-5 self-start ${getColSpanValue(span)} w-48`}
-      >
-        <label
-          htmlFor={id}
-          className={`${
-            files?.length === Number(docCount)
-              ? 'cursor-not-allowed'
-              : 'cursor-pointer'
-          }`}
+      <div className="flex gap-2">
+        <div
+          key={key}
+          className={`mb-5 self-start ${getColSpanValue(span)} w-48`}
         >
-          <div
-            className={`flex items-center gap-2 rounded-lg border border-solid p-2 text-xxs font-medium ${
+          <label
+            htmlFor={id}
+            className={`${
               files?.length === Number(docCount)
-                ? 'border-gray-0 text-gray-0'
-                : 'border-blue-100 text-blue-100'
-            } ${errors?.[id]?.message && 'border-red-100 text-red-100'}`}
+                ? 'cursor-not-allowed'
+                : 'cursor-pointer'
+            }`}
           >
-            <Image src={FileUploadSvg} alt="FileUploadSvg" className="size-3" />
-            <div className={fileNameClass}>{name || placeholder}</div>
-          </div>
-        </label>
+            <div
+              className={`flex items-center gap-2 rounded-lg border border-solid p-2 text-xxs font-medium ${
+                files?.length === Number(docCount)
+                  ? 'border-gray-0 text-gray-0'
+                  : 'border-blue-100 text-blue-100'
+              } ${errors?.[id]?.message && 'border-red-100 text-red-100'}`}
+            >
+              <Image
+                src={FileUploadSvg}
+                alt="FileUploadSvg"
+                className="size-3"
+              />
+              <div className={fileNameClass}>{name || placeholder}</div>
+            </div>
+          </label>
 
-        {/* Hidden File Input */}
-        <input
-          type="file"
-          id={id}
-          name="file"
-          accept={accept}
-          placeholder={placeholder}
-          hidden
-          disabled={files?.length === Number(docCount)}
-          {...register(id, {
-            ...form,
-            onChange: (e) => onFileChange(e, docType, id),
-          })}
-        />
+          {/* Hidden File Input */}
+          <input
+            type="file"
+            id={id}
+            name="file"
+            accept={accept}
+            placeholder={placeholder}
+            hidden
+            disabled={files?.length === Number(docCount)}
+            {...register(id, {
+              ...form,
+              onChange: (e) => onFileChange(e, docType, id),
+            })}
+          />
+        </div>
+        {passwordOption && (
+          <div
+            className={`mb-5 flex gap-2 self-start  ${getColSpanValue(
+              span
+            )} w-56`}
+          >
+            <div
+              className={`relative flex w-full rounded-lg border border-solid border-gray-100 bg-white-0 text-base leading-5 text-black-1000 outline-none`}
+            >
+              <div
+                className={`flex h-10 w-full flex-col justify-center p-3 ${
+                  password ? 'py-1' : ''
+                }`}
+              >
+                <span className={`text-xxs text-gray-c7 ${password}`}>
+                  File Password<span className="text-red-100">*</span>
+                </span>
+                <input
+                  autoComplete="off"
+                  className={`w-full text-xs normal-case outline-none placeholder:text-xs placeholder:normal-case placeholder:text-gray-1000`}
+                  type={'text'}
+                  disabled={false}
+                  placeholder={`Enter your password`}
+                  id="password"
+                  max={id?.toLowerCase()?.includes('dob') && getMinDate()}
+                  autoFocus
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                    setFilePassword(e.target.value)
+                  }
+                />
+              </div>
+            </div>
+            <a
+              className="flex w-24 items-center justify-center rounded-3xl bg-blue-100 p-1 text-white-0"
+              onClick={() => {
+                if (password.trim() === '') toast.error('Enter password');
+                else fileUploadHandeler();
+              }}
+            >
+              Save{' '}
+            </a>
+          </div>
+        )}
       </div>
     </div>
   );

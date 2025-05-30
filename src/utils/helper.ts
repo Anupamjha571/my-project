@@ -555,44 +555,18 @@ export function getQuarterGstName() {
   return lastTwoQuarter;
 }
 
-export const callFlutterHandlers = async (data) => {
+export async function callFlutterHandlers(data) {
   try {
-    const result = await window.flutter_inappwebview.callHandler('flutterSide');
-    const handlerResponse = await window.flutter_inappwebview.callHandler(
+    const response = await window.flutter_inappwebview.callHandler(
       'javascriptSide',
-      data,
-      result
+      data
     );
-
-    // console.log(`res: ${typeof handlerResponse || 'message not found'}`);
-    if (handlerResponse) {
-      return handlerResponse;
-    }
+    return response;
   } catch (err) {
     console.log(err);
-    return null;
+    return '';
   }
-};
-
-// export function callFlutterHandlers(data) {
-//   let handlerResponse = null;
-//   window.flutter_inappwebview
-//     .callHandler('flutterSide')
-//     .then(async (result) => {
-//       const res = await window.flutter_inappwebview.callHandler(
-//         'javascriptSide',
-//         data,
-//         result
-//       );
-//       handlerResponse = res;
-//       toast.success(`res:${res || 'message not found'}`);
-//     })
-//     .catch((err) => {
-//       console.log(err);
-//     });
-//   toast.success(handlerResponse);
-//   return handlerResponse;
-// }
+}
 
 export function LoadScriptForRazorPay(src) {
   return new Promise((resolve) => {
