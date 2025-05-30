@@ -76,7 +76,7 @@ export const formatCurrency = (amount: number) => {
 export const disableField = (form: any, disable: boolean, field: string) => {
   return form.map((obj: { id: string }) => {
     if (obj?.id === field) {
-      return { ...obj, disable };
+      return { ...obj, disabled: disable };
     }
     return obj;
   });

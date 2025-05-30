@@ -31,17 +31,17 @@ export const LoginInput = ({
         }`}
       >
         <div className={`flex h-12 w-full flex-row items-center`}>
-          <h6 className='h-full rounded-[6px] bg-blue-c2 px-3 py-4 text-center text-xs font-medium text-blue-100'>
+          <h6 className="h-full rounded-[6px] bg-blue-c2 px-3 py-4 text-center text-xs font-medium text-blue-100">
             +91
           </h6>
-          <div className='w-full p-3'>
+          <div className="w-full p-3">
             <span
               className={`text-xxs text-gray-c7 ${value ? 'block' : 'hidden'}`}
             >
               {placeholder}
             </span>
             <input
-              autoComplete='off'
+              autoComplete="off"
               className={`w-full text-xs outline-none placeholder:text-xs placeholder:text-gray-1000`}
               type={type}
               disabled={disable}
@@ -74,12 +74,12 @@ export const LoginInput = ({
         {value?.length === 10 ? (
           <Image
             src={RightSvg}
-            alt='RightSvg'
-            className='absolute right-4 top-4'
+            alt="RightSvg"
+            className="absolute right-4 top-4"
           />
         ) : null}
       </div>
-      <div className='mt-1 text-xxs text-red-100'>{errors?.[id]?.message}</div>
+      <div className="mt-1 text-xxs text-red-100">{errors?.[id]?.message}</div>
     </div>
   );
 };
@@ -134,8 +134,8 @@ export const Input = ({
             {condition && (
               <Image
                 src={EyeIcon}
-                alt='EyeIcon'
-                className='absolute right-2 cursor-pointer'
+                alt="EyeIcon"
+                className="absolute right-2 cursor-pointer"
                 onClick={() => {
                   if (showVal === 'password') {
                     setShowVal(type);
@@ -143,10 +143,10 @@ export const Input = ({
                 }}
               />
             )}
-            {form?.required ? <span className='text-red-100'>{` *`}</span> : ''}
+            {form?.required ? <span className="text-red-100">{` *`}</span> : ''}
           </span>
           <input
-            autoComplete='off'
+            autoComplete="off"
             className={`w-full text-xs outline-none placeholder:text-xs placeholder:text-gray-1000 ${
               (id?.toLowerCase()?.includes('pan') &&
                 !id?.toLowerCase()?.includes('company')) ||
@@ -196,7 +196,7 @@ export const Input = ({
           />
         </div>
       </div>
-      <div className='mt-1 text-xxs text-red-100'>{errors?.[id]?.message}</div>
+      <div className="mt-1 text-xxs text-red-100">{errors?.[id]?.message}</div>
     </div>
   );
 };
@@ -224,9 +224,9 @@ export const Checkbox = ({
 }) => {
   return (
     <div className={`mb-5 ${getColSpanValue(span)}`}>
-      <div className='flex'>
+      <div className="flex">
         <input
-          type='checkbox'
+          type="checkbox"
           id={id}
           disabled={disable}
           className={`size-5 cursor-pointer rounded border border-gray-100 text-blue-600 outline-none focus:ring-2 focus:ring-blue-500 ${
@@ -244,7 +244,7 @@ export const Checkbox = ({
           {label}
         </label>
       </div>
-      <div className='mt-1 text-xxs text-red-100'>{errors?.[id]?.message}</div>
+      <div className="mt-1 text-xxs text-red-100">{errors?.[id]?.message}</div>
     </div>
   );
 };
@@ -277,16 +277,16 @@ export const FileInput = ({
           key={i}
           className={`mb-3 flex items-center justify-between gap-3 rounded-lg border border-solid border-gray-c10 px-3 py-4 sm:w-72`}
         >
-          <div className='flex gap-3'>
-            <Image src={FileIconSvg} alt='FileIconSvg' />
-            <span className='w-52 truncate text-xxs font-normal text-black-1000'>
+          <div className="flex gap-3">
+            <Image src={FileIconSvg} alt="FileIconSvg" />
+            <span className="w-52 truncate text-xxs font-normal text-black-1000">
               {ele?.name}
             </span>
           </div>
           <Image
             src={DeleteIconSvg}
-            alt='DeleteIconSvg'
-            className='cursor-pointer'
+            alt="DeleteIconSvg"
+            className="cursor-pointer"
             onClick={() => fileDeleteHandeler(ele?.id, id)}
           />
         </div>
@@ -310,16 +310,16 @@ export const FileInput = ({
                 : 'border-blue-100 text-blue-100'
             } ${errors?.[id]?.message && 'border-red-100 text-red-100'}`}
           >
-            <Image src={FileUploadSvg} alt='FileUploadSvg' className='size-3' />
+            <Image src={FileUploadSvg} alt="FileUploadSvg" className="size-3" />
             <div className={fileNameClass}>{name || placeholder}</div>
           </div>
         </label>
 
         {/* Hidden File Input */}
         <input
-          type='file'
+          type="file"
           id={id}
-          name='file'
+          name="file"
           accept={accept}
           placeholder={placeholder}
           hidden

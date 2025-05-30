@@ -48,6 +48,7 @@ import {
 } from '@/utils/constants';
 import {
   callFlutterHandlers,
+  disableField,
   fetchWithAuth,
   formatObBoardingBody,
   parseCookies,
@@ -493,12 +494,14 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
               return;
             }
             clearErrors(gstKey);
-
+            let newFields = [...fields];
             if (apiData?.payload?.valid === true) {
               Object.keys(filedValues).forEach((k) => {
                 if (k?.toLowerCase().includes('pan_')) {
+                  newFields = disableField(newFields, true, k);
                   updatedValues[k] = gstValue.slice(2, 12);
                 } else if (k?.toLowerCase().includes('name'?.toLowerCase())) {
+                  newFields = disableField(newFields, true, k);
                   updatedValues[k] =
                     apiData?.payload?.tradeName || apiData?.payload?.trade_name;
                 } else if (
@@ -512,10 +515,12 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                     apiData?.payload?.constitution_of_business?.toLowerCase() ??
                     apiData?.payload?.businessType?.toLowerCase();
 
+                  newFields = disableField(newFields, true, k);
                   updatedValues[k] = businessType;
                 }
               });
             }
+            setFields([...newFields]);
 
             reset(updatedValues);
           }

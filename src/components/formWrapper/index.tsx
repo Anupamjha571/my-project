@@ -269,6 +269,7 @@ const FormWrapper = (props) => {
                       value ? 'px-2' : ''
                     } border-none outline-none`}
                     id={item?.id}
+                    disabled={item?.disabled}
                     {...register(item?.id, {
                       required: item?.form?.required || false,
                       validate: (value) => {
