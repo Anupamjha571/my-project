@@ -173,7 +173,7 @@ export const Input = ({
 
               if (
                 id?.toLowerCase()?.includes('pan ') ||
-                id?.toLowerCase()?.includes('mobile ') ||
+                id?.toLowerCase()?.includes('mobile') ||
                 id?.toLowerCase()?.includes('phone ')
               ) {
                 maxLength = 10;
