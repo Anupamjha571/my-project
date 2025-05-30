@@ -392,7 +392,10 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 
     // --- Handle GST Logic ---
     const gstEntry = entries.find(
-      ([key, value]) => key.includes('gst') && String(value)?.length === 15
+      ([key, value]) =>
+        key.includes('gst') &&
+        !key.includes('certificate') &&
+        String(value)?.length === 15
     );
 
     if (gstEntry) {
