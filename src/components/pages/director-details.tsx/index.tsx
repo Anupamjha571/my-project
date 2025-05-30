@@ -261,6 +261,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
 
         if (message === false) {
           setError('pan', { type: 'custom', message: 'Wrong PAN number' });
+          setFields(DirectorDetailsConstants);
           return;
         }
         clearErrors('pan');
@@ -270,9 +271,21 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
             type: 'custom',
             message: `Provided name doesn't align with PAN`,
           });
+          setFields(DirectorDetailsConstants);
           return;
         }
         clearErrors('name');
+
+        const newFields = [...fields]?.map((ele) => {
+          if (ele?.id === 'name' || ele?.id === 'pan') {
+            return {
+              ...ele,
+              verified: true,
+            };
+          }
+          return { ...ele };
+        });
+        setFields([...newFields]);
       };
 
       if (filedValues?.pan?.length > 9 && filedValues?.name) {

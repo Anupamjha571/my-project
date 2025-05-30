@@ -33,6 +33,9 @@ export interface FormFieldProps {
   disable?: boolean;
   watch: any;
   disabled?: boolean;
+  regex?: string;
+  regexMessage?: string;
+  verified?: boolean;
 }
 
 export interface WithChildren {

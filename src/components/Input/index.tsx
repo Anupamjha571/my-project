@@ -100,6 +100,7 @@ export const Input = ({
   disabled,
   regex,
   regexMessage,
+  verified,
 }: FormFieldProps) => {
   const value = watch(id);
   const [showVal, setShowVal] = useState('password');
@@ -111,7 +112,7 @@ export const Input = ({
 
   return (
     <div
-      className={`mb-5 self-start ${
+      className={`relative mb-5 self-start ${
         isDesktopView ? getColSpanValue(span) : 'col-span-6'
       }`}
     >
@@ -196,6 +197,13 @@ export const Input = ({
           />
         </div>
       </div>
+      {verified ? (
+        <Image
+          src={RightSvg}
+          alt="RightSvg"
+          className="absolute right-4 top-4"
+        />
+      ) : null}
       <div className="mt-1 text-xxs text-red-100">{errors?.[id]?.message}</div>
     </div>
   );
