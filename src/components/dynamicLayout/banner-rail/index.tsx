@@ -149,15 +149,15 @@ const BannerWithBtn = ({
       className={`!flex size-full min-h-24 items-center justify-between overflow-hidden rounded-lg text-custom-b2`}
       style={{ background: `#${client?.bgClr || 'FAFAFA'}` }}
     >
-      <div className='flex flex-col gap-2.5 py-3 pl-3'>
-        <div className='flex flex-col text-sm '>
-          <header className='font-normal'>{client?.t}</header>
-          <header className='font-semibold'>{client?.st}</header>
+      <div className="flex flex-col gap-2.5 py-3 pl-3">
+        <div className="flex flex-col text-sm ">
+          <header className="font-normal">{client?.t}</header>
+          <header className="font-semibold">{client?.st}</header>
         </div>
         <Button
           btnName={client?.cta?.t || 'Check Now'}
-          btnType='secondary'
-          className='!rounded-full !p-1'
+          btnType="secondary"
+          className="!rounded-full !p-1"
           onClick={() =>
             handleClickCarousel(
               client?.cta,
@@ -171,7 +171,7 @@ const BannerWithBtn = ({
           }
         />
       </div>
-      <img src={client?.icon} alt='' className='h-full object-contain' />
+      <img src={client?.icon} alt="" className="h-full object-contain" />
     </div>
   );
 };
@@ -201,17 +201,17 @@ const BannerWithoutBtn = ({
           setCookie
         )
       }
-      className={`relative !flex size-full items-center justify-between overflow-hidden sm:h-56 sm:rounded-2xl sm:object-cover`}
+      className={`relative !flex size-full items-center justify-between overflow-hidden sm:h-80 sm:rounded-2xl sm:object-cover`}
       style={{ background: `#${client?.bgClr || ''}` }}
     >
       {isLoading && (
-        <div className='skeleton absolute inset-0 overflow-hidden rounded' />
+        <div className="skeleton absolute inset-0 overflow-hidden rounded" />
       )}
       <Image
         src={client?.icon}
-        alt='banner'
-        className='w-full'
-        sizes='100vw'
+        alt="banner"
+        className="w-full"
+        sizes="100vw"
         fill={false}
         width={0}
         height={0}

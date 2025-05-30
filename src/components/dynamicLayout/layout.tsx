@@ -45,15 +45,18 @@ export interface LayoutDataInterface {
   cts: InnerLayoutData[] | null;
 }
 
-export const getSliderSetting = (layout: LayoutDataInterface) => {
+export const getSliderSetting = (
+  layout: LayoutDataInterface,
+  isDesktopView: boolean
+) => {
   const settings = {
-    dots: false,
+    dots: isDesktopView ? true : false,
     infinite: true,
     speed: 500,
-    slidesToShow: 6,
+    slidesToShow: isDesktopView ? 1 : 6,
     slidesToScroll: 1,
     initialSlide: 0,
-    arrows: false,
+    arrows: isDesktopView ? true : false,
     autoplay: Array.isArray(layout?.cts) && layout?.cts?.length > 1,
     appendDots: (dots: any) => (
       <div
@@ -126,7 +129,7 @@ const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
         layoutData?.map((layout, ind) => {
           if (layout?.ty === 'BANNER') {
             const isSingleData = layout.cts?.length === 1;
-            const settings = getSliderSetting(layout);
+            const settings = getSliderSetting(layout, isDesktopView);
             return (
               <div className="min-h-32 pb-6 pt-4" key={ind}>
                 <Carousel isSingleData={isSingleData}>
