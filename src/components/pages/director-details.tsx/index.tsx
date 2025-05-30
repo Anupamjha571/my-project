@@ -89,6 +89,19 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
       }
       clearErrors('pan');
 
+      const isMobileDuplicate = directors.some(
+        (ele) => ele?.mobile === data?.mobile
+      );
+
+      if (isMobileDuplicate) {
+        setError('mobile', {
+          type: 'custom',
+          message: 'Director with same mobile already registered.',
+        });
+        return;
+      }
+      clearErrors('mobile');
+
       const newDirector = {
         id: Date.now(),
         ...data,
@@ -168,30 +181,36 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
     };
 
     const newBody = [...directors]?.map((ele) => ({
-      id: ele?.id,
-      aadharNumber: ele?.aadharNumber,
+      id: ele?.id?.trim(),
+      aadharNumber: ele?.aadharNumber?.trim(),
       dob: formatDate(ele?.dob),
-      email: ele?.email,
-      gender: ele?.gender,
-      mobile: ele?.mobile,
-      name: ele?.name?.toUpperCase(),
-      pan: ele?.pan?.toUpperCase(),
-      residence: ele?.residence,
+      email: ele?.email?.trim(),
+      gender: ele?.gender?.trim(),
+      mobile: ele?.mobile?.trim(),
+      name: ele?.name?.toUpperCase()?.trim(),
+      pan: ele?.pan?.toUpperCase()?.trim(),
+      residence: ele?.residence?.trim(),
       address: {
-        addressLine1: ele?.addressLine1 || ele?.address?.addressLine1,
-        addressLine2: ele?.addressLine2 || ele?.address?.addressLine1,
-        addressLine3: ele?.addressLine3 || ele?.address?.addressLine1,
-        city: ele?.city || ele?.address?.city,
-        state: ele?.state || ele?.address?.state,
-        pincode: ele?.pincode || ele?.address?.pincode,
+        addressLine1:
+          ele?.addressLine1?.trim() || ele?.address?.addressLine1?.trim(),
+        addressLine2:
+          ele?.addressLine2?.trim() || ele?.address?.addressLine1?.trim(),
+        addressLine3:
+          ele?.addressLine3?.trim() || ele?.address?.addressLine1?.trim(),
+        city: ele?.city?.trim() || ele?.address?.city?.trim(),
+        state: ele?.state?.trim() || ele?.address?.state?.trim(),
+        pincode: ele?.pincode?.trim() || ele?.address?.pincode?.trim(),
       },
       permanentAddress: {
-        addressLine1: ele?.paddressLine1 || ele?.address?.paddressLine1,
-        addressLine2: ele?.paddressLine2 || ele?.address?.paddressLine2,
-        addressLine3: ele?.paddressLine3 || ele?.address?.paddressLine3,
-        city: ele?.pcity || ele?.address?.pcity,
-        state: ele?.pstate || ele?.address?.pstate,
-        pincode: ele?.pPincode || ele?.address?.pPincode,
+        addressLine1:
+          ele?.paddressLine1?.trim() || ele?.address?.paddressLine1?.trim(),
+        addressLine2:
+          ele?.paddressLine2?.trim() || ele?.address?.paddressLine2?.trim(),
+        addressLine3:
+          ele?.paddressLine3?.trim() || ele?.address?.paddressLine3?.trim(),
+        city: ele?.pcity?.trim() || ele?.address?.pcity?.trim(),
+        state: ele?.pstate?.trim() || ele?.address?.pstate?.trim(),
+        pincode: ele?.pPincode?.trim() || ele?.address?.pPincode?.trim(),
       },
       isSameAsCurrentAddress: ele?.checkbox,
     }));
@@ -251,7 +270,20 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
         message: 'Director with same PAN already registered.',
       });
     } else clearErrors('pan');
-  }, [filedValues?.pan, directors]);
+
+    const isMobileDuplicate = directors.some(
+      (ele) => ele?.mobile === filedValues?.mobile
+    );
+
+    if (isMobileDuplicate) {
+      setError('mobile', {
+        type: 'custom',
+        message: 'Director with same mobile already registered.',
+      });
+      return;
+    }
+    clearErrors('mobile');
+  }, [filedValues?.pan, filedValues?.mobile, directors]);
 
   useEffect(() => {
     const cleanTimeout = setTimeout(() => {
