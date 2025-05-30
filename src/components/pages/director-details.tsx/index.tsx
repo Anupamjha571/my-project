@@ -304,6 +304,8 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
         name: data?.payload?.meta?.name,
         email: data?.payload?.meta?.email,
       });
+    } else {
+      reset({});
     }
   }, [data?.payload?.meta, directors]);
 
@@ -386,7 +388,10 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
           <>
             <ConfirmDirectorDetails
               data={directors}
-              addMoreDirector={directorAddHandeler}
+              addMoreDirector={() => {
+                directorAddHandeler();
+                reset({});
+              }}
               onEdit={directorEditHandeler}
               onDelete={onDeleteHandeler}
               onSave={onSaveHandeler}
