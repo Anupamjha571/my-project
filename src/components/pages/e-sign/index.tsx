@@ -7,7 +7,10 @@ import Loader from '@/components/loader';
 import useNewHttp from '@/hooks/useNewHttp';
 import { bn, did, UPDATE_ESIGN, USER_PROFILE_SAVE } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
+import { callFlutterHandlers } from '@/utils/helper';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
+
+import { KYCSection } from '../c-kyc';
 
 const ESign: React.FC<OnBoardingProps> = ({ data }) => {
   const router = useRouter();
@@ -82,6 +85,41 @@ const ESign: React.FC<OnBoardingProps> = ({ data }) => {
     };
   }, []);
 
+  async function handleDigioSubmit() {
+    if (window.flutter_inappwebview && cookies.source) {
+      const digioRes = await callFlutterHandlers({
+        digioUrl: data?.payload?.esignUrl,
+        documentId: data?.payload?.esignUrl?.split('/')[6],
+      });
+      if (digioRes?.code === 1001) {
+        const body = {
+          sid: localStorage.getItem('sid'),
+          status: 'SIGNED',
+          digioResponse: {
+            digioDocId: data?.payload?.esignUrl?.split('/')[6],
+            message: digioRes?.message || '',
+            txnId: digioRes?.txn_id || null,
+          },
+          documentId:
+            localStorage.getItem('documentId') ||
+            data?.payload?.esignUrl?.split('/')[6],
+        };
+        sendPatchRequest?.(
+          UPDATE_ESIGN + cookies?.userId,
+          'PATCH',
+          body,
+          getPatchRes,
+          {
+            did,
+            bn,
+          }
+        );
+      }
+    } else {
+      console.error('Digio SDK not loaded');
+    }
+  }
+
   return (
     <div className="relative">
       {(loadingPatch || loadingSubmitData) && (
@@ -94,10 +132,14 @@ const ESign: React.FC<OnBoardingProps> = ({ data }) => {
           (loadingPatch || loadingSubmitData) && 'opacity-35'
         }`}
       >
-        <iframe
-          src={`${data?.payload?.esignUrl || ''}`}
-          className="min-h-screen w-full"
-        ></iframe>
+        {cookies?.source === 'mobile_app' && window.flutter_inappwebview ? (
+          <KYCSection handleDigioSubmit={handleDigioSubmit} />
+        ) : (
+          <iframe
+            src={`${data?.payload?.esignUrl || ''}`}
+            className="min-h-screen w-full"
+          ></iframe>
+        )}
       </div>
     </div>
   );

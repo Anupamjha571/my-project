@@ -18,6 +18,7 @@ export const CookieNames = [
   'sourceBy',
   'sourceType',
   'profileId',
+  'source',
 ];
 
 export const GST_ERROR_MSG = 'Enter Valid GST number';
@@ -567,11 +568,11 @@ export const DirectorDetailsConstants = [
     },
   },
   {
-    label: 'DOB as per PAN',
+    label: 'DOB As Per PAN',
     type: 'date',
     inputType: 'date',
     id: 'dob',
-    placeholder: 'DOB as per PAN',
+    placeholder: 'DOB As Per PAN',
     form: {
       required: 'DOB is required',
     },
@@ -753,6 +754,7 @@ export const BankStatements = [
     files: [],
     docCount: 100,
     style: '!z-[799]',
+    passwordOption: false,
   },
 ];
 
