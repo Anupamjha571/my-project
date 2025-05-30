@@ -75,6 +75,8 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
   const [errorNetBankingReq, loaderNetBanking, sendNetBankingReq] =
     useNewHttp();
   const [errorDeleteReq, loadingDeleteReq, sendDeleteReq] = useNewHttp();
+  const [file, setFile] = useState<null | File>(null);
+  const [filePassword, setFilePassword] = useState('');
 
   const loading =
     loader || loaderNetBanking || fileUploadLoader || loadingDeleteReq;
@@ -133,17 +135,21 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
     );
   };
 
-  const onFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const fileUploadHandeler = async () => {
     const formData = new FormData();
-    formData.append('file', e?.target?.files[0]);
+    formData.append('file', file);
     formData.append('docType', 'BANK_STATEMENT');
+    formData.append('password', filePassword);
 
-    const file = e.target.files?.[0];
     const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50 MB
 
     if (file && file.size > MAX_FILE_SIZE) {
       toast.error('File size should not exceed 50 MB');
-      e.target.value = '';
+      const newArr = [...form]?.map((ele) => {
+        return { ...ele, passwordOption: false };
+      });
+      setForm([...newArr]);
+      // e.target.value = '';
       return;
     }
 
@@ -227,7 +233,35 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
       } catch (e) {
       } finally {
         setFileUploadLoader(false);
+        const newArr = [...form]?.map((ele) => {
+          return { ...ele, passwordOption: false };
+        });
+        setForm([...newArr]);
       }
+    }
+  };
+
+  const onFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const inputFile = e.target.files?.[0];
+    setFile(inputFile);
+    if (inputFile) {
+      const reader = new FileReader();
+      reader.readAsArrayBuffer(inputFile);
+      reader.onload = function () {
+        const files = new Blob([reader.result], { type: 'application/pdf' });
+        files.text().then(async (x) => {
+          const openmodal = x.includes('Encrypt');
+
+          if (openmodal === true) {
+            const newArr = [...form]?.map((ele) => {
+              return { ...ele, passwordOption: true };
+            });
+            setForm([...newArr]);
+          } else {
+            fileUploadHandeler(file);
+          }
+        });
+      };
     }
   };
 
@@ -258,18 +292,6 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
     // submitHandler(netBankingData);
   }
 
-  useEffect(() => {
-    if (!router?.isReady) return;
-
-    if (!router?.query?.status) return;
-
-    if (router?.query?.status === 'false') {
-      toast.error(
-        'Unable to fetch bank statement at the moment. Please try again later.'
-      );
-    } else submitHandler();
-  }, [router.isReady]);
-
   const fetchHandeler = () => {
     if (loading) return;
     if (router?.query?.txnId === '' || router?.query?.status || '') return;
@@ -297,6 +319,7 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
           }
           return item;
         });
+
         ele.name = '';
         ele.fileId = '';
         ele.relativeUrl = '';
@@ -309,6 +332,18 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
     }
     sendDeleteReq?.(getUrl.href, 'DELETE', null, getRes);
   };
+
+  useEffect(() => {
+    if (!router?.isReady) return;
+
+    if (!router?.query?.status) return;
+
+    if (router?.query?.status === 'false') {
+      toast.error(
+        'Unable to fetch bank statement at the moment. Please try again later.'
+      );
+    } else submitHandler();
+  }, [router.isReady]);
 
   const commonElements = () => {
     return (
@@ -342,7 +377,7 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
         ) : (
           <FormWrapper
             btnText={'Proceed'}
-            form={BankStatements}
+            form={form}
             errors={errors}
             register={register}
             handleSubmit={handleSubmit}
@@ -356,6 +391,9 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
             fileDeleteHandeler={fileDeleteHandeler}
             btnType={'primary'}
             formBtn={true}
+            setFilePassword={setFilePassword}
+            password={filePassword}
+            fileUploadHandeler={fileUploadHandeler}
           />
         )}
       </>
