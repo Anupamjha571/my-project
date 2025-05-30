@@ -42,6 +42,9 @@ const FormWrapper = (props) => {
     allFiles,
     setKycErrors,
     kycErrors,
+    setFilePassword,
+    fileUploadHandeler,
+    password,
   } = props;
   const formRef = useRef();
   return (
@@ -214,6 +217,9 @@ const FormWrapper = (props) => {
                 watch={watch}
                 onFileChange={onFileChange}
                 fileDeleteHandeler={fileDeleteHandeler}
+                setFilePassword={setFilePassword}
+                password={password}
+                fileUploadHandeler={fileUploadHandeler}
               />
             );
           }
