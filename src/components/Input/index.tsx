@@ -172,14 +172,14 @@ export const Input = ({
               let maxLength;
 
               if (
-                id?.toLowerCase()?.includes('pan ') ||
+                id?.toLowerCase()?.includes('pan') ||
                 id?.toLowerCase()?.includes('mobile') ||
-                id?.toLowerCase()?.includes('phone ')
+                id?.toLowerCase()?.includes('phone')
               ) {
                 maxLength = 10;
-              } else if (id?.toLowerCase()?.includes('aadhar ')) {
+              } else if (id?.toLowerCase()?.includes('aadhar')) {
                 maxLength = 12;
-              } else if (id?.toLowerCase()?.includes('gst ')) {
+              } else if (id?.toLowerCase()?.includes('gst')) {
                 maxLength = 15;
               }
 
