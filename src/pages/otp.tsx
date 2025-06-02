@@ -352,7 +352,13 @@ const Index = () => {
             +91 {mobileNum}{' '}
             <span
               className="cursor-pointer text-blue-100 underline"
-              onClick={async () => router.push('/login')}
+              onClick={async () =>
+                router.push(
+                  `/login?programId=${
+                    router.query?.programId || cookies?.programId || ''
+                  }`
+                )
+              }
             >
               {' '}
               Edit
