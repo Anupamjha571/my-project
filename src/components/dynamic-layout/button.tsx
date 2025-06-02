@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 
 interface ButtonInterface {
+  id?: string;
   type?: 'button' | 'submit';
   onClick?: React.MouseEventHandler<HTMLButtonElement>;
   btnName: string;
@@ -9,6 +10,7 @@ interface ButtonInterface {
   disabled?: boolean;
 }
 const Button = ({
+  id,
   type,
   onClick,
   disabled = false,
@@ -28,6 +30,7 @@ const Button = ({
 
   return (
     <button
+      id={id || ''}
       disabled={disabled}
       type={type || 'button'}
       onClick={onClick}

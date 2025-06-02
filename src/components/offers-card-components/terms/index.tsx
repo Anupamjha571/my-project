@@ -12,16 +12,20 @@ const TermsNCondition: FC<TermsNConditionProps> = ({
   return (
     <>
       <h1
-        className="my-3 text-xs font-bold text-blue-900"
+        className='my-3 text-xxs font-medium text-blue-900'
         onClick={() => setViewTerms(!viewTerms)}
       >
         Terms and Condition applied*
       </h1>
       {viewTerms && (
-        <ul className="pb-24">
+        <ul className='bg-white-0 p-3 flex flex-col gap-3 rounded-lg'>
           {data?.points?.map((ele: string, i: number) => (
-            <li className="my-3 text-xs font-normal text-gray-0" key={i}>
-              {ele}
+            <li
+              className='text-xxs font-normal  items-center text-black-10 flex gap-2'
+              key={i}
+            >
+              <div className='h-1 w-1 bg-black-10 rounded-full' />
+              <header className='w-full'>{ele}</header>
             </li>
           ))}
         </ul>

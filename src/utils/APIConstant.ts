@@ -82,3 +82,6 @@ export const CREATE_PROFILE = `${LEAD_SERVICE}/userProfile/default`;
 export const GET_PROFILE_DATA = `${process.env.NEXT_PUBLIC_LEAD}/lead/dashboard/profile`;
 
 export const NOTIFICATION_LEADS = `${process.env.NEXT_PUBLIC_LEAD}/lead/notifications`;
+
+export const GET_COUPONS_OFFERS = `${MASTER_CONFIG_V1}/coupon/promocode/offers`;
+export const GET_COUPONS_DISCOUNT = `${MASTER_CONFIG_V1}/coupon/promocode`;
