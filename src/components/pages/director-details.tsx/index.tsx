@@ -186,7 +186,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
     };
 
     const newBody = [...directors]?.map((ele) => ({
-      id: ele?.id?.trim(),
+      id: ele?.id,
       aadharNumber: ele?.aadharNumber?.trim(),
       dob: formatDate(ele?.dob),
       email: ele?.email?.trim(),
