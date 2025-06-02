@@ -3,12 +3,14 @@ import React from 'react';
 import { useCookies } from 'react-cookie';
 
 import CongratsUser from '@/components/congratsUser';
+import useWindowDimensions from '@/hooks/useWindowDimensions';
 import { CookieNames } from '@/utils/constants';
 import { callFlutterHandlers } from '@/utils/helper';
 
 const ReviewScreen = () => {
   const router = useRouter();
   const [cookies] = useCookies(CookieNames);
+  const { isDesktopView } = useWindowDimensions();
 
   const handleClick = async () => {
     if (window.flutter_inappwebview) {
@@ -23,7 +25,7 @@ const ReviewScreen = () => {
         token: cookies?.token,
         userId: cookies?.profileId || cookies?.userId,
         version: 'v2',
-        route: '/',
+        route: isDesktopView ? '/' : '/loans',
         refreshToken: cookies?.refreshToken || '',
       },
     });
