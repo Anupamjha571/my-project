@@ -1,6 +1,6 @@
 /* eslint-disable no-nested-ternary */
 import { useRouter } from 'next/router';
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
@@ -232,7 +232,6 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
         setForm([...newArr]);
       } catch (e) {
       } finally {
-        e.target.value = '';
         setFileUploadLoader(false);
         const newArr = [...form]?.map((ele) => {
           return { ...ele, passwordOption: false };
