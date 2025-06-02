@@ -710,3 +710,15 @@ export function getCookieValue(name: string) {
   const cookie = cookies.find((c) => c.startsWith(`${name}=`));
   return cookie ? decodeURIComponent(cookie.split('=')[1]) : null;
 }
+
+export async function oneAppCallback({ flow, intent, args }) {
+  try {
+    if (window?.flutter_inappwebview?.oneAppCallBack) {
+      window.flutter_inappwebview.oneAppCallback({ flow, intent, args });
+    } else {
+      console.error('window.flutter_inappwebview.oneAppCallback not found');
+    }
+  } catch (error) {
+    console.error('Error while calling one app call back');
+  }
+}

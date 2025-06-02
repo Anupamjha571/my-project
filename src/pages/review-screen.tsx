@@ -5,7 +5,7 @@ import { useCookies } from 'react-cookie';
 import CongratsUser from '@/components/congratsUser';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
 import { CookieNames } from '@/utils/constants';
-import { callFlutterHandlers } from '@/utils/helper';
+import { callFlutterHandlers, oneAppCallback } from '@/utils/helper';
 
 const ReviewScreen = () => {
   const router = useRouter();
@@ -14,9 +14,17 @@ const ReviewScreen = () => {
 
   const handleClick = async () => {
     if (window.flutter_inappwebview) {
-      callFlutterHandlers({
-        proceedToDashboard: true,
-      });
+      if (window?.flutter_inappwebview?.oneAppCallBack) {
+        oneAppCallback({
+          flow: 'LENDING_FLOW',
+          intent: 'CLOSE_WEB_VIEW',
+          args: '',
+        });
+      } else {
+        callFlutterHandlers({
+          proceedToDashboard: true,
+        });
+      }
     }
     // if (cookies?.version === 'v1')
     await router.push({
