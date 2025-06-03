@@ -69,7 +69,7 @@ const PendingProfiles = ({ layout }) => {
             {profilesData?.map((ele: CardTypes, index: number) => (
               <div
                 key={index}
-                className="rounded-[22px] border border-solid border-gray-c10 p-5"
+                className="rounded-[22px] border border-solid border-gray-c10 bg-white-0  p-5"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex size-11 items-center justify-center rounded-[50px] border border-solid border-[#C8C8C840]">

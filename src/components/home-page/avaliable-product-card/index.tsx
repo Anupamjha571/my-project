@@ -54,7 +54,7 @@ const AvaliableProductcard: React.FC<AvaliableProductTypes> = ({
               {renderData?.map((data, index) => (
                 <div
                   key={index}
-                  className="rounded-[22px] border border-solid border-gray-c10 p-5"
+                  className="rounded-[22px] border border-solid border-gray-c10 bg-white-0 p-5"
                 >
                   <div className="flex items-center justify-between">
                     <Image

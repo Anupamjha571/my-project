@@ -59,7 +59,7 @@ const ActiveProductCard: React.FC<ActiveProductTypes> = ({
 
   return (
     <>
-      <div className="col-span-1 rounded-[22px] border border-solid border-gray-c10 p-5">
+      <div className="col-span-1 rounded-[22px] border border-solid border-gray-c10 bg-white-0 p-5">
         <div className="flex items-center gap-4">
           <Image
             src={data?.icon}
