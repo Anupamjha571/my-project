@@ -15,6 +15,13 @@ const ReviewScreen = () => {
       callFlutterHandlers({
         proceedToDashboard: true,
       });
+      window.location.href = `${
+        process.env.NEXT_PUBLIC_MERCHANT_V1
+      }/auth?token=${cookies?.token}&userId=${cookies?.userId}&refreshToken=${
+        cookies?.refreshToken
+      }&version=${cookies?.version}&route=/loans&source=${
+        cookies?.source || ''
+      }`;
       return;
     }
     // if (cookies?.version === 'v1')
