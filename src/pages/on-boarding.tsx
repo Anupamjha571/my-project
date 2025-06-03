@@ -113,13 +113,23 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 
     if (data?.payload?.page?.category === undefined) {
       if (window.flutter_inappwebview) {
-        window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${cookies?.token}&userId=${cookies?.userId}&refreshToken=${cookies?.refreshToken}&version=${cookies?.version}&route=/loans`;
+        window.location.href = `${
+          process.env.NEXT_PUBLIC_MERCHANT_V1
+        }/auth?token=${cookies?.token}&userId=${cookies?.userId}&refreshToken=${
+          cookies?.refreshToken
+        }&version=${cookies?.version}&route=/loans&source=${
+          cookies?.source || ''
+        }`;
         // callFlutterHandlers({
         //   proceedToDashboard: true,
         // });
         return;
       }
-      window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${cookies?.token}&userId=${cookies?.userId}&refreshToken=${cookies?.refreshToken}&version=${cookies?.version}&route=/`;
+      window.location.href = `${
+        process.env.NEXT_PUBLIC_MERCHANT_V1
+      }/auth?token=${cookies?.token}&userId=${cookies?.userId}&refreshToken=${
+        cookies?.refreshToken
+      }&version=${cookies?.version}&route=/&source=${cookies?.source || ''}`;
     }
   }, [data?.payload?.page?.category, cookies, isDesktopView]);
 
