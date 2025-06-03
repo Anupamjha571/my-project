@@ -1,6 +1,6 @@
 /* eslint-disable no-nested-ternary */
 import { useRouter } from 'next/router';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
@@ -28,7 +28,7 @@ const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
   const { isDesktopView } = useWindowDimesions();
   const [errorfetchItr, loaderFetchItr, sendFetchItrReq] = useNewHttp();
   const [errorSendReq, loader, sendPostRequest] = useNewHttp();
-
+  const [form, setForm] = useState(ItrDetailsConstants);
   const loading = loaderFetchItr || loader;
 
   const {
@@ -120,7 +120,17 @@ const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
         ...allFields,
         userName: data?.payload?.meta?.pan,
       });
-    }
+      const newForm = [...form]?.map((ele) => {
+        if (ele?.id === 'userName') {
+          return {
+            ...ele,
+            disabled: true,
+          };
+        }
+        return { ...ele };
+      });
+      setForm([...newForm]);
+    } else setForm(ItrDetailsConstants);
   }, [data?.payload?.meta]);
 
   return (
@@ -142,7 +152,7 @@ const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
             <div className="mt-8">
               <FormWrapper
                 btnText={'Confirm & Proceed'}
-                form={ItrDetailsConstants}
+                form={form}
                 errors={errors}
                 btnType="primary"
                 register={register}
@@ -175,7 +185,7 @@ const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
             <div className="mt-8 w-1/2">
               <FormWrapper
                 btnText={'Confirm & Proceed'}
-                form={ItrDetailsConstants}
+                form={form}
                 errors={errors}
                 btnType="secondary"
                 register={register}
