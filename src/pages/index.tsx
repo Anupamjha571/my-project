@@ -80,7 +80,7 @@ const Home = () => {
             <DynamicHomePage
               isLoading={isLoading}
               pageData={pageData}
-              className="h-full overflow-auto"
+              className="h-full overflow-hidden"
             />
           </div>
         </div>
