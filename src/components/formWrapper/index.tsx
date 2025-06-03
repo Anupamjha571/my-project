@@ -49,8 +49,8 @@ const FormWrapper = (props) => {
   const formRef = useRef();
   return (
     <form
+      className="relative pb-10"
       ref={formRef}
-      className="relative"
       onSubmit={(e) => {
         e.preventDefault();
         if (Object.keys(errors).length === 0) {
@@ -275,6 +275,7 @@ const FormWrapper = (props) => {
                       value ? 'px-2' : ''
                     } border-none outline-none`}
                     id={item?.id}
+                    disabled={item?.disabled}
                     {...register(item?.id, {
                       required: item?.form?.required || false,
                       validate: (value) => {

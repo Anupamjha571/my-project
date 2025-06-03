@@ -114,6 +114,7 @@ export interface OnBoardingProps {
       enachPageUrl: string;
       prvPageId: string;
       prePageEnable: boolean;
+      allowSkip: boolean;
       loiSummary: {
         lenderName: string;
         borrowerName: string;

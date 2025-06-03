@@ -17,6 +17,7 @@ import CKyc from '@/components/pages/c-kyc';
 import DirectorDetails from '@/components/pages/director-details.tsx';
 import ESign from '@/components/pages/e-sign';
 import KfsSign from '@/components/pages/kfs-sign';
+import KycDetails from '@/components/pages/kyc-details';
 import LoiSummary from '@/components/pages/loi-summary';
 import MandateSign from '@/components/pages/mandate-sign';
 import ProcessingFees from '@/components/pages/processing-fees';
@@ -47,6 +48,7 @@ import {
 } from '@/utils/constants';
 import {
   callFlutterHandlers,
+  disableField,
   fetchWithAuth,
   formatObBoardingBody,
   parseCookies,
@@ -108,7 +110,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
         cookies?.profileId || cookies?.userId
       }&refreshToken=${cookies?.refreshToken}&version=${
         cookies?.version
-      }&route=/farmer-details`;
+      }&route=/farmer-details&source=${cookies?.source || ''}`;
     }
 
     if (data?.payload?.page?.category === undefined) {
@@ -137,6 +139,10 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     const category = data?.payload?.page?.category?.toLowerCase();
 
     console.log(data?.payload);
+
+    if (category?.includes('kycdetail') && !data?.payload?.digioKycResponse) {
+      return <KycDetails data={data} />;
+    }
 
     if (category?.includes('promoter')) {
       return <DirectorDetails data={data} />;
@@ -172,6 +178,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 
   useEffect(() => {
     const apiFields = data?.payload?.page?.fields;
+    console.log(data?.payload);
 
     if (!apiFields?.length) return;
 
@@ -221,6 +228,9 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 files: rest?.value,
                 docType: rest?.docType,
                 docCount: rest?.docCount,
+                minCount: rest?.minCount,
+                regex: rest?.regex ? new RegExp(rest?.regex) : '',
+                regexMessage: rest?.regexMessage || '',
               },
             ];
         }
@@ -277,7 +287,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     if (apiRes?.payload?.nextPageId) {
       await router.replace({
         pathname: `/on-boarding`,
-        query: { pageId: '' },
+        query: { pageId: apiRes?.payload?.nextPageId || '' },
       });
       reset({});
       toast.success('Details Submitted Successfully');
@@ -344,6 +354,28 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
       // console.log({ kycDocs, kycFields });
 
       // return;
+
+      sendPostRequest?.(
+        `${USER_PROFILE_SAVE}${cookies?.userId}`,
+        'POST',
+        body,
+        getPostRes
+      );
+    },
+    [loader, fields, data, cookies, sendPostRequest, getPostRes]
+  );
+
+  const onSkipHandeler = useCallback(
+    (skipPage: boolean) => {
+      if (loader) return;
+
+      const body = {
+        data: null,
+        pageId: data?.payload?.pageId,
+        pageCategory: data?.payload?.page?.category,
+        prvPageId: data?.payload?.page?.prvPageId,
+        skipPage,
+      };
 
       sendPostRequest?.(
         `${USER_PROFILE_SAVE}${cookies?.userId}`,
@@ -430,7 +462,24 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
           'GET',
           null,
           (apiData) => {
+            if (apiData?.errorCode === 429) {
+              setError(gstKey, {
+                type: 'custom',
+                message: apiData?.appErrorTitle,
+              });
+              return;
+            }
+
             const updatedValues = { ...filedValues };
+
+            if (apiData?.payload?.gstInStatus === 'Cancelled') {
+              setError(gstKey, {
+                type: 'custom',
+                message: 'GST status cancelled',
+              });
+              return;
+            }
+
             if (apiData?.payload?.valid === false) {
               setError(gstKey, {
                 type: 'custom',
@@ -447,12 +496,14 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
               return;
             }
             clearErrors(gstKey);
-
+            let newFields = [...fields];
             if (apiData?.payload?.valid === true) {
               Object.keys(filedValues).forEach((k) => {
                 if (k?.toLowerCase().includes('pan_')) {
+                  newFields = disableField(newFields, true, k);
                   updatedValues[k] = gstValue.slice(2, 12);
                 } else if (k?.toLowerCase().includes('name'?.toLowerCase())) {
+                  newFields = disableField(newFields, true, k);
                   updatedValues[k] =
                     apiData?.payload?.tradeName || apiData?.payload?.trade_name;
                 } else if (
@@ -466,10 +517,12 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                     apiData?.payload?.constitution_of_business?.toLowerCase() ??
                     apiData?.payload?.businessType?.toLowerCase();
 
+                  newFields = disableField(newFields, true, k);
                   updatedValues[k] = businessType;
                 }
               });
             }
+            setFields([...newFields]);
 
             reset(updatedValues);
           }
@@ -630,6 +683,16 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
           title={headings}
           loader={Boolean(loader || fileUploadLoader)}
         >
+          {data?.payload?.allowSkip ? (
+            <a
+              onClick={() => onSkipHandeler(true)}
+              className="mt-4 flex justify-end text-sm font-medium underline"
+            >
+              Skip
+            </a>
+          ) : (
+            ''
+          )}
           {renderComponent() ? (
             renderComponent()
           ) : (
@@ -679,6 +742,16 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
               });
             }}
           >
+            {data?.payload?.allowSkip ? (
+              <a
+                onClick={() => onSkipHandeler(true)}
+                className="flex justify-end text-sm font-medium underline"
+              >
+                Skip
+              </a>
+            ) : (
+              ''
+            )}
             {renderComponent() ? (
               renderComponent()
             ) : (
@@ -722,7 +795,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const cookies = parseCookies(context.req);
 
   const url = attachParams(GET_PAGE, {
-    userProfileId: cookies?.profileId || cookies?.userId || '',
+    userProfileId: cookies?.userId || '',
     pageId: context.query?.pageId || '',
     pcId: cookies?.programId || '',
     // accId: cookies?.userId || '',
@@ -735,7 +808,13 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   if (data?.props?.data?.payload?.product === 'AGRO') {
     return {
       redirect: {
-        destination: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${cookies?.token}&userId=${cookies?.userId}&refreshToken=${cookies?.refreshToken}&version=${cookies?.version}&route=/farmer-details`,
+        destination: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${
+          cookies?.token
+        }&userId=${cookies?.userId}&refreshToken=${
+          cookies?.refreshToken
+        }&version=${cookies?.version}&route=/farmer-details&source=${
+          cookies?.source || ''
+        }`,
         permanent: false,
       },
     };
