@@ -20,13 +20,13 @@ interface IntroProps {
 
 const Intro: React.FC<IntroProps> = ({ ele, onApplyNow }) => {
   return (
-    <div className="flex justify-between rounded-[22px] bg-white-0 p-6 text-black-c5 gap-6 items-center">
+    <div className="flex items-center justify-between gap-6 rounded-[22px] bg-blue-c6 p-6 text-black-c5">
       <div className="basis-[55%]">
         <label className="text-base font-normal">Introducing</label>
         <h1 className="mb-3 mt-6 text-2xl font-medium">{ele?.t}</h1>
         <p className="mb-12 text-xl font-normal">{ele?.st}</p>
 
-        <label className="text-lg font-semibold">{ele?.question}</label>
+        <label className="text-base font-medium">{ele?.question}</label>
         <div className="mt-8 grid grid-cols-2 gap-6">
           {ele?.cts?.map((cardData, i: number) => (
             <div className="col-span-1 flex gap-3" key={i}>
@@ -51,7 +51,7 @@ const Intro: React.FC<IntroProps> = ({ ele, onApplyNow }) => {
           />
         </div>
       </div>
-      <div className="w-96 h-72 object-center basis-2/5">
+      <div className="h-72 w-96 basis-2/5 object-center">
         <Image
           src={ele?.icon}
           alt="Hero Logo"
