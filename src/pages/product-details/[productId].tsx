@@ -201,7 +201,7 @@ const ProductDetails = () => {
       accId: cookies?.userId,
       productType: router?.query?.productId,
     });
-    sendGetProfileReq(url.href, 'POST', null, getProfileRes);
+    sendGetProfileReq(url.href, 'GET', null, getProfileRes);
   };
 
   return (
