@@ -135,15 +135,17 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
     );
   };
 
-  const fileUploadHandeler = async () => {
+  const fileUploadHandeler = async (inputFile: File) => {
+    const newFile = inputFile || file;
+
     const formData = new FormData();
-    formData.append('file', file);
+    formData.append('file', newFile);
     formData.append('docType', 'BANK_STATEMENT');
     formData.append('password', filePassword);
 
     const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50 MB
 
-    if (file && file.size > MAX_FILE_SIZE) {
+    if (newFile && newFile.size > MAX_FILE_SIZE) {
       toast.error('File size should not exceed 50 MB');
       const newArr = [...form]?.map((ele) => {
         return { ...ele, passwordOption: false };
@@ -153,7 +155,7 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
       return;
     }
 
-    if (file && file.size < MAX_FILE_SIZE) {
+    if (newFile && newFile.size < MAX_FILE_SIZE) {
       setFileUploadLoader(true);
       const docUploadUrl = attachParams(DOC_UPLOAD_URL, {
         userId: cookies?.userId,
@@ -258,7 +260,7 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
             });
             setForm([...newArr]);
           } else {
-            fileUploadHandeler(file);
+            fileUploadHandeler(inputFile);
           }
         });
       };
