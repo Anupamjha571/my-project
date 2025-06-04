@@ -1,5 +1,6 @@
 import Lottie from 'lottie-web';
 import Image from 'next/image';
+import { useRouter } from 'next/router';
 import React, { useCallback, useEffect, useRef } from 'react';
 import { useCookies } from 'react-cookie';
 import toast from 'react-hot-toast';
@@ -18,6 +19,7 @@ import { CookieNames, SuccessText } from '@/utils/constants';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 
 const SuccessCard: React.FC<OnBoardingProps> = ({ data }) => {
+  const router = useRouter();
   const lottieContainerRef = useRef<HTMLDivElement | null>(null);
   const { isDesktopView } = useWindowDimensions();
   const [cookies] = useCookies(CookieNames);
@@ -26,11 +28,11 @@ const SuccessCard: React.FC<OnBoardingProps> = ({ data }) => {
   async function getPostRes(apiRes: any) {
     if (apiRes?.payload) {
       if (isDesktopView) {
-        window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/`;
+        await router.push('/');
         return;
       }
       if (!isDesktopView) {
-        window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/loans`;
+        await router.push('/loans');
         return;
       }
     }

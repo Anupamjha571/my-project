@@ -27,16 +27,16 @@ const ReviewScreen = () => {
       }
     }
     // if (cookies?.version === 'v1')
-    await router.push({
-      pathname: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth`,
-      query: {
-        token: cookies?.token,
-        userId: cookies?.profileId || cookies?.userId,
-        version: 'v2',
-        route: isDesktopView ? '/' : '/loans',
-        refreshToken: cookies?.refreshToken || '',
-      },
-    });
+    // await router.push({
+    //   pathname: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth`,
+    //   query: {
+    //     token: cookies?.token,
+    //     userId: cookies?.profileId || cookies?.userId,
+    //     version: 'v2',
+    //     route: isDesktopView ? '/' : '/loans',
+    //     refreshToken: cookies?.refreshToken || '',
+    //   },
+    // });
     // else
     await router.push('/');
   };
