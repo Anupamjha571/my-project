@@ -172,7 +172,7 @@ export const Input = ({
               let maxLength;
 
               if (
-                id?.toLowerCase()?.includes('pan') ||
+                id?.toLowerCase()?.includes('pan_') ||
                 id?.toLowerCase()?.includes('mobile') ||
                 id?.toLowerCase()?.includes('phone')
               ) {
@@ -182,6 +182,7 @@ export const Input = ({
               } else if (id?.toLowerCase()?.includes('gst')) {
                 maxLength = 15;
               }
+              console.log({ maxLength });
 
               if (maxLength) {
                 e.currentTarget.value = value.slice(0, maxLength);
