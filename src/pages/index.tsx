@@ -1,3 +1,4 @@
+import { useRouter } from 'next/router';
 import React, { useEffect } from 'react';
 import { useCookies } from 'react-cookie';
 
@@ -13,6 +14,7 @@ import FetchApi from '@/utils/FetchApi';
 import { callFlutterHandlers } from '@/utils/helper';
 
 const Home = () => {
+  const router = useRouter();
   const { isDesktopView } = useWindowDimensions();
   const [cookies] = useCookies(CookieNames);
 
@@ -21,8 +23,9 @@ const Home = () => {
       callFlutterHandlers({
         proceedToDashboard: true,
       });
+      if (cookies.source === 'mobile_app') router.push('/loans');
     }
-  }, []);
+  }, [cookies.source]);
 
   const fetchPageData = async () => {
     return FetchApi(HOME_PAGE_LAYOUT, 'GET', {
