@@ -952,7 +952,7 @@ export const goldLoanFormObject = [
       { label: 'No', value: false },
     ],
     form: {
-      required: 'Field is required',
+      required: 'Info. is required',
     },
   },
   {
