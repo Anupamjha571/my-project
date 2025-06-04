@@ -520,6 +520,12 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 
                   newFields = disableField(newFields, true, k);
                   updatedValues[k] = businessType;
+                } else if (k?.toLowerCase().includes('incorporationdate')) {
+                  const input = apiData?.payload?.dateOfRegistration;
+                  const [day, month, year] = input.split(/[/-]/);
+                  const formatted = `${year}-${month}-${day}`;
+                  newFields = disableField(newFields, true, k);
+                  updatedValues[k] = formatted;
                 }
               });
             }
