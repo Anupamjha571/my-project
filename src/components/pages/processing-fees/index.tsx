@@ -33,14 +33,16 @@ const ProcessingFees: React.FC<OnBoardingProps> = ({ data }) => {
     const renderData = {
       'Credit Limit':
         res?.creditLimit !== null
-          ? `RS  ${formatCurrency(res?.creditLimit)}`
-          : '-',
+          ? `Rs  ${formatCurrency(res?.creditLimit)}`
+          : '0',
       'Processing Fees (%)':
-        res?.processingFee !== null ? `${res?.processingFee} %` : '-',
+        res?.processingFee !== null ? `${res?.processingFee} %` : '0 %',
+      'GST (18% on Fee)':
+        res?.gstAmount !== null ? `Rs  ${formatCurrency(res?.gstAmount)}` : '0',
       'Total Payable':
         res?.totalPayable !== null
           ? `Rs  ${formatCurrency(res?.totalPayable)}`
-          : '-',
+          : '0',
     };
     setPgData(res?.pgOrderRequest);
     setProcessingData(renderData);
