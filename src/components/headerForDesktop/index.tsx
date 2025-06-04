@@ -6,18 +6,32 @@ import { useCookies } from 'react-cookie';
 import KredmintLogo from '@/public/kredmint-logo.svg';
 import LogoutSvg from '@/public/logout.svg';
 import ProfileLogo from '@/public/profile.svg';
+import { LOG_OUT } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
+import FetchApi from '@/utils/FetchApi';
+import { callFlutterHandlers } from '@/utils/helper';
 
 const Header = () => {
   const router = useRouter();
-  const [_, setCookie, removeCookie] = useCookies(CookieNames);
+  const [cookies, setCookie, removeCookie] = useCookies(CookieNames);
   const [showTooltip, setShowTooltip] = useState(false);
 
   const onLogoutHandeler = async () => {
-    CookieNames.forEach((cookie) => {
-      removeCookie(cookie, { path: '/' });
+    const res = await FetchApi(LOG_OUT, 'POST', {
+      Authorization: `Bearer ${cookies?.token}`,
     });
-    await router.replace('/login');
+    if (res?.payload) {
+      if (window.flutter_inappwebview) {
+        callFlutterHandlers({
+          logout: true,
+        });
+      }
+      CookieNames.forEach((cookie) => {
+        removeCookie(cookie, { path: '/' });
+      });
+      await router.replace('/login');
+    }
+    // await router.replace('/login');
   };
 
   return (

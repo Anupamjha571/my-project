@@ -1,6 +1,6 @@
 /* eslint-disable no-nested-ternary */
 import { useRouter } from 'next/router';
-import React, { useCallback, useState } from 'react';
+import React, { useState } from 'react';
 import { useCookies } from 'react-cookie';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
@@ -81,9 +81,9 @@ const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
     submitHandler(submitData);
   }
 
-  const onFetchGstSubmit = async (e) => {
+  const onFetchGstSubmit = async () => {
     if (loading) return;
-    e.preventDefault();
+    // e.preventDefault();
     const allFields = watch();
 
     if (allFields?.email?.trim() === '') {
