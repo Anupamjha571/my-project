@@ -75,6 +75,7 @@ module.exports = {
           c4: '#E7F2FB',
           c5: '#E9F0FF',
           c6: '#E9F2FC',
+          c7: '#1E3252',
         },
         white: {
           0: '#FFFFFF',

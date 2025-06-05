@@ -69,7 +69,7 @@ const PendingProfiles = ({ layout }) => {
             {profilesData?.map((ele: CardTypes, index: number) => (
               <div
                 key={index}
-                className="rounded-[22px] bg-white-0  p-5"
+                className="rounded-[11px] bg-white-0  p-5"
                 style={{
                   boxShadow: '0px 2px 5.2px 0px rgba(218, 218, 218, 0.25)',
                 }}
@@ -89,7 +89,7 @@ const PendingProfiles = ({ layout }) => {
                   </label>
                 </div>
                 <div className="pt-6">
-                  <h4 className="text-base font-medium text-black-c4">
+                  <h4 className="text-base font-medium text-blue-c7">
                     {ele?.programName
                       ? TitleCaseCapitalize(ele?.programName)
                       : ''}

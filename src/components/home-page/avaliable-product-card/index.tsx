@@ -54,7 +54,7 @@ const AvaliableProductcard: React.FC<AvaliableProductTypes> = ({
               {renderData?.map((data, index) => (
                 <div
                   key={index}
-                  className="rounded-[22px] bg-white-0 p-5"
+                  className="rounded-[11px] bg-white-0 p-5"
                   style={{
                     boxShadow: '0px 2px 5.2px 0px rgba(198, 198, 198, 0.25)',
                   }}
@@ -74,7 +74,7 @@ const AvaliableProductcard: React.FC<AvaliableProductTypes> = ({
                     ) : null}
                   </div>
                   <div className="pt-6">
-                    <h4 className="text-base font-medium text-black-c4">
+                    <h4 className="text-base font-medium text-blue-c7">
                       {data?.t ? TitleCaseCapitalize(data?.t) : ''}
                     </h4>
                     <p className="text-sm font-normal text-gray-c9">

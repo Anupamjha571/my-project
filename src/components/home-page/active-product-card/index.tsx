@@ -59,7 +59,7 @@ const ActiveProductCard: React.FC<ActiveProductTypes> = ({
   return (
     <>
       <div
-        className="col-span-1 rounded-[22px] bg-white-0 p-5"
+        className="col-span-1 rounded-[11px] bg-white-0 p-5"
         style={{ boxShadow: '0px 2px 5.2px 0px rgba(198, 198, 198, 0.25)' }}
       >
         <div className="flex items-center justify-between">
@@ -71,7 +71,7 @@ const ActiveProductCard: React.FC<ActiveProductTypes> = ({
               height={31}
               className="size-[31px]"
             />
-            <h1 className="text-sm font-medium text-black-c4">
+            <h1 className="text-sm font-medium text-blue-c7">
               {data?.title ? capitalize(data?.title) : ''}
             </h1>
           </div>
