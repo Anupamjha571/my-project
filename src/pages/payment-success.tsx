@@ -36,10 +36,9 @@ const successData = {
   inprocess: {
     bgColor: 'bg-yellow-50',
     icon: ErrorSvg,
-    heading: 'Payment Failed',
+    heading: 'Payment In Process',
     headingColor: 'text-red-100',
-    description:
-      'Something went wrong while processing your request. Please check your internet connection or ensure your payment details are correct, and try again.',
+    description: `Your payment wasn’t completed because it was cancelled. Double-check your connection or payment information and try again if needed.`,
     descriptionColor: 'text-gray-1000',
     bodyIcon: FailedCheckIcon,
   },
@@ -79,7 +78,7 @@ const PaymentSuccessScreen = ({ status, data }) => {
               dataToShow?.headingColor || ''
             }  text-2xl font-medium`}
           >
-            {dataToShow?.heading}
+            {data?.title ? data?.title : dataToShow?.heading}
           </header>
         </div>
         <header
@@ -87,7 +86,7 @@ const PaymentSuccessScreen = ({ status, data }) => {
             dataToShow?.descriptionColor || 'text-white-0'
           } text-sm font-light leading-5`}
         >
-          {dataToShow?.description}
+          {data?.subTitle ? data?.subTitle : dataToShow?.description}
         </header>
       </div>
       <div className="mt-10 flex animate-popBounce items-center justify-center">
