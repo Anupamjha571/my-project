@@ -16,15 +16,38 @@ interface ActiveProductProps {
 }
 
 const ShimmerCard = () => (
-  <div className="col-span-1 w-[328px] animate-pulse rounded-[11px] border border-solid border-gray-300 p-5 xl:w-[368px]">
-    <div className="mb-5">
+  <div
+    className="col-span-1 animate-pulse rounded-[11px] bg-white-0 p-5"
+    style={{ boxShadow: '0px 2px 5.2px 0px rgba(198, 198, 198, 0.25)' }}
+  >
+    <div className="flex items-center justify-between">
+      <div className="flex items-center gap-4">
+        <div className="size-[31px] rounded-full bg-gray-200" />
+        <div className="h-4 w-24 rounded bg-gray-200" />
+      </div>
+      <div className="h-6 w-14 rounded bg-gray-200" />
+    </div>
+
+    <hr className="mt-4" />
+
+    <div className="mt-4 flex items-center justify-between">
+      <div className="size-36 rounded-full bg-gray-200" />
+
       <div className="flex flex-col gap-3">
-        <div className="h-[69px] w-[63px] rounded-md bg-gray-300" />
-        <div className="h-4 w-3/4 rounded bg-gray-300" />
-        <div className="h-3 w-1/2 rounded bg-gray-200" />
+        <div className="flex items-center gap-2">
+          <div className="size-3 rounded-full bg-gray-200" />
+          <div className="h-3 w-20 rounded bg-gray-200" />
+          <div className="h-4 w-16 rounded bg-gray-200" />
+        </div>
+        <div className="flex items-center gap-2">
+          <div className="size-3 rounded-full bg-gray-200" />
+          <div className="h-3 w-20 rounded bg-gray-200" />
+          <div className="h-4 w-16 rounded bg-gray-200" />
+        </div>
       </div>
     </div>
-    <div className="h-9 w-full rounded-md bg-gray-300" />
+
+    <div className="mt-4 h-8 w-24 rounded bg-gray-200" />
   </div>
 );
 

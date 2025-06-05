@@ -10,7 +10,6 @@ import { CookieNames } from '@/utils/constants';
 import { formatCurrency, TitleCaseCapitalize } from '@/utils/helper';
 
 import Heading from '../heading';
-import { ShimmerCard } from '../shimmer-card';
 
 interface CardTypes {
   logo: string;
@@ -25,6 +24,31 @@ interface CardTypes {
     disable: boolean;
   };
 }
+
+const ShimmerProgramCard = () => {
+  return (
+    <div
+      className="animate-pulse rounded-[11px] bg-white-0 p-5"
+      style={{
+        boxShadow: '0px 2px 5.2px 0px rgba(218, 218, 218, 0.25)',
+      }}
+    >
+      <div className="flex items-center justify-between">
+        <div className="flex size-11 items-center justify-center rounded-full border border-[#C8C8C840] bg-gray-200" />
+        <div className="h-5 w-20 rounded bg-gray-200" />
+      </div>
+
+      <div className="space-y-2 pt-6">
+        <div className="h-4 w-36 rounded bg-gray-200" />
+        <div className="h-3 w-48 rounded bg-gray-200" />
+      </div>
+
+      <div className="mt-6">
+        <div className="h-8 w-24 rounded bg-gray-200" />
+      </div>
+    </div>
+  );
+};
 
 const PendingProfiles = ({ layout }) => {
   const router = useRouter();
@@ -58,7 +82,7 @@ const PendingProfiles = ({ layout }) => {
           {Array(3)
             .fill(0)
             ?.map?.((_, i) => (
-              <ShimmerCard key={i} />
+              <ShimmerProgramCard key={i} />
             ))}
         </div>
       )}
