@@ -84,7 +84,7 @@ const PendingProfiles = ({ layout }) => {
                       className="h-4 w-7"
                     />
                   </div>
-                  <label className="flex h-5 items-center justify-center whitespace-nowrap rounded-lg bg-yellow-c2 px-2 py-1 text-xs font-normal text-yellow-c3">
+                  <label className="flex items-center justify-center whitespace-nowrap rounded-[6px] border border-solid border-[#F5ECCE] bg-yellow-c2 px-2 py-1 text-xs font-normal text-yellow-c3">
                     {ele?.title ? capitalize(ele?.title) : ''}
                   </label>
                 </div>

@@ -70,7 +70,7 @@ const Home = () => {
   }
 
   return (
-    <div className="relative h-screen">
+    <div className="relative">
       {isLoading ? (
         <div className="absolute left-2/4 top-2/4">
           <Loader />
