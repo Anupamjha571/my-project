@@ -58,28 +58,38 @@ const ActiveProductCard: React.FC<ActiveProductTypes> = ({
 
   return (
     <>
-      <div className="col-span-1 rounded-[22px] border border-solid border-gray-c10 bg-white-0 p-5">
-        <div className="flex items-center gap-4">
-          <Image
-            src={data?.icon}
-            alt="ProductSvg"
-            width={31}
-            height={31}
-            className="size-[31px]"
-          />
-          <h1 className="text-sm font-medium text-black-c4">
-            {data?.title ? capitalize(data?.title) : ''}
-          </h1>
+      <div
+        className="col-span-1 rounded-[22px] bg-white-0 p-5"
+        style={{ boxShadow: '0px 2px 5.2px 0px rgba(198, 198, 198, 0.25)' }}
+      >
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <Image
+              src={data?.icon}
+              alt="ProductSvg"
+              width={31}
+              height={31}
+              className="size-[31px]"
+            />
+            <h1 className="text-sm font-medium text-black-c4">
+              {data?.title ? capitalize(data?.title) : ''}
+            </h1>
+          </div>
+          <label className="rounded-lg border border-solid border-[#99D583] bg-[#EBFFE4] px-2 py-1 text-xs font-medium text-green-c1">
+            Active
+          </label>
         </div>
 
-        <div className="flex items-center justify-between gap-1">
+        <hr className="mt-4" />
+
+        <div className="flex items-center justify-between">
           <div className="w-36">
             <CircleChart seriesNo={[percentage]} color={`#6290FE`} />
           </div>
           <div className="flex flex-col gap-3">
             <div className="flex items-center gap-2">
               <div className="size-3 rounded-[50px] bg-[#D4E0FF]"></div>
-              <p className="text-xs font-normal opacity-60">Limit Approved</p>
+              <p className="text-xs font-normal opacity-60">Limit approved</p>
               <p className="text-sm font-medium">
                 ₹
                 {walletData?.creditLimit
@@ -89,7 +99,7 @@ const ActiveProductCard: React.FC<ActiveProductTypes> = ({
             </div>
             <div className="flex items-center gap-2">
               <div className="size-3 rounded-[50px] bg-[#477DFF]"></div>
-              <p className="text-xs font-normal opacity-60">Limit Left </p>
+              <p className="text-xs font-normal opacity-60">Limit left </p>
               <p className="text-sm font-medium">
                 ₹
                 {walletData?.availableCredit
@@ -103,6 +113,7 @@ const ActiveProductCard: React.FC<ActiveProductTypes> = ({
           btnType="primary"
           btnName="Manage"
           loader={false}
+          className="!text-xs"
           onClick={() => {
             if (data?.count === 1) {
               setCookie('profileId', data?.userProfileId, { path: '/' });

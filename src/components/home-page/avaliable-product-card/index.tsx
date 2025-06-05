@@ -3,7 +3,7 @@ import Link from 'next/link';
 import React, { useEffect, useState } from 'react';
 
 import RightVector from '@/public/right-vector.svg';
-import { capitalize } from '@/utils/helper';
+import { TitleCaseCapitalize } from '@/utils/helper';
 import type { AvaliableProductTypes } from '@/utils/interfaceConstants';
 
 import Heading from '../heading';
@@ -44,7 +44,7 @@ const AvaliableProductcard: React.FC<AvaliableProductTypes> = ({
         </div>
       )}
       <Heading title={layout?.t} subTitle={layout?.st}>
-        <div className="grid grid-cols-3 gap-14 xl:grid-cols-4">
+        <div className="grid grid-cols-3 gap-12 xl:grid-cols-4">
           {loading || loaderGetProducts ? (
             Array(3)
               .fill(0)
@@ -54,7 +54,10 @@ const AvaliableProductcard: React.FC<AvaliableProductTypes> = ({
               {renderData?.map((data, index) => (
                 <div
                   key={index}
-                  className="rounded-[22px] border border-solid border-gray-c10 bg-white-0 p-5"
+                  className="rounded-[22px] bg-white-0 p-5"
+                  style={{
+                    boxShadow: '0px 2px 5.2px 0px rgba(198, 198, 198, 0.25)',
+                  }}
                 >
                   <div className="flex items-center justify-between">
                     <Image
@@ -72,7 +75,7 @@ const AvaliableProductcard: React.FC<AvaliableProductTypes> = ({
                   </div>
                   <div className="pt-6">
                     <h4 className="text-base font-medium text-black-c4">
-                      {data?.t ? capitalize(data?.t) : ''}
+                      {data?.t ? TitleCaseCapitalize(data?.t) : ''}
                     </h4>
                     <p className="text-sm font-normal text-gray-c9">
                       {data?.st}
@@ -86,7 +89,7 @@ const AvaliableProductcard: React.FC<AvaliableProductTypes> = ({
                     }
                     className="flex items-center gap-2 pt-6 text-xs font-medium text-blue-900"
                   >
-                    <span>View more </span>
+                    <span>Apply now </span>
                     <span>
                       <Image src={RightVector} alt="RightVector" />
                     </span>

@@ -19,6 +19,7 @@ import {
   DirectorDetailsScreenText,
   OnBoardingCardBtnClass,
 } from '@/utils/constants';
+import { formatToDDMMYYYY } from '@/utils/helper';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 
 const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
@@ -339,10 +340,9 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
         filedValues?.name &&
         filedValues?.dob
       ) {
+        const date = formatToDDMMYYYY(filedValues?.dob);
         sendPanCheckReq?.(
-          `${VALIDATE_PAN}?panNumber=${filedValues?.pan?.toUpperCase()}&name=${filedValues?.name?.toUpperCase()}&dob=${
-            filedValues?.dob
-          }`,
+          `${VALIDATE_PAN}?panNumber=${filedValues?.pan?.toUpperCase()}&name=${filedValues?.name?.toUpperCase()}&dob=${date}`,
           'GET',
           null,
           (res) => validate(res, 'pan')

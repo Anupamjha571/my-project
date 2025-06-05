@@ -18,6 +18,19 @@ export const capitalize = (str: string) => {
   return arr?.join(' ');
 };
 
+export const TitleCaseCapitalize = (str: string) => {
+  const arr = str?.split(' ');
+
+  for (let i = 0; i < arr?.length; i += 1) {
+    if (i === 0)
+      arr[i] = arr[i].charAt(0).toUpperCase() + arr[i].slice(1).toLowerCase();
+    else
+      arr[i] = arr[i].charAt(0).toLowerCase() + arr[i].slice(1).toLowerCase();
+  }
+
+  return arr?.join(' ');
+};
+
 export const sendDeeplink = (path: string, query: string) => {
   // const url = `https://merchant-dev.kredmint.in/kredmintlink/${path}?${query}`;
   const url = `kredmintlink://${path}?${query}`;
@@ -721,4 +734,14 @@ export async function oneAppCallback({ flow, intent, args }) {
   } catch (error) {
     console.error('Error while calling one app call back');
   }
+}
+
+export function formatToDDMMYYYY(dateInput: Date) {
+  const date = new Date(dateInput);
+
+  const day = String(date.getDate()).padStart(2, '0');
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const year = date.getFullYear();
+
+  return `${day}/${month}/${year}`;
 }

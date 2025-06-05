@@ -17,7 +17,7 @@ const Accordion: React.FC<AccordinProps> = ({ data }) => {
             name="my-accordion-2"
             defaultChecked={i === 0}
           />
-          <div className="collapse-title text-sm font-medium text-black-1000 sm:text-base">
+          <div className="collapse-title text-sm font-normal text-black-1000 sm:text-base">
             {ele?.ques}
           </div>
           <div className="collapse-content text-xs font-normal text-gray-c9 sm:text-sm">

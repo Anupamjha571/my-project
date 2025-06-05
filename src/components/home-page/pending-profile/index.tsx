@@ -7,7 +7,7 @@ import Button from '@/components/Button';
 import useNewHttp from '@/hooks/useNewHttp';
 import { GET_PROFILE_DATA } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
-import { capitalize, formatCurrency } from '@/utils/helper';
+import { formatCurrency, TitleCaseCapitalize } from '@/utils/helper';
 
 import Heading from '../heading';
 import { ShimmerCard } from '../shimmer-card';
@@ -54,7 +54,7 @@ const PendingProfiles = ({ layout }) => {
   return (
     <>
       {loaderGetPendingProfiles && (
-        <div className="grid grid-cols-3 gap-14 xl:grid-cols-4">
+        <div className="grid grid-cols-3 gap-12 xl:grid-cols-4">
           {Array(3)
             .fill(0)
             ?.map?.((_, i) => (
@@ -65,11 +65,11 @@ const PendingProfiles = ({ layout }) => {
 
       {profilesData?.length ? (
         <Heading title={layout?.t} subTitle={layout?.st}>
-          <div className="grid grid-cols-3 gap-14 xl:grid-cols-4">
+          <div className="grid grid-cols-3 gap-12 xl:grid-cols-4">
             {profilesData?.map((ele: CardTypes, index: number) => (
               <div
                 key={index}
-                className="rounded-[22px] border border-solid border-gray-c4 bg-white-0  p-5"
+                className="rounded-[22px] bg-white-0  p-5"
                 style={{
                   boxShadow: '0px 2px 5.2px 0px rgba(218, 218, 218, 0.25)',
                 }}
@@ -85,12 +85,14 @@ const PendingProfiles = ({ layout }) => {
                     />
                   </div>
                   <label className="flex items-center justify-center whitespace-nowrap rounded-[6px] border border-solid border-[#F5ECCE] bg-yellow-c2 px-2 py-1 text-xs font-normal text-yellow-c3">
-                    {ele?.title ? capitalize(ele?.title) : ''}
+                    {ele?.title ? TitleCaseCapitalize(ele?.title) : ''}
                   </label>
                 </div>
                 <div className="pt-6">
                   <h4 className="text-base font-medium text-black-c4">
-                    {ele?.programName ? capitalize(ele?.programName) : ''}
+                    {ele?.programName
+                      ? TitleCaseCapitalize(ele?.programName)
+                      : ''}
                   </h4>
                   <p className="text-sm font-normal text-gray-c9">
                     {ele?.approvedLimit
@@ -107,7 +109,7 @@ const PendingProfiles = ({ layout }) => {
                     btnType="primary"
                     btnName={`${ele?.cta?.label || ''}`}
                     loader={false}
-                    className={`${
+                    className={`!text-xs ${
                       ele?.cta?.disable
                         ? '!bg-[#E8E8E8] !text-[#94979C]'
                         : '!bg-blue-c5 !text-blue-100'

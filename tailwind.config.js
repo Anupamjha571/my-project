@@ -94,6 +94,7 @@ module.exports = {
           1000: '#7FFFD4',
           10000: '#E2FFDF',
           g1: '#184A01',
+          c1: '#276B0E',
         },
         yellow: {
           0: '#FF9933',
