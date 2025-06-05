@@ -79,7 +79,7 @@ const PaymentSuccessScreen = ({ status, data }) => {
               dataToShow?.headingColor || ''
             }  text-2xl font-medium`}
           >
-            {data?.title}
+            {dataToShow?.heading}
           </header>
         </div>
         <header
@@ -87,7 +87,7 @@ const PaymentSuccessScreen = ({ status, data }) => {
             dataToShow?.descriptionColor || 'text-white-0'
           } text-sm font-light leading-5`}
         >
-          {data?.subTitle}
+          {dataToShow?.description}
         </header>
       </div>
       <div className="mt-10 flex animate-popBounce items-center justify-center">
