@@ -247,11 +247,18 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
 
   const getPincodeRes = async (data) => {
     const apiData = await data;
-    reset({
-      ...filedValues,
-      city: apiData?.payload?.division,
-      state: apiData?.payload?.state,
-    });
+    reset(
+      {
+        ...filedValues,
+        city: apiData?.payload?.division,
+        state: apiData?.payload?.state,
+      },
+      {
+        keepErrors: true,
+        keepDirty: true,
+        keepTouched: true,
+      }
+    );
   };
 
   useEffect(() => {
@@ -318,7 +325,6 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
             type: 'custom',
             message: `Provided dob doesn't align with PAN`,
           });
-          setFields(DirectorDetailsConstants);
           return;
         }
         clearErrors('dob');
@@ -335,10 +341,13 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
         setFields([...newFields]);
       };
 
+      const dateLength = filedValues?.dob?.match(/\d+/g);
+
       if (
         filedValues?.pan?.length > 9 &&
         filedValues?.name &&
-        filedValues?.dob
+        filedValues?.dob &&
+        dateLength?.length === 3
       ) {
         const date = formatToDDMMYYYY(filedValues?.dob);
         sendPanCheckReq?.(
@@ -363,37 +372,58 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
         data?.payload?.meta?.name ||
         data?.payload?.meta?.email)
     ) {
-      reset({
-        ...filedValues,
-        mobile: data?.payload?.meta?.mobile,
-        pan: data?.payload?.meta?.pan,
-        name: data?.payload?.meta?.name,
-        email: data?.payload?.meta?.email,
-      });
+      reset(
+        {
+          ...filedValues,
+          mobile: data?.payload?.meta?.mobile,
+          pan: data?.payload?.meta?.pan,
+          name: data?.payload?.meta?.name,
+          email: data?.payload?.meta?.email,
+        },
+        {
+          keepErrors: true,
+          keepDirty: true,
+          keepTouched: true,
+        }
+      );
     }
   }, [data?.payload?.meta, directors]);
 
   useEffect(() => {
     if (filedValues?.checkbox === true) {
-      reset({
-        ...filedValues,
-        paddressLine1: filedValues?.addressLine1,
-        paddressLine2: filedValues?.addressLine2,
-        paddressLine3: filedValues?.addressLine3,
-        pcity: filedValues?.city,
-        pstate: filedValues?.state,
-        pPincode: filedValues?.pincode,
-      });
+      reset(
+        {
+          ...filedValues,
+          paddressLine1: filedValues?.addressLine1,
+          paddressLine2: filedValues?.addressLine2,
+          paddressLine3: filedValues?.addressLine3,
+          pcity: filedValues?.city,
+          pstate: filedValues?.state,
+          pPincode: filedValues?.pincode,
+        },
+        {
+          keepErrors: true,
+          keepDirty: true,
+          keepTouched: true,
+        }
+      );
     } else if (filedValues?.checkbox === false) {
-      reset({
-        ...filedValues,
-        paddressLine1: '',
-        paddressLine2: '',
-        paddressLine3: '',
-        pcity: '',
-        pstate: '',
-        pPincode: '',
-      });
+      reset(
+        {
+          ...filedValues,
+          paddressLine1: '',
+          paddressLine2: '',
+          paddressLine3: '',
+          pcity: '',
+          pstate: '',
+          pPincode: '',
+        },
+        {
+          keepErrors: true,
+          keepDirty: true,
+          keepTouched: true,
+        }
+      );
     }
   }, [filedValues?.checkbox]);
 
