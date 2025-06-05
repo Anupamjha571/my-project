@@ -105,6 +105,7 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
     const requestId = data?.payload?.digioKycResponse?.access_token?.entity_id;
     const identifier = data?.payload?.digioKycResponse?.customer_identifier;
     const tokenId = data?.payload?.digioKycResponse?.access_token?.id;
+    const callbackUrl = `${process.env.NEXT_PUBLIC_MERCHANT_V2}/on-boarding/?pageId=`;
 
     const url = `${process.env.NEXT_PUBLIC_DIGIO_SDK}/sdk/v10/digio.js/document/esign?requestId=${requestId}&identifier=${identifier}&tokenId=${tokenId}`;
     let isFlutterSuccess = false;
@@ -149,7 +150,8 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
           }
         },
         is_iframe: !cookies?.source,
-        Is_redirection_approach: false,
+        Is_redirection_approach: true, // <--- IMPORTANT
+        redirect_url: callbackUrl,
         logo: 'https://kredmint-public.s3.ap-south-1.amazonaws.com/kredmint_icon.jpg',
         theme: {
           primaryColor: '#AB3498',
