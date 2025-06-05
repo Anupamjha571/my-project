@@ -312,6 +312,16 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
         }
         clearErrors('name');
 
+        if (apiData?.payload?.dobMatched === false) {
+          setError('dob', {
+            type: 'custom',
+            message: `Provided dob doesn't align with PAN`,
+          });
+          setFields(DirectorDetailsConstants);
+          return;
+        }
+        clearErrors('dob');
+
         const newFields = [...fields]?.map((ele) => {
           if (ele?.id === 'name' || ele?.id === 'pan') {
             return {
@@ -324,9 +334,15 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
         setFields([...newFields]);
       };
 
-      if (filedValues?.pan?.length > 9 && filedValues?.name) {
+      if (
+        filedValues?.pan?.length > 9 &&
+        filedValues?.name &&
+        filedValues?.dob
+      ) {
         sendPanCheckReq?.(
-          `${VALIDATE_PAN}?panNumber=${filedValues?.pan?.toUpperCase()}&name=${filedValues?.name?.toUpperCase()}`,
+          `${VALIDATE_PAN}?panNumber=${filedValues?.pan?.toUpperCase()}&name=${filedValues?.name?.toUpperCase()}&dob=${
+            filedValues?.dob
+          }`,
           'GET',
           null,
           (res) => validate(res, 'pan')
@@ -337,7 +353,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
     return () => {
       clearTimeout(cleanTimeout);
     };
-  }, [filedValues?.pan, filedValues?.name]);
+  }, [filedValues?.pan, filedValues?.name, filedValues?.dob]);
 
   useEffect(() => {
     if (
