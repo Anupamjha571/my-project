@@ -10,11 +10,9 @@ import SideBar from '@/components/sidebar';
 import TemplateHeader from '@/components/templeteHeader';
 import useNewHttp from '@/hooks/useNewHttp';
 import HomeSvg from '@/public/homesidebar.svg';
-import InvoiceSvg from '@/public/invoice.svg';
 import LogoutSvg from '@/public/logout.svg';
 import MyCouponSvg from '@/public/my-coupon.svg';
 import PrivacySvg from '@/public/privacy.svg';
-import RepaymentSvg from '@/public/repayment.svg';
 import TermsSvg from '@/public/terms.svg';
 import { LOG_OUT } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
@@ -69,16 +67,16 @@ const GlobalTemplate = (props: IMainProps) => {
       icon: HomeSvg,
       pathName: '/',
     },
-    {
-      fieldName: 'Repayments',
-      icon: RepaymentSvg,
-      pathName: 'repayment',
-    },
-    {
-      fieldName: 'Invoices',
-      icon: InvoiceSvg,
-      pathName: 'invoice-list',
-    },
+    // {
+    //   fieldName: 'Repayments',
+    //   icon: RepaymentSvg,
+    //   pathName: 'repayment',
+    // },
+    // {
+    //   fieldName: 'Invoices',
+    //   icon: InvoiceSvg,
+    //   pathName: 'invoice-list',
+    // },
     {
       fieldName: 'My Coupons',
       icon: MyCouponSvg,
