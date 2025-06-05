@@ -150,8 +150,8 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
           }
         },
         is_iframe: !cookies?.source,
-        Is_redirection_approach: true, // <--- IMPORTANT
-        redirect_url: callbackUrl,
+        Is_redirection_approach: false, // <--- IMPORTANT
+        // redirect_url: callbackUrl,
         logo: 'https://kredmint-public.s3.ap-south-1.amazonaws.com/kredmint_icon.jpg',
         theme: {
           primaryColor: '#AB3498',
