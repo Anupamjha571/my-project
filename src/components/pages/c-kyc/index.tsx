@@ -5,7 +5,9 @@ import toast from 'react-hot-toast';
 
 import Button from '@/components/Button';
 import Loader from '@/components/loader';
+import TextInfo from '@/components/textInfo';
 import useNewHttp from '@/hooks/useNewHttp';
+import LockScreen from '@/public/lockScreen.svg';
 import { UPDATE_KYC, USER_PROFILE_SAVE } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
 import { callFlutterHandlers } from '@/utils/helper';
@@ -13,20 +15,23 @@ import type { OnBoardingProps } from '@/utils/interfaceConstants';
 import { attachParams } from '@/utils/urlHelper';
 
 export const KYCSection = (props) => (
-  <div className="mt-[35%] flex h-[55vh] flex-col items-center justify-between sm:mt-[20%] sm:h-[43vh]">
+  <div className="flex h-[55vh] flex-col items-center justify-between sm:h-[43vh]">
     {/* <Image src={RedirectGif} alt="RedirectGif" /> */}
     <div className="w-full">
+      <TextInfo
+        img={LockScreen}
+        alt="LockScreen"
+        text={`Your data is 100% safe and secure.`}
+        classNName={undefined}
+      />
       <Button
-        className="mb-6"
+        className=""
         btnType="primary"
         btnName={props?.btnName ? props?.btnName : 'Proceed'}
         loader={false}
         onClick={props.handleDigioSubmit}
+        formBtn={true}
       />
-      <label className="flex justify-center gap-2 text-xs font-normal sm:text-sm sm:font-medium">
-        {/* <Image alt="LockSvg" src={LockSvg} /> */}
-        Your data is 100% safe and secure.
-      </label>
     </div>
   </div>
 );
