@@ -43,14 +43,13 @@ const ActiveProductCard: React.FC<ActiveProductTypes> = ({
     if (Object.keys(walletData || {})?.length) {
       setLoader(true);
       const per = Math.round(
-        100 -
-          Number(
-            `${
-              ((walletData?.availableCredit || 0) /
-                (walletData?.creditLimit || 0)) *
-              100
-            }`
-          ) || 0
+        Number(
+          `${
+            ((walletData?.availableCredit || 0) /
+              (walletData?.creditLimit || 0)) *
+            100
+          }`
+        ) || 0
       );
       setPercentage(per);
       setLoader(false);
