@@ -525,6 +525,17 @@ export const DirectorDetailsConstants = [
     span: 'two',
   },
   {
+    label: 'DOB As Per PAN',
+    type: 'date',
+    inputType: 'date',
+    id: 'dob',
+    placeholder: 'DOB As Per PAN',
+    form: {
+      required: 'DOB is required',
+    },
+    span: 'two',
+  },
+  {
     label: 'Mobile',
     type: 'number',
     inputType: 'number',
@@ -566,17 +577,6 @@ export const DirectorDetailsConstants = [
         message: 'Aadhar number must have 12 characters',
       },
     },
-  },
-  {
-    label: 'DOB As Per PAN',
-    type: 'date',
-    inputType: 'date',
-    id: 'dob',
-    placeholder: 'DOB As Per PAN',
-    form: {
-      required: 'DOB is required',
-    },
-    span: 'two',
   },
   {
     label: 'Gender',
