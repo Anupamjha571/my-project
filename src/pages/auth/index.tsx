@@ -119,6 +119,23 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     };
   }
 
+  if (
+    context.query?.token &&
+    context.query?.accountId &&
+    context.query?.route
+  ) {
+    const { token, accountId, route } = context.query;
+
+    return {
+      props: {
+        token,
+        accountId,
+        route,
+        source: context.query?.source || '',
+      },
+    };
+  }
+
   if (context.query?.programId) {
     const loginPageUrl = `/login?programId=${
       context.query?.programId || ''
