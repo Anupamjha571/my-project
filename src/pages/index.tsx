@@ -94,8 +94,8 @@ const Home = () => {
         <div className={isLoading ? 'opacity-35' : ''}>
           <Header />
 
-          <div className="grid grid-cols-6">
-            <div className="col-span-4 border-r border-solid border-gray-c10 bg-white-300 px-6">
+          <div className="grid grid-cols-6 bg-white-300">
+            <div className="col-span-4 border-r border-solid border-gray-c10 px-6">
               <DynamicHomePage
                 isLoading={isLoading}
                 pageData={pageData}
