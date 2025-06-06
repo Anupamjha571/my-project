@@ -1,10 +1,16 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
+import { useCookies } from 'react-cookie';
 
+import useNewHttp from '@/hooks/useNewHttp';
 import RightVector from '@/public/right-vector.svg';
+import { CREATE_PROFILE } from '@/utils/APIConstant';
+import { CookieNames } from '@/utils/constants';
 import { TitleCaseCapitalize } from '@/utils/helper';
 import type { AvaliableProductTypes } from '@/utils/interfaceConstants';
+import { attachParams } from '@/utils/urlHelper';
 
 import Heading from '../heading';
 import { ShimmerCard } from '../shimmer-card';
@@ -15,8 +21,12 @@ const AvaliableProductcard: React.FC<AvaliableProductTypes> = ({
   loaderGetProducts,
   layout,
 }) => {
+  const router = useRouter();
+  const [cookies, setCookie] = useCookies(CookieNames);
   const [avaliableProducts, setAvaliableProducts] = useState([]);
   const [renderData, setRenderData] = useState([]);
+  const [errorGetProfileReq, loadingGetProfileReq, sendGetProfileReq] =
+    useNewHttp();
 
   useEffect(() => {
     setAvaliableProducts(allProducts?.availableProducts);
@@ -34,6 +44,22 @@ const AvaliableProductcard: React.FC<AvaliableProductTypes> = ({
       setRenderData(layout?.cts);
     }
   }, [avaliableProducts]);
+
+  async function getProfileRes(data) {
+    if (data?.payload) {
+      setCookie('profileId', data?.payload, { path: '/' });
+      await router.push('/on-boarding');
+    }
+  }
+
+  const onApplyNow = (subTy: string) => {
+    if (!subTy) return;
+    const url = attachParams(CREATE_PROFILE, {
+      accId: cookies?.userId,
+      productType: subTy,
+    });
+    sendGetProfileReq(url.href, 'GET', null, getProfileRes);
+  };
 
   return (
     <>
@@ -81,19 +107,28 @@ const AvaliableProductcard: React.FC<AvaliableProductTypes> = ({
                       {data?.st}
                     </p>
                   </div>
-                  <Link
-                    href={
-                      data?.subTy !== 'GOLD_LOAN'
-                        ? `/product-details/${data?.subTy}`
-                        : '/loans/gold-loan'
-                    }
-                    className="flex items-center gap-2 pt-6 text-xs font-medium text-blue-900"
-                  >
-                    <span>Apply now </span>
-                    <span>
-                      <Image src={RightVector} alt="RightVector" />
-                    </span>
-                  </Link>
+                  <div className="mt-6 flex gap-6">
+                    <button
+                      className="rounded-[11px] border border-solid border-blue-c8 px-3 py-2 text-xs font-medium text-blue-c8"
+                      onClick={() => onApplyNow(data?.subTy)}
+                    >
+                      Apply now
+                    </button>
+
+                    <Link
+                      href={
+                        data?.subTy !== 'GOLD_LOAN'
+                          ? `/product-details/${data?.subTy}`
+                          : '/loans/gold-loan'
+                      }
+                      className="flex items-center gap-2 text-xs font-medium text-blue-900"
+                    >
+                      <span>View more</span>
+                      <span>
+                        <Image src={RightVector} alt="RightVector" />
+                      </span>
+                    </Link>
+                  </div>
                 </div>
               ))}
             </>

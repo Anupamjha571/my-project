@@ -90,7 +90,7 @@ const ActiveProduct: React.FC<ActiveProductProps> = ({
       <div
         className={`${
           (loaderGetProducts || loaderGetWallet) &&
-          'grid grid-cols-3 gap-5 py-8'
+          'grid grid-cols-2 gap-5 py-8'
         }`}
       >
         {(loaderGetProducts || loaderGetWallet) &&
