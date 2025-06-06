@@ -209,7 +209,7 @@ const BannerWithoutBtn = ({
           setCookie
         )
       }
-      className={`relative !flex size-full items-center justify-between overflow-hidden sm:h-[280px] sm:rounded-2xl sm:object-cover`}
+      className={`relative !flex size-full items-center justify-between overflow-hidden sm:h-[180px] sm:rounded-2xl sm:object-cover xl:h-[240px]`}
       style={{ background: `#${client?.bgClr || ''}` }}
     >
       {isLoading && (

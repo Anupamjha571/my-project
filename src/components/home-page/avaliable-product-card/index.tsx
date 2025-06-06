@@ -44,7 +44,7 @@ const AvaliableProductcard: React.FC<AvaliableProductTypes> = ({
         </div>
       )}
       <Heading title={layout?.t} subTitle={layout?.st}>
-        <div className="grid grid-cols-3 gap-12">
+        <div className="grid grid-cols-2 gap-12 xl:grid-cols-3">
           {loading || loaderGetProducts ? (
             Array(3)
               .fill(0)

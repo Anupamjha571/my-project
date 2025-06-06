@@ -101,7 +101,7 @@ const ActiveProduct: React.FC<ActiveProductProps> = ({
 
       {productsData?.length ? (
         <Heading title={layout?.t} subTitle={layout?.st}>
-          <div className="grid grid-cols-3 gap-12">
+          <div className="grid grid-cols-2 gap-12 xl:grid-cols-3">
             {productsData?.map((ele, i) => (
               <ActiveProductCard data={ele} key={i} walletsData={walletsData} />
             ))}
