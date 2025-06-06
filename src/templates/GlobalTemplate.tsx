@@ -51,6 +51,13 @@ const GlobalTemplate = (props: IMainProps) => {
   const [errorUser, loadingDelete, sendUserGet] = useNewHttp();
   const [cookies] = useCookies(CookieNames);
   const [userData, setUserData] = useState(null);
+  const [isFlutterWebView, setIsFlutterWebView] = useState(false);
+
+  useEffect(() => {
+    if (cookies?.source === 'mobile_app') setIsFlutterWebView(true);
+    else setIsFlutterWebView(false);
+  }, [cookies?.source]);
+
   const sideBarClass = `${
     !showSideBar
       ? 'hidden absolute top-0 bottom-0 z-[100]'
@@ -194,7 +201,7 @@ const GlobalTemplate = (props: IMainProps) => {
             props?.bodyClassName || ''
           } flex h-dvh flex-col justify-between bg-white-300`}
         >
-          {props.showHeader ? (
+          {props.showHeader && !isFlutterWebView ? (
             <>
               <TemplateHeader
                 title={titleName()}
@@ -228,7 +235,9 @@ const GlobalTemplate = (props: IMainProps) => {
           >
             {props.children}
           </div>
-          {!props?.hideNavBar && <Navbar disableTab={props.disableTab} />}
+          {!props?.hideNavBar && !isFlutterWebView && (
+            <Navbar disableTab={props.disableTab} />
+          )}
         </div>
       </div>
       <div className={sideBarClass}>
