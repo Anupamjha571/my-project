@@ -91,7 +91,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   ) {
     const { token, accountId, productType, subProductType } = context.query;
 
-    if (!subProductType) {
+    if (!productType) {
       // return {
       //   props: {
       //     token,
@@ -113,6 +113,18 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         },
       };
     }
+
+    return {
+      props: {
+        token,
+        productType,
+        accountId,
+        route: `auth/redirect-check?accountId=${accountId}&productType=${productType}&refreshToken=${
+          context.query?.refreshToken || ''
+        }&source=${context.query?.source || ''}`,
+        source: context.query?.source || '',
+      },
+    };
   }
 
   if (
