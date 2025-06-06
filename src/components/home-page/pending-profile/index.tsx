@@ -78,7 +78,7 @@ const PendingProfiles = ({ layout }) => {
   return (
     <>
       {loaderGetPendingProfiles && (
-        <div className="grid grid-cols-3 gap-12 xl:grid-cols-4">
+        <div className="grid grid-cols-3 gap-12">
           {Array(3)
             .fill(0)
             ?.map?.((_, i) => (
@@ -89,7 +89,7 @@ const PendingProfiles = ({ layout }) => {
 
       {profilesData?.length ? (
         <Heading title={layout?.t} subTitle={layout?.st}>
-          <div className="grid grid-cols-3 gap-12 xl:grid-cols-4">
+          <div className="grid grid-cols-3 gap-10">
             {profilesData?.map((ele: CardTypes, index: number) => (
               <div
                 key={index}

@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { useRouter } from 'next/router';
 import React, { useEffect } from 'react';
 import { useCookies } from 'react-cookie';
@@ -7,11 +8,25 @@ import Header from '@/components/headerForDesktop';
 import Loader from '@/components/loader';
 import { useFetch } from '@/hooks/useFetch';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
+import WhatsNewImg from '@/public/what-new.svg';
 import GlobalTemplate from '@/templates/GlobalTemplate';
 import { HOME_PAGE_LAYOUT } from '@/utils/APIConstant';
-import { CookieNames } from '@/utils/constants';
+import { CookieNames, LoginScreenText } from '@/utils/constants';
 import FetchApi from '@/utils/FetchApi';
 import { callFlutterHandlers } from '@/utils/helper';
+
+interface CardLayoutProps {
+  heading: string;
+  children: React.ReactNode;
+}
+
+const CardLayout: React.FC<CardLayoutProps> = ({ heading, children }) => (
+  <div className="rounded-[11px] bg-white-0 p-5">
+    <h1 className="text-[15px] font-medium text-blue-c7">{heading}</h1>
+    <hr className="my-4" />
+    {children}
+  </div>
+);
 
 const Home = () => {
   const router = useRouter();
@@ -79,12 +94,72 @@ const Home = () => {
         <div className={isLoading ? 'opacity-35' : ''}>
           <Header />
 
-          <div className="bg-white-300 px-6">
-            <DynamicHomePage
-              isLoading={isLoading}
-              pageData={pageData}
-              className="h-full overflow-hidden"
-            />
+          <div className="grid grid-cols-6">
+            <div className="col-span-4 border-r border-solid border-gray-c10 bg-white-300 px-6">
+              <DynamicHomePage
+                isLoading={isLoading}
+                pageData={pageData}
+                className="h-full overflow-hidden"
+              />
+            </div>
+            <div className="col-span-2 px-6">
+              <div className="pb-6 pt-4">
+                <CardLayout heading="What’s new on Kredmint?">
+                  <div className="flex flex-col gap-6">
+                    {[1, 2, 3]?.map((ele, i) => (
+                      <div className="flex items-center gap-5" key={i}>
+                        <Image
+                          src={WhatsNewImg}
+                          alt="WhatsNewImg"
+                          className="h-9 w-8"
+                        />
+                        <label className="text-xs font-medium text-blue-c7">
+                          Bill payments and recharges by BBPS.
+                        </label>
+                      </div>
+                    ))}
+                  </div>
+                </CardLayout>
+              </div>
+              <div className="my-9">
+                <CardLayout heading="API Integration">
+                  <div className="flex flex-col items-start">
+                    <label className="mb-7 mt-5 text-xs font-medium text-blue-c7 opacity-80">
+                      Access SDK plugins and APIs to kickstart your integration.
+                    </label>
+
+                    <a
+                      className="rounded-[11px] border border-solid border-blue-c8 px-3 py-2 text-xs font-medium text-blue-c8"
+                      href="https://docs.kredmint.in/#product-flow"
+                      target="_blank"
+                    >
+                      View document
+                    </a>
+                  </div>
+                </CardLayout>
+              </div>
+              <CardLayout heading="Your data is 100% safe and secure">
+                <div className="mt-3 flex gap-5">
+                  {LoginScreenText?.secureConstants?.map((ele, i) => (
+                    <div className="flex flex-1 flex-col items-center" key={i}>
+                      <div className="mb-3 flex size-9 items-center justify-center rounded-[50px] bg-blue-c9">
+                        <Image
+                          src={ele?.logo}
+                          alt={`${ele?.logo}`}
+                          className=""
+                        />
+                      </div>
+                      <h3 className="text-center text-xxs font-thin text-[#767676]">
+                        {ele?.title}
+                      </h3>
+                      <h3 className="text-center text-xs font-thin text-blue-c7">
+                        {ele?.subTitle}
+                      </h3>
+                    </div>
+                  ))}
+                </div>
+              </CardLayout>
+            </div>
           </div>
         </div>
       )}
