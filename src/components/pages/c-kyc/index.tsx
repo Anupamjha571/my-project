@@ -57,6 +57,7 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
 
   async function getPostRes(submitData: any) {
     if (submitData?.payload?.nextPageId) {
+      window.location.reload();
       await router.replace({
         pathname: `/on-boarding`,
         query: { pageId: '' },
