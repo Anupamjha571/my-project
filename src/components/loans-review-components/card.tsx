@@ -95,7 +95,13 @@ const Card: React.FC<CardProps> = ({ data }) => {
               setCookie('profileId', d?.id, { path: '/' });
               const route = isDesktopView ? '/' : 'loans';
               router.push(
-                `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${d?.id}&token=${cookies?.token}&route=${route}&version=${cookies?.version}&refreshToken=${cookies?.refreshToken}`
+                `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${
+                  d?.id
+                }&token=${cookies?.token}&route=${route}&version=${
+                  cookies?.version
+                }&refreshToken=${cookies?.refreshToken}&source=${
+                  cookies?.source || ''
+                }`
               );
             }}
           />

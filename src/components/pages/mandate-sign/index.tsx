@@ -30,6 +30,7 @@ const MandateSign: React.FC<OnBoardingProps> = ({ data }) => {
         userId: cookies?.profileId || cookies?.userId,
         version: cookies?.version,
         refreshToken: cookies?.refreshToken || '',
+        source: cookies?.source || '',
       },
     });
     toast.success('Details Submitted Successfully');

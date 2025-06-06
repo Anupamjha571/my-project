@@ -88,7 +88,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
             profiles[0]?.id
           }&token=${token}&route=loans&version=v2&refreshToken=${
             context.query?.refreshToken || ''
-          }`,
+          }&source=${context.query?.source || ''}`,
           permanent: false,
         },
       };

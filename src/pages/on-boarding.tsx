@@ -113,12 +113,20 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
         cookies?.profileId || cookies?.userId
       }&refreshToken=${cookies?.refreshToken}&version=${
         cookies?.version
-      }&route=/farmer-details`;
+      }&route=/farmer-details&source=${cookies?.source || ''}`;
     }
 
     if (data?.payload?.product === 'CASH_ADVANCE') {
       const route = isDesktopView ? 'use-limit' : '/';
-      window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${cookies?.token}&userId=${data?.payload?.profileId}&version=${cookies?.version}&route=${route}&productType=CASH_ADVANCE&refreshToken=${cookies?.refreshToken}`;
+      window.location.href = `${
+        process.env.NEXT_PUBLIC_MERCHANT_V1
+      }/auth?token=${cookies?.token}&userId=${
+        data?.payload?.profileId
+      }&version=${
+        cookies?.version
+      }&route=${route}&productType=CASH_ADVANCE&refreshToken=${
+        cookies?.refreshToken
+      }&source=${cookies?.source || ''}`;
       return;
     }
     if (data?.payload?.page?.category === undefined) router.push('/');

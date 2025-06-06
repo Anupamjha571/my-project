@@ -95,6 +95,7 @@ const ProfilesUi: React.FC<UiProps> = ({ productType, hideHeader }) => {
               <LoanDocumentationPending
                 totalSteps={pendingProfiles?.length}
                 data={pendingProfiles}
+                activeProfiles={activeProfiles}
               />
             </div>
           )}

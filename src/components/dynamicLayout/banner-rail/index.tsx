@@ -68,7 +68,11 @@ const handlePageRef = (
         res?.payload?.[0]?.state?.toLowerCase() === 'active'
       ) {
         router.push(
-          `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${res?.payload?.[0]?.id}&token=${cookies?.token}&route=loans&version=v2&refreshToken=${cookies?.refreshToken}`
+          `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${
+            res?.payload?.[0]?.id
+          }&token=${cookies?.token}&route=loans&version=v2&refreshToken=${
+            cookies?.refreshToken
+          }&source=${cookies?.source || ''}`
         );
       } else if (
         res?.payload?.length === 1 &&
@@ -88,7 +92,11 @@ const handlePageRef = (
   switch (action) {
     case 'LOAN_DASHBOARD':
       router.push(
-        `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${cookies?.userId}&token=${cookies?.token}&route=${route}&version=${cookies?.version}&refreshToken=${cookies?.refreshToken}`
+        `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${
+          cookies?.userId
+        }&token=${cookies?.token}&route=${route}&version=${
+          cookies?.version
+        }&refreshToken=${cookies?.refreshToken}&source=${cookies?.source || ''}`
       );
       break;
     case 'OFFER_DASHBOARD':
