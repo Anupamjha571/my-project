@@ -23,9 +23,9 @@ const Home = () => {
       callFlutterHandlers({
         proceedToDashboard: true,
       });
-      if (cookies.source === 'mobile_app') router.push('/loans');
+      if (cookies?.source === 'mobile_app') router.push('/loans');
     }
-  }, [cookies.source]);
+  }, [cookies?.source]);
 
   const fetchPageData = async () => {
     return FetchApi(HOME_PAGE_LAYOUT, 'GET', {
