@@ -6,6 +6,7 @@ import { useCookies } from 'react-cookie';
 import KredmintLogo from '@/public/kredmint-logo.svg';
 import LogoutSvg from '@/public/logout.svg';
 import ProfileLogo from '@/public/profile.svg';
+import WhiteKredmintLogo from '@/public/white-kredmint-logo.svg';
 import { LOG_OUT } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
 import FetchApi from '@/utils/FetchApi';
@@ -36,12 +37,14 @@ const Header = () => {
 
   return (
     <div
-      className="bg-white-0 px-7 py-3 xl:px-11"
+      className={`px-7 py-3 xl:px-11 ${
+        router.pathname === '/' ? 'bg-[#26417B]' : 'bg-white-0'
+      }`}
       onMouseLeave={() => setShowTooltip(false)}
     >
       <div className="flex justify-between">
         <Image
-          src={KredmintLogo}
+          src={router.pathname === '/' ? WhiteKredmintLogo : KredmintLogo}
           alt="KredmintLogo"
           className="cursor-pointer"
           onClick={() => router.push('/')}
@@ -49,7 +52,7 @@ const Header = () => {
         <div className="flex items-center gap-3">
           {/* <NeedHelp /> */}
           <div
-            className="flex size-10 cursor-pointer items-center justify-center rounded-[50px] bg-gray-c4"
+            className="flex size-10 cursor-pointer items-center justify-center rounded-[50px] bg-white-0"
             onMouseEnter={() => setShowTooltip(true)}
             onClick={() => setShowTooltip(!showTooltip)}
           >

@@ -20,7 +20,7 @@ const DynamicHomePage = ({
     );
   }
   return (
-    <div className={`flex flex-col gap-2 bg-white-300 ${className || ''}`}>
+    <div className={`flex flex-col gap-2 bg-[#F4F6F9] ${className || ''}`}>
       <DynamicLayout layoutData={pageData?.payload?.rs || []} />
     </div>
   );
