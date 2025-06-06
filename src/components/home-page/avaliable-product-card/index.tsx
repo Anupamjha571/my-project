@@ -70,7 +70,7 @@ const AvaliableProductcard: React.FC<AvaliableProductTypes> = ({
         </div>
       )}
       <Heading title={layout?.t} subTitle={layout?.st}>
-        <div className="grid grid-cols-2 gap-12 xl:grid-cols-3">
+        <div className="grid grid-cols-2 gap-6 xl:grid-cols-3">
           {loading || loaderGetProducts ? (
             Array(3)
               .fill(0)
@@ -82,7 +82,7 @@ const AvaliableProductcard: React.FC<AvaliableProductTypes> = ({
                   key={index}
                   className="rounded-[11px] bg-white-0 p-5"
                   style={{
-                    boxShadow: '0px 2px 5.2px 0px rgba(198, 198, 198, 0.25)',
+                    boxShadow: '0 2px 8px rgba(19,9,81,.16)',
                   }}
                 >
                   <div className="flex items-center justify-between">
