@@ -1,23 +1,28 @@
 import type { GetServerSidePropsContext } from 'next';
 import { useRouter } from 'next/router';
 import React, { useEffect } from 'react';
+import { useCookies } from 'react-cookie';
 
 import Loader from '@/components/loader';
 import { GET_PROFILE_BY_PRODUCT } from '@/utils/APIConstant';
+import { CookieNames } from '@/utils/constants';
 import { parseCookies } from '@/utils/helper';
 import { attachParams } from '@/utils/urlHelper';
 
 interface RedirectCheckProps {
   route?: string;
+  source: string;
 }
 
 const RedirectCheck: React.FC<RedirectCheckProps> = (props) => {
   const router = useRouter();
+  const [cookies, setCookie] = useCookies(CookieNames);
 
   useEffect(() => {
     if (props?.route) {
       router.replace(`/${props?.route}`);
     }
+    if (props?.source) setCookie('source', props?.source, { path: '/' });
   }, [props]);
   return (
     <div className="flex h-screen items-center justify-center ">
