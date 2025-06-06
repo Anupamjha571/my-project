@@ -92,31 +92,27 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     const { token, accountId, productType, subProductType } = context.query;
 
     if (!subProductType) {
+      // return {
+      //   props: {
+      //     token,
+      //     productType,
+      //     accountId,
+      //     route: `auth/redirect-check?accountId=${accountId}&productType=${subProductType}&refreshToken=${
+      //       context.query?.refreshToken || ''
+      //     }&source=${context.query?.source || ''}`,
+      //     source: context.query?.source || '',
+      //   },
+      // };
       return {
-        redirect: {
-          destination: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${
-            context.query?.token
-          }&userId=${
-            context.query?.accountId || context.query?.userId || ''
-          }&version=${context.query?.version || ''}&route=loans&refreshToken=${
-            context.query?.refreshToken || ''
-          }`,
-          permanent: false,
+        props: {
+          token,
+          productType,
+          accountId,
+          route: `loans`,
+          source: context.query?.source || '',
         },
       };
     }
-
-    return {
-      props: {
-        token,
-        productType,
-        accountId,
-        route: `auth/redirect-check?accountId=${accountId}&productType=${subProductType}&refreshToken=${
-          context.query?.refreshToken || ''
-        }&source=${context.query?.source || ''}`,
-        source: context.query?.source || '',
-      },
-    };
   }
 
   if (
