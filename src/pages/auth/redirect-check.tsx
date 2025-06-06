@@ -36,6 +36,8 @@ export default RedirectCheck;
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const cookies = parseCookies(context.req);
 
+  const fallBackRoute = context.query?.source === 'mobile_app' ? '/loans' : '/';
+
   const token = cookies?.token;
 
   const { accountId, productType } = context.query || {};
@@ -115,14 +117,14 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     // Default fallback
     return {
       props: {
-        route: '/',
+        route: fallBackRoute,
       },
     };
   } catch (error) {
     console.error('Error fetching profile data:', error);
     return {
       props: {
-        route: '/',
+        route: fallBackRoute,
       },
     };
   }
