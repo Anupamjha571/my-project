@@ -110,6 +110,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           accountId,
           route: `loans`,
           source: context.query?.source || '',
+          profileId: accountId || '',
         },
       };
     }
@@ -123,6 +124,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           context.query?.refreshToken || ''
         }&source=${context.query?.source || ''}`,
         source: context.query?.source || '',
+        profileId: accountId || '',
       },
     };
   }
