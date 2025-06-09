@@ -823,7 +823,13 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   if (data?.props?.data?.payload?.product === 'AGRO') {
     return {
       redirect: {
-        destination: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${cookies?.token}&userId=${cookies?.userId}&refreshToken=${cookies?.refreshToken}&version=${cookies?.version}&route=/farmer-details`,
+        destination: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${
+          cookies?.token
+        }&userId=${cookies?.userId}&refreshToken=${
+          cookies?.refreshToken
+        }&version=${cookies?.version}&route=/farmer-details&source=${
+          cookies?.source || ''
+        }`,
         permanent: false,
       },
     };
