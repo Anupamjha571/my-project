@@ -1,4 +1,5 @@
 /* eslint-disable no-nested-ternary */
+import moment from 'moment';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
 import React, { useEffect, useMemo, useState } from 'react';
@@ -21,6 +22,18 @@ import {
 } from '@/utils/constants';
 import { formatToDDMMYYYY } from '@/utils/helper';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
+
+const formatDate = (date: Date) => {
+  const inputDate = new Date(date);
+
+  const dd = String(inputDate.getDate()).padStart(2, '0');
+  const mm = String(inputDate.getMonth() + 1).padStart(2, '0'); // Months are 0-based
+  const yyyy = inputDate.getFullYear();
+
+  const format2 = `${dd}-${mm}-${yyyy}`;
+
+  return format2;
+};
 
 const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   const router = useRouter();
@@ -124,7 +137,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
     const newData = {
       id: data?.id,
       aadharNumber: data?.aadharNumber,
-      dob: data?.dob,
+      dob: moment(data?.dob).format('YYYY-DD-MM'),
       email: data?.email,
       gender: data?.gender,
       mobile: data?.mobile,
@@ -148,7 +161,6 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
       pPincode: data?.permanentAddress?.pincode || data?.pPincode,
       checkbox: data?.isSameAsCurrentAddress || data?.checkbox,
     };
-    console.log({ data, newData });
 
     reset(newData);
     directorAddHandeler();
@@ -174,51 +186,33 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   const onSaveHandeler = () => {
     if (loader) return;
 
-    const formatDate = (date: Date) => {
-      const inputDate = new Date(date);
-
-      const dd = String(inputDate.getDate()).padStart(2, '0');
-      const mm = String(inputDate.getMonth() + 1).padStart(2, '0'); // Months are 0-based
-      const yyyy = inputDate.getFullYear();
-
-      const format2 = `${dd}-${mm}-${yyyy}`;
-
-      return format2;
-    };
-
     const newBody = [...directors]?.map((ele) => ({
       id: ele?.id,
-      aadharNumber: ele?.aadharNumber?.trim(),
-      dob: formatDate(ele?.dob),
-      email: ele?.email?.trim(),
-      gender: ele?.gender?.trim(),
-      mobile: ele?.mobile?.trim(),
-      name: ele?.name?.toUpperCase()?.trim(),
-      pan: ele?.pan?.toUpperCase()?.trim(),
-      residence: ele?.residence?.trim(),
+      aadharNumber: ele?.aadharNumber,
+      dob: moment(ele?.dob).valueOf(),
+      email: ele?.email,
+      gender: ele?.gender,
+      mobile: ele?.mobile,
+      name: ele?.name?.toUpperCase(),
+      pan: ele?.pan?.toUpperCase(),
+      residence: ele?.residence,
       address: {
-        addressLine1:
-          ele?.addressLine1?.trim() || ele?.address?.addressLine1?.trim(),
-        addressLine2:
-          ele?.addressLine2?.trim() || ele?.address?.addressLine1?.trim(),
-        addressLine3:
-          ele?.addressLine3?.trim() || ele?.address?.addressLine1?.trim(),
-        city: ele?.city?.trim() || ele?.address?.city?.trim(),
-        state: ele?.state?.trim() || ele?.address?.state?.trim(),
-        pincode: ele?.pincode?.trim() || ele?.address?.pincode?.trim(),
+        addressLine1: ele?.addressLine1 || ele?.address?.addressLine1,
+        addressLine2: ele?.addressLine2 || ele?.address?.addressLine2,
+        addressLine3: ele?.addressLine3 || ele?.address?.addressLine3,
+        city: ele?.city || ele?.address?.city,
+        state: ele?.state || ele?.address?.state,
+        pincode: ele?.pincode || ele?.address?.pincode,
       },
       permanentAddress: {
-        addressLine1:
-          ele?.paddressLine1?.trim() || ele?.address?.paddressLine1?.trim(),
-        addressLine2:
-          ele?.paddressLine2?.trim() || ele?.address?.paddressLine2?.trim(),
-        addressLine3:
-          ele?.paddressLine3?.trim() || ele?.address?.paddressLine3?.trim(),
-        city: ele?.pcity?.trim() || ele?.address?.pcity?.trim(),
-        state: ele?.pstate?.trim() || ele?.address?.pstate?.trim(),
-        pincode: ele?.pPincode?.trim() || ele?.address?.pPincode?.trim(),
+        addressLine1: ele?.paddressLine1 || ele?.permanentAddress?.addressLine1,
+        addressLine2: ele?.paddressLine2 || ele?.permanentAddress?.addressLine2,
+        addressLine3: ele?.paddressLine3 || ele?.permanentAddress?.addressLine3,
+        city: ele?.pcity || ele?.permanentAddress?.city,
+        state: ele?.pstate || ele?.permanentAddress?.state,
+        pincode: ele?.pPincode || ele?.permanentAddress?.pincode,
       },
-      isSameAsCurrentAddress: ele?.checkbox,
+      isSameAsCurrentAddress: ele?.checkbox || ele?.isSameAsCurrentAddress,
     }));
     const body = {
       staticPageRes: newBody,
@@ -386,6 +380,8 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
           keepTouched: true,
         }
       );
+    } else {
+      reset({});
     }
   }, [data?.payload?.meta, directors]);
 
@@ -482,7 +478,10 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
           <>
             <ConfirmDirectorDetails
               data={directors}
-              addMoreDirector={directorAddHandeler}
+              addMoreDirector={() => {
+                directorAddHandeler();
+                reset({});
+              }}
               onEdit={directorEditHandeler}
               onDelete={onDeleteHandeler}
               onSave={onSaveHandeler}
