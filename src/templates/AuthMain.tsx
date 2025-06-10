@@ -32,6 +32,7 @@ const AuthMain = (props: IAuthMainProps) => {
   const [isFlutterWebView, setIsFlutterWebView] = useState(false);
 
   useEffect(() => {
+    if (!window.flutter_inappwebview) return;
     if (cookies?.source === 'mobile_app') setIsFlutterWebView(true);
     else setIsFlutterWebView(false);
   }, [cookies?.source]);

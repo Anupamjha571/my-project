@@ -1,6 +1,6 @@
 // src/components/ProductDetails.tsx
 import { useRouter } from 'next/router';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
 
 import Accordion from '@/components/accordion';
@@ -82,11 +82,20 @@ interface MobileViewProps {
     }[];
   }[];
   onApplyNow: () => void;
+  showHeader: boolean;
 }
 
-const MobileView: React.FC<MobileViewProps> = ({ data, onApplyNow }) => (
+const MobileView: React.FC<MobileViewProps> = ({
+  data,
+  onApplyNow,
+  showHeader,
+}) => (
   <div className="bg-custom-g2 pb-5">
-    <MobileHeader headerText={IntroductionScreenConstant.HowWorks.title} />
+    {!showHeader ? (
+      <MobileHeader headerText={IntroductionScreenConstant.HowWorks.title} />
+    ) : (
+      ''
+    )}
     <div className="mx-4 my-6">
       {data?.map((ele, ind) => {
         if (ele?.ty === 'HERO')
@@ -160,6 +169,14 @@ const ProductDetails = () => {
     useNewHttp();
   const [loader, setLoader] = useState(false);
 
+  const [isFlutterWebView, setIsFlutterWebView] = useState(false);
+
+  useEffect(() => {
+    if (!window.flutter_inappwebview) return;
+    if (cookies?.source === 'mobile_app') setIsFlutterWebView(true);
+    else setIsFlutterWebView(false);
+  }, [cookies?.source]);
+
   const fetchPageData = async (view: string) => {
     return FetchApi(
       `${HOME_PAGE_LAYOUT}/type?type=${router?.query?.productId}`,
@@ -215,7 +232,11 @@ const ProductDetails = () => {
         {isDesktopView ? (
           <DesktopView data={pageData?.payload?.rs} onApplyNow={onApplyNow} />
         ) : (
-          <MobileView data={pageData?.payload?.rs} onApplyNow={onApplyNow} />
+          <MobileView
+            data={pageData?.payload?.rs}
+            onApplyNow={onApplyNow}
+            showHeader={isFlutterWebView}
+          />
         )}
       </div>
     </div>
