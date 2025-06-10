@@ -99,15 +99,15 @@ const PendingProfiles = ({ layout }) => {
                 }}
               >
                 <div className="flex items-center justify-between">
-                  <div className="flex size-11 items-center justify-center rounded-[50px] border border-solid border-[#C8C8C840]">
-                    <Image
-                      src={ele?.logo}
-                      width={30}
-                      height={16}
-                      alt="ProductSvg"
-                      className="h-4 w-7"
-                    />
-                  </div>
+                  {/* <div className="flex size-11 items-center justify-center rounded-[50px] border border-solid border-[#C8C8C840]"> */}
+                  <Image
+                    src={ele?.logo}
+                    width={40}
+                    height={40}
+                    alt="ProductSvg"
+                    className="size-10"
+                  />
+                  {/* </div> */}
                   <label className="flex items-center justify-center whitespace-nowrap rounded-[6px] border border-solid border-[#F5ECCE] bg-yellow-c2 px-2 py-1 text-xs font-normal text-yellow-c3">
                     {ele?.title ? TitleCaseCapitalize(ele?.title) : ''}
                   </label>
