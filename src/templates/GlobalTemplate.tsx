@@ -185,8 +185,13 @@ const GlobalTemplate = (props: IMainProps) => {
   };
 
   useEffect(() => {
-    sendUserGet?.(`/api/user-data/${cookies?.userId}`, 'GET', null, getUser);
-  }, [cookies?.userId]);
+    sendUserGet?.(
+      `/api/user-data/${cookies?.userId || cookies?.accountId}`,
+      'GET',
+      null,
+      getUser
+    );
+  }, [cookies?.userId, cookies?.accountId]);
 
   return (
     <>
