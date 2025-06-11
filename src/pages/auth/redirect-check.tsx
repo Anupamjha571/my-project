@@ -12,6 +12,7 @@ import { attachParams } from '@/utils/urlHelper';
 interface RedirectCheckProps {
   route?: string;
   source: string;
+  profileId: string;
 }
 
 const RedirectCheck: React.FC<RedirectCheckProps> = (props) => {
@@ -22,6 +23,8 @@ const RedirectCheck: React.FC<RedirectCheckProps> = (props) => {
     if (props?.route) {
       router.replace(`/${props?.route}`);
     }
+    if (props?.profileId)
+      setCookie('profileId', props?.profileId, { path: '/' });
     if (props?.source) setCookie('source', props?.source, { path: '/' });
   }, [props]);
   return (
