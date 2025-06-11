@@ -197,7 +197,7 @@ const ProcessingFees: React.FC<OnBoardingProps> = ({ data }) => {
           console.log(response);
           if (response?.payload === null) return;
           if (response?.status === 'success') {
-            window.location.href = `${window.location.origin}/payment-success?pgName=CASH_FREE&orderId=${paymentInitRes?.payload?.orderId}`;
+            window.location.href = `${window.location.origin}/on-boarding`;
           } else {
             setLoader(false);
             if (response?.message) {
