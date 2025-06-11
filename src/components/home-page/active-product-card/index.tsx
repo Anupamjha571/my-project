@@ -113,7 +113,7 @@ const ActiveProductCard: React.FC<ActiveProductTypes> = ({
           btnType="primary"
           btnName="Manage"
           loader={false}
-          className="!text-xs"
+          className="!p-[9px] !text-[11px]"
           onClick={() => {
             if (data?.count === 1) {
               setCookie('profileId', data?.userProfileId, { path: '/' });

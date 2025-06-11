@@ -8,23 +8,36 @@ import Header from '@/components/headerForDesktop';
 import Loader from '@/components/loader';
 import { useFetch } from '@/hooks/useFetch';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
+import DownloadImg from '@/public/download-icon.svg';
+import SafeDataImg from '@/public/safe-data.svg';
 import WhatsNewImg from '@/public/what-new.svg';
+import WhatsNewSvg from '@/public/whats-new.svg';
 import GlobalTemplate from '@/templates/GlobalTemplate';
 import { HOME_PAGE_LAYOUT } from '@/utils/APIConstant';
-import { CookieNames, LoginScreenText } from '@/utils/constants';
+import {
+  CookieNames,
+  LoginScreenText,
+  WhatsNewConstants,
+} from '@/utils/constants';
 import FetchApi from '@/utils/FetchApi';
 import { callFlutterHandlers } from '@/utils/helper';
 
 interface CardLayoutProps {
   heading: string;
   children: React.ReactNode;
+  img: string | undefined;
 }
 
-const CardLayout: React.FC<CardLayoutProps> = ({ heading, children }) => (
-  <div className="rounded-[11px] bg-white-0 p-5">
-    <h1 className="text-[15px] font-medium text-blue-c7">{heading}</h1>
-    <hr className="my-4" />
-    {children}
+const CardLayout: React.FC<CardLayoutProps> = ({ heading, children, img }) => (
+  <div
+    className="rounded-[11px] bg-white-0"
+    style={{ boxShadow: '0px 4px 11.3px 0px rgba(175, 175, 175, 0.25)' }}
+  >
+    <div className="flex items-center gap-4 bg-blue-c11 p-4">
+      <Image src={img} alt="img" className="size-7" width={29} height={29} />
+      <h1 className="text-[15px] font-medium text-blue-c7">{heading}</h1>
+    </div>
+    <div className="p-5 pt-4">{children}</div>
   </div>
 );
 
@@ -94,7 +107,13 @@ const Home = () => {
         <div className={isLoading ? 'opacity-35' : ''}>
           <Header />
 
-          <div className="grid grid-cols-7 bg-[#F4F6F9]">
+          <div
+            className="grid grid-cols-7"
+            style={{
+              background:
+                'linear-gradient(0deg, #F5F7FA 71.83%, #EBF2FF 96.2%)',
+            }}
+          >
             <div className="col-span-5 border-r border-solid border-gray-c10 px-6">
               <DynamicHomePage
                 isLoading={isLoading}
@@ -104,17 +123,17 @@ const Home = () => {
             </div>
             <div className="col-span-2 px-6">
               <div className="pb-6 pt-4">
-                <CardLayout heading="What’s new on Kredmint?">
+                <CardLayout heading="What’s new on Kredmint?" img={WhatsNewSvg}>
                   <div className="flex flex-col gap-6">
-                    {[1, 2, 3]?.map((ele, i) => (
+                    {WhatsNewConstants?.map((ele, i) => (
                       <div className="flex items-center gap-5" key={i}>
                         <Image
                           src={WhatsNewImg}
                           alt="WhatsNewImg"
-                          className="h-9 w-8"
+                          className="size-[9px]"
                         />
                         <label className="text-xs font-medium text-blue-c7">
-                          Bill payments and recharges by BBPS.
+                          {ele}
                         </label>
                       </div>
                     ))}
@@ -122,7 +141,7 @@ const Home = () => {
                 </CardLayout>
               </div>
               <div className="my-9">
-                <CardLayout heading="API Integration">
+                <CardLayout heading="API Integration" img={DownloadImg}>
                   <div className="flex flex-col items-start">
                     <label className="mb-7 mt-5 text-xs font-medium text-blue-c7 opacity-80">
                       Access SDK plugins and APIs to kickstart your integration.
@@ -138,7 +157,10 @@ const Home = () => {
                   </div>
                 </CardLayout>
               </div>
-              <CardLayout heading="Your data is 100% safe and secure">
+              <CardLayout
+                heading="Your data is 100% safe and secure"
+                img={SafeDataImg}
+              >
                 <div className="mt-3 flex gap-5">
                   {LoginScreenText?.secureConstants?.map((ele, i) => (
                     <div className="flex flex-1 flex-col items-center" key={i}>

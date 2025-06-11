@@ -1313,3 +1313,9 @@ export const SuccessText = {
   heading: `Congratulations! You're Ready to Go!`,
   desc: `Loan onboarding is successfully completed, and you can now use your credit limit.`,
 };
+
+export const WhatsNewConstants = [
+  `Bill payments and recharges by BBPS.`,
+  `Multi-profiling is now available — access multiple profiles effortlessly .`,
+  `New products added - Business loan, Gold loan, loan against property .`,
+];

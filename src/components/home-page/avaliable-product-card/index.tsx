@@ -80,36 +80,38 @@ const AvaliableProductcard: React.FC<AvaliableProductTypes> = ({
               {renderData?.map((data, index) => (
                 <div
                   key={index}
-                  className="rounded-[11px] bg-white-0 p-5"
+                  className="rounded-[11px] bg-white-0"
                   style={{
                     boxShadow: '0 2px 8px rgba(19,9,81,.16)',
                   }}
                 >
-                  <div className="flex items-center justify-between">
-                    <Image
-                      src={data?.icon}
-                      width={43}
-                      height={40}
-                      alt="ProductSvg"
-                      className="h-[40px] w-[43px]"
-                    />
-                    {data?.tag ? (
-                      <header className="flex h-5 items-center justify-center whitespace-nowrap rounded-full bg-[#4E7EEF] px-2 py-1 text-xs font-normal text-white-0">
-                        {data?.tag || ''}
-                      </header>
-                    ) : null}
+                  <div className="rounded-[11px] bg-white-0 p-5 pb-0">
+                    <div className="flex items-center justify-between">
+                      <Image
+                        src={data?.icon}
+                        width={43}
+                        height={40}
+                        alt="ProductSvg"
+                        className="h-[40px] w-[43px]"
+                      />
+                      {data?.tag ? (
+                        <header className="flex h-5 items-center justify-center whitespace-nowrap rounded-full bg-[#4E7EEF] px-2 py-1 text-xs font-normal text-white-0">
+                          {data?.tag || ''}
+                        </header>
+                      ) : null}
+                    </div>
+                    <div className="pt-6">
+                      <h4 className="text-base font-medium text-blue-c7">
+                        {data?.t ? TitleCaseCapitalize(data?.t) : ''}
+                      </h4>
+                      <p className="text-sm font-normal text-gray-c9">
+                        {data?.st}
+                      </p>
+                    </div>
                   </div>
-                  <div className="pt-6">
-                    <h4 className="text-base font-medium text-blue-c7">
-                      {data?.t ? TitleCaseCapitalize(data?.t) : ''}
-                    </h4>
-                    <p className="text-sm font-normal text-gray-c9">
-                      {data?.st}
-                    </p>
-                  </div>
-                  <div className="mt-6 flex gap-6">
+                  <div className="mt-4 flex gap-6 bg-blue-c11 px-3 py-4">
                     <button
-                      className="rounded-[11px] border border-solid border-blue-c8 px-3 py-2 text-xs font-medium text-blue-c8"
+                      className="rounded-[11px] border-[1.3px] border-solid border-blue-c8 px-3 py-2 text-xs font-medium text-blue-c8"
                       onClick={() => onApplyNow(data?.subTy)}
                     >
                       Apply now
