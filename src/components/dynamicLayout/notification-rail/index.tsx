@@ -168,7 +168,7 @@ const NotificationRail = ({ layout }: { layout: LayoutDataInterface }) => {
                 invoicesData?.payload?.map(
                   (notification: NotificationDetails, ind: number) => (
                     <div
-                      className="mx-4 flex items-center justify-between  rounded-lg border border-[#EEE] bg-white-0 p-3 px-4"
+                      className="flex items-center justify-between  rounded-lg border border-[#EEE] bg-white-0 p-3 px-4"
                       key={ind}
                     >
                       <div className="relative flex items-center gap-3">
