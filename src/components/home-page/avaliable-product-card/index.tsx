@@ -101,7 +101,7 @@ const AvaliableProductcard: React.FC<AvaliableProductTypes> = ({
                       ) : null}
                     </div>
                     <div className="pt-6">
-                      <h4 className="text-base font-medium text-blue-c7">
+                      <h4 className="text-base font-semibold text-blue-c7">
                         {data?.t ? TitleCaseCapitalize(data?.t) : ''}
                       </h4>
                       <p className="text-sm font-normal text-gray-c9">

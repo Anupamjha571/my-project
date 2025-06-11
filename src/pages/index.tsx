@@ -34,6 +34,7 @@ const CardLayout: React.FC<CardLayoutProps> = ({ heading, children, img }) => (
     style={{ boxShadow: '0px 4px 11.3px 0px rgba(175, 175, 175, 0.25)' }}
   >
     <div className="flex items-center gap-4 bg-blue-c11 p-4">
+      {/* <Image src={SideLineCard} alt="SideLineCard" /> */}
       <Image src={img} alt="img" className="size-7" width={29} height={29} />
       <h1 className="text-[15px] font-medium text-blue-c7">{heading}</h1>
     </div>
@@ -107,13 +108,7 @@ const Home = () => {
         <div className={isLoading ? 'opacity-35' : ''}>
           <Header />
 
-          <div
-            className="grid grid-cols-7"
-            style={{
-              background:
-                'linear-gradient(0deg, #F5F7FA 71.83%, #EBF2FF 96.2%)',
-            }}
-          >
+          <div className="grid grid-cols-7 bg-blue-c12">
             <div className="col-span-5 border-r border-solid border-gray-c10 px-6">
               <DynamicHomePage
                 isLoading={isLoading}
