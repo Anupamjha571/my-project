@@ -6,15 +6,22 @@ interface RequirementGridProps {
       icon: string;
       t: string;
     }[];
+    orientation: string;
   };
 }
 
 const RequirementGrid: React.FC<RequirementGridProps> = ({ ele }) => (
-  <div className="grid grid-cols-2 gap-4">
+  <div
+    className={`gap-4 overflow-y-auto ${
+      ele?.orientation?.toLowerCase() === 'horizontal'
+        ? 'grid grid-cols-2'
+        : 'flex'
+    }`}
+  >
     {ele?.cts?.map((data, i) => (
       <div
         key={i}
-        className="col-span-1 rounded-lg border border-solid border-custom-g2"
+        className="col-span-1 min-w-[130px] rounded-lg border border-solid border-custom-g2"
       >
         <div className="bg-[#F5F8FF] p-3">
           <div className="flex size-10 items-center justify-center rounded-[50px] bg-white-0">
