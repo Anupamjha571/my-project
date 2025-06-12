@@ -20,14 +20,14 @@ const summaryDetailsHeaders: any = {
   processingFee: 'Processing Fee (One Time)',
   apr: 'APR',
   durationType: 'Debit Frequency',
-  penalInterest: 'Penal Interest',
+  penalInterest: 'Penalty Interest',
   primarySecurity: 'Security',
   securityCheques: 'Security Cheques',
   businessCovenants: 'Business Covenants',
   paymentDurationOptions: 'Repayment Frequency (In Days)',
-  businessType: 'Business Type',
-  businessCategory: 'Business Category',
-  liabilityInterestDays: 'Liability Days',
+  // businessType: 'Business Type',
+  // businessCategory: 'Business Category',
+  // liabilityInterestDays: 'Liability Days',
 };
 
 const LoiSummary: React.FC<OnBoardingProps> = ({ data }) => {
