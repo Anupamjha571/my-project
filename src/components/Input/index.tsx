@@ -244,7 +244,7 @@ export const Checkbox = ({
 };
 
 export const FileInput = ({
-  accept = 'application/pdf',
+  accept,
   id,
   placeholder,
   docType,
@@ -322,7 +322,7 @@ export const FileInput = ({
             type="file"
             id={id}
             name="file"
-            accept={accept}
+            accept={accept || 'application/pdf'}
             placeholder={placeholder}
             hidden
             disabled={files?.length === Number(docCount)}

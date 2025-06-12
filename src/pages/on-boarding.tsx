@@ -231,6 +231,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 minCount: rest?.minCount,
                 regex: rest?.regex ? new RegExp(rest?.regex) : '',
                 regexMessage: rest?.regexMessage || '',
+                accept: rest?.accept || '',
               },
             ];
         }
