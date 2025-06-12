@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import router from 'next/router';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
 
 import Button from '@/components/Button';
@@ -20,8 +20,13 @@ const LoanDocumentationPending: React.FC<LoanDocumentationPendingProps> = ({
 }) => {
   const { isDesktopView } = useWindowDimensions();
   const [cookies, setCookie] = useCookies(CookieNames);
+  const [currentStep, setCurrentStep] = useState(0);
 
-  const currentStep = useStepper(data);
+  const step = useStepper(data);
+
+  useEffect(() => {
+    setCurrentStep(step);
+  }, [step]);
 
   const onContinue = (ctaType: string, profileId: string) => {
     setCookie('profileId', profileId, { path: '/' });
@@ -116,6 +121,7 @@ const LoanDocumentationPending: React.FC<LoanDocumentationPendingProps> = ({
               className={`size-2 rounded-full ${
                 index === currentStep - 1 ? 'bg-blue-500' : 'bg-gray-200'
               }`}
+              onClick={() => setCurrentStep(index + 1)}
             />
           ))}
         </div>
