@@ -31,7 +31,7 @@ interface CardLayoutProps {
 
 const CardLayout: React.FC<CardLayoutProps> = ({ heading, children, img }) => (
   <div
-    className="rounded-[11px] bg-white-0"
+    className="max-w-[342px] rounded-[11px] bg-white-0"
     style={{ boxShadow: '0px 4px 11.3px 0px rgba(175, 175, 175, 0.25)' }}
   >
     <div className="flex items-center gap-4 bg-blue-c11 p-4">
@@ -128,7 +128,7 @@ const Home = () => {
                           alt="WhatsNewImg"
                           className="size-[9px]"
                         />
-                        <label className="text-xs font-medium text-blue-c7">
+                        <label className="text-xs font-medium text-blue-c7 opacity-70">
                           {ele}
                         </label>
                       </div>
@@ -139,7 +139,7 @@ const Home = () => {
               <div className="my-9">
                 <CardLayout heading="API Integration" img={DownloadImg}>
                   <div className="flex flex-col items-start">
-                    <label className="mb-7 mt-5 text-xs font-medium text-blue-c7 opacity-80">
+                    <label className="mb-7 mt-5 text-xs font-medium text-blue-c7 opacity-70">
                       Access SDK plugins and APIs to kickstart your integration.
                     </label>
 
