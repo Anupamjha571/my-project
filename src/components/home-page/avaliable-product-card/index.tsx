@@ -109,7 +109,7 @@ const AvaliableProductcard: React.FC<AvaliableProductTypes> = ({
                       </p>
                     </div>
                   </div>
-                  <div className="mt-4 flex gap-6 bg-blue-c11 px-3 py-4">
+                  <div className="mt-4 flex gap-6 bg-blue-c11 px-5 py-4">
                     <button
                       className="rounded-[11px] border-[1.3px] border-solid border-blue-c8 px-3 py-2 text-xs font-medium text-blue-c8"
                       onClick={() => onApplyNow(data?.subTy)}
