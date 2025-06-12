@@ -6,10 +6,16 @@ type AccordinProps = {
 
 const Accordion: React.FC<AccordinProps> = ({ data }) => {
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col">
       {data?.map((ele, i) => (
         <div
-          className="collapse collapse-arrow rounded-lg border border-gray-c10 bg-white-0"
+          className={`collapse collapse-arrow !rounded-b-none border !border-b-0 border-gray-c10 bg-white-0 ${
+            i === 0 ? '!rounded-t-lg' : '!rounded-none'
+          } ${
+            data?.length - 1 === i
+              ? '!rounded-b-lg !border-b'
+              : '!rounded-none !border-b-0'
+          }`}
           key={i}
         >
           <input

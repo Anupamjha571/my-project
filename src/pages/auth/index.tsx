@@ -56,33 +56,6 @@ const Auth: React.FC<AuthProps> = (props) => {
 export default Auth;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
-  if (context.query?.token && context.query?.profileId) {
-    return {
-      props: {
-        token: context.query?.token,
-        profileId: context.query?.profileId,
-        route: 'on-boarding',
-        refreshToken: context.query?.refreshToken || '',
-        userid: context.query?.userId || '',
-        accountId: context.query?.accountId || '',
-        source: context.query?.source || '',
-      },
-    };
-  }
-
-  if (context.query?.token && context.query?.userId) {
-    const { token, userId } = context.query;
-    return {
-      props: {
-        token,
-        userid: userId,
-        refreshToken: context.query?.refreshToken || '',
-        source: context.query?.source || '',
-        accountId: context.query?.accountId || '',
-      },
-    };
-  }
-
   if (
     context.query?.token &&
     context.query?.accountId &&
@@ -142,6 +115,33 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         accountId,
         route,
         source: context.query?.source || '',
+      },
+    };
+  }
+
+  if (context.query?.token && context.query?.profileId) {
+    return {
+      props: {
+        token: context.query?.token,
+        profileId: context.query?.profileId,
+        route: 'on-boarding',
+        refreshToken: context.query?.refreshToken || '',
+        userid: context.query?.userId || '',
+        accountId: context.query?.accountId || '',
+        source: context.query?.source || '',
+      },
+    };
+  }
+
+  if (context.query?.token && context.query?.userId) {
+    const { token, userId } = context.query;
+    return {
+      props: {
+        token,
+        userid: userId,
+        refreshToken: context.query?.refreshToken || '',
+        source: context.query?.source || '',
+        accountId: context.query?.accountId || '',
       },
     };
   }

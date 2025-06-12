@@ -28,7 +28,7 @@ import FetchApi from '@/utils/FetchApi';
 import { attachParams } from '@/utils/urlHelper';
 
 const Title = ({ title }: { title: string }) => (
-  <header className="py-4 text-sm font-medium">{title}</header>
+  <header className="pb-4 pt-6 text-sm font-medium">{title}</header>
 );
 
 interface DesktopViewProps {
@@ -90,7 +90,7 @@ const MobileView: React.FC<MobileViewProps> = ({
   onApplyNow,
   showHeader,
 }) => (
-  <div className="bg-custom-g2 pb-5">
+  <div className="bg-custom-g1 pb-5">
     {!showHeader ? (
       <MobileHeader headerText={IntroductionScreenConstant.HowWorks.title} />
     ) : (
@@ -111,7 +111,7 @@ const MobileView: React.FC<MobileViewProps> = ({
                 btnName="Apply Now"
                 btnType="primary"
                 loader={false}
-                className="my-4"
+                className="mt-4"
                 onClick={onApplyNow}
               />
             </div>
