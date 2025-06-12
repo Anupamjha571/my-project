@@ -110,7 +110,7 @@ const Home = () => {
           <Header />
 
           <div className="mb-28 grid grid-cols-7 bg-blue-c13">
-            <div className="col-span-5 border-r border-solid border-gray-c10 px-6">
+            <div className="col-span-5 border-r border-solid border-blue-c14 px-6">
               <DynamicHomePage
                 isLoading={isLoading}
                 pageData={pageData}

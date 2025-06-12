@@ -24,7 +24,7 @@ const Heading: React.FC<HeadingProps> = ({
           {/* <p className="mt-3 text-base font-normal text-gray-c9">{subTitle}</p> */}
         </div>
 
-        <div className="h-[2px] grow rounded-xl border border-solid bg-gray-c8" />
+        <div className="h-[2px] grow rounded-xl border border-solid bg-blue-c14" />
       </div>
       {children}
     </div>
