@@ -3,13 +3,13 @@ import { useRouter } from 'next/router';
 import React, { useEffect } from 'react';
 import { useCookies } from 'react-cookie';
 
+import CopyRight from '@/components/copy-right';
 import DynamicHomePage from '@/components/dynamicLayout';
 import Header from '@/components/headerForDesktop';
 import Loader from '@/components/loader';
 import { useFetch } from '@/hooks/useFetch';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
 import DownloadImg from '@/public/download-icon.svg';
-import IndiaSvg from '@/public/india.svg';
 import SafeDataImg from '@/public/safe-data.svg';
 import WhatsNewImg from '@/public/what-new.svg';
 import WhatsNewSvg from '@/public/whats-new.svg';
@@ -180,20 +180,7 @@ const Home = () => {
             </div>
           </div>
 
-          <div className="flex flex-col items-center justify-center gap-4 pb-4 text-xs font-normal text-blue-c7">
-            <div className="flex items-center gap-2">
-              <div className="flex size-[18px] items-center justify-center rounded-[50px] border border-solid border-blue-c7">
-                c
-              </div>
-              <label className="">
-                2025 Kredmint Technologies Private Limited. All rights reserved.
-              </label>
-            </div>
-            <div className="flex items-center gap-2">
-              <h6>Made in India</h6>
-              <Image src={IndiaSvg} alt="IndiaSvg" />
-            </div>
-          </div>
+          <CopyRight />
         </div>
       )}
     </div>
