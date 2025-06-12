@@ -9,6 +9,7 @@ import Loader from '@/components/loader';
 import { useFetch } from '@/hooks/useFetch';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
 import DownloadImg from '@/public/download-icon.svg';
+import IndiaSvg from '@/public/india.svg';
 import SafeDataImg from '@/public/safe-data.svg';
 import WhatsNewImg from '@/public/what-new.svg';
 import WhatsNewSvg from '@/public/whats-new.svg';
@@ -108,7 +109,7 @@ const Home = () => {
         <div className={isLoading ? 'opacity-35' : ''}>
           <Header />
 
-          <div className="grid grid-cols-7 bg-blue-c12">
+          <div className="mb-28 grid grid-cols-7 bg-blue-c13">
             <div className="col-span-5 border-r border-solid border-gray-c10 px-6">
               <DynamicHomePage
                 isLoading={isLoading}
@@ -176,6 +177,21 @@ const Home = () => {
                   ))}
                 </div>
               </CardLayout>
+            </div>
+          </div>
+
+          <div className="flex flex-col items-center justify-center gap-4 pb-4 text-xs font-normal text-blue-c7">
+            <div className="flex items-center gap-2">
+              <div className="flex size-[18px] items-center justify-center rounded-[50px] border border-solid border-blue-c7">
+                c
+              </div>
+              <label className="">
+                2025 Kredmint Technologies Private Limited. All rights reserved.
+              </label>
+            </div>
+            <div className="flex items-center gap-2">
+              <h6>Made in India</h6>
+              <Image src={IndiaSvg} alt="IndiaSvg" />
             </div>
           </div>
         </div>

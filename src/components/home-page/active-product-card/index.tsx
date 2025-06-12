@@ -60,7 +60,7 @@ const ActiveProductCard: React.FC<ActiveProductTypes> = ({
     <>
       <div
         className="col-span-1 rounded-[11px] bg-white-0 p-5"
-        style={{ boxShadow: '0 2px 8px rgba(19,9,81,.16)' }}
+        style={{ boxShadow: '0px 4px 11.3px 0px rgba(175, 175, 175, 0.25)' }}
       >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">

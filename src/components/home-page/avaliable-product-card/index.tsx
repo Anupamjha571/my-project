@@ -82,32 +82,32 @@ const AvaliableProductcard: React.FC<AvaliableProductTypes> = ({
                   key={index}
                   className="rounded-[11px] bg-white-0"
                   style={{
-                    boxShadow: '0 2px 8px rgba(19,9,81,.16)',
+                    boxShadow: '0px 4px 11.3px 0px rgba(175, 175, 175, 0.25)',
                   }}
                 >
                   <div className="rounded-[11px] bg-white-0 p-5 pb-0">
-                    <div className="flex items-center justify-between">
-                      <Image
-                        src={data?.icon}
-                        width={43}
-                        height={40}
-                        alt="ProductSvg"
-                        className="h-[40px] w-[43px]"
-                      />
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3">
+                        <Image
+                          src={data?.icon}
+                          width={43}
+                          height={40}
+                          alt="ProductSvg"
+                          className="size-9"
+                        />{' '}
+                        <h4 className="text-base font-semibold text-blue-c7">
+                          {data?.t ? TitleCaseCapitalize(data?.t) : ''}
+                        </h4>
+                      </div>
                       {data?.tag ? (
                         <header className="flex h-5 items-center justify-center whitespace-nowrap rounded-full bg-[#4E7EEF] px-2 py-1 text-xs font-normal text-white-0">
                           {data?.tag || ''}
                         </header>
                       ) : null}
                     </div>
-                    <div className="pt-6">
-                      <h4 className="text-base font-semibold text-blue-c7">
-                        {data?.t ? TitleCaseCapitalize(data?.t) : ''}
-                      </h4>
-                      <p className="text-sm font-normal text-gray-c9">
-                        {data?.st}
-                      </p>
-                    </div>
+                    <p className="pt-6 text-sm font-normal text-gray-c9">
+                      {data?.st}
+                    </p>
                   </div>
                   <div className="mt-4 flex gap-6 bg-blue-c11 px-5 py-4">
                     <button
