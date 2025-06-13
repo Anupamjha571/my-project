@@ -178,7 +178,6 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 
   useEffect(() => {
     const apiFields = data?.payload?.page?.fields;
-    console.log(data?.payload);
 
     if (!apiFields?.length) return;
 
@@ -351,8 +350,6 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
       //   )
       //     return ele;
       // });
-
-      // console.log({ kycDocs, kycFields });
 
       // return;
 
