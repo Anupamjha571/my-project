@@ -158,7 +158,7 @@ const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
                 register={register}
                 handleSubmit={handleSubmit}
                 watch={watch}
-                submitHandler={submitHandler}
+                submitHandler={onFetchItrSubmit}
                 setValue={setValue}
                 btnClass={OnBoardingCardBtnClass}
                 btnDivClass={'h-[1vh]'}
@@ -191,7 +191,7 @@ const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
                 register={register}
                 handleSubmit={handleSubmit}
                 watch={watch}
-                submitHandler={submitHandler}
+                submitHandler={onFetchItrSubmit}
                 setValue={setValue}
                 btnClass={OnBoardingCardBtnClass}
                 btnDivClass={'!h-[0vh]'}

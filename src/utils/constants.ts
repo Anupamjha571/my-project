@@ -846,3 +846,32 @@ export const SuccessText = {
   heading: `Congratulations! You're Ready to Go!`,
   desc: `Loan onboarding is successfully completed, and you can now use your credit limit.`,
 };
+
+export const PreKycConstants = [
+  {
+    label: 'PAN Number',
+    type: 'text',
+    inputType: 'text',
+    id: 'pan',
+    placeholder: 'PAN Number',
+    form: {
+      required: 'User Name',
+      minLength: { value: 10, message: 'PAN number must have 10 characters' },
+      maxLength: { value: 10, message: 'PAN number must have 10 characters' },
+    },
+    span: 'one',
+  },
+  {
+    label: 'Mobile No.',
+    type: 'number',
+    inputType: 'number',
+    id: 'mobile',
+    span: 'one',
+    placeholder: 'Mobile No.',
+    form: {
+      required: 'Mobile No. is required',
+      minLength: { value: 10, message: 'PAN number must have 10 characters' },
+      maxLength: { value: 10, message: 'PAN number must have 10 characters' },
+    },
+  },
+];

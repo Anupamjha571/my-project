@@ -322,10 +322,10 @@ const FormWrapper = (props) => {
 
       {verifyBank ? (
         <p
-          className="inline-block cursor-pointer text-left text-xs text-blue-900 underline"
+          className="float-right inline-block cursor-pointer text-left text-xs text-blue-900 underline"
           onClick={handleVerification}
         >
-          Verify bank details
+          {verifyBank}
         </p>
       ) : (
         ''
