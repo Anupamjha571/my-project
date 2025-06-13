@@ -62,8 +62,6 @@ const ProcessingFees: React.FC<OnBoardingProps> = ({ data }) => {
     pgSessionId: string,
     orderId?: string
   ) => {
-    console.log('redirection');
-
     router.replace({
       pathname: '/payment-success',
       query: {
