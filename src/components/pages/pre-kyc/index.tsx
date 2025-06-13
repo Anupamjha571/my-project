@@ -1,44 +1,57 @@
-import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 
-import FormWrapper from '@/components/formWrapper';
 import Loader from '@/components/loader';
-import TextInfo from '@/components/textInfo';
 import useNewHttp from '@/hooks/useNewHttp';
-import useWindowDimensions from '@/hooks/useWindowDimensions';
-import LockScreen from '@/public/lockScreen.svg';
-import {
-  ItrDetailsScreenText,
-  OnBoardingCardBtnClass,
-  PreKycConstants,
-} from '@/utils/constants';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 
 const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
-  const router = useRouter();
-  const { isDesktopView } = useWindowDimensions();
   const [errorSendOtp, loaderSendOtp, sendOtpReq] = useNewHttp();
   const [errorSendReq, loader, sendPostRequest] = useNewHttp();
-  const [form, setForm] = useState(PreKycConstants);
   const loading = loaderSendOtp || loader;
+  const [timeLeft, setTimeLeft] = useState(90);
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-    watch,
-    setValue,
-    setFocus,
-  } = useForm();
+  const { register, handleSubmit, getValues, setValue, setFocus } = useForm();
 
   useEffect(() => {
-    setFocus('pan');
-  }, [form]);
+    setTimeout(() => {
+      setFocus('pin[0]');
+    }, 0);
+  }, [setFocus]);
 
-  const handleVerification = () => {};
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement>,
+    index: number
+  ) => {
+    const { value } = e.target;
+    if (!/^[a-zA-Z0-9]?$/.test(value)) {
+      e.target.value = '';
+      setValue(`pin.${index}`, '');
+      return;
+    }
 
-  const onTriggerOtp = () => {};
+    setValue(`pin.${index}`, value);
+
+    if (value.length === 1 && index < 3) {
+      setFocus(`pin.${index + 1}`);
+    }
+  };
+
+  const handleKeyDown = (
+    e: React.KeyboardEvent<HTMLInputElement>,
+    index: number
+  ) => {
+    if (e.key === 'Backspace') {
+      if (!getValues(`pin.${index}`) && index > 0) {
+        // Move to the previous input if current is empty
+        setFocus(`pin.${index - 1}`);
+      }
+    }
+  };
+
+  const onSubmit = () => {};
+
+  console.log({ timeLeft });
 
   return (
     <div className="relative">
@@ -47,65 +60,41 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
           <Loader />
         </div>
       )}
-      <div className={`${loading && 'opacity-40'}`}>
-        {!isDesktopView ? (
-          <div className="block sm:hidden">
-            <TextInfo
-              img={LockScreen}
-              alt="LockScreen"
-              text={ItrDetailsScreenText.securityText}
-              classNName="m"
+
+      <p className="mt-5 text-sm font-normal text-[#000]">
+        Enter the 6-digit OTP sent to +91-
+      </p>
+
+      <form onSubmit={handleSubmit(onSubmit)}>
+        <div className="mt-6 flex items-center justify-start gap-3">
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <input
+              key={i}
+              type="number"
+              id={`pin[${i}]`}
+              maxLength={1}
+              autoFocus
+              {...register(`pin[${i}]`, { required: true })}
+              onChange={(e) => handleChange(e, i)}
+              onKeyDown={(e) => handleKeyDown(e, i)}
+              placeholder="-"
+              className="size-10 rounded-lg border border-solid border-gray-0 text-center text-base outline-[#8CB4FB] sm:size-11"
             />
-            <div className="mt-8">
-              <FormWrapper
-                btnText={'Confirm & Proceed'}
-                form={form}
-                errors={errors}
-                btnType="primary"
-                register={register}
-                handleSubmit={handleSubmit}
-                watch={watch}
-                submitHandler={onTriggerOtp}
-                setValue={setValue}
-                btnClass={OnBoardingCardBtnClass}
-                btnDivClass={'h-[1vh]'}
-                setFocus={setFocus}
-                hidebtn={true}
-                verifyBank={'Verify details'}
-                handleVerification={handleVerification}
-              />
-            </div>
-          </div>
-        ) : (
+          ))}
+        </div>
+
+        {timeLeft >= 0 ? (
           <>
-            <TextInfo
-              img={LockScreen}
-              alt="LockScreen"
-              text={ItrDetailsScreenText.securityText}
-              classNName="m"
-            />
-            <div className="mt-8 w-1/2">
-              <FormWrapper
-                btnText={'Confirm & Proceed'}
-                form={form}
-                errors={errors}
-                btnType="secondary"
-                register={register}
-                handleSubmit={handleSubmit}
-                watch={watch}
-                submitHandler={onTriggerOtp}
-                setValue={setValue}
-                btnClass={OnBoardingCardBtnClass}
-                btnDivClass={'!h-[0vh]'}
-                setFocus={setFocus}
-                hidebtn={true}
-                verifyBank={'Verify details'}
-                handleVerification={handleVerification}
-              />
-            </div>
+            <p className="mt-3 text-xs font-normal text-blue-100 underline opacity-80 sm:mt-3">
+              Resend OTP
+            </p>
           </>
+        ) : (
+          <p className="mt-3 text-xs font-normal opacity-80 sm:mt-3">
+            Didn&apos;t receive the OTP? Retry in <b>{timeLeft}</b> seconds via:
+          </p>
         )}
-      </div>
+      </form>
     </div>
   );
 };
