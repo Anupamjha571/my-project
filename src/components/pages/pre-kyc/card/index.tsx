@@ -15,7 +15,7 @@ const getStatusColor = (status: string) => {
 };
 
 const Card = () => {
-  const statusColor = getStatusColor('verified');
+  const statusColor = getStatusColor('pending');
   const className = `rounded-md border border-solid px-2 py-1 text-xxs font-normal text-${statusColor} border-${statusColor}`;
   return (
     <div className="col-span-1 min-w-[288px] grow">
