@@ -8,15 +8,17 @@ const Accordion: React.FC<AccordinProps> = ({ data }) => {
   return (
     <div
       className="flex flex-col"
-      style={{ boxShadow: '0px 2px 8.4px 0px rgba(173, 173, 173, 0.25)' }}
+      style={{
+        boxShadow: '0px 2px 8.4px 0px rgba(173, 173, 173, 0.25)',
+      }}
     >
       {data?.map((ele, i) => (
         <div
-          className={`collapse collapse-arrow !rounded-b-none border !border-b-0 border-gray-c10 bg-white-0 ${
+          className={`collapse collapse-arrow !rounded-b-none bg-white-0 ${
             i === 0 ? '!rounded-t-lg' : '!rounded-none'
           } ${
             data?.length - 1 === i
-              ? '!rounded-b-lg !border-b'
+              ? '!rounded-b-lg'
               : '!rounded-none !border-b-0'
           }`}
           key={i}
