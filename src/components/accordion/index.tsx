@@ -6,7 +6,10 @@ type AccordinProps = {
 
 const Accordion: React.FC<AccordinProps> = ({ data }) => {
   return (
-    <div className="flex flex-col">
+    <div
+      className="flex flex-col"
+      style={{ boxShadow: '0px 2px 8.4px 0px rgba(173, 173, 173, 0.25)' }}
+    >
       {data?.map((ele, i) => (
         <div
           className={`collapse collapse-arrow !rounded-b-none border !border-b-0 border-gray-c10 bg-white-0 ${
