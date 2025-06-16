@@ -5,11 +5,13 @@ import Button from '@/components/Button';
 import DirectorDetailsModal from '@/components/director-details-modal';
 import Loader from '@/components/loader';
 import useNewHttp from '@/hooks/useNewHttp';
+import useWindowDimensions from '@/hooks/useWindowDimensions';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 
 import Card from './card';
 
 const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
+  const { isDesktopView } = useWindowDimensions();
   const [errorSendOtp, loaderSendOtp, sendOtpReq] = useNewHttp();
   const [errorSendReq, loader, sendPostRequest] = useNewHttp();
   const loading = loaderSendOtp || loader;
@@ -19,10 +21,14 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
   const { register, handleSubmit, getValues, setValue, setFocus } = useForm();
 
   useEffect(() => {
-    setTimeout(() => {
-      setFocus('pin[0]');
-    }, 0);
-  }, [setFocus]);
+    if (timeLeft === 0) return;
+
+    const timer = setInterval(() => {
+      setTimeLeft((prevTime) => prevTime - 1);
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, []);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement>,
@@ -56,6 +62,12 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
 
   const onSubmit = () => {};
 
+  useEffect(() => {
+    setTimeout(() => {
+      setFocus('pin[0]');
+    }, 0);
+  }, [setFocus]);
+
   return (
     <div className="relative pb-20 sm:pb-10">
       {loading && (
@@ -77,7 +89,9 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
         disabled={true}
       />
       {modal ? (
-        <DirectorDetailsModal className={'!h-[40vh] !w-[467px]'}>
+        <DirectorDetailsModal
+          className={'!h-[45vh] !w-[430px] sm:!h-[36vh] sm:!w-[467px]'}
+        >
           <div className="relative m-auto overflow-y-auto">
             <div className="rounded-t-xl bg-white-0">
               <div className="flex flex-col gap-8">
@@ -88,6 +102,48 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
                   Enter the 6-digit OTP sent to +91-{modal}
                 </h4>
               </div>
+
+              <form onSubmit={handleSubmit(onSubmit)}>
+                <div>
+                  <div className="mt-6 flex items-center justify-start gap-3">
+                    {[0, 1, 2, 3, 4, 5].map((i) => (
+                      <input
+                        key={i}
+                        type="number"
+                        id={`pin[${i}]`}
+                        maxLength={1}
+                        autoFocus
+                        {...register(`pin[${i}]`, { required: true })}
+                        onChange={(e) => handleChange(e, i)}
+                        onKeyDown={(e) => handleKeyDown(e, i)}
+                        placeholder="-"
+                        className="size-11 rounded-lg border border-solid border-gray-0 text-center text-base outline-[#8CB4FB]"
+                      />
+                    ))}
+                  </div>
+
+                  {timeLeft <= 0 ? (
+                    <>
+                      <p className="mt-4 text-xs font-normal text-blue-100 underline opacity-80 sm:mt-10">
+                        Resend OTP
+                      </p>
+                    </>
+                  ) : (
+                    <p className="mt-4 text-xs font-normal opacity-80 sm:mt-10">
+                      Didn&apos;t receive the OTP? Retry in <b>{timeLeft}</b>{' '}
+                      seconds via:
+                    </p>
+                  )}
+                </div>
+                <Button
+                  btnName="Proceed"
+                  btnType="primary"
+                  onClick={onSubmit}
+                  loader={Boolean(loader)}
+                  className="!mt-10"
+                  formBtn={!isDesktopView}
+                />
+              </form>
             </div>
           </div>
         </DirectorDetailsModal>
