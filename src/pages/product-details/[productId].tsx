@@ -184,6 +184,7 @@ const ProductDetails = () => {
       {
         Authorization: `Bearer ${cookies?.token}`,
         os: view === 'true' ? 'WEB' : 'MWEB',
+        // dt: view === 'true' ? 'BROWSER' : 'MOBILE',
         dt: 'BROWSER',
         bn: '3',
       }
