@@ -5,7 +5,6 @@ import React, { useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
 
 import useNewHttp from '@/hooks/useNewHttp';
-import RightVector from '@/public/right-vector.svg';
 import { CREATE_PROFILE } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
 import { TitleCaseCapitalize } from '@/utils/helper';
@@ -125,10 +124,7 @@ const AvaliableProductcard: React.FC<AvaliableProductTypes> = ({
                       }
                       className="flex items-center gap-2 text-xs font-medium text-blue-900"
                     >
-                      <span>View more</span>
-                      <span>
-                        <Image src={RightVector} alt="RightVector" />
-                      </span>
+                      <span>Know more</span>
                     </Link>
                   </div>
                 </div>
