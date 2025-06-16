@@ -1,9 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 
+import Button from '@/components/Button';
 import Loader from '@/components/loader';
 import useNewHttp from '@/hooks/useNewHttp';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
+
+import Card from './card';
 
 const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
   const [errorSendOtp, loaderSendOtp, sendOtpReq] = useNewHttp();
@@ -51,50 +54,26 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
 
   const onSubmit = () => {};
 
-  console.log({ timeLeft });
-
   return (
-    <div className="relative">
+    <div className="relative pb-20 sm:pb-10">
       {loading && (
         <div className="absolute left-2/4 top-1/3">
           <Loader />
         </div>
       )}
-
-      <p className="mt-5 text-sm font-normal text-[#000]">
-        Enter the 6-digit OTP sent to +91-
-      </p>
-
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <div className="mt-6 flex items-center justify-start gap-3">
-          {[0, 1, 2, 3, 4, 5].map((i) => (
-            <input
-              key={i}
-              type="number"
-              id={`pin[${i}]`}
-              maxLength={1}
-              autoFocus
-              {...register(`pin[${i}]`, { required: true })}
-              onChange={(e) => handleChange(e, i)}
-              onKeyDown={(e) => handleKeyDown(e, i)}
-              placeholder="-"
-              className="size-10 rounded-lg border border-solid border-gray-0 text-center text-base outline-[#8CB4FB] sm:size-11"
-            />
-          ))}
-        </div>
-
-        {timeLeft >= 0 ? (
-          <>
-            <p className="mt-3 text-xs font-normal text-blue-100 underline opacity-80 sm:mt-3">
-              Resend OTP
-            </p>
-          </>
-        ) : (
-          <p className="mt-3 text-xs font-normal opacity-80 sm:mt-3">
-            Didn&apos;t receive the OTP? Retry in <b>{timeLeft}</b> seconds via:
-          </p>
-        )}
-      </form>
+      <div className="mt-8 flex grid-cols-2 flex-col gap-8 sm:grid sm:flex-row">
+        {[1, 2, 3, 4].map((ele, i) => (
+          <Card key={i} />
+        ))}
+      </div>
+      <Button
+        btnName="Proceed"
+        btnType="primary"
+        onClick={onSubmit}
+        loader={Boolean(loader)}
+        formBtn={true}
+        disabled={true}
+      />
     </div>
   );
 };
