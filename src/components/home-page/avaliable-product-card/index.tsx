@@ -71,7 +71,7 @@ const AvaliableProductcard: React.FC<AvaliableProductTypes> = ({
       <Heading title={layout?.t} subTitle={layout?.st}>
         <div className="grid grid-cols-2 gap-6 xl:grid-cols-3">
           {loading || loaderGetProducts ? (
-            Array(3)
+            Array(2)
               .fill(0)
               ?.map?.((_, i) => <ShimmerCard key={i} />)
           ) : (

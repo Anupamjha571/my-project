@@ -94,7 +94,7 @@ const ActiveProduct: React.FC<ActiveProductProps> = ({
         }`}
       >
         {(loaderGetProducts || loaderGetWallet) &&
-          Array(3)
+          Array(2)
             .fill(0)
             .map((_, i) => <ShimmerCard key={i} />)}
       </div>

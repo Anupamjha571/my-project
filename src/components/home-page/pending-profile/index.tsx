@@ -79,7 +79,7 @@ const PendingProfiles = ({ layout }) => {
     <>
       {loaderGetPendingProfiles && (
         <div className="grid grid-cols-2 gap-12">
-          {Array(3)
+          {Array(2)
             .fill(0)
             ?.map?.((_, i) => (
               <ShimmerProgramCard key={i} />
