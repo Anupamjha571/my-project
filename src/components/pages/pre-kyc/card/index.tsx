@@ -14,7 +14,7 @@ const getStatusColor = (status: string) => {
   return 'yellow-c2';
 };
 
-const Card = () => {
+const Card = ({ setModal }) => {
   const statusColor = getStatusColor('pending');
   const className = `rounded-md border border-solid px-2 py-1 text-xxs font-normal text-${statusColor} border-${statusColor}`;
   return (
@@ -41,7 +41,10 @@ const Card = () => {
           </p>
         </div>
 
-        <button className="mt-4 rounded-md bg-blue-100 p-[10px] text-xxs font-medium text-white-0">
+        <button
+          className="mt-4 rounded-md bg-blue-100 p-[10px] text-xxs font-medium text-white-0"
+          onClick={() => setModal('jashd')}
+        >
           Get Otp
         </button>
       </div>
