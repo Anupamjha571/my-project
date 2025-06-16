@@ -3,20 +3,20 @@ import React from 'react';
 const getStatusColor = (status: string) => {
   const lowerStatus = status?.toLowerCase();
   if (lowerStatus?.includes('verified')) {
-    return 'green-c2';
+    return '#22770D';
   }
   if (lowerStatus?.includes('pending')) {
-    return 'yellow-c2';
+    return '#B97F14';
   }
   if (lowerStatus?.includes('mismatched')) {
-    return 'red-c1';
+    return '#980C0C';
   }
-  return 'yellow-c2';
+  return '#B97F14';
 };
 
 const Card = ({ setModal }) => {
   const statusColor = getStatusColor('pending');
-  const className = `rounded-md border border-solid px-2 py-1 text-xxs font-normal text-${statusColor} border-${statusColor}`;
+  const className = `rounded-md border border-solid px-2 py-1 text-xxs font-normal !text-[${statusColor}] !border-[${statusColor}]`;
   return (
     <div className="col-span-1 min-w-[288px] grow">
       <div className="flex items-center justify-between rounded-t-xl border border-solid  border-blue-c4 bg-white-0 px-4 py-[10px]">
