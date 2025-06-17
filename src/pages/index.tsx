@@ -34,8 +34,13 @@ const CardLayout: React.FC<CardLayoutProps> = ({ heading, children, img }) => (
     className="max-w-[342px] rounded-[11px] bg-white-0"
     style={{ boxShadow: '0px 4px 11.3px 0px rgba(175, 175, 175, 0.25)' }}
   >
-    <div className="flex items-center gap-4 bg-blue-c11 p-4">
-      {/* <Image src={SideLineCard} alt="SideLineCard" /> */}
+    <div className="relative flex items-center gap-4 bg-blue-c11 p-4">
+      {/* <Image
+        src={SideLineCard}
+        alt="SideLineCard"
+        className="absolute bottom-0 left-[63%]"
+        style={{ clipPath: 'ellipse(24% 23% at 100% 0%)' }}
+      /> */}
       <Image src={img} alt="img" className="size-7" width={29} height={29} />
       <h1 className="text-[15px] font-medium text-blue-c7">{heading}</h1>
     </div>
@@ -106,10 +111,10 @@ const Home = () => {
           <Loader />
         </div>
       ) : (
-        <div className={isLoading ? 'opacity-35' : ''}>
+        <div className={`bg-blue-c13 ${isLoading ? 'opacity-35' : ''}`}>
           <Header />
 
-          <div className="mb-28 grid grid-cols-7 bg-blue-c13">
+          <div className="mb-28 grid grid-cols-7">
             <div className="col-span-5 border-r border-solid border-blue-c14 px-6">
               <DynamicHomePage
                 isLoading={isLoading}
