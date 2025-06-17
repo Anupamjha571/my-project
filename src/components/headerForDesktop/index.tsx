@@ -58,7 +58,7 @@ const Header = () => {
           </div>
 
           {showTooltip && (
-            <div className="absolute right-4 top-14 z-10 flex flex-col gap-2 rounded-lg border border-gray-300 bg-white-0 p-2 shadow-md">
+            <div className="absolute right-14 top-14 z-10 flex flex-col gap-2 rounded-lg border border-gray-300 bg-white-0 p-2 shadow-md">
               <button
                 className="flex items-center gap-2 rounded px-3 py-1 text-sm text-gray-700 hover:bg-gray-100"
                 onClick={onLogoutHandeler}
