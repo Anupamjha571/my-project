@@ -266,3 +266,11 @@ export type NotificationDetails = {
   type: 'LOAN_APPLICATION';
   profileId: string;
 };
+
+export interface PanApiRes {
+  payload: {
+    valid: boolean;
+    nameMatched: boolean;
+    dobMatched: boolean;
+  };
+}

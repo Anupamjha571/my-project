@@ -21,7 +21,7 @@ import {
   OnBoardingCardBtnClass,
 } from '@/utils/constants';
 import { formatToDDMMYYYY } from '@/utils/helper';
-import type { OnBoardingProps } from '@/utils/interfaceConstants';
+import type { OnBoardingProps, PanApiRes } from '@/utils/interfaceConstants';
 
 const formatDate = (date: Date) => {
   const inputDate = new Date(date);
@@ -294,7 +294,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
 
   useEffect(() => {
     const cleanTimeout = setTimeout(() => {
-      const validate = async (apiData: any) => {
+      const validate = async (apiData: PanApiRes) => {
         const message = apiData?.payload?.valid;
 
         if (message === false) {
@@ -348,7 +348,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
           `${VALIDATE_PAN}?panNumber=${filedValues?.pan?.toUpperCase()}&name=${filedValues?.name?.toUpperCase()}&dob=${date}`,
           'GET',
           null,
-          (res) => validate(res, 'pan')
+          (res: PanApiRes) => validate(res)
         );
       }
     }, 1000);
