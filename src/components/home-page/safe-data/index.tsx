@@ -7,7 +7,7 @@ import { LoginScreenText } from '@/utils/constants';
 import CardLayout from '../card-layout';
 
 const SafeData = () => (
-  <CardLayout heading="Your data is 100% safe and secure" img={SafeDataImg}>
+  <CardLayout heading="Your data is 100% safe" img={SafeDataImg}>
     <div className="mt-3 flex gap-5">
       {LoginScreenText?.secureConstants?.map((ele, i) => (
         <div className="flex flex-1 flex-col items-center" key={i}>
