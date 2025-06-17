@@ -1319,3 +1319,6 @@ export const WhatsNewConstants = [
   `Multi-profiling is now available — access multiple profiles effortlessly .`,
   `New products added - Business loan, Gold loan, loan against property .`,
 ];
+
+export const DemoLogo =
+  'https://kredmint-public.s3.ap-south-1.amazonaws.com/brand_logo/Zambar';

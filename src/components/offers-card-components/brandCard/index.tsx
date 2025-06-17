@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import React from 'react';
 
+import { DemoLogo } from '@/utils/constants';
+
 interface BrandCardProps {
   item: {
     logo: string;
@@ -21,11 +23,7 @@ const BrandCard: React.FC<BrandCardProps> = ({ item }) => {
       >
         <div className="object-contain">
           <img
-            src={
-              item?.logo
-                ? item?.logo
-                : 'https://kredmint-public.s3.ap-south-1.amazonaws.com/brand_logo/Zambar'
-            }
+            src={item?.logo ? item?.logo : DemoLogo}
             alt="HNMSvg"
             className="size-full p-2"
           />

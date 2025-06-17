@@ -2,6 +2,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
 
+import { DemoLogo } from '@/utils/constants';
+
 interface OffersCardProps {
   item: {
     url: string;
@@ -22,7 +24,7 @@ const OffersCard: React.FC<OffersCardProps> = ({ item }) => {
     >
       <div className="!h-24 w-full">
         <Image
-          src={item?.url || ''}
+          src={item?.url || DemoLogo}
           alt="Banner"
           sizes="100vw"
           fill={false}
