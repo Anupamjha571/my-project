@@ -120,7 +120,7 @@ const AuthMain = (props: IAuthMainProps) => {
                       ''
                     )}
                     {props.subTitle2 ? (
-                      <h5 className="text-xs font-thin !text-[#767676]">
+                      <h5 className="text-xs font-thin !text-gray-c16">
                         {props.subTitle2}
                       </h5>
                     ) : (
@@ -140,7 +140,7 @@ const AuthMain = (props: IAuthMainProps) => {
                       alt={`${ele?.logo}`}
                       className="mb-2"
                     />
-                    <h3 className="text-center text-[7px] font-thin text-[#767676]">
+                    <h3 className="text-center text-[7px] font-thin text-gray-c16">
                       {ele?.title}
                     </h3>
                     <h3 className="text-center text-[9px] font-thin text-black-10">

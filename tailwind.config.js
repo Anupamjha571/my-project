@@ -66,6 +66,7 @@ module.exports = {
           c13: '#EDEDED',
           c14: '#605F5F',
           c15: '#6E6E6E',
+          c16: '#767676',
         },
         blue: {
           100: '#244CA1',
