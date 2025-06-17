@@ -22,7 +22,7 @@ const OffersCard: React.FC<OffersCardProps> = ({ item }) => {
     >
       <div className="!h-24 w-full">
         <Image
-          src={item?.url}
+          src={item?.url || ''}
           alt="Banner"
           sizes="100vw"
           fill={false}

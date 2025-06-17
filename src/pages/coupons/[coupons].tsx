@@ -39,10 +39,10 @@ const CouponId: React.FC<CouponIdProps> = ({ data }) => {
 export default CouponId;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
-  const CouponId = context.query.coupons || '';
+  const couponId = context.query.coupons || '';
   const tokenCookie = context.req.cookies.token;
   return fetchWithAuth(
-    `${GET_COUPONS_BY_BRAND}/${CouponId}`,
+    `${GET_COUPONS_BY_BRAND}/${couponId}`,
     tokenCookie,
     context
   );
