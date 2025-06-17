@@ -14,12 +14,12 @@ const Accordion: React.FC<AccordinProps> = ({ data }) => {
     >
       {data?.map((ele, i) => (
         <div
-          className={`collapse collapse-arrow !rounded-b-none bg-white-0 ${
+          className={`collapse collapse-arrow  border-solid border-blue-c14 bg-white-0  ${
             i === 0 ? '!rounded-t-lg' : '!rounded-none'
           } ${
             data?.length - 1 === i
-              ? '!rounded-b-lg'
-              : '!rounded-none !border-b-0'
+              ? '!rounded-b-lg !border-b-0'
+              : '!rounded-none !border-b'
           }`}
           key={i}
         >

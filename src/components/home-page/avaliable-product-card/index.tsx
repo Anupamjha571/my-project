@@ -122,9 +122,9 @@ const AvaliableProductcard: React.FC<AvaliableProductTypes> = ({
                           ? `/product-details/${data?.subTy}`
                           : '/loans/gold-loan'
                       }
-                      className="flex items-center gap-2 text-xs font-medium text-blue-900"
+                      className="flex items-center gap-2 text-xs font-medium text-blue-c8"
                     >
-                      <span>Know more</span>
+                      Know more
                     </Link>
                   </div>
                 </div>

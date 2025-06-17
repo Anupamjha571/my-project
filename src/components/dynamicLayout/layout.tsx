@@ -50,13 +50,13 @@ export const getSliderSetting = (
   isDesktopView: boolean
 ) => {
   const settings = {
-    dots: isDesktopView ? true : false,
+    dots: !!isDesktopView,
     infinite: true,
     speed: 500,
     slidesToShow: isDesktopView ? 1 : 6,
     slidesToScroll: 1,
     initialSlide: 0,
-    arrows: isDesktopView ? true : false,
+    arrows: !!isDesktopView,
     autoplay: Array.isArray(layout?.cts) && layout?.cts?.length > 1,
     appendDots: (dots: any) => (
       <div
@@ -156,7 +156,12 @@ const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
           }
           if (layout?.ty === 'FAQ') {
             return (
-              <Heading title={layout?.t} subTitle={layout?.st} key={ind}>
+              <Heading
+                title={layout?.t}
+                subTitle={layout?.st}
+                key={ind}
+                className="!pb-0"
+              >
                 <Accordion
                   data={
                     layout?.dynamic
