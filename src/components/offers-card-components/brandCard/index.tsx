@@ -1,6 +1,5 @@
-import React from 'react';
-import HNMSvg from '@/public/H&M.svg';
 import Link from 'next/link';
+import React from 'react';
 
 interface BrandCardProps {
   item: {
@@ -18,16 +17,20 @@ const BrandCard: React.FC<BrandCardProps> = ({ item }) => {
         style={{
           boxShadow: `rgba(17, 17, 26, 0.1) 0px 0px 10px, rgba(17, 17, 26, 0.1) 0px 0px 10px, rgba(17, 17, 26, 0.1) 0px 5px 8px`,
         }}
-        className='w-full flex flex-col justify-between overflow-hidden min-h-16 h-full bg-white-0 rounded'
+        className="flex size-full min-h-16 flex-col justify-between overflow-hidden rounded bg-white-0"
       >
-        <div className='object-contain'>
+        <div className="object-contain">
           <img
-            src={item?.logo || HNMSvg}
-            alt='HNMSvg'
-            className='w-full h-full p-2'
+            src={
+              item?.logo
+                ? item?.logo
+                : 'https://kredmint-public.s3.ap-south-1.amazonaws.com/brand_logo/Zambar'
+            }
+            alt="HNMSvg"
+            className="size-full p-2"
           />
         </div>
-        <p className='bg-slate-200 text-black-10 text-center !m-0 py-2 text-xs font-bold w-full h-fit'>
+        <p className="!m-0 h-fit w-full bg-slate-200 py-2 text-center text-xs font-bold text-black-10">
           {item?.discount}
         </p>
       </Link>
