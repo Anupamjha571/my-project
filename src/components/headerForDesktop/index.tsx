@@ -40,7 +40,7 @@ const Header = () => {
       onMouseLeave={() => setShowTooltip(false)}
       style={{ boxShadow: '0px 0px 11.7px 0px #E2EEFF' }}
     >
-      <div className="flex justify-between">
+      <div className="m-auto flex  w-full max-w-[1529px] justify-between">
         <Image
           src={KredmintLogo}
           alt="KredmintLogo"

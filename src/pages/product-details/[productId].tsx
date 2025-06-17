@@ -18,6 +18,7 @@ import RequirementGrid from '@/components/product-details-components/mobile-scre
 import { useFetch } from '@/hooks/useFetch';
 import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
+import DesktopTemplate from '@/templates/DesktopTemplate';
 import { CREATE_PROFILE, HOME_PAGE_LAYOUT } from '@/utils/APIConstant';
 import {
   CookieNames,
@@ -44,26 +45,28 @@ const DesktopView: React.FC<DesktopViewProps> = ({ data, onApplyNow }) => {
   return (
     <>
       <Header />
-      <div className="bg-white-300 px-11 pt-9">
-        {data?.map((ele, index: number) => {
-          if (ele?.ty === 'HERO')
-            return <Intro key={index} ele={ele} onApplyNow={onApplyNow} />;
-          if (ele?.ty === 'CARD')
-            return <BasicRequirements ele={ele} key={index} />;
-          if (ele?.ty === 'FAQ')
-            return (
-              <Heading
-                key={index}
-                title={ele?.t}
-                subTitle={ele?.st}
-                className={'!py-0'}
-              >
-                <Accordion data={HomePageSectionNames.Faq.data} />
-              </Heading>
-            );
-          return null;
-        })}
-      </div>
+      <DesktopTemplate>
+        <div className="bg-white-300 px-11 pt-9">
+          {data?.map((ele, index: number) => {
+            if (ele?.ty === 'HERO')
+              return <Intro key={index} ele={ele} onApplyNow={onApplyNow} />;
+            if (ele?.ty === 'CARD')
+              return <BasicRequirements ele={ele} key={index} />;
+            if (ele?.ty === 'FAQ')
+              return (
+                <Heading
+                  key={index}
+                  title={ele?.t}
+                  subTitle={ele?.st}
+                  className={'!py-0'}
+                >
+                  <Accordion data={HomePageSectionNames.Faq.data} />
+                </Heading>
+              );
+            return null;
+          })}
+        </div>
+      </DesktopTemplate>
     </>
   );
 };
