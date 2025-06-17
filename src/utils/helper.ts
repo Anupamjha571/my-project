@@ -19,7 +19,7 @@ export const capitalize = (str: string) => {
 };
 
 export const TitleCaseCapitalize = (str: string) => {
-  const arr = str?.split(' ');
+  const arr = str?.split(/[\s_]+/);
 
   for (let i = 0; i < arr?.length; i += 1) {
     if (i === 0)

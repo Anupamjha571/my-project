@@ -26,6 +26,7 @@ import {
   IntroductionScreenConstant,
 } from '@/utils/constants';
 import FetchApi from '@/utils/FetchApi';
+import { TitleCaseCapitalize } from '@/utils/helper';
 import { attachParams } from '@/utils/urlHelper';
 
 const Title = ({ title }: { title: string }) => (
@@ -39,14 +40,28 @@ interface DesktopViewProps {
     st: string;
   }[];
   onApplyNow: () => void;
+  productName: string | string[] | undefined;
+  onBack: () => void;
 }
 
-const DesktopView: React.FC<DesktopViewProps> = ({ data, onApplyNow }) => {
+const DesktopView: React.FC<DesktopViewProps> = ({
+  data,
+  onApplyNow,
+  productName,
+  onBack,
+}) => {
   return (
     <>
       <Header />
       <DesktopTemplate>
         <div className="bg-white-300 px-11 pt-9">
+          <div className="mb-6 flex gap-5 text-sm font-medium text-blue-c7">
+            <p onClick={onBack} className="cursor-pointer opacity-60">
+              Home
+            </p>
+            <p>{'>'}</p>
+            <p>{productName ? TitleCaseCapitalize(productName) : ''}</p>
+          </div>
           {data?.map((ele, index: number) => {
             if (ele?.ty === 'HERO')
               return <Intro key={index} ele={ele} onApplyNow={onApplyNow} />;
@@ -234,7 +249,12 @@ const ProductDetails = () => {
       )}
       <div className={`pb-10 ${isLoading ? 'opacity-35' : ''}`}>
         {isDesktopView ? (
-          <DesktopView data={pageData?.payload?.rs} onApplyNow={onApplyNow} />
+          <DesktopView
+            data={pageData?.payload?.rs}
+            onApplyNow={onApplyNow}
+            productName={router?.query?.productId}
+            onBack={() => router.push('/')}
+          />
         ) : (
           <MobileView
             data={pageData?.payload?.rs}
