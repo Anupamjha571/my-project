@@ -90,7 +90,7 @@ const Home = () => {
                 <DynamicHomePage
                   isLoading={isLoading}
                   pageData={pageData}
-                  className="h-full overflow-hidden"
+                  // className="h-full overflow-hidden"
                 />
               </div>
               <div className="col-span-2 px-6 xl:pl-10">
