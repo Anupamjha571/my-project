@@ -788,13 +788,18 @@ const Offer = ({ data }) => {
             state={state}
             calculateDiscount={calculateDiscount}
           />
-          <RedeemCard data={payload?.redeem?.points} />
+          {!payload?.redeem?.offlineRedeemingStep?.points?.length &&
+          !payload?.redeem?.onlineRedeemingStep?.points?.length ? (
+            <RedeemCard data={payload?.redeem?.points} />
+          ) : (
+            ''
+          )}
           <RedeemCard
             data={payload?.redeem?.offlineRedeemingStep?.points}
             title={'How to redeem offline'}
           />
           <RedeemCard
-            data={payload?.redeem?.offlineRedeemingStep?.points}
+            data={payload?.redeem?.onlineRedeemingStep?.points}
             title={'How to redeem online'}
           />
           {price ? <TermsNCondition data={payload?.termCondition} /> : ''}
