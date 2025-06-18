@@ -37,7 +37,7 @@ const successData = {
     bgColor: 'bg-yellow-50',
     icon: ErrorSvg,
     heading: 'Payment In Process',
-    headingColor: 'text-red-100',
+    headingColor: 'text-yellow-500',
     description: `Your payment is currently being processed. You’ll receive a confirmation once it’s complete.`,
     descriptionColor: 'text-gray-1000',
     bodyIcon: FailedCheckIcon,
