@@ -4,6 +4,7 @@ import { useCookies } from 'react-cookie';
 import Slider from 'react-slick';
 
 import { useFetch } from '@/hooks/useFetch';
+import useWindowDimensions from '@/hooks/useWindowDimensions';
 import { NOTIFICATION_LEADS } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
 import FetchApi from '@/utils/FetchApi';
@@ -17,7 +18,7 @@ import type { LayoutDataInterface } from '../layout';
 
 const NotificationRail = ({ layout }: { layout: LayoutDataInterface }) => {
   const [cookies, setCookie] = useCookies(CookieNames);
-
+  const { isDesktopView } = useWindowDimensions();
   const router = useRouter();
   const getNotificationData = async (isDynamic: boolean) => {
     if (!isDynamic) return;
@@ -131,7 +132,10 @@ const NotificationRail = ({ layout }: { layout: LayoutDataInterface }) => {
           {invoicesDataLoading || isInvoicesDataFetching ? (
             <div className="skeleton mx-4 h-20  rounded-lg bg-gray-200" />
           ) : (
-            <Carousel isSingleData={(invoicesData?.payload || [])?.length <= 1}>
+            <Carousel
+              isSingleData={(invoicesData?.payload || [])?.length <= 1}
+              isDesktopView={isDesktopView}
+            >
               {(invoicesData?.payload || [])?.length > 1 ? (
                 <Slider {...settings}>
                   {invoicesData?.payload?.map(

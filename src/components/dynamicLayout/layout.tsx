@@ -132,7 +132,10 @@ const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
             const settings = getSliderSetting(layout, isDesktopView);
             return (
               <div className="min-h-32 pb-6 pt-4" key={ind}>
-                <Carousel isSingleData={isSingleData}>
+                <Carousel
+                  isSingleData={isSingleData}
+                  isDesktopView={isDesktopView}
+                >
                   <BannerRail
                     settings={settings}
                     content={layout.cts || []}
