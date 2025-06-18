@@ -15,8 +15,8 @@ const Heading: React.FC<HeadingProps> = ({
   className,
 }) => {
   return (
-    <div className={`flex flex-col gap-3 py-8 ${className}`}>
-      <div className="mb-6 flex items-center gap-20">
+    <div className={`flex flex-col gap-3 py-6 ${className}`}>
+      <div className="mb-4 flex items-center gap-20">
         <div className="">
           <h1 className="text-xl font-semibold text-blue-c7">
             {title ? TitleCaseCapitalize(title) : ''}

@@ -22,9 +22,11 @@ const Intro: React.FC<IntroProps> = ({ ele, onApplyNow }) => {
   return (
     <div className="flex items-center justify-between gap-6 rounded-[22px] bg-blue-c6 p-6 text-black-c5">
       <div className="basis-[55%]">
-        <label className="text-base font-normal">Introducing</label>
+        <label className="text-xs font-normal tracking-extra">
+          INTRODUCING
+        </label>
         <h1 className="mb-3 mt-6 text-2xl font-medium">{ele?.t}</h1>
-        <p className="mb-12 text-xl font-normal">{ele?.st}</p>
+        <p className="mb-12 text-base font-normal">{ele?.st}</p>
 
         <label className="text-base font-medium">{ele?.question}</label>
         <div className="mt-8 grid grid-cols-2 gap-6">
@@ -48,6 +50,7 @@ const Intro: React.FC<IntroProps> = ({ ele, onApplyNow }) => {
             btnType="primary"
             loader={false}
             onClick={onApplyNow}
+            className="!text-base !font-normal"
           />
         </div>
       </div>

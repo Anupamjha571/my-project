@@ -84,6 +84,7 @@ module.exports = {
           c12: '#F2F5FA',
           c13: '#F5F7FA',
           c14: '#DEE4EE',
+          c15: '#F2F8FF',
         },
         white: {
           0: '#FFFFFF',
@@ -139,6 +140,9 @@ module.exports = {
       height: {
         h1: '52px',
         100: '38vh',
+      },
+      letterSpacing: {
+        extra: '2.88px',
       },
     },
     screens: {

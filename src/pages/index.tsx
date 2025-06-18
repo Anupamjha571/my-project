@@ -86,14 +86,14 @@ const Home = () => {
 
           <DesktopTemplate>
             <div className="mb-28 grid grid-cols-7">
-              <div className="col-span-5 border-r border-solid border-blue-c14 px-6">
+              <div className="col-span-5 border-r border-solid border-blue-c14  px-6 xl:pr-10">
                 <DynamicHomePage
                   isLoading={isLoading}
                   pageData={pageData}
                   className="h-full overflow-hidden"
                 />
               </div>
-              <div className="col-span-2 px-6">
+              <div className="col-span-2 px-6 xl:pl-10">
                 <WhatsNew />
                 <Integration />
                 <SafeData />

@@ -1,4 +1,5 @@
 // src/components/ProductDetails.tsx
+import Image from 'next/image';
 import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
@@ -18,6 +19,7 @@ import RequirementGrid from '@/components/product-details-components/mobile-scre
 import { useFetch } from '@/hooks/useFetch';
 import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
+import SideVectorSvg from '@/public/side-vector.svg';
 import DesktopTemplate from '@/templates/DesktopTemplate';
 import { CREATE_PROFILE, HOME_PAGE_LAYOUT } from '@/utils/APIConstant';
 import {
@@ -59,7 +61,7 @@ const DesktopView: React.FC<DesktopViewProps> = ({
             <p onClick={onBack} className="cursor-pointer opacity-60">
               Home
             </p>
-            <p>{'>'}</p>
+            <Image src={SideVectorSvg} alt="SideVectorSvg" />
             <p>{productName ? TitleCaseCapitalize(productName) : ''}</p>
           </div>
           {data?.map((ele, index: number) => {

@@ -104,11 +104,11 @@ const AvaliableProductcard: React.FC<AvaliableProductTypes> = ({
                         </header>
                       ) : null}
                     </div>
-                    <p className="mb-20 pt-6 text-sm font-normal text-gray-c9">
+                    <p className="mb-20 pt-4 text-sm font-normal text-blue-c7 opacity-80">
                       {data?.st}
                     </p>
                   </div>
-                  <div className="absolute inset-x-0 bottom-0 mt-4 flex gap-6 rounded-b-[11px] bg-blue-c11 px-5 py-4">
+                  <div className="absolute inset-x-0 bottom-0 mt-4 flex gap-6 rounded-b-[11px] bg-blue-c15 px-5 py-3">
                     <button
                       className="rounded-[11px] border-[1.3px] border-solid border-blue-c8 px-3 py-2 text-xs font-medium text-blue-c8"
                       onClick={() => onApplyNow(data?.subTy)}
