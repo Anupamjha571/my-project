@@ -38,7 +38,7 @@ const successData = {
     icon: ErrorSvg,
     heading: 'Payment In Process',
     headingColor: 'text-red-100',
-    description: `Your payment wasn’t completed because it was cancelled. Double-check your connection or payment information and try again if needed.`,
+    description: `Your payment is currently being processed. You’ll receive a confirmation once it’s complete.`,
     descriptionColor: 'text-gray-1000',
     bodyIcon: FailedCheckIcon,
   },
