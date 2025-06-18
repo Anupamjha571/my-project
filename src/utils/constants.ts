@@ -202,33 +202,33 @@ export const NameDetailsForm = [
 
 export const AddressConstants = [
   {
-    label: 'Address Line 1',
+    label: 'Address line 1',
     type: 'text',
     inputType: 'text',
     id: 'addressLine1',
-    placeholder: 'Address Line 1',
+    placeholder: 'Address line 1',
     form: {
       required: 'Address line 1 is required',
     },
     span: 'two',
   },
   {
-    label: 'Address Line 2',
+    label: 'AddresslLine 2',
     type: 'text',
     inputType: 'text',
     id: 'addressLine2',
-    placeholder: 'Address Line 2',
+    placeholder: 'Address line 2',
     form: {
       required: false,
     },
     span: 'two',
   },
   {
-    label: 'Address Line 3',
+    label: 'Address line 3',
     type: 'text',
     inputType: 'text',
     id: 'addressLine3',
-    placeholder: 'Address Line 3',
+    placeholder: 'Address line 3',
     form: {
       required: false,
     },
@@ -500,11 +500,11 @@ export const BusinessDetailsConstants = [
 
 export const DirectorDetailsConstants = [
   {
-    label: 'Name As Per PAN',
+    label: 'Name as per PAN',
     type: 'text',
     inputType: 'text',
     id: 'name',
-    placeholder: 'Name As Per PAN',
+    placeholder: 'Name as per PAN',
     form: {
       required: 'Name is required',
     },
@@ -525,11 +525,11 @@ export const DirectorDetailsConstants = [
     span: 'two',
   },
   {
-    label: 'DOB As Per PAN',
+    label: 'DOB as per PAN',
     type: 'date',
     inputType: 'date',
     id: 'dob',
-    placeholder: 'DOB As Per PAN',
+    placeholder: 'DOB as per PAN',
     form: {
       required: 'DOB is required',
     },
@@ -559,12 +559,12 @@ export const DirectorDetailsConstants = [
     span: 'two',
   },
   {
-    label: 'Aadhar Number',
+    label: 'Aadhar number',
     type: 'number',
     inputType: 'number',
     id: 'aadharNumber',
     max: 12,
-    placeholder: 'Aadhar Number',
+    placeholder: 'Aadhar number',
     span: 'two',
     form: {
       required: 'Aadhar number is required',
@@ -594,13 +594,13 @@ export const DirectorDetailsConstants = [
   },
   {
     inputType: 'heading',
-    label: 'Current Address',
+    label: 'Current address',
     span: 'one',
   },
   ...AddressConstants,
   {
     inputType: 'heading',
-    label: 'Permanent Address',
+    label: 'Permanent address',
     span: 'one',
   },
   {
@@ -610,33 +610,33 @@ export const DirectorDetailsConstants = [
     id: 'checkbox',
   },
   {
-    label: 'Address Line 1',
+    label: 'Address line 1',
     type: 'text',
     inputType: 'text',
     id: 'paddressLine1',
-    placeholder: 'Address Line 1',
+    placeholder: 'Address line 1',
     form: {
       required: 'Address line 1 is required',
     },
     span: 'two',
   },
   {
-    label: 'Address Line 2',
+    label: 'Address line 2',
     type: 'text',
     inputType: 'text',
     id: 'paddressLine2',
-    placeholder: 'Address Line 2',
+    placeholder: 'Address line 2',
     form: {
       required: false,
     },
     span: 'two',
   },
   {
-    label: 'Address Line 3',
+    label: 'Address line 3',
     type: 'text',
     inputType: 'text',
     id: 'paddressLine3',
-    placeholder: 'Address Line 3',
+    placeholder: 'Address line 3',
     form: {
       required: false,
     },
@@ -740,11 +740,11 @@ export const SpanValues = [
 
 export const BankStatements = [
   {
-    label: 'Upload Files(s)',
+    label: 'Upload files(s)',
     type: 'file',
     inputType: 'file',
     id: 'bankFile',
-    placeholder: 'Upload Files(s)',
+    placeholder: 'Upload files(s)',
     docType: 'Bank_Statement',
     form: {
       required: false,

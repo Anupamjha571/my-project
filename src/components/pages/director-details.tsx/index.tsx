@@ -44,6 +44,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   const [fields, setFields] = useState(DirectorDetailsConstants);
   const [errorGetPincode, loading, sendGetPincodeReq] = useNewHttp();
   const [errorPanCheck, panCheckLoading, sendPanCheckReq] = useNewHttp();
+  const [edit, setEdit] = useState(false);
 
   const {
     register,
@@ -137,7 +138,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
     const newData = {
       id: data?.id,
       aadharNumber: data?.aadharNumber,
-      dob: moment(data?.dob).format('YYYY-DD-MM'),
+      dob: moment(data?.dob).format('YYYY-MM-DD'),
       email: data?.email,
       gender: data?.gender,
       mobile: data?.mobile,
@@ -161,7 +162,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
       pPincode: data?.permanentAddress?.pincode || data?.pPincode,
       checkbox: data?.isSameAsCurrentAddress || data?.checkbox,
     };
-
+    if (data?.email) setEdit(true);
     reset(newData);
     directorAddHandeler();
   };
@@ -185,7 +186,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
 
   const onSaveHandeler = () => {
     if (loader) return;
-
+    setEdit(false);
     const newBody = [...directors]?.map((ele) => ({
       id: ele?.id,
       aadharNumber: ele?.aadharNumber,
@@ -231,6 +232,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   };
 
   const onModalClosehandeler = async () => {
+    setEdit(false);
     if (!directors.length)
       await router.push({
         pathname: `/on-boarding`,
@@ -267,6 +269,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   }, [filedValues?.pincode]);
 
   useEffect(() => {
+    if (edit) return;
     const isPanDuplicate = directors.some(
       (ele) => ele?.pan === filedValues?.pan
     );
@@ -290,7 +293,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
       return;
     }
     clearErrors('mobile');
-  }, [filedValues?.pan, filedValues?.mobile, directors]);
+  }, [filedValues?.pan, filedValues?.mobile, directors, edit]);
 
   useEffect(() => {
     const cleanTimeout = setTimeout(() => {
@@ -341,7 +344,8 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
         filedValues?.pan?.length > 9 &&
         filedValues?.name &&
         filedValues?.dob &&
-        dateLength?.length === 3
+        dateLength?.length === 3 &&
+        filedValues?.gender
       ) {
         const date = formatToDDMMYYYY(filedValues?.dob);
         sendPanCheckReq?.(
@@ -356,7 +360,12 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
     return () => {
       clearTimeout(cleanTimeout);
     };
-  }, [filedValues?.pan, filedValues?.name, filedValues?.dob]);
+  }, [
+    filedValues?.pan,
+    filedValues?.name,
+    filedValues?.dob,
+    filedValues?.gender,
+  ]);
 
   useEffect(() => {
     if (
