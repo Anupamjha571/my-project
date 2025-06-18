@@ -120,12 +120,16 @@ const PendingProfiles = ({ layout }) => {
                   </h4>
                   <p className="text-sm font-normal text-gray-c9">
                     {ele?.approvedLimit
-                      ? `Approved limit: ₹${formatCurrency(
-                          ele?.approvedLimit || 0
-                        )}`
-                      : `Capital requested: ₹${formatCurrency(
-                          ele?.requestedLimit || 0
-                        )}`}
+                      ? `Approved limit: ${
+                          ele?.approvedLimit
+                            ? `₹${formatCurrency(ele.approvedLimit)}`
+                            : '--'
+                        }`
+                      : `Capital requested: ${
+                          ele?.requestedLimit
+                            ? `₹${formatCurrency(ele.requestedLimit)}`
+                            : '--'
+                        }`}
                   </p>
                 </div>
                 <div className="mt-6">
