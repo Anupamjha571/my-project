@@ -104,7 +104,7 @@ const AvaliableProductcard: React.FC<AvaliableProductTypes> = ({
                         </header>
                       ) : null}
                     </div>
-                    <p className="mb-20 pt-4 text-sm font-normal text-blue-c7 opacity-80">
+                    <p className="mb-20 pt-4 text-xs font-normal text-blue-c7 opacity-80">
                       {data?.st}
                     </p>
                   </div>

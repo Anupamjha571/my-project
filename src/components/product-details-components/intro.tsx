@@ -25,11 +25,11 @@ const Intro: React.FC<IntroProps> = ({ ele, onApplyNow }) => {
         <label className="text-xs font-normal tracking-extra">
           INTRODUCING
         </label>
-        <h1 className="mb-3 mt-6 text-2xl font-medium">{ele?.t}</h1>
+        <h1 className="mb-3 mt-6 text-2xl font-semibold">{ele?.t}</h1>
         <p className="mb-6 text-base font-normal">{ele?.st}</p>
 
-        <label className="text-base font-medium">{ele?.question}</label>
-        <div className="mt-4 grid grid-cols-2 gap-6">
+        <label className="text-base font-semibold">{ele?.question}</label>
+        <div className="mt-4 grid grid-cols-2 gap-3">
           {ele?.cts?.map((cardData, i: number) => (
             <div className="col-span-1 flex gap-3" key={i}>
               <Image

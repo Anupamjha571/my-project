@@ -112,8 +112,8 @@ const PendingProfiles = ({ layout }) => {
                     {ele?.title ? TitleCaseCapitalize(ele?.title) : ''}
                   </label>
                 </div>
-                <div className="pt-6">
-                  <h4 className="text-base font-medium text-blue-c7">
+                <div className="pt-4">
+                  <h4 className="text-base font-semibold text-blue-c7">
                     {ele?.programName
                       ? TitleCaseCapitalize(ele?.programName)
                       : ''}
@@ -132,7 +132,7 @@ const PendingProfiles = ({ layout }) => {
                         }`}
                   </p>
                 </div>
-                <div className="mt-6">
+                <div className="mt-5">
                   <Button
                     btnType="primary"
                     btnName={`${ele?.cta?.label || ''}`}

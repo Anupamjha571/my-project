@@ -19,7 +19,7 @@ const CardLayout: React.FC<CardLayoutProps> = ({ heading, children, img }) => (
         style={{ clipPath: 'ellipse(24% 23% at 100% 0%)' }}
       /> */}
       <Image src={img} alt="img" className="size-7" width={29} height={29} />
-      <h1 className="text-[15px] font-medium text-blue-c7">{heading}</h1>
+      <h1 className="text-[15px] font-semibold text-blue-c7">{heading}</h1>
     </div>
     <div className="p-5 pt-4">{children}</div>
   </div>
