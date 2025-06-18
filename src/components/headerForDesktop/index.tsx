@@ -73,9 +73,9 @@ const Header = () => {
           </svg>
 
           {showTooltip && (
-            <div className="absolute top-14 z-10 flex flex-col gap-2 rounded-lg border border-gray-300 bg-white-0 !p-2 shadow-md">
+            <div className="absolute top-11 z-10 flex w-24 flex-col gap-2 rounded-lg border border-gray-300 bg-white-0 !p-2 shadow-md">
               <button
-                className="flex items-center gap-2 rounded px-3 py-1 text-sm text-gray-700 hover:bg-gray-100"
+                className="flex items-center gap-2 rounded text-sm text-gray-700 hover:bg-gray-100"
                 onClick={onLogoutHandeler}
               >
                 <Image src={LogoutSvg} alt="LogoutSvg" />
