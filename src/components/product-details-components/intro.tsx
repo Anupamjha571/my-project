@@ -54,7 +54,7 @@ const Intro: React.FC<IntroProps> = ({ ele, onApplyNow }) => {
           />
         </div>
       </div>
-      <div className="h-72 w-96 basis-2/5 object-center">
+      <div className="h-56 w-96 object-center">
         <Image
           src={ele?.icon}
           alt="Hero Logo"
