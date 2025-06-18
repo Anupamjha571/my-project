@@ -26,10 +26,10 @@ const Intro: React.FC<IntroProps> = ({ ele, onApplyNow }) => {
           INTRODUCING
         </label>
         <h1 className="mb-3 mt-6 text-2xl font-medium">{ele?.t}</h1>
-        <p className="mb-12 text-base font-normal">{ele?.st}</p>
+        <p className="mb-6 text-base font-normal">{ele?.st}</p>
 
         <label className="text-base font-medium">{ele?.question}</label>
-        <div className="mt-8 grid grid-cols-2 gap-6">
+        <div className="mt-4 grid grid-cols-2 gap-6">
           {ele?.cts?.map((cardData, i: number) => (
             <div className="col-span-1 flex gap-3" key={i}>
               <Image
@@ -44,7 +44,7 @@ const Intro: React.FC<IntroProps> = ({ ele, onApplyNow }) => {
             </div>
           ))}
         </div>
-        <div className="mt-14 w-80">
+        <div className="mt-6 w-40">
           <Button
             btnName="Apply Now"
             btnType="primary"
