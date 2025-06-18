@@ -3,9 +3,10 @@ import React, { useEffect, useRef, useState } from 'react';
 
 interface RedeemCardProps {
   data: string[] | undefined;
+  title?: string;
 }
 
-const RedeemCard: FC<RedeemCardProps> = ({ data }: RedeemCardProps) => {
+const RedeemCard: FC<RedeemCardProps> = ({ data, title }: RedeemCardProps) => {
   const stepRef = useRef([]);
   const [margin, setMargin] = useState({
     marginTop: 0,
@@ -27,7 +28,7 @@ const RedeemCard: FC<RedeemCardProps> = ({ data }: RedeemCardProps) => {
           // style={{ boxShadow: '0px 0px 10px 0px rgba(0, 0, 0, 0.15)' }}
         >
           <h1 className="mb-3 text-xs font-semibold text-black-100">
-            How to redeem
+            {title || 'How to redeem'}
           </h1>
 
           <div className="relative flex h-full flex-col gap-4">
