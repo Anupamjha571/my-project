@@ -20,7 +20,7 @@ interface IntroProps {
 
 const Intro: React.FC<IntroProps> = ({ ele, onApplyNow }) => {
   return (
-    <div className="flex items-center justify-between gap-6 rounded-[22px] bg-blue-c6 p-6 text-black-c5">
+    <div className="flex items-center justify-between gap-6 rounded-[22px] bg-blue-c16 p-8 text-black-c5">
       <div className="basis-[55%]">
         <label className="text-xs font-normal tracking-extra">
           INTRODUCING
@@ -54,7 +54,7 @@ const Intro: React.FC<IntroProps> = ({ ele, onApplyNow }) => {
           />
         </div>
       </div>
-      <div className="h-56 w-96 object-center">
+      <div className="h-48 w-72 object-center">
         <Image
           src={ele?.icon}
           alt="Hero Logo"

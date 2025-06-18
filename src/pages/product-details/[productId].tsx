@@ -75,7 +75,7 @@ const DesktopView: React.FC<DesktopViewProps> = ({
                   key={index}
                   title={ele?.t}
                   subTitle={ele?.st}
-                  className={'!py-0'}
+                  className={'!py-0 !pt-11'}
                 >
                   <Accordion data={HomePageSectionNames.Faq.data} />
                 </Heading>
