@@ -56,7 +56,7 @@ const DesktopView: React.FC<DesktopViewProps> = ({
     <>
       <Header />
       <DesktopTemplate>
-        <div className="bg-white-300 px-7 pt-9 xl:px-11">
+        <div className="bg-white-300 px-7 pt-9">
           <div className="mb-6 flex gap-5 text-sm font-medium text-blue-c7">
             <p onClick={onBack} className="cursor-pointer opacity-60">
               Home
