@@ -1,5 +1,6 @@
 // src/components/ProductDetails.tsx
 import Image from 'next/image';
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
@@ -43,14 +44,12 @@ interface DesktopViewProps {
   }[];
   onApplyNow: () => void;
   productName: string | string[] | undefined;
-  onBack: () => void;
 }
 
 const DesktopView: React.FC<DesktopViewProps> = ({
   data,
   onApplyNow,
   productName,
-  onBack,
 }) => {
   return (
     <>
@@ -58,9 +57,9 @@ const DesktopView: React.FC<DesktopViewProps> = ({
       <DesktopTemplate>
         <div className="bg-white-300 px-7 pt-9">
           <div className="mb-6 flex gap-5 text-sm font-medium text-blue-c7">
-            <p onClick={onBack} className="cursor-pointer opacity-60">
+            <Link href={'/'} className="cursor-pointer text-blue-c7 opacity-60">
               Home
-            </p>
+            </Link>
             <Image src={SideVectorSvg} alt="SideVectorSvg" />
             <p>{productName ? TitleCaseCapitalize(productName) : ''}</p>
           </div>
@@ -255,7 +254,6 @@ const ProductDetails = () => {
             data={pageData?.payload?.rs}
             onApplyNow={onApplyNow}
             productName={router?.query?.productId}
-            onBack={() => router.push('/')}
           />
         ) : (
           <MobileView
