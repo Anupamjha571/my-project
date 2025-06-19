@@ -53,6 +53,11 @@ const AvaliableProductcard: React.FC<AvaliableProductTypes> = ({
 
   const onApplyNow = (subTy: string) => {
     if (!subTy) return;
+    if (subTy === 'GOLD_LOAN') {
+      router.push('/loans/gold-loan');
+      return;
+    }
+
     const url = attachParams(CREATE_PROFILE, {
       accId: cookies?.userId,
       productType: subTy,
@@ -117,11 +122,7 @@ const AvaliableProductcard: React.FC<AvaliableProductTypes> = ({
                     </button>
 
                     <Link
-                      href={
-                        data?.subTy !== 'GOLD_LOAN'
-                          ? `/product-details/${data?.subTy}`
-                          : '/loans/gold-loan'
-                      }
+                      href={`/product-details/${data?.subTy}`}
                       className="flex items-center gap-2 text-xs font-medium text-blue-c8"
                     >
                       Know more
