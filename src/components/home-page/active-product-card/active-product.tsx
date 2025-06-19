@@ -72,12 +72,19 @@ const ActiveProduct: React.FC<ActiveProductProps> = ({
   useEffect(() => {
     if (!productsData?.length) return;
     sendGetWalletReq(
-      `${GET_WALLET_BY_ACCOUNT_ID}?accountId=${cookies?.userId}`,
+      `${GET_WALLET_BY_ACCOUNT_ID}?accountId=${
+        cookies?.accountId || cookies?.userId || cookies?.profileId
+      }`,
       'GET',
       null,
       getWalletData
     );
-  }, [productsData?.length]);
+  }, [
+    productsData?.length,
+    cookies?.accountId,
+    cookies?.userId,
+    cookies?.profileId,
+  ]);
 
   return (
     <>

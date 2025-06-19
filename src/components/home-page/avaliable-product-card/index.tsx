@@ -59,7 +59,7 @@ const AvaliableProductcard: React.FC<AvaliableProductTypes> = ({
     }
 
     const url = attachParams(CREATE_PROFILE, {
-      accId: cookies?.userId,
+      accId: cookies?.accountId || cookies?.userId || cookies?.profileId,
       productType: subTy,
     });
     sendGetProfileReq(url.href, 'GET', null, getProfileRes);

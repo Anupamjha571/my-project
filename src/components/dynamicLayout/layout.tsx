@@ -107,7 +107,7 @@ const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
 
   async function getAllProducts() {
     const url = attachParams(ALL_PRODUCTS, {
-      accountId: cookies?.userId,
+      accountId: cookies?.accountId || cookies?.userId || cookies?.profileId,
     });
     counter = 1;
 

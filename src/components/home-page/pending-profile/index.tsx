@@ -67,13 +67,15 @@ const PendingProfiles = ({ layout }) => {
   useEffect(() => {
     if (cookies?.accountId || cookies.userId) {
       sendPendingProfileReq(
-        `${GET_PROFILE_DATA}?accountId=${cookies.accountId || cookies.userId}`,
+        `${GET_PROFILE_DATA}?accountId=${
+          cookies.accountId || cookies.userId || cookies?.profileId
+        }`,
         'GET',
         null,
         getRes
       );
     }
-  }, [cookies?.accountId, cookies.userId]);
+  }, [cookies?.accountId, cookies.userId, cookies?.profileId]);
 
   return (
     <>
