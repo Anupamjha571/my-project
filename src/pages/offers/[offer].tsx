@@ -32,6 +32,7 @@ import {
   GET_COUPONS_DISCOUNT,
   GET_COUPONS_OFFERS,
 } from '@/utils/APIConstant';
+import { CookieNames } from '@/utils/constants';
 import FetchApi from '@/utils/FetchApi';
 import {
   callFlutterHandlers,
@@ -459,7 +460,7 @@ const VoucherCounter = ({
   );
 };
 const Offer = ({ data }) => {
-  const [cookies] = useCookies(['token']);
+  const [cookies] = useCookies(CookieNames);
   const [selectedCoupon, setSelectedCoupon] = useState(null);
   const [appliedCoupon, setAppliedCoupon] = useState<CouponSelection | nullF>(
     null
@@ -622,7 +623,7 @@ const Offer = ({ data }) => {
       (ele) => ele?.price === state.price
     );
 
-    const userId = localStorage.getItem('id');
+    const userId = cookies?.userId || cookies?.accountId;
     const body = {
       couponId: couponId?.[0]?.couponId,
       purchaseDate: currentDateInMilliseconds,
