@@ -503,7 +503,7 @@ const Offer = ({ data }) => {
       ?.reduce((acc, curr) => {
         if (curr?.discountToCustomer && !acc) {
           acc = curr;
-        } else if (curr?.discountToCustomer > acc.discountToCustomer) {
+        } else if (curr?.discountToCustomer > acc?.discountToCustomer) {
           acc = curr;
         }
         return acc;
