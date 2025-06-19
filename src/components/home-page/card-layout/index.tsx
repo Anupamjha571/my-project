@@ -8,7 +8,7 @@ interface CardLayoutProps {
 
 const CardLayout: React.FC<CardLayoutProps> = ({ heading, children, img }) => (
   <div
-    className="max-w-[342px] rounded-[11px] bg-white-0"
+    className="relative max-w-[342px] rounded-[11px] bg-white-0"
     style={{ boxShadow: '0px 4px 11.3px 0px rgba(175, 175, 175, 0.25)' }}
   >
     <div className="relative flex items-center gap-4 bg-blue-c15 px-4 py-3">

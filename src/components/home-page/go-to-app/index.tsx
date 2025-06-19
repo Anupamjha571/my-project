@@ -25,7 +25,7 @@ const GoToApp = () => {
             <p className="!mb-4 text-xs font-normal text-blue-c7 opacity-80">
               Scan to download
             </p>
-            <div className="flex items-center gap-4">
+            <div className="mb-[80%] flex items-center gap-4">
               <Image src={QrGif} alt="QrGif" />
               <div className="flex flex-col gap-2">
                 <Image src={AppleSvg} alt="AppleSvg" />
@@ -36,8 +36,8 @@ const GoToApp = () => {
             <Image
               src={MobileImage}
               alt="MobileImage"
-              style={{ transform: 'translate(45%, 20px)' }}
-              className="mt-5"
+              // style={{ transform: 'translate(45%, 20px)' }}
+              className="absolute bottom-0 right-0 mt-5"
               loading="lazy"
             />
           </div>
