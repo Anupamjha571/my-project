@@ -5,6 +5,7 @@ import { useCookies } from 'react-cookie';
 import CopyRight from '@/components/copy-right';
 import DynamicHomePage from '@/components/dynamicLayout';
 import Header from '@/components/headerForDesktop';
+import GoToApp from '@/components/home-page/go-to-app';
 import Integration from '@/components/home-page/integration';
 import SafeData from '@/components/home-page/safe-data';
 import WhatsNew from '@/components/home-page/whats-new';
@@ -96,6 +97,7 @@ const Home = () => {
               <div className="col-span-2 px-6 xl:pl-10">
                 <WhatsNew />
                 <Integration />
+                <GoToApp />
                 <SafeData />
               </div>
             </div>
