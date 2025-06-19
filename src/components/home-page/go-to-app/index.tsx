@@ -25,7 +25,7 @@ const GoToApp = () => {
             <p className="!mb-4 text-xs font-normal text-blue-c7 opacity-80">
               Scan to download
             </p>
-            <div className="mb-[80%] flex items-center gap-4">
+            <div className="mb-[100%] flex items-center gap-4 xl:mb-[80%]">
               <Image src={QrGif} alt="QrGif" />
               <div className="flex flex-col gap-2">
                 <Image src={AppleSvg} alt="AppleSvg" />
