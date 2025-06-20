@@ -22,7 +22,7 @@ const MismatchDetails = ({ data, promoterData }) => {
   );
 };
 
-const Card = ({ ele, onGetOtp, setPromoterData }) => {
+const Card = ({ ele, onGetOtp, setPromoterData, ind }) => {
   const className = `rounded-md border border-solid px-2 py-1 text-xxs font-normal ${
     ele?.otpVerified
       ? 'text-green-c2 border-green-c2'
@@ -33,12 +33,12 @@ const Card = ({ ele, onGetOtp, setPromoterData }) => {
       : ''
   }`;
 
-  console.log({ ele });
-
   return (
     <div className="col-span-1 min-w-[288px] grow">
       <div className="flex items-center justify-between rounded-t-xl border border-solid  border-blue-c4 bg-white-0 px-4 py-[10px]">
-        <h6 className="text-xs font-medium text-black-1000">Promoter 1</h6>
+        <h6 className="text-xs font-medium text-black-1000">
+          Promoter {ind + 1}
+        </h6>
         <p className={className}>
           {!ele?.allMatched && ele?.otpVerified && ele?.fieldSummaries?.length
             ? 'Mismatch detected'

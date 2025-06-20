@@ -137,6 +137,7 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
           {data?.payload?.staticPageRes?.map((ele, i) => (
             <Card
               key={i}
+              ind={i}
               ele={ele}
               onGetOtp={onSendOtp}
               setPromoterData={setPromoterData}
