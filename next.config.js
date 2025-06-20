@@ -5,7 +5,11 @@ const withBundleAnalyzer = require('@next/bundle-analyzer')({
 
 module.exports = withBundleAnalyzer({
   images: {
-    domains: ['kredmint-dev-doc.s3.amazonaws.com'],
+    domains: [
+      'kredmint-dev-doc.s3.amazonaws.com',
+      'kredmint-public.s3.ap-south-1.amazonaws.com',
+      'storage.googleapis.com',
+    ],
   },
   env: {
     NEXT_PUBLIC_ACTUAL_ENV: process.env.ENV || 'prod',

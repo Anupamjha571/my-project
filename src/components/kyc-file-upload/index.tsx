@@ -84,7 +84,7 @@ const KYCFileUploader = ({
 
   const uploadInvoice = async (formData: FormData) => {
     const docUploadUrl = attachParams(DOC_UPLOAD_URL, {
-      userId: cookies?.userId,
+      userId: cookies?.profileId || '',
     });
     try {
       const makeRequest = async (authToken?: string | null) => {
@@ -219,11 +219,11 @@ const KYCFileUploader = ({
 
   const handleDelete = (e: React.SyntheticEvent) => {
     e.preventDefault();
-    if (docId && (router?.query?.userId || cookies?.userId)) {
+    if (docId && (router?.query?.userId || cookies?.profileId)) {
       setLoader(true);
       const stepUrl = attachParams(DELETE_DOC_URL, {
         id: docId,
-        uid: cookies?.userId,
+        uid: cookies?.profileId,
       });
 
       sendDeleteReq?.(stepUrl.href, 'DELETE', null, getRes);

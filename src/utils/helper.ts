@@ -4,14 +4,28 @@ import moment from 'moment';
 import type { GetServerSidePropsContext } from 'next';
 import Router from 'next/router';
 
-import { BASIC_TOKEN_V1 } from './APIConstant';
+import { BASIC_TOKEN_V1, REFRESH_TOKEN_V1 } from './APIConstant';
 import { SpanValues } from './constants';
+import type { SubType, TyType } from './interfaceConstants';
 
 export const capitalize = (str: string) => {
   const arr = str?.split(' ');
 
   for (let i = 0; i < arr?.length; i += 1) {
     arr[i] = arr[i].charAt(0).toUpperCase() + arr[i].slice(1).toLowerCase();
+  }
+
+  return arr?.join(' ');
+};
+
+export const TitleCaseCapitalize = (str: string) => {
+  const arr = str?.split(/[\s_]+/);
+
+  for (let i = 0; i < arr?.length; i += 1) {
+    if (i === 0)
+      arr[i] = arr[i].charAt(0).toUpperCase() + arr[i].slice(1).toLowerCase();
+    else
+      arr[i] = arr[i].charAt(0).toLowerCase() + arr[i].slice(1).toLowerCase();
   }
 
   return arr?.join(' ');
@@ -75,7 +89,7 @@ export const formatCurrency = (amount: number) => {
 export const disableField = (form: any, disable: boolean, field: string) => {
   return form.map((obj: { id: string }) => {
     if (obj?.id === field) {
-      return { ...obj, disable };
+      return { ...obj, disabled: disable };
     }
     return obj;
   });
@@ -255,7 +269,7 @@ export async function RefreshAuthToken(
   endpoint: string
 ): Promise<any> {
   if (!token || !refreshToken) {
-    throw new Error('Missing token or refreshToken');
+    return null;
   }
 
   // const refreshTokenBody = {
@@ -275,7 +289,7 @@ export async function RefreshAuthToken(
     }).toString(),
   });
 
-  if (response.status === 401) {
+  if (response.status === 401 && typeof window !== 'undefined') {
     document.cookie = 'token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC';
     document.cookie =
       'refreshToken=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC';
@@ -285,48 +299,107 @@ export async function RefreshAuthToken(
   }
   const data = await response.json();
 
-  // Delete cookies
-  document.cookie = 'token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC';
-  document.cookie =
-    'refreshToken=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC';
+  if (typeof window !== 'undefined') {
+    // Delete cookies
+    document.cookie = 'token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC';
+    document.cookie =
+      'refreshToken=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC';
 
-  // Set cookies
-  document.cookie = `token=${data.access_token}; path=/;`;
-  document.cookie = `refreshToken=${data.refresh_token}; path=/;`;
-
+    // Set cookies
+    document.cookie = `token=${data.access_token}; path=/;`;
+    document.cookie = `refreshToken=${data.refresh_token}; path=/;`;
+  }
   return data;
 }
 
 export async function fetchWithAuth(
   endpoint: string,
   token: string | undefined,
-  context: GetServerSidePropsContext
+  context: GetServerSidePropsContext,
+  customHeaders?: any
 ) {
-  const cookies = parseCookies(context.req);
-  const userLoginToken = cookies.token || null;
+  const { req, res } = context;
 
-  if (!userLoginToken) {
-    return {
-      redirect: {
-        destination: '/login',
-        permanent: false,
+  const cookies = parseCookies(req);
+  const { refreshToken } = cookies;
+
+  const makeRequest = async (authToken?: string) => {
+    return fetch(endpoint, {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${authToken || token}`,
+        ...customHeaders,
       },
+    });
+  };
+
+  try {
+    let response = await makeRequest();
+
+    if (response.status === 401) {
+      // Refresh token flow
+      const refreshed = await RefreshAuthToken(
+        token,
+        refreshToken,
+        REFRESH_TOKEN_V1
+      );
+
+      if (refreshed?.access_token) {
+        // Set new tokens in cookie (server-side)
+        res.setHeader('Set-Cookie', [
+          `token=${refreshed.access_token}; Path=/;`,
+          `refreshToken=${refreshed.refresh_token}; Path=/;`,
+        ]);
+
+        // Retry with new token
+        response = await makeRequest(refreshed.access_token);
+      } else {
+        const destination = '/login';
+
+        return {
+          redirect: {
+            destination,
+            permanent: false,
+          },
+        };
+      }
+    }
+
+    // if (!response.ok) {
+    //   const destination = '/login';
+
+    //   return {
+    //     redirect: {
+    //       destination,
+    //       permanent: false,
+    //     },
+    //   };
+    // }
+
+    const data = await response.json();
+    return {
+      props: { data },
+    };
+  } catch (error) {
+    console.error('Fetch failed:', error);
+    return {
+      props: { data: null, error: 'Fetch failed' },
     };
   }
 
-  const res = await fetch(endpoint, {
+  const apiRes = await fetch(endpoint, {
     method: 'GET',
     headers: {
       Authorization: `Bearer ${token}`,
     },
   });
 
-  if (res.status === 401 && !context.req) {
+  if (apiRes.status === 401 && !context.req) {
     // If it's a client-side redirect
     Router.replace('/login');
     return { props: {} }; // Return empty props to prevent flickering
   }
-  if (res.status === 401) {
+  if (apiRes.status === 401) {
     return {
       props: {
         data: {
@@ -336,7 +409,7 @@ export async function fetchWithAuth(
     };
   }
 
-  const data = await res.json();
+  const data = await apiRes.json();
   return {
     props: {
       data,
@@ -370,7 +443,7 @@ export function convertToTitleCase(str: string | undefined) {
   const trimmedStr = str?.replace(/^\/|\/$/g, '');
 
   // Split the string by hyphen
-  const words = trimmedStr?.split(/[-/]/);
+  const words = trimmedStr?.split(/[_/]/);
 
   // Capitalize the first letter of each word and join them with a space
   const titleCaseStr = words
@@ -594,4 +667,81 @@ export function LoadScript(src: string) {
     };
     document.body.appendChild(script);
   });
+}
+
+export const getDynamicRoutes = (type: TyType, subTy?: SubType) => {
+  // const allRoutes = [
+  //   { type: 'LOAN', route: '/loans' },
+  //   { type: 'POST_BILL', route: '/bill-screen' },
+  //   { type: 'PRE_BILL', route: '/pre-bill' },
+  // ];
+  const allRoutes: { [key: string]: string } = {
+    LOAN: '/loans',
+    POST_BILL: '/bill-screen',
+    PRE_BILL: '/pre-bill',
+    BBPS_DEFAULT: `/pre-bill/${subTy || ''}`,
+  };
+
+  // const route = allRoutes.find((ele) => ele.type === type);
+  return allRoutes[type] || '/';
+};
+
+export const handleRedirectToSuccessFormFlutter = (
+  page = '/payment-success'
+) => {
+  const intentUrl = `intent://kredmint.web.app?data=${page}#Intent;scheme=kredmint-scheme;package=com.schn9891.onecodewebnew;end`;
+  // const intentUrl = `${process.env.NEXT_PUBLIC_MERCHANT}/paymentPage?data=${page}`;
+  window.location.href = intentUrl;
+};
+
+export const updateSelectProps = (
+  formObj: any,
+  id: string,
+  updatedOptions: [{ label: string; value: string; details?: any }],
+  updatedId?: string
+) => {
+  const newForm = JSON.parse(JSON.stringify(formObj));
+  const selectObj = newForm.find((ele: any) => ele?.id === id);
+  if (!selectObj) return newForm;
+  if (updatedId) {
+    selectObj.id = updatedId;
+  }
+  selectObj.selectProps = updatedOptions;
+  return newForm;
+};
+
+export function formatText(str: string) {
+  if (!str) return;
+  return str
+    ?.toLowerCase() // Convert to lowercase
+    ?.replace(/_/g, ' ') // Replace underscores with spaces
+    ?.replace(/\b\w/g, (char) => char.toUpperCase()); // Capitalize first letter of each word
+}
+
+export function getCookieValue(name: string) {
+  const cookies = document.cookie.split('; ');
+  const cookie = cookies.find((c) => c.startsWith(`${name}=`));
+  return cookie ? decodeURIComponent(cookie.split('=')[1]) : null;
+}
+
+export async function oneAppCallback({ flow, intent, args }) {
+  try {
+    if (window?.flutter_inappwebview?.oneAppCallBack) {
+      window.flutter_inappwebview.oneAppCallback({ flow, intent, args });
+    } else {
+      console.error('window.flutter_inappwebview.oneAppCallback not found');
+    }
+  } catch (error) {
+    console.error('Error while calling one app call back');
+  }
+}
+
+export function formatToDDMMYYYY(dateInput: Date) {
+  const date = new Date(dateInput);
+
+  const day = String(date.getDate()).padStart(2, '0');
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const year = date.getFullYear();
+
+  return `${day}/${month}/${year}`;
 }

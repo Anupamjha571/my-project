@@ -104,6 +104,9 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   );
 
   useEffect(() => {
+    if (data?.payload?.profileId)
+      setCookie('profileId', data?.payload?.profileId, { path: '/' });
+
     if (data?.payload?.product === 'AGRO') {
       window.location.href = `${
         process.env.NEXT_PUBLIC_MERCHANT_V1
@@ -114,27 +117,33 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
       }&route=/farmer-details&source=${cookies?.source || ''}`;
     }
 
-    if (data?.payload?.page?.category === undefined) {
-      if (window.flutter_inappwebview) {
-        window.location.href = `${
-          process.env.NEXT_PUBLIC_MERCHANT_V1
-        }/auth?token=${cookies?.token}&userId=${cookies?.userId}&refreshToken=${
-          cookies?.refreshToken
-        }&version=${cookies?.version}&route=/loans&source=${
-          cookies?.source || ''
-        }`;
-        // callFlutterHandlers({
-        //   proceedToDashboard: true,
-        // });
-        return;
-      }
+    if (data?.payload?.product === 'CASH_ADVANCE') {
+      const route = isDesktopView ? 'use-limit' : '/';
       window.location.href = `${
         process.env.NEXT_PUBLIC_MERCHANT_V1
-      }/auth?token=${cookies?.token}&userId=${cookies?.userId}&refreshToken=${
+      }/auth?token=${cookies?.token}&userId=${
+        data?.payload?.profileId
+      }&version=${
+        cookies?.version
+      }&route=${route}&productType=CASH_ADVANCE&refreshToken=${
         cookies?.refreshToken
-      }&version=${cookies?.version}&route=/&source=${cookies?.source || ''}`;
+      }&source=${cookies?.source || ''}`;
+      return;
     }
-  }, [data?.payload?.page?.category, cookies, isDesktopView]);
+    if (data?.payload?.page?.category === undefined) router.push('/');
+    return;
+
+    window.location.href = `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?token=${
+      cookies?.token
+    }&userId=${cookies?.profileId || cookies?.userId}&version=${
+      cookies?.version
+    }&route=/`;
+  }, [
+    data?.payload?.page?.category,
+    cookies,
+    isDesktopView,
+    data?.payload?.profileId,
+  ]);
 
   const renderComponent = () => {
     const category = data?.payload?.page?.category?.toLowerCase();
@@ -362,7 +371,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
       // return;
 
       sendPostRequest?.(
-        `${USER_PROFILE_SAVE}${cookies?.userId}`,
+        `${USER_PROFILE_SAVE}${cookies?.profileId || cookies?.userId}`,
         'POST',
         body,
         getPostRes
@@ -384,7 +393,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
       };
 
       sendPostRequest?.(
-        `${USER_PROFILE_SAVE}${cookies?.userId}`,
+        `${USER_PROFILE_SAVE}${cookies?.profileId || cookies?.userId}`,
         'POST',
         body,
         getPostRes
@@ -525,6 +534,12 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 
                   newFields = disableField(newFields, true, k);
                   updatedValues[k] = businessType;
+                } else if (k?.toLowerCase().includes('incorporationdate')) {
+                  const input = apiData?.payload?.dateOfRegistration;
+                  const [day, month, year] = input.split(/[/-]/);
+                  const formatted = `${year}-${month}-${day}`;
+                  newFields = disableField(newFields, true, k);
+                  updatedValues[k] = formatted;
                 }
               });
             }
@@ -564,7 +579,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     if (file && file.size < MAX_FILE_SIZE) {
       setFileUploadLoader(true);
       const docUploadUrl = attachParams(DOC_UPLOAD_URL, {
-        userId: cookies?.userId,
+        userId: cookies?.profileId || cookies?.userId,
       });
       try {
         const makeRequest = async (authToken?: string | null) => {
@@ -653,7 +668,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 
     const getUrl = attachParams(DELETE_DOC_URL, {
       id: documentId,
-      uid: cookies?.userId,
+      uid: cookies?.profileId || cookies?.userId,
     });
     async function getRes() {
       const newArr = [...fields].map((ele) => {
@@ -801,10 +816,10 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const cookies = parseCookies(context.req);
 
   const url = attachParams(GET_PAGE, {
-    userProfileId: cookies?.userId || '',
+    userProfileId: cookies?.profileId || '',
     pageId: context.query?.pageId || '',
     pcId: cookies?.programId || '',
-    // accId: cookies?.userId || '',
+    accId: cookies?.userId || '',
   });
 
   const data = await fetchWithAuth(url.href, cookies.token, context);

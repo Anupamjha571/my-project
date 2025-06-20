@@ -20,7 +20,8 @@ import {
   DirectorDetailsScreenText,
   OnBoardingCardBtnClass,
 } from '@/utils/constants';
-import type { OnBoardingProps } from '@/utils/interfaceConstants';
+import { formatToDDMMYYYY } from '@/utils/helper';
+import type { OnBoardingProps, PanApiRes } from '@/utils/interfaceConstants';
 
 const formatDate = (date: Date) => {
   const inputDate = new Date(date);
@@ -43,6 +44,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   const [fields, setFields] = useState(DirectorDetailsConstants);
   const [errorGetPincode, loading, sendGetPincodeReq] = useNewHttp();
   const [errorPanCheck, panCheckLoading, sendPanCheckReq] = useNewHttp();
+  const [edit, setEdit] = useState(false);
 
   const {
     register,
@@ -83,15 +85,19 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
     setFormModal(false);
   }, [data?.payload?.staticPageRes]);
 
-  const submitHandler = async (data: any) => {
-    const isIdPresent = directors.some((ele) => ele?.id === data?.id);
+  const submitHandler = async (submitData: any) => {
+    const isIdPresent = directors.some((ele) => ele?.id === submitData?.id);
 
     if (isIdPresent) {
       setDirectors((prev) =>
-        prev.map((ele) => (ele?.id === data?.id ? { ...data } : ele))
+        prev.map((ele) =>
+          ele?.id === submitData?.id ? { ...submitData } : ele
+        )
       );
     } else {
-      const isPanDuplicate = directors.some((ele) => ele?.pan === data?.pan);
+      const isPanDuplicate = directors.some(
+        (ele) => ele?.pan === submitData?.pan
+      );
 
       if (isPanDuplicate) {
         setError('pan', {
@@ -102,9 +108,22 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
       }
       clearErrors('pan');
 
+      const isMobileDuplicate = directors.some(
+        (ele) => ele?.mobile === submitData?.mobile
+      );
+
+      if (isMobileDuplicate) {
+        setError('mobile', {
+          type: 'custom',
+          message: 'Director with same mobile already registered.',
+        });
+        return;
+      }
+      clearErrors('mobile');
+
       const newDirector = {
         id: Date.now(),
-        ...data,
+        ...submitData,
       };
       setDirectors((prev) => [...prev, newDirector]);
     }
@@ -119,7 +138,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
     const newData = {
       id: data?.id,
       aadharNumber: data?.aadharNumber,
-      dob: moment(data?.dob).format('YYYY-DD-MM'),
+      dob: moment(data?.dob).format('YYYY-MM-DD'),
       email: data?.email,
       gender: data?.gender,
       mobile: data?.mobile,
@@ -143,7 +162,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
       pPincode: data?.permanentAddress?.pincode || data?.pPincode,
       checkbox: data?.isSameAsCurrentAddress || data?.checkbox,
     };
-
+    if (data?.email) setEdit(true);
     reset(newData);
     directorAddHandeler();
   };
@@ -167,7 +186,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
 
   const onSaveHandeler = () => {
     if (loader) return;
-
+    setEdit(false);
     const newBody = [...directors]?.map((ele) => ({
       id: ele?.id,
       aadharNumber: ele?.aadharNumber,
@@ -205,7 +224,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
     };
 
     sendPostRequest?.(
-      `${USER_PROFILE_SAVE}${cookies?.userId}`,
+      `${USER_PROFILE_SAVE}${cookies?.profileId || cookies?.userId}`,
       'POST',
       body,
       getPostRes
@@ -213,6 +232,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   };
 
   const onModalClosehandeler = async () => {
+    setEdit(false);
     if (!directors.length)
       await router.push({
         pathname: `/on-boarding`,
@@ -223,11 +243,18 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
 
   const getPincodeRes = async (data) => {
     const apiData = await data;
-    reset({
-      ...filedValues,
-      city: apiData?.payload?.division,
-      state: apiData?.payload?.state,
-    });
+    reset(
+      {
+        ...filedValues,
+        city: apiData?.payload?.division,
+        state: apiData?.payload?.state,
+      },
+      {
+        keepErrors: true,
+        keepDirty: true,
+        keepTouched: true,
+      }
+    );
   };
 
   useEffect(() => {
@@ -242,6 +269,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   }, [filedValues?.pincode]);
 
   useEffect(() => {
+    if (edit) return;
     const isPanDuplicate = directors.some(
       (ele) => ele?.pan === filedValues?.pan
     );
@@ -252,15 +280,29 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
         message: 'Director with same PAN already registered.',
       });
     } else clearErrors('pan');
-  }, [filedValues?.pan, directors]);
+
+    const isMobileDuplicate = directors.some(
+      (ele) => ele?.mobile === filedValues?.mobile
+    );
+
+    if (isMobileDuplicate) {
+      setError('mobile', {
+        type: 'custom',
+        message: 'Director with same mobile already registered.',
+      });
+      return;
+    }
+    clearErrors('mobile');
+  }, [filedValues?.pan, filedValues?.mobile, directors, edit]);
 
   useEffect(() => {
     const cleanTimeout = setTimeout(() => {
-      const validate = async (apiData: any) => {
+      const validate = async (apiData: PanApiRes) => {
         const message = apiData?.payload?.valid;
 
         if (message === false) {
           setError('pan', { type: 'custom', message: 'Wrong PAN number' });
+          setFields(DirectorDetailsConstants);
           return;
         }
         clearErrors('pan');
@@ -270,17 +312,47 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
             type: 'custom',
             message: `Provided name doesn't align with PAN`,
           });
+          setFields(DirectorDetailsConstants);
           return;
         }
         clearErrors('name');
+
+        if (apiData?.payload?.dobMatched === false) {
+          setError('dob', {
+            type: 'custom',
+            message: `Provided dob doesn't align with PAN`,
+          });
+          return;
+        }
+        clearErrors('dob');
+
+        const newFields = [...fields]?.map((ele) => {
+          if (ele?.id === 'name' || ele?.id === 'pan') {
+            return {
+              ...ele,
+              verified: true,
+            };
+          }
+          return { ...ele };
+        });
+        setFields([...newFields]);
       };
 
-      if (filedValues?.pan?.length > 9 && filedValues?.name) {
+      const dateLength = filedValues?.dob?.match(/\d+/g);
+
+      if (
+        filedValues?.pan?.length > 9 &&
+        filedValues?.name &&
+        filedValues?.dob &&
+        dateLength?.length === 3 &&
+        filedValues?.gender
+      ) {
+        const date = formatToDDMMYYYY(filedValues?.dob);
         sendPanCheckReq?.(
-          `${VALIDATE_PAN}?panNumber=${filedValues?.pan?.toUpperCase()}&name=${filedValues?.name?.toUpperCase()}`,
+          `${VALIDATE_PAN}?panNumber=${filedValues?.pan?.toUpperCase()}&name=${filedValues?.name?.toUpperCase()}&dob=${date}`,
           'GET',
           null,
-          (res) => validate(res, 'pan')
+          (res: PanApiRes) => validate(res)
         );
       }
     }, 1000);
@@ -288,7 +360,12 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
     return () => {
       clearTimeout(cleanTimeout);
     };
-  }, [filedValues?.pan, filedValues?.name]);
+  }, [
+    filedValues?.pan,
+    filedValues?.name,
+    filedValues?.dob,
+    filedValues?.gender,
+  ]);
 
   useEffect(() => {
     if (
@@ -298,13 +375,20 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
         data?.payload?.meta?.name ||
         data?.payload?.meta?.email)
     ) {
-      reset({
-        ...filedValues,
-        mobile: data?.payload?.meta?.mobile,
-        pan: data?.payload?.meta?.pan,
-        name: data?.payload?.meta?.name,
-        email: data?.payload?.meta?.email,
-      });
+      reset(
+        {
+          ...filedValues,
+          mobile: data?.payload?.meta?.mobile,
+          pan: data?.payload?.meta?.pan,
+          name: data?.payload?.meta?.name,
+          email: data?.payload?.meta?.email,
+        },
+        {
+          keepErrors: true,
+          keepDirty: true,
+          keepTouched: true,
+        }
+      );
     } else {
       reset({});
     }
@@ -312,25 +396,39 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
 
   useEffect(() => {
     if (filedValues?.checkbox === true) {
-      reset({
-        ...filedValues,
-        paddressLine1: filedValues?.addressLine1,
-        paddressLine2: filedValues?.addressLine2,
-        paddressLine3: filedValues?.addressLine3,
-        pcity: filedValues?.city,
-        pstate: filedValues?.state,
-        pPincode: filedValues?.pincode,
-      });
+      reset(
+        {
+          ...filedValues,
+          paddressLine1: filedValues?.addressLine1,
+          paddressLine2: filedValues?.addressLine2,
+          paddressLine3: filedValues?.addressLine3,
+          pcity: filedValues?.city,
+          pstate: filedValues?.state,
+          pPincode: filedValues?.pincode,
+        },
+        {
+          keepErrors: true,
+          keepDirty: true,
+          keepTouched: true,
+        }
+      );
     } else if (filedValues?.checkbox === false) {
-      reset({
-        ...filedValues,
-        paddressLine1: '',
-        paddressLine2: '',
-        paddressLine3: '',
-        pcity: '',
-        pstate: '',
-        pPincode: '',
-      });
+      reset(
+        {
+          ...filedValues,
+          paddressLine1: '',
+          paddressLine2: '',
+          paddressLine3: '',
+          pcity: '',
+          pstate: '',
+          pPincode: '',
+        },
+        {
+          keepErrors: true,
+          keepDirty: true,
+          keepTouched: true,
+        }
+      );
     }
   }, [filedValues?.checkbox]);
 

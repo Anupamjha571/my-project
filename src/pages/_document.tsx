@@ -18,7 +18,7 @@ class MyDocument extends Document {
           />
           <script src="https://sdk.cashfree.com/js/v3/cashfree.js" />
         </Head>
-        <body>
+        <body className="bg-white-300">
           <Main />
           <NextScript />
         </body>

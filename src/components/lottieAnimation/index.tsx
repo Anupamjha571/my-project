@@ -1,19 +1,37 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import Lottie from 'react-lottie';
 
-import animationData from '@/public/animations/otp-main.json';
+const LottieAnimation = ({
+  loop = false,
+  width = '100%',
+  height = '100%',
+  animationData,
+}: {
+  loop?: boolean;
+  width?: string;
+  height?: string;
+  animationData: any;
+}) => {
+  const defaultOptions = useMemo(
+    () => ({
+      loop,
+      autoplay: true,
+      animationData,
+      rendererSettings: {
+        preserveAspectRatio: 'xMidYMid slice',
+      },
+    }),
+    [loop, animationData]
+  );
 
-const MyLottieAnimation = () => {
-  const defaultOptions = {
-    loop: true,
-    autoplay: true,
-    animationData,
-    rendererSettings: {
-      preserveAspectRatio: 'xMidYMid slice',
-    },
-  };
-
-  return <Lottie options={defaultOptions} width={'86px'} height={'144px'} />;
+  return (
+    <Lottie
+      options={defaultOptions}
+      width={width}
+      height={height}
+      style={{ pointerEvents: 'none' }}
+    />
+  );
 };
 
-export default MyLottieAnimation;
+export default LottieAnimation;

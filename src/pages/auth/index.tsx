@@ -14,7 +14,6 @@ interface AuthProps {
   route: string;
   source: string;
   profileId: string;
-  refreshToken: string;
 }
 
 const Auth: React.FC<AuthProps> = (props) => {
@@ -29,10 +28,8 @@ const Auth: React.FC<AuthProps> = (props) => {
     setCookie('version', 'v2');
 
     if (props?.token) setCookie('token', props.token, { path: '/' });
-    if (props?.userid) setCookie('userId', props.userid, { path: '/' });
+    if (props?.userid) setCookie('profileId', props.userid, { path: '/' });
     if (props?.source) setCookie('source', props?.source, { path: '/' });
-    if (props?.refreshToken)
-      setCookie('refreshToken', props?.refreshToken, { path: '/' });
     if (props?.profileId)
       setCookie('profileId', props?.profileId, { path: '/' });
     if (props?.userid && props?.token) {
@@ -46,7 +43,6 @@ const Auth: React.FC<AuthProps> = (props) => {
 
       router.replace(`/${props?.route}`);
     }
-
     if (props?.route) router.replace(`/${props?.route}`);
   }, [props]);
 
@@ -60,6 +56,69 @@ const Auth: React.FC<AuthProps> = (props) => {
 export default Auth;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
+  if (
+    context.query?.token &&
+    context.query?.accountId &&
+    context.query?.productType &&
+    context.query?.subProductType
+  ) {
+    const { token, accountId, productType, subProductType } = context.query;
+
+    if (!subProductType) {
+      // return {
+      //   props: {
+      //     token,
+      //     productType,
+      //     accountId,
+      //     route: `auth/redirect-check?accountId=${accountId}&productType=${subProductType}&refreshToken=${
+      //       context.query?.refreshToken || ''
+      //     }&source=${context.query?.source || ''}`,
+      //     source: context.query?.source || '',
+      //   },
+      // };
+      return {
+        props: {
+          token,
+          productType,
+          accountId,
+          route: `loans`,
+          source: context.query?.source || '',
+          profileId: accountId || '',
+        },
+      };
+    }
+
+    return {
+      props: {
+        token,
+        productType,
+        accountId,
+        route: `auth/redirect-check?accountId=${accountId}&productType=${subProductType}&refreshToken=${
+          context.query?.refreshToken || ''
+        }&source=${context.query?.source || ''}`,
+        source: context.query?.source || '',
+        profileId: accountId || '',
+      },
+    };
+  }
+
+  if (
+    context.query?.token &&
+    context.query?.accountId &&
+    context.query?.route
+  ) {
+    const { token, accountId, route } = context.query;
+
+    return {
+      props: {
+        token,
+        accountId,
+        route,
+        source: context.query?.source || '',
+      },
+    };
+  }
+
   if (context.query?.token && context.query?.profileId) {
     return {
       props: {
@@ -83,24 +142,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         refreshToken: context.query?.refreshToken || '',
         source: context.query?.source || '',
         accountId: context.query?.accountId || '',
-      },
-    };
-  }
-
-  if (
-    context.query?.token &&
-    context.query?.accountId &&
-    context.query?.productType
-  ) {
-    const { token, accountId, productType } = context.query;
-    return {
-      props: {
-        token,
-        productType,
-        accountId,
-        route: `auth/redirect-check?accountId=${accountId}&productType=${productType}`,
-        source: context.query?.source || '',
-        refreshToken: context.query?.refreshToken || '',
       },
     };
   }
@@ -147,6 +188,17 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       redirect: {
         destination: destination || loginPageUrl,
         permanent: false,
+      },
+    };
+  }
+
+  if (context.query?.token && context.query?.refreshToken) {
+    return {
+      props: {
+        token: context.query?.token || '',
+        refreshToken: context.query?.refreshToken || '',
+        route: context.query?.route || '/',
+        source: context.query?.source || '/',
       },
     };
   }

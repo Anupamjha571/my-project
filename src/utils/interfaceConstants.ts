@@ -33,6 +33,9 @@ export interface FormFieldProps {
   disable?: boolean;
   watch: any;
   disabled?: boolean;
+  regex?: string;
+  regexMessage?: string;
+  verified?: boolean;
 }
 
 export interface WithChildren {
@@ -78,6 +81,18 @@ export interface FieldsConstantFromApi {
   underwritingField: boolean;
   globalField: boolean;
   option?: { label: string; value: string }[];
+  value?: {
+    userId: string;
+    id: string;
+    name: string;
+    url: string;
+    relativeUrl: string;
+    docType?: string;
+  }[];
+  docType: string;
+  docCount: number;
+  minCount: number;
+  disabled: boolean;
 }
 
 export interface OnBoardingProps {
@@ -114,7 +129,6 @@ export interface OnBoardingProps {
       enachPageUrl: string;
       prvPageId: string;
       prePageEnable: boolean;
-      allowSkip: boolean;
       loiSummary: {
         lenderName: string;
         borrowerName: string;
@@ -144,7 +158,129 @@ export interface OnBoardingProps {
         otpSent: boolean;
         allMatched: boolean;
       }[];
+      profileId: string;
       product: string;
+      allowSkip: boolean;
     };
+  };
+}
+
+export interface AvaliableProductTypes {
+  data: {
+    id: string;
+    productId: string;
+    t: string;
+    tag: string;
+    icon: string;
+    st: string;
+    type: string;
+    subTy: string;
+  };
+  loading?: boolean;
+}
+
+export interface WalletData {
+  availableCredit: number;
+  creditLimit: number;
+  productType: string;
+}
+
+export interface ActiveProductTypes {
+  data: {
+    id: string;
+    productId: string;
+    title: string;
+    icon: string;
+    description: string;
+    type: string;
+    count: number;
+    userProfileId: string;
+    accountId: string;
+  };
+  walletsData: WalletData[];
+  loading?: boolean;
+}
+
+export interface ProductTypes {
+  payload: {
+    availableProducts: AvaliableProductTypes[];
+    activeProducts: ActiveProductTypes[];
+  };
+}
+export type TyType =
+  | 'BANNER'
+  | 'BANNER_WITH_BTN'
+  | 'NOTIFICATION'
+  | 'DEFAULT'
+  | 'DEFAULT_BG'
+  | 'POST_BILL'
+  | 'PRE_BILL'
+  | 'PAGE'
+  | 'LOAN'
+  | 'BBPS_DEFAULT'
+  | 'GOLD_LOAN'
+  | 'LAP_LOAN'
+  | 'LOAN_DASHBOARD'
+  | 'FAQ'
+  | 'AVAILABLE_PRODUCTS'
+  | 'ACTIVE_PRODUCTS'
+  | 'PENDING_PROFILES';
+
+export type SubType =
+  | 'BROADBAND'
+  | 'CABLE'
+  | 'CREDIT_CARD'
+  | 'DATACARD_PREPAID'
+  | 'DIGITAL_VOUCHER'
+  | 'DONATION'
+  | 'DTH'
+  | 'ELECTRICITY'
+  | 'EMI'
+  | 'FAS_TAG'
+  | 'FEE_PAYMENT'
+  | 'GAS'
+  | 'INSURANCE'
+  | 'LANDLINE'
+  | 'LOAN_REPAYMENT'
+  | 'LPG'
+  | 'MUNICIPALITY'
+  | 'POSTPAID'
+  | 'PREPAID'
+  | 'WATER_SUPPLIER'
+  | 'OFFERS_PAGE'
+  | 'MOBILE'
+  | null;
+
+export type CtaActionType =
+  | 'HOME'
+  | 'CREDIT_SCORE'
+  | 'ACCOUNTS'
+  | 'OPERATORS'
+  | 'BILL_FETCH'
+  | 'OFFERS_PAGE'
+  | 'LOAN_DASHBOARD'
+  | 'OFFER_DASHBOARD'
+  | `PAGE-${number}`
+  | undefined;
+
+export type CtaType = {
+  t?: string;
+  action?: CtaActionType;
+  acTy?: 'DEEPLINK' | 'URL' | 'PAGE_REF' | 'PAGE_API';
+};
+
+export type NotificationDetails = {
+  title: string;
+  subTitle: string;
+  icon: string;
+  type: 'LOAN_APPLICATION';
+  profileId: string;
+};
+
+export interface PanApiRes {
+  payload: {
+    valid: boolean;
+    nameMatched: boolean;
+    dobMatched: boolean;
   };
 }

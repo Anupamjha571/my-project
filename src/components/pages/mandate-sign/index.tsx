@@ -27,9 +27,10 @@ const MandateSign: React.FC<OnBoardingProps> = ({ data }) => {
       pathname: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth`,
       query: {
         token: cookies?.token,
-        userId: cookies?.userId,
+        userId: cookies?.profileId || cookies?.userId,
         version: cookies?.version,
         refreshToken: cookies?.refreshToken || '',
+        source: cookies?.source || '',
       },
     });
     toast.success('Details Submitted Successfully');
@@ -46,7 +47,7 @@ const MandateSign: React.FC<OnBoardingProps> = ({ data }) => {
       };
 
       sendSubmitRequest?.(
-        `${USER_PROFILE_SAVE}${cookies?.userId}`,
+        `${USER_PROFILE_SAVE}${cookies?.profileId || cookies?.userId}`,
         'POST',
         body,
         getPostRes
@@ -79,7 +80,7 @@ const MandateSign: React.FC<OnBoardingProps> = ({ data }) => {
         };
 
         sendPatchRequest?.(
-          UPDATE_ENACH + cookies?.userId,
+          UPDATE_ENACH + cookies?.profileId || cookies?.userId,
           'PATCH',
           body,
           getPatchData,

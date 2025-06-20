@@ -13,6 +13,7 @@ interface ButtonProps {
   loader: boolean;
   formBtn?: boolean;
   disabled?: boolean;
+  borderColor?: string;
 }
 
 const Button: FC<ButtonProps> = ({
@@ -24,11 +25,12 @@ const Button: FC<ButtonProps> = ({
   loader,
   formBtn,
   disabled,
+  borderColor,
 }) => {
   const btnStyle = `w-full rounded-[100px] p-3 text-center text-sm font-medium ${
     btnType === 'primary'
       ? 'bg-blue-100 text-white-300'
-      : 'border border-solid border-gray-100'
+      : `${`border border-solid ${borderColor || 'border-gray-100'}`}`
   } ${className}`;
 
   const disabledStyle = '!bg-[#DDD] !text-[#606060]';

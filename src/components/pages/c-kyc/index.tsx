@@ -5,7 +5,9 @@ import toast from 'react-hot-toast';
 
 import Button from '@/components/Button';
 import Loader from '@/components/loader';
+import TextInfo from '@/components/textInfo';
 import useNewHttp from '@/hooks/useNewHttp';
+import LockScreen from '@/public/lockScreen.svg';
 import { UPDATE_KYC, USER_PROFILE_SAVE } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
 import { callFlutterHandlers } from '@/utils/helper';
@@ -13,20 +15,23 @@ import type { OnBoardingProps } from '@/utils/interfaceConstants';
 import { attachParams } from '@/utils/urlHelper';
 
 export const KYCSection = (props) => (
-  <div className="mt-[35%] flex h-[55vh] flex-col items-center justify-between sm:mt-[20%] sm:h-[43vh]">
+  <div className="flex h-[55vh] flex-col items-center justify-between sm:h-[43vh]">
     {/* <Image src={RedirectGif} alt="RedirectGif" /> */}
     <div className="w-full">
+      <TextInfo
+        img={LockScreen}
+        alt="LockScreen"
+        text={`Your data is 100% safe and secure.`}
+        classNName={undefined}
+      />
       <Button
-        className="mb-6"
+        className=""
         btnType="primary"
         btnName={props?.btnName ? props?.btnName : 'Proceed'}
         loader={false}
         onClick={props.handleDigioSubmit}
+        formBtn={true}
       />
-      <label className="flex justify-center gap-2 text-xs font-normal sm:text-sm sm:font-medium">
-        {/* <Image alt="LockSvg" src={LockSvg} /> */}
-        Your data is 100% safe and secure.
-      </label>
     </div>
   </div>
 );
@@ -52,6 +57,7 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
 
   async function getPostRes(submitData: any) {
     if (submitData?.payload?.nextPageId) {
+      window.location.reload();
       await router.replace({
         pathname: `/on-boarding`,
         query: { pageId: '' },
@@ -63,12 +69,12 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
 
   const sendUpdateReq = async (
     status: string,
-    success: string,
+    success: boolean,
     response: any
   ) => {
     const url = attachParams(UPDATE_KYC, {
       status,
-      userId: cookies?.userId,
+      userId: cookies?.profileId || cookies?.userId,
       success,
       kid: data?.payload?.digioKycResponse?.access_token?.entity_id,
     });
@@ -85,7 +91,7 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
         };
         setKyc(false);
         sendPatchRequest?.(
-          `${USER_PROFILE_SAVE}${cookies?.userId}`,
+          `${USER_PROFILE_SAVE}${cookies?.profileId || cookies?.userId}`,
           'POST',
           body,
           getPostRes
@@ -100,6 +106,7 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
     const requestId = data?.payload?.digioKycResponse?.access_token?.entity_id;
     const identifier = data?.payload?.digioKycResponse?.customer_identifier;
     const tokenId = data?.payload?.digioKycResponse?.access_token?.id;
+    const callbackUrl = `${process.env.NEXT_PUBLIC_MERCHANT_V2}/on-boarding/?pageId=`;
 
     // https://app.digio.in/sdk/v10/digio.js?requestId=KID250612170914870MHBDQGQZMDCHH6&identifier=7897846095&tokenId=GWT250612170914975LTBHHG4D8OGM3S
 
@@ -146,7 +153,8 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
           }
         },
         is_iframe: !cookies?.source,
-        Is_redirection_approach: false,
+        Is_redirection_approach: false, // <--- IMPORTANT
+        // redirect_url: callbackUrl,
         logo: 'https://kredmint-public.s3.ap-south-1.amazonaws.com/kredmint_icon.jpg',
         theme: {
           primaryColor: '#AB3498',
@@ -170,6 +178,14 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
         toast.success('Details Submitted Successfully');
       }
 
+      if (isFlutterSuccess) {
+        toast.success('Details Submitted Successfully');
+        router.replace({
+          pathname: `/on-boarding`,
+          query: { pageId: '' },
+        });
+        return;
+      }
       digio.submit(requestId, identifier, tokenId);
     } else {
       console.error('Digio SDK not loaded');

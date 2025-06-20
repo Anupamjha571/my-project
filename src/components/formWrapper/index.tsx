@@ -257,7 +257,7 @@ const FormWrapper = (props) => {
                     value ? '' : 'p-3'
                   } text-xs text-black-1000 outline-none ${
                     errorById ? 'border-[#FF0000]' : 'border-gray-100'
-                  }`}
+                  } ${item?.disabled ? 'opacity-80' : ''}`}
                 >
                   {value && (
                     <span className={`pl-3 text-xxs text-gray-c7`}>
