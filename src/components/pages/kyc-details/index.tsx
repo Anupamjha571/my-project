@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { useCookies } from 'react-cookie';
 import toast from 'react-hot-toast';
 
+import Button from '@/components/Button';
 import KYCFileUploader from '@/components/kyc-file-upload';
 import Loader from '@/components/loader';
 import useNewHttp from '@/hooks/useNewHttp';
@@ -10,7 +11,6 @@ import useWindowDimensions from '@/hooks/useWindowDimensions';
 import { USER_PROFILE_SAVE } from '@/utils/APIConstant';
 import { CookieNames, KycConstantTest } from '@/utils/constants';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
-import Button from '@/components/Button';
 
 const KycDetails: React.FC<OnBoardingProps> = ({ data }) => {
   const { isDesktopView } = useWindowDimensions();
@@ -33,7 +33,7 @@ const KycDetails: React.FC<OnBoardingProps> = ({ data }) => {
       data: null,
       pageId: data?.payload?.pageId,
       pageCategory: data?.payload?.page?.category,
-      refId: submitData?.payload?.refId || null,
+      // refId: submitData?.payload?.refId || null,
       prvPageId: data?.payload?.page?.prvPageId,
     };
 
@@ -99,7 +99,7 @@ const KycDetails: React.FC<OnBoardingProps> = ({ data }) => {
           <KYCFileUploader
             setAllFiles={setAllFiles}
             placeholderText2="JPG or PNG (Max 2MB)"
-            docType="KYC_PAN_FRONT"
+            docType="KYC_AADHAR_FRONT"
             allFiles={allFiles}
             errors={errors}
             setErrors={setErrors}
@@ -108,7 +108,7 @@ const KycDetails: React.FC<OnBoardingProps> = ({ data }) => {
           <KYCFileUploader
             setAllFiles={setAllFiles}
             placeholderText2="JPG or PNG (Max 2MB)"
-            docType="KYC_PAN_BACK"
+            docType="KYC_AADHAR_BACK"
             allFiles={allFiles}
             errors={errors}
             placeholderText="Back side of aadhar"

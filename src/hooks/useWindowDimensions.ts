@@ -1,11 +1,10 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 const getWindowDimensions = () => {
-  if (typeof window !== 'undefined') {
-    const { innerWidth: width, innerHeight: height } = window;
-    return { width, height };
-  }
-  return { width: 0, height: 0 };
+  return {
+    width: window.innerWidth,
+    height: window.innerHeight,
+  };
 };
 
 const useWindowDimensions = () => {
@@ -16,21 +15,19 @@ const useWindowDimensions = () => {
   const [isDesktopView, setIsDesktopView] = useState(false);
 
   useEffect(() => {
+    if (typeof window === 'undefined') return;
+
     const handleResize = () => {
       const newDimensions = getWindowDimensions();
       setWindowDimensions(newDimensions);
       setIsDesktopView(newDimensions.width > 768);
     };
 
-    // Initialize dimensions on mount
-    if (typeof window !== 'undefined') {
-      const initialDimensions = getWindowDimensions();
-      setWindowDimensions(initialDimensions);
-      setIsDesktopView(initialDimensions.width > 768);
+    // Initialize on mount
+    handleResize();
 
-      window.addEventListener('resize', handleResize);
-      return () => window.removeEventListener('resize', handleResize);
-    }
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
   }, []);
 
   return { windowDimensions, isDesktopView };

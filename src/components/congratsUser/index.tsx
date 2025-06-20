@@ -15,7 +15,7 @@ const CongratsUser = ({ handleClick }) => {
         textList2={ReviewScreenText.textList2}
         textList3={ReviewScreenText.textList3}
       />
-      <div className="float-end mt-10">
+      <div className="float-end my-10">
         <Button
           btnName={ReviewScreenText.btnName}
           btnType={ReviewScreenText.btnType}

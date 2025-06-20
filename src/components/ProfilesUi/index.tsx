@@ -1,0 +1,122 @@
+import { usePathname } from 'next/navigation';
+import React, { useEffect, useState } from 'react';
+import { useCookies } from 'react-cookie';
+
+import Header from '@/components/header';
+import Loader from '@/components/loader';
+import LoanDocumentationPending from '@/components/loans-review-components/loanDocumentationPending';
+import LoanMsgBanner from '@/components/loans-review-components/loanMsgBanner';
+import useNewHttp from '@/hooks/useNewHttp';
+import useWindowDimensions from '@/hooks/useWindowDimensions';
+import { GET_PROFILE_DATA } from '@/utils/APIConstant';
+import { CookieNames } from '@/utils/constants';
+import { convertToTitleCase } from '@/utils/helper';
+
+import Card from '../loans-review-components/card';
+
+interface UiProps {
+  productType?: string;
+  hideHeader?: boolean;
+}
+interface Wallet {
+  id?: string;
+  userId?: string;
+  creditLimit: number;
+  availableCredit: number;
+  productType: string;
+}
+interface Profile {
+  id: string;
+  productType: string;
+  logo: string;
+  cta: string;
+  title: string;
+  subtitle: string;
+  wallet: Wallet;
+}
+interface LimitDataType {
+  pendingProfiles: Profile[];
+  activeProfiles: Profile[];
+  wallet?: Wallet;
+}
+
+const ProfilesUi: React.FC<UiProps> = ({ productType, hideHeader }) => {
+  const { isDesktopView } = useWindowDimensions();
+  const [cookies, setCookie] = useCookies(CookieNames);
+  const [errorGetProfiles, loaderGetProfiles, sendGetProfileReq] = useNewHttp();
+  const pathName = usePathname();
+  const [productName, setProductName] = useState('');
+  const [limitData, setLimitData] = useState<LimitDataType | null>(null);
+
+  async function getProfileRes(profileData: any) {
+    setLimitData(profileData?.payload);
+  }
+
+  function getProfilesData(name: string) {
+    if (typeof sendGetProfileReq === 'function') {
+      sendGetProfileReq(
+        `${GET_PROFILE_DATA}?accountId=${
+          cookies.accountId || cookies.userId
+        }&productType=${name || productType || ''}`,
+        'GET',
+        null,
+        getProfileRes
+      );
+    }
+  }
+  useEffect(() => {
+    if (pathName && cookies.userId) {
+      const name = pathName?.split('/')?.[2];
+      setProductName(name || '');
+      getProfilesData(name || '');
+    }
+  }, [pathName, cookies.accountId, cookies.userId]);
+
+  const pendingProfiles = limitData?.pendingProfiles;
+  const activeProfiles = limitData?.activeProfiles;
+  const walletData = limitData?.wallet;
+
+  return (
+    <>
+      {loaderGetProfiles ? (
+        <div className="flex h-screen items-center justify-center">
+          <Loader />
+        </div>
+      ) : (
+        <div className="text-black-1000">
+          {!isDesktopView && !hideHeader && (
+            <Header
+              headerText={productName ? convertToTitleCase(productName) : ''}
+            />
+          )}
+
+          {pendingProfiles && pendingProfiles?.length > 0 && (
+            <div className="bg-gray-c2">
+              <LoanDocumentationPending
+                totalSteps={pendingProfiles?.length}
+                data={pendingProfiles}
+                activeProfiles={activeProfiles}
+              />
+            </div>
+          )}
+          {activeProfiles && activeProfiles?.length > 0 ? (
+            <div>
+              {/* <OverAllLimit data={walletData} /> */}
+
+              <div className="flex flex-col gap-3 bg-white-0 p-4">
+                <header className="text-sm font-medium">Ongoing limits</header>
+                <div className="flex flex-col gap-2">
+                  <Card data={activeProfiles} />
+                </div>
+              </div>
+            </div>
+          ) : (
+            <LoanMsgBanner />
+          )}
+        </div>
+      )}
+    </>
+  );
+};
+
+export default ProfilesUi;

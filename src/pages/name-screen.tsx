@@ -50,6 +50,7 @@ const NameDetails = () => {
             userId: cookies?.userId,
             version: cookies?.version,
             refreshToken: cookies?.refreshToken || '',
+            source: cookies?.source || '',
           },
         });
       else if (res?.errorMessage) toast.error(res?.errorMessage);

@@ -43,5 +43,47 @@ export const VALIDATE_IFSC_V1 = `${MASTER_CONFIG_V1}/kyc/validate/ifsc?ifsc=`;
 export const UPDATE_KYC = `${process.env.NEXT_PUBLIC_USER_V1}/user/kyc/digio/workflow`;
 
 export const GET_BANK_DETAILS = `${process.env.NEXT_PUBLIC_ACCOUNT_V1}/account/bank/`;
+export const ALL_PRODUCTS = `${LEAD_SERVICE}/dashboard/product`;
 
+export const HOME_PAGE_LAYOUT = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}/layout/page`;
+export const CREATE_LEAD = `${process.env.NEXT_PUBLIC_LEAD_V1}/lead/create`;
+export const GET_EXISTING_LEAD = `${process.env.NEXT_PUBLIC_LEAD_V1}/lead/exists`;
+export const VALIDATE_PAN_MASTER = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}/kyc/validate/pan`;
+export const GET_SUBTYPE_USER = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}/user/`;
+export const GET_RECHARGE_CIRCLES = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}/recharge/circles`;
+export const GET_ALL_OPERATORS = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}`;
+
+export const BILL_SESSION = `${MASTER_CONFIG_V1}/bill/session`;
+export const BILL_SESSION_PATCH = `${MASTER_CONFIG_V1}/pg/pay`;
+export const GET_PLAN_TYPE = `${MASTER_CONFIG_V1}/recharge/planTypes`;
+export const GET_RECHARGE_PLAN = `${MASTER_CONFIG_V1}/recharge/plans`;
+export const GET_PREV_BILLS = `${MASTER_CONFIG_V1}/user`;
+
+export const COMMON_API = `${MASTER_CONFIG_V1}/common`;
+export const GET_EDUCATION_INSTITUTE = `${MASTER_CONFIG_V1}/layout/education/meta`;
+export const BILL_FETCH_API = `${MASTER_CONFIG_V1}/user`;
+export const GET_ALL_COUPONS = `${MASTER_CONFIG_V1}/coupon/offer/active`;
+
+export const BUY_COUPON = `${process.env.NEXT_PUBLIC_USER_V1}/user/myCoupon`;
+export const ALL_MY_COUPON = `${process.env.NEXT_PUBLIC_USER_V1}/user/myCoupon/search`;
+export const GET_COUPON_BY_ID = `${MASTER_CONFIG_V1}/coupon`;
+export const EASE_BUZZ_PG = `${process.env.NEXT_PUBLIC_ACCOUNT_V1}/account/pg/pay`;
+
+export const GET_HISTORY_DETAILS = `${MASTER_CONFIG_V1}/bill/session/id/`;
+export const GET_HISTORY_LIST = `${MASTER_CONFIG_V1}/user/bill/transaction`;
+export const LOG_OUT = `${process.env.NEXT_PUBLIC_AUTH_V1}/auth/oauth/logout`;
+
+export const GET_BRAND_BY_ID = `${MASTER_CONFIG_V1}/coupon/brand/categoryId`;
+export const GET_COUPONS_BY_BRAND = `${MASTER_CONFIG_V1}/coupon/brandId`;
+export const GET_WALLET_BY_ACCOUNT_ID = `${process.env.NEXT_PUBLIC_LEAD}/lead/dashboard/wallet`;
+
+export const GET_PROFILE_BY_PRODUCT = `${process.env.NEXT_PUBLIC_LEAD}/lead/userProfile/all/product`;
+export const CREATE_PROFILE = `${LEAD_SERVICE}/userProfile/default`;
 export const GET_PROFILE_DATA = `${process.env.NEXT_PUBLIC_LEAD}/lead/dashboard/profile`;
+export const SEND_PROMOTER_OTP = `${LEAD_SERVICE}/promoter/ckyc/otp`;
+export const VERIFY_PROMOTER_OTP = `${LEAD_SERVICE}/promoter/ckyc/verify/otp`;
+
+export const NOTIFICATION_LEADS = `${process.env.NEXT_PUBLIC_LEAD}/lead/notifications`;
+
+export const GET_COUPONS_OFFERS = `${MASTER_CONFIG_V1}/coupon/promocode/offers`;
+export const GET_COUPONS_DISCOUNT = `${MASTER_CONFIG_V1}/coupon/promocode`;

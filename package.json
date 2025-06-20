@@ -24,7 +24,9 @@
   "dependencies": {
     "@cashfreepayments/cashfree-js": "^1.0.4",
     "@next/font": "^13.1.2",
-    "daisyui": "^2.42.1",
+    "apexcharts": "^4.7.0",
+    "daisyui": "^4.12.14",
+    "jspdf": "^3.0.0",
     "lottie-web": "^5.12.2",
     "moment": "^2.29.4",
     "next": "^13.0.4",
@@ -32,6 +34,7 @@
     "next-sitemap": "^3.1.32",
     "nextjs-toploader": "^1.6.12",
     "react": "^18.2.0",
+    "react-apexcharts": "^1.7.0",
     "react-cookie": "^4.1.1",
     "react-dom": "^18.2.0",
     "react-hook-form": "^7.43.0",
@@ -40,7 +43,9 @@
     "react-lottie": "^1.2.10",
     "react-paginate": "^8.2.0",
     "react-query": "^3.39.3",
-    "react-table": "^7.8.0"
+    "react-slick": "^0.30.3",
+    "react-table": "^7.8.0",
+    "slick-carousel": "^1.8.1"
   },
   "devDependencies": {
     "@commitlint/cli": "^17.2.0",
@@ -57,6 +62,7 @@
     "@types/papaparse": "^5.3.14",
     "@types/react": "^18.0.25",
     "@types/react-date-range": "^1.4.4",
+    "@types/react-slick": "^0.23.13",
     "@types/react-table": "^7.7.14",
     "@typescript-eslint/eslint-plugin": "^5.43.0",
     "@typescript-eslint/parser": "^5.43.0",

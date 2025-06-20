@@ -66,7 +66,7 @@ const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
     };
 
     sendPostRequest?.(
-      `${USER_PROFILE_SAVE}${cookies?.userId}`,
+      `${USER_PROFILE_SAVE}${cookies?.profileId || cookies?.userId}`,
       'POST',
       body,
       getPostRes
@@ -81,9 +81,9 @@ const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
     submitHandler(submitData);
   }
 
-  const onFetchGstSubmit = async (e) => {
+  const onFetchGstSubmit = async () => {
     if (loading) return;
-    e.preventDefault();
+    // e.preventDefault();
     const allFields = watch();
 
     if (allFields?.email?.trim() === '') {
@@ -95,7 +95,7 @@ const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
     const body = {
       type: 'EMAIL',
       reportType: 'GST',
-      userId: cookies?.userId,
+      userId: cookies?.profileId || cookies?.userId,
       request: {
         type: 'EMAIL',
         gstin: [data?.payload?.meta?.gst], // For Now Kredmint Gst Hardcoded
@@ -131,7 +131,7 @@ const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
                 register={register}
                 handleSubmit={handleSubmit}
                 watch={watch}
-                submitHandler={submitHandler}
+                submitHandler={onFetchGstSubmit}
                 setValue={setValue}
                 btnClass={OnBoardingCardBtnClass}
                 hidebtn={true}
@@ -167,7 +167,7 @@ const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
                 register={register}
                 handleSubmit={handleSubmit}
                 watch={watch}
-                submitHandler={submitHandler}
+                submitHandler={onFetchGstSubmit}
                 setValue={setValue}
                 btnClass={OnBoardingCardBtnClass}
                 btnDivClass={'!h-[0vh]'}
@@ -176,13 +176,15 @@ const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
               />
               {/* <p>Your email has been automatically fetched.</p> */}
             </div>
-            <ButtonForUpload
-              btnName={'Fetch details'}
-              btnImg={UploadSvg}
-              btnClass="ml-2 rounded-sm"
-              btnType="primary"
-              onClick={onFetchGstSubmit}
-            />
+            <div className="pb-10">
+              <ButtonForUpload
+                btnName={'Fetch details'}
+                btnImg={UploadSvg}
+                btnClass="ml-2 rounded-sm"
+                btnType="primary"
+                onClick={onFetchGstSubmit}
+              />
+            </div>
           </>
         )}
       </div>

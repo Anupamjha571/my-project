@@ -31,45 +31,46 @@ export const LoginInput = ({
           errorFields ? 'border-[#FF0000]' : 'border-gray-100'
         }`}
       >
-        <div
-          className={`flex h-12 w-full flex-col justify-center p-3 ${
-            value ? 'py-1' : ''
-          }`}
-        >
-          <span
-            className={`text-xxs text-gray-c7 ${value ? 'block' : 'hidden'}`}
-          >
-            {placeholder}
-          </span>
-          <input
-            autoComplete="off"
-            className={`w-full text-xs outline-none placeholder:text-xs placeholder:text-gray-1000`}
-            type={type}
-            disabled={disable}
-            placeholder={`+91   ${placeholder}`}
-            id={id}
-            // max={max}
-            autoFocus
-            onPaste={(e: React.ChangeEvent<HTMLInputElement>) =>
-              e.preventDefault()
-            }
-            onWheel={(e: React.ChangeEvent<HTMLInputElement>) =>
-              e.target.blur()
-            }
-            onInput={(e) => {
-              e.currentTarget.value = e.currentTarget.value.slice(0, 10); // Prevents extra input
-            }}
-            {...register(id, {
-              ...form,
-              validate: (value: string) => {
-                return (
-                  value === '' ||
-                  value?.trim() !== '' ||
-                  'This field is required'
-                );
-              },
-            })}
-          />
+        <div className={`flex h-12 w-full flex-row items-center`}>
+          <h6 className="h-full rounded-[6px] bg-blue-c2 px-3 py-4 text-center text-xs font-medium text-blue-100">
+            +91
+          </h6>
+          <div className="w-full p-3">
+            <span
+              className={`text-xxs text-gray-c7 ${value ? 'block' : 'hidden'}`}
+            >
+              {placeholder}
+            </span>
+            <input
+              autoComplete="off"
+              className={`w-full text-xs outline-none placeholder:text-xs placeholder:text-gray-1000`}
+              type={type}
+              disabled={disable}
+              placeholder={`${placeholder}`}
+              id={id}
+              // max={max}
+              autoFocus
+              onPaste={(e: React.ChangeEvent<HTMLInputElement>) =>
+                e.preventDefault()
+              }
+              onWheel={(e: React.ChangeEvent<HTMLInputElement>) =>
+                e.target.blur()
+              }
+              onInput={(e) => {
+                e.currentTarget.value = e.currentTarget.value.slice(0, 10); // Prevents extra input
+              }}
+              {...register(id, {
+                ...form,
+                validate: (value: string) => {
+                  return (
+                    value === '' ||
+                    value?.trim() !== '' ||
+                    'This field is required'
+                  );
+                },
+              })}
+            />
+          </div>
         </div>
         {value?.length === 10 ? (
           <Image
@@ -98,6 +99,9 @@ export const Input = ({
   onPaste,
   watch,
   disabled,
+  regex,
+  regexMessage,
+  verified,
 }: FormFieldProps) => {
   const value = watch(id);
   const [showVal, setShowVal] = useState('password');
@@ -109,14 +113,14 @@ export const Input = ({
 
   return (
     <div
-      className={`mb-5 self-start ${
+      className={`relative mb-5 self-start ${
         isDesktopView ? getColSpanValue(span) : 'col-span-6'
       }`}
     >
       <div
         className={`relative flex w-full rounded-lg border border-solid bg-white-0 text-base leading-5 text-black-1000 outline-none ${
           errorFields ? 'border-[#FF0000]' : 'border-gray-100'
-        }`}
+        } ${disabled ? 'opacity-80' : ''}`}
       >
         <div
           className={`flex h-10 w-full flex-col justify-center p-3 ${
@@ -141,7 +145,7 @@ export const Input = ({
                 }}
               />
             )}
-            {form?.required ? <span className="text-red-100">*</span> : ''}
+            {form?.required ? <span className="text-red-100">{` *`}</span> : ''}
           </span>
           <input
             autoComplete="off"
@@ -154,7 +158,7 @@ export const Input = ({
             } placeholder:normal-case`}
             type={condition ? showVal : type}
             disabled={disabled}
-            placeholder={`${placeholder}   ${form?.required ? '*' : ''}`}
+            placeholder={`${placeholder} ${form?.required ? `*` : ''}`}
             id={id}
             maxLength={max}
             max={id?.toLowerCase()?.includes('dob') && getMinDate()}
@@ -168,16 +172,17 @@ export const Input = ({
               let maxLength;
 
               if (
-                id?.toLowerCase()?.includes('pan ') ||
-                id?.toLowerCase()?.includes('mobile ') ||
-                id?.toLowerCase()?.includes('phone ')
+                id?.toLowerCase()?.includes('pan') ||
+                id?.toLowerCase()?.includes('mobile') ||
+                id?.toLowerCase()?.includes('phone')
               ) {
                 maxLength = 10;
-              } else if (id?.toLowerCase()?.includes('aadhar ')) {
+              } else if (id?.toLowerCase()?.includes('aadhar')) {
                 maxLength = 12;
-              } else if (id?.toLowerCase()?.includes('gst ')) {
+              } else if (id?.toLowerCase()?.includes('gst')) {
                 maxLength = 15;
               }
+              console.log({ maxLength });
 
               if (maxLength) {
                 e.currentTarget.value = value.slice(0, maxLength);
@@ -186,10 +191,21 @@ export const Input = ({
             {...register(id, {
               ...form,
               validate: (value: string) => {},
+              pattern: {
+                value: regex,
+                message: regexMessage,
+              },
             })}
           />
         </div>
       </div>
+      {verified ? (
+        <Image
+          src={RightSvg}
+          alt="RightSvg"
+          className="absolute right-4 top-4"
+        />
+      ) : null}
       <div className="mt-1 text-xxs text-red-100">{errors?.[id]?.message}</div>
     </div>
   );
@@ -261,6 +277,7 @@ export const FileInput = ({
   docCount,
   register,
   form,
+  style,
   passwordOption,
   password,
   setFilePassword,
@@ -268,11 +285,11 @@ export const FileInput = ({
 }: any) => {
   const fileNameClass = `text-base truncate ${name && 'px-1'}`;
   return (
-    <div className={`z-[799] col-span-6 mb-5 self-start`}>
+    <div className={`col-span-6 mb-5 self-start ${style}`}>
       {files?.map((ele, i) => (
         <div
           key={i}
-          className={`mb-3 flex items-center justify-between gap-3 rounded-lg border border-solid border-[#E6E6E6] px-3 py-4 sm:w-72`}
+          className={`mb-3 flex items-center justify-between gap-3 rounded-lg border border-solid border-gray-c10 px-3 py-4 sm:w-72`}
         >
           <div className="flex gap-3">
             <Image src={FileIconSvg} alt="FileIconSvg" />

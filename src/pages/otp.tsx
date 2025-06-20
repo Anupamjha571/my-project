@@ -183,23 +183,26 @@ const Index = () => {
         }`,
         'GET',
         null,
-        getProfileRes
+        getProfileRes,
+        null,
+        `Bearer ${data?.access_token}`
       );
 
       return;
     }
 
     if (data?.version === 'v2') {
-      await router.replace({
-        pathname: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth`,
-        query: {
-          token: data?.access_token,
-          userId: data?.accountId || data?.profiles?.[0]?.id,
-          version: data?.version,
-          mobile: mobileNum,
-          refreshToken: data?.refresh_token,
-        },
-      });
+      // await router.replace({
+      //   pathname: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth`,
+      //   query: {
+      //     token: data?.access_token,
+      //     userId: data?.accountId,
+      //     version: data?.version,
+      //     mobile: mobileNum,
+      //   },
+      // });
+
+      await router.replace('/');
 
       // await router.replace({
       //   pathname: `/on-boarding`,
@@ -295,7 +298,7 @@ const Index = () => {
       meta: {},
     };
     sendPostReq?.(
-      `${hostUrl}/api/auth/login/?mobile=${mobileNum}`,
+      `${hostUrl}/api/auth/login/?mobile=${mobileNum}&medium=${medium}`,
       'POST',
       body,
       getRes
@@ -315,6 +318,7 @@ const Index = () => {
       title={OtpScreenText.title}
       subTitle={OtpScreenText.subTitle}
       headerText={OtpScreenText.headerText}
+      className={'!opacity-100'}
     >
       <div className="relative">
         {(loading || loader || loadingAccReq || loadingProfiles) && (
@@ -348,14 +352,21 @@ const Index = () => {
             +91 {mobileNum}{' '}
             <span
               className="cursor-pointer text-blue-100 underline"
-              onClick={async () => router.push('/login')}
+              onClick={async () =>
+                router.push(
+                  `/login?programId=${
+                    router.query?.programId || cookies?.programId || ''
+                  }`
+                )
+              }
             >
               {' '}
               Edit
             </span>{' '}
           </p>
           <div className="mt-6"></div>
-          <form onSubmit={handleSubmit(onSubmit)}>
+          {/* <form onSubmit={handleSubmit(onSubmit)}> */}
+          <form onSubmit={(e) => e.preventDefault()}>
             <div className="mt-6 flex items-center justify-start gap-3">
               {[0, 1, 2, 3].map((i) => (
                 <input

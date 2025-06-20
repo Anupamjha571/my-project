@@ -33,14 +33,16 @@ const ProcessingFees: React.FC<OnBoardingProps> = ({ data }) => {
     const renderData = {
       'Credit Limit':
         res?.creditLimit !== null
-          ? `RS  ${formatCurrency(res.creditLimit)}`
-          : '-',
-      'Processing Fees (%)':
-        res?.processingFee !== null ? `${res.processingFee} %` : '-',
-      'Total Payable':
+          ? `Rs  ${formatCurrency(res?.creditLimit)}`
+          : '0',
+      'Processing Fees':
+        res?.processingFee !== null ? `${res?.processingFee} %` : '0 %',
+      // 'GST (18% on Fee)':
+      //   res?.gstAmount !== null ? `Rs  ${formatCurrency(res?.gstAmount)}` : '0',
+      'Total Payable (Including GST)':
         res?.totalPayable !== null
-          ? `Rs  ${formatCurrency(res.totalPayable)}`
-          : '-',
+          ? `Rs  ${formatCurrency(res?.totalPayable)}`
+          : '0',
     };
     setPgData(res?.pgOrderRequest);
     setProcessingData(renderData);
@@ -193,7 +195,7 @@ const ProcessingFees: React.FC<OnBoardingProps> = ({ data }) => {
           console.log(response);
           if (response?.payload === null) return;
           if (response?.status === 'success') {
-            window.location.href = `${window.location.origin}/payment-success?pgName=CASH_FREE&orderId=${paymentInitRes?.payload?.orderId}`;
+            window.location.href = `${window.location.origin}/on-boarding`;
           } else {
             setLoader(false);
             if (response?.message) {
@@ -229,6 +231,7 @@ const ProcessingFees: React.FC<OnBoardingProps> = ({ data }) => {
           btnName={'Pay Now'}
           btnType={'primary'}
           onClick={payNowHandler}
+          formBtn={true}
         />
       </div>
     </div>

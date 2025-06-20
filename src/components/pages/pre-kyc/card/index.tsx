@@ -1,0 +1,111 @@
+import Image from 'next/image';
+import React from 'react';
+
+import MismatchSvg from '@/public/mismatch.svg';
+
+const MismatchDetails = ({ data, promoterData }) => {
+  console.log({ promoterData });
+
+  return (
+    <>
+      {!data?.matched ? (
+        <div className="flex gap-4">
+          <Image src={MismatchSvg} alt="Mismatchsvg" />
+          <span className="text-xs font-medium text-black-1000">
+            {data?.fieldName}
+          </span>
+        </div>
+      ) : (
+        ''
+      )}
+    </>
+  );
+};
+
+const Card = ({ ele, onGetOtp, setPromoterData, ind }) => {
+  const className = `rounded-md border border-solid px-2 py-1 text-xxs font-normal ${
+    ele?.otpVerified
+      ? 'text-green-c2 border-green-c2'
+      : 'text-yellow-c5 border-yellow-c5'
+  } ${
+    !ele?.allMatched && ele?.otpVerified && ele?.fieldSummaries?.length
+      ? 'text-red-c1 border-red-c1'
+      : ''
+  }`;
+
+  return (
+    <div className="col-span-1 min-w-[288px] grow">
+      <div className="flex items-center justify-between rounded-t-xl border border-solid  border-blue-c4 bg-white-0 px-4 py-[10px]">
+        <h6 className="text-xs font-medium text-black-1000">
+          Promoter {ind + 1}
+        </h6>
+        <p className={className}>
+          {!ele?.allMatched && ele?.otpVerified && ele?.fieldSummaries?.length
+            ? 'Mismatch detected'
+            : ele?.otpVerified
+            ? 'Verified'
+            : 'Verification pending'}
+        </p>
+      </div>
+      <div className="rounded-b-xl border border-t-0 border-solid border-blue-c4 bg-blue-c5 px-4  py-[10px]">
+        {!ele?.allMatched && ele?.otpVerified && ele?.fieldSummaries?.length ? (
+          <>
+            <div className="flex justify-between mb-4">
+              <p className="text-[11px] font-normal text-gray-c17">
+                Full name
+                <br />
+                <span className="text-xs font-medium text-black-1000">
+                  {ele?.promoterName}
+                </span>
+              </p>
+              <p className="text-[11px] font-normal text-gray-c17">
+                PAN Number
+                <br />
+                <span className="text-xs font-medium text-black-1000">
+                  {ele?.promoterPan}
+                </span>
+              </p>
+            </div>
+            <div className="flex flex-col gap-4">
+              {ele?.fieldSummaries?.map((item) => (
+                <MismatchDetails data={item} promoterData={ele} />
+              ))}
+            </div>
+          </>
+        ) : (
+          <div className="flex justify-between">
+            <p className="text-[11px] font-normal text-gray-c17">
+              Full name
+              <br />
+              <span className="text-xs font-medium text-black-1000">
+                {ele?.promoterName}
+              </span>
+            </p>
+            <p className="text-[11px] font-normal text-gray-c17">
+              PAN Number
+              <br />
+              <span className="text-xs font-medium text-black-1000">
+                {ele?.promoterPan}
+              </span>
+            </p>
+          </div>
+        )}
+        {!ele?.otpVerified ? (
+          <button
+            className="mt-4 rounded-md bg-blue-100 p-[10px] text-xxs font-medium text-white-0"
+            onClick={() => {
+              setPromoterData(ele);
+              onGetOtp(ele);
+            }}
+          >
+            Get Otp
+          </button>
+        ) : (
+          ''
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default Card;

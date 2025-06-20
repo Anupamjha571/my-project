@@ -12,6 +12,9 @@ export const CookieNames = [
   'refreshToken',
   'version',
   'programId',
+  'productType',
+  'source',
+  'profileId',
   'sourceBy',
   'sourceType',
   'profileId',
@@ -36,7 +39,7 @@ export const LoginScreenText = {
       inputType: 'login',
       id: 'phoneNumber',
       max: 10,
-      placeholder: 'Enter your phone number',
+      placeholder: 'Mobile number',
       form: {
         required: 'Phone number is required',
         maxLength: 10,
@@ -199,33 +202,33 @@ export const NameDetailsForm = [
 
 export const AddressConstants = [
   {
-    label: 'Address Line 1',
+    label: 'Address line 1',
     type: 'text',
     inputType: 'text',
     id: 'addressLine1',
-    placeholder: 'Address Line 1',
+    placeholder: 'Address line 1',
     form: {
       required: 'Address line 1 is required',
     },
     span: 'two',
   },
   {
-    label: 'Address Line 2',
+    label: 'AddresslLine 2',
     type: 'text',
     inputType: 'text',
     id: 'addressLine2',
-    placeholder: 'Address Line 2',
+    placeholder: 'Address line 2',
     form: {
       required: false,
     },
     span: 'two',
   },
   {
-    label: 'Address Line 3',
+    label: 'Address line 3',
     type: 'text',
     inputType: 'text',
     id: 'addressLine3',
-    placeholder: 'Address Line 3',
+    placeholder: 'Address line 3',
     form: {
       required: false,
     },
@@ -238,7 +241,9 @@ export const AddressConstants = [
     id: 'pincode',
     placeholder: 'Pincode',
     form: {
-      required: 'pincode is required',
+      required: 'Pincode is required',
+      minLength: { value: 6, message: 'Pincode must be 6 digits' },
+      maxLength: { value: 6, message: 'Pincode must be 6 digits' },
     },
     span: 'two',
   },
@@ -397,7 +402,6 @@ export const ItrDetailsScreenText = {
 };
 
 export const StepperData = [
-  { pageName: 'GST Number', route: '/', headings: GstDetailsScreenText },
   {
     pageName: 'Business Details',
     route: '/business-details/',
@@ -496,11 +500,11 @@ export const BusinessDetailsConstants = [
 
 export const DirectorDetailsConstants = [
   {
-    label: 'Name As Per PAN',
+    label: 'Name as per PAN',
     type: 'text',
     inputType: 'text',
     id: 'name',
-    placeholder: 'Name As Per PAN',
+    placeholder: 'Name as per PAN',
     form: {
       required: 'Name is required',
     },
@@ -517,6 +521,17 @@ export const DirectorDetailsConstants = [
       required: 'PAN number is required',
       minLength: { value: 10, message: 'PAN number must have 10 characters' },
       maxLength: { value: 10, message: 'PAN number must have 10 characters' },
+    },
+    span: 'two',
+  },
+  {
+    label: 'DOB as per PAN',
+    type: 'date',
+    inputType: 'date',
+    id: 'dob',
+    placeholder: 'DOB as per PAN',
+    form: {
+      required: 'DOB is required',
     },
     span: 'two',
   },
@@ -544,12 +559,12 @@ export const DirectorDetailsConstants = [
     span: 'two',
   },
   {
-    label: 'Aadhar Number',
+    label: 'Aadhar number',
     type: 'number',
     inputType: 'number',
     id: 'aadharNumber',
     max: 12,
-    placeholder: 'Aadhar Number',
+    placeholder: 'Aadhar number',
     span: 'two',
     form: {
       required: 'Aadhar number is required',
@@ -562,17 +577,6 @@ export const DirectorDetailsConstants = [
         message: 'Aadhar number must have 12 characters',
       },
     },
-  },
-  {
-    label: 'DOB As Per PAN',
-    type: 'date',
-    inputType: 'date',
-    id: 'dob',
-    placeholder: 'DOB As Per PAN',
-    form: {
-      required: 'DOB is required',
-    },
-    span: 'two',
   },
   {
     label: 'Gender',
@@ -590,13 +594,13 @@ export const DirectorDetailsConstants = [
   },
   {
     inputType: 'heading',
-    label: 'Current Address',
+    label: 'Current address',
     span: 'one',
   },
   ...AddressConstants,
   {
     inputType: 'heading',
-    label: 'Permanent Address',
+    label: 'Permanent address',
     span: 'one',
   },
   {
@@ -606,33 +610,33 @@ export const DirectorDetailsConstants = [
     id: 'checkbox',
   },
   {
-    label: 'Address Line 1',
+    label: 'Address line 1',
     type: 'text',
     inputType: 'text',
     id: 'paddressLine1',
-    placeholder: 'Address Line 1',
+    placeholder: 'Address line 1',
     form: {
       required: 'Address line 1 is required',
     },
     span: 'two',
   },
   {
-    label: 'Address Line 2',
+    label: 'Address line 2',
     type: 'text',
     inputType: 'text',
     id: 'paddressLine2',
-    placeholder: 'Address Line 2',
+    placeholder: 'Address line 2',
     form: {
       required: false,
     },
     span: 'two',
   },
   {
-    label: 'Address Line 3',
+    label: 'Address line 3',
     type: 'text',
     inputType: 'text',
     id: 'paddressLine3',
-    placeholder: 'Address Line 3',
+    placeholder: 'Address line 3',
     form: {
       required: false,
     },
@@ -736,11 +740,11 @@ export const SpanValues = [
 
 export const BankStatements = [
   {
-    label: 'Upload Files(s)',
+    label: 'Upload files(s)',
     type: 'file',
     inputType: 'file',
     id: 'bankFile',
-    placeholder: 'Upload Files(s)',
+    placeholder: 'Upload files(s)',
     docType: 'Bank_Statement',
     form: {
       required: false,
@@ -748,6 +752,7 @@ export const BankStatements = [
     span: 'two',
     files: [],
     docCount: 100,
+    style: '!z-[799]',
     passwordOption: false,
   },
 ];
@@ -805,6 +810,12 @@ export const BankAccountConstants = [
       required: 'Name is required',
     },
   },
+  {
+    heading: 'Verify bank details',
+    type: 'verify',
+    inputType: 'verify',
+    id: 'verify',
+  },
 ];
 
 export const ReviewScreenText = {
@@ -842,7 +853,478 @@ export const KycConstantTest = {
   ],
 };
 
+export const HomePageSectionNames = {
+  ActiveProduct: {
+    title: 'Active products',
+    subTitle: 'Get to know all your account summary',
+  },
+  AvaliableProduct: {
+    title: 'Available products',
+    subTitle: 'Get to know our all product',
+  },
+  Faq: {
+    title: 'All your questions answered',
+    subTitle: 'Get to know all your queries',
+    data: [
+      {
+        ques: 'How can I avail a business loan from you?',
+        answer:
+          'You can select and apply for a suitable loan for your business needs through our website or you can submit your contact details with requirement and our team will contact you.',
+      },
+      {
+        ques: 'Where can I use this loan?',
+        answer:
+          'We offer business loan to help expand your business in multiple ways. The proceeds of these loan should only be used for business purposes like Inventory purchase, hire new staff, machinery or equipment purchase, renovation, marketing Etc.',
+      },
+      {
+        ques: 'What documents are needed to apply?',
+        answer:
+          'You need to submit/upload your few documents:KYC – PAN, Aadhar, Address proof, MOA/Partnership deedBusiness – Bank statement for last 6-9 months, ITR for 2 years, GST Return for 1 Year',
+      },
+      {
+        ques: 'Do I need to arrange a collateral for this loan?',
+        answer:
+          'No, we do not ask you to arrange any separate collateral for this loan. However, the underlying assets like stock, debtors, new equipment will be under hypothecation till the loan is repaid in full.',
+      },
+      {
+        ques: 'What is the interest rate and processing fee?',
+        answer:
+          'Interest is charged in range of 15% to 20% depending on type of loan taken. Interest is charged only for the number of days loan is used by you. One time processing fee is charged @2% at the time of sanction on loan.',
+      },
+      {
+        ques: 'What are the modes of payment of loan?',
+        answer:
+          'We disburse all type of loan through normal banking channels. You can nominate a bank account of either your own business or supplier to whom you need to make payment and the loan amount is disbursed to respective bank account.',
+      },
+      {
+        ques: 'What are the modes of repayment of loan?',
+        answer:
+          'You can repay your loan amount or EMI through multiple modes of payments like Bank accounts, NACH mandate, Cheques, UPI, Paytm app, Phonepe app etc.',
+      },
+      {
+        ques: 'Can repayment be done at any time?',
+        answer:
+          'Yes, You can make repayment of your limits anytime to save on interest cost. In case of loan with EMIs, you can pay additional amount anytime to save on interest cost.',
+      },
+    ],
+  },
+  CustomerReview: {
+    title: 'What do our customers say',
+    subTitle: 'Get to know all your account summary',
+  },
+};
+
+export const goldLoanFormObject = [
+  {
+    label: 'Loan Amount',
+    type: 'text',
+    id: 'reqAmount',
+    placeholder: 'Enter loan amount',
+    form: {
+      required: 'Loan amount is required',
+    },
+    span: 'col-span-1',
+  },
+  {
+    label: 'Gold Weight (Grams)',
+    type: 'number',
+    id: 'goldWeight',
+    required: true,
+    placeholder: 'Enter gold weight',
+    form: {
+      required: 'Gold weight is required',
+    },
+  },
+  {
+    label: 'How would you deposit your gold?',
+    type: 'radio',
+    id: 'depositMethod',
+    selectProps: [
+      { label: 'Home Pick up', value: 'HomePickUp' },
+      { label: 'Branch Visit', value: 'BranchVisit' },
+    ],
+    form: {
+      required: 'Deposit type is required',
+    },
+  },
+  {
+    label: 'Do you have any existing loan against your gold?',
+    type: 'radio',
+    id: 'existingLoan',
+    required: true,
+    selectProps: [
+      { label: 'Yes', value: true },
+      { label: 'No', value: false },
+    ],
+    form: {
+      required: 'Info. is required',
+    },
+  },
+  {
+    label: 'Name as per PAN',
+    type: 'text',
+    id: 'name',
+    placeholder: 'Enter your name',
+    form: {
+      required: 'Name is required',
+    },
+  },
+  {
+    label: 'PAN Number',
+    type: 'text',
+    id: 'panNumber',
+    required: true,
+    placeholder: 'Enter your PAN Number',
+    form: {
+      required: 'PAN number is required',
+    },
+  },
+  {
+    label: 'Gender',
+    type: 'select',
+    id: 'gender',
+    required: true,
+    placeholder: 'Please select your gender',
+    selectProps: [
+      { label: 'Male', value: 'male' },
+      { label: 'Female', value: 'female' },
+      { label: 'Other', value: 'other' },
+    ],
+    form: {
+      required: 'Gender is required',
+    },
+  },
+  {
+    label: 'Date of Birth',
+    type: 'date',
+    id: 'dob',
+    placeholder: 'Enter your DOB',
+    minAge: 18,
+    form: {
+      required: 'DOB is required',
+    },
+  },
+  {
+    label: 'Current Pincode',
+    type: 'number',
+    id: 'pincode',
+    placeholder: 'Enter your pincode',
+    form: {
+      required: 'Pincode is required',
+    },
+  },
+];
+
+export const microLapFormObject = [
+  {
+    label: 'Name as per PAN',
+    type: 'text',
+    id: 'name',
+    placeholder: 'Enter your name',
+    form: {
+      required: 'Name is required',
+    },
+  },
+  {
+    label: 'PAN Number',
+    type: 'text',
+    id: 'panNumber',
+    required: true,
+    placeholder: 'Enter your PAN Number',
+    form: {
+      required: 'PAN number is required',
+    },
+  },
+  {
+    label: 'Gender',
+    type: 'radio',
+    id: 'gender',
+    selectProps: [
+      { label: 'Male', value: 'male' },
+      { label: 'Female', value: 'female' },
+      { label: 'Other', value: 'other' },
+    ],
+    form: {
+      required: 'Please select your gender',
+    },
+  },
+  {
+    label: 'Date of Birth',
+    type: 'date',
+    id: 'dob',
+    minAge: 18,
+    placeholder: 'Enter your DOB',
+    form: {
+      required: 'DOB is required',
+    },
+  },
+  { label: 'Current Address :', type: 'heading' },
+  {
+    label: 'Address',
+    type: 'text',
+    id: 'currentAddress',
+    placeholder: 'Enter address',
+    form: {
+      required: 'Address is required',
+    },
+  },
+  {
+    label: 'Pincode',
+    type: 'number',
+    id: 'currentPincode',
+    placeholder: 'Enter pincode',
+    form: {
+      required: 'Pincode is required',
+      minLength: {
+        value: 6,
+        message: 'Pincode length should be 6 digits',
+      },
+      maxLength: {
+        value: 6,
+        message: 'Pincode length should be 6 digits',
+      },
+    },
+  },
+  {
+    label: 'City',
+    type: 'text',
+    disabled: true,
+    id: 'currentCity',
+    placeholder: 'Enter city',
+  },
+  {
+    label: 'State',
+    type: 'text',
+    disabled: true,
+    id: 'currentState',
+    placeholder: 'Enter state',
+  },
+  {
+    label: 'Permanent address is same as current address',
+    type: 'checkbox',
+    id: 'isSame',
+  },
+  { label: 'Permanent Address :', type: 'heading' },
+  {
+    label: 'Address',
+    type: 'text',
+    id: 'permanentAddress',
+    placeholder: 'Enter address',
+    form: {
+      required: 'Address is required',
+    },
+  },
+  {
+    label: 'Pincode',
+    type: 'number',
+    id: 'permanentPincode',
+    placeholder: 'Enter pincode',
+    form: {
+      required: 'Pincode is required',
+      minLength: {
+        value: 6,
+        message: 'Pincode length should be 6 digits',
+      },
+      maxLength: {
+        value: 6,
+        message: 'Pincode length should be 6 digits',
+      },
+    },
+  },
+  {
+    label: 'City',
+    type: 'text',
+    disabled: true,
+    id: 'permanentCity',
+    placeholder: 'Enter city',
+  },
+  {
+    label: 'State',
+    type: 'text',
+    id: 'permanentState',
+    disabled: true,
+    placeholder: 'Enter state',
+  },
+  {
+    label: 'Employment Type',
+    type: 'radio',
+    id: 'employmentType',
+    selectProps: [
+      { label: 'Self-Employed', value: 'self-employed' },
+      { label: 'Salaried', value: 'salaried' },
+    ],
+    form: {
+      required: 'Employment is required',
+    },
+  },
+  {
+    label: 'Business Name & Type',
+    type: 'text',
+    id: 'companyName',
+    placeholder: 'Enter your Business Name',
+    form: {
+      required: 'Business name is required',
+    },
+  },
+  {
+    label: 'Annual Income',
+    type: 'number',
+    id: 'annualIncome',
+    placeholder: 'Enter your Annual Income',
+    form: {
+      required: 'Enter your annual income',
+    },
+  },
+  {
+    label: 'Property Type',
+    type: 'radio',
+    id: 'propertyType',
+    selectProps: [
+      { label: 'Residential', value: 'Residential' },
+      { label: 'Commercial', value: 'Commercial' },
+      { label: 'Industrial', value: 'Industrial' },
+    ],
+    form: {
+      required: 'Property type is required',
+    },
+  },
+  {
+    label: 'Property Address',
+    type: 'text',
+    id: 'propertyAddress',
+    placeholder: 'Enter your Annual Income',
+    form: {
+      required: 'Property address is required',
+    },
+  },
+
+  {
+    label: 'Ownership Type',
+    type: 'radio',
+    id: 'ownershipType',
+    selectProps: [
+      { label: 'Single', value: 'Single' },
+      { label: 'Joint', value: 'Joint' },
+    ],
+    form: {
+      required: 'Ownership type is required',
+    },
+  },
+  {
+    label: 'Property Value(Approximate)',
+    type: 'number',
+    id: 'propertyValue',
+    placeholder: 'Enter your Property Value',
+    form: {
+      required: 'Property Value is required',
+    },
+  },
+  {
+    label: 'Loan Amount Required',
+    type: 'number',
+    id: 'reqAmount',
+    placeholder: 'Enter your required amount',
+    form: {
+      required: 'Loan Amount is required',
+    },
+  },
+];
+
+export const routes = [
+  { pageType: 'PersonalDetails', path: '/company-details' },
+  { pageType: 'PromoterDetails', path: '/promoter-details' },
+  { pageType: 'BankStatement', path: '/bank-details' },
+  { pageType: 'Upload', path: '/bank-details' },
+  { pageType: 'ITRStatement', path: '/bank-details' },
+  { pageType: 'BankITRStatement', path: '/bank-details' },
+  { pageType: 'GstUploadScreen', path: '/upload-docs' },
+  { pageType: 'InReviewScreen', path: '/' },
+  { pageType: 'Home', path: '/' },
+  { pageType: 'LoanDetailScreen', path: '/loan-summary' },
+  { pageType: 'BankDetailScreen', path: '/bankAccountDetails' },
+  { pageType: 'Invoices', path: '/invoice-list' },
+  { pageType: 'Repayments', path: '/repayment' },
+  { pageType: 'ProcessingFeesScreen', path: '/processingfee' },
+  { pageType: 'Confirm', path: '/payment-confirm' },
+  { pageType: 'LedgerScreen', path: '/' },
+  { pageType: 'OfferScreen', path: '/offer-screen' },
+  { pageType: 'KycDetailsScreen', path: '/identityProof' },
+  { pageType: 'DigioKycWorkflow', path: '/user-kyc' },
+  { pageType: 'OfferLoadingPage', path: '/waiting-screen' },
+  {
+    pageType: 'Privacy Policy',
+    path: 'https://kredmint.com/privacy-policy/',
+  },
+  {
+    pageType: 'Terms & Conditions',
+    path: 'https://kredmint.com/terms-condition/',
+  },
+  { pageType: 'My Coupons', path: '/my-coupons' },
+  { pageType: 'Documents', path: '/documents' },
+  { pageType: 'Help & Support', path: '/history-queries' },
+];
+
+export const IntroductionScreenConstant = {
+  heading: 'Invoice discounting',
+  desc: `Innovative solution to help business unlock cash flow from their outstanding invoices.`,
+  label: `Why choose Kredmint’s Invoice Discounting?`,
+  ques: [
+    'Pay only what’s stated - no surprises.',
+    `No paperwork needed - apply digitally.`,
+    `Fast processing with 95% approval rate.`,
+    `Fast processing with 95% approval rate.`,
+  ],
+  BasicRequirements: {
+    title: 'Basic requirements for approval',
+    subTitle: 'Get to know all your account summary',
+    cards: [
+      { heading: '6 months bank statement', desc: 'Subtext', img: '' },
+      { heading: '6 months bank statement', desc: 'Subtext', img: '' },
+      { heading: '6 months bank statement', desc: 'Subtext', img: '' },
+      { heading: '6 months bank statement', desc: 'Subtext', img: '' },
+      { heading: '6 months bank statement', desc: 'Subtext', img: '' },
+    ],
+  },
+  HowWorks: {
+    title: 'How does it work?',
+    subTitle: 'Get to know all your account summary',
+    cards: [
+      { heading: '6 months bank statement', desc: 'Subtext', img: '' },
+      { heading: '6 months bank statement', desc: 'Subtext', img: '' },
+      { heading: '6 months bank statement', desc: 'Subtext', img: '' },
+      { heading: '6 months bank statement', desc: 'Subtext', img: '' },
+      { heading: '6 months bank statement', desc: 'Subtext', img: '' },
+    ],
+  },
+};
+export const loanMsgBanner = [
+  {
+    heading: 'Faster access to working capital',
+    msg: 'Enjoy clear and transparent pricing with no hidden charges, so you always know what to expect.',
+  },
+  {
+    heading: 'Zero collateral required',
+    msg: 'Easily access the credit you need—no collateral, no hassle, just straightforward financial support tailored to your needs.',
+  },
+  {
+    heading: 'Flexible repayment terms',
+    msg: 'Enjoy simple, stress-free repayment options that are designed to align seamlessly with your business’s cash flow.',
+  },
+  {
+    heading: 'Transparent pricing, no hidden fees',
+    msg: 'Enjoy clear and transparent pricing with no hidden charges, ensuring full financial clarity',
+  },
+];
 export const SuccessText = {
   heading: `Congratulations! You're Ready to Go!`,
   desc: `Loan onboarding is successfully completed, and you can now use your credit limit.`,
 };
+
+export const WhatsNewConstants = [
+  `Bill payments and recharges by BBPS.`,
+  `You can now apply for a loan more than once — manage multiple loans easily.`,
+  `New products added - Business loan, Gold loan, Loan against property, Personal loan .`,
+];
+
+export const DemoLogo =
+  'https://kredmint-public.s3.ap-south-1.amazonaws.com/brand_logo/Zambar';

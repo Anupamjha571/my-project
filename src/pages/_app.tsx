@@ -1,4 +1,6 @@
 import '../styles/global.css';
+import 'slick-carousel/slick/slick.css';
+import 'slick-carousel/slick/slick-theme.css';
 
 import type { AppProps } from 'next/app';
 import { usePathname } from 'next/navigation';
@@ -9,6 +11,7 @@ import { useEffect, useMemo } from 'react';
 import { Toaster } from 'react-hot-toast';
 import { QueryClient, QueryClientProvider } from 'react-query';
 
+import { DetailsProvide } from '@/context/DetailsContext';
 import { SidebarDataProvider } from '@/context/SidebarDataContext';
 import useDisableRightClick from '@/hooks/useDisableRightClick';
 import useWindowDimesions from '@/hooks/useWindowDimensions';
@@ -62,19 +65,21 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
       </Script>
       <QueryClientProvider client={queryClient}>
         <NextTopLoader />
-        {isDesktopView ? (
-          <div className="relative hidden sm:block">
-            {isStepperRoute ? (
-              getOnBoardingLayout(<Component {...pageProps} />)
-            ) : (
+        <DetailsProvide>
+          {isDesktopView ? (
+            <div className="relative hidden sm:block">
+              {isStepperRoute ? (
+                getOnBoardingLayout(<Component {...pageProps} />)
+              ) : (
+                <Component {...pageProps} />
+              )}
+            </div>
+          ) : (
+            <div className="block sm:hidden">
               <Component {...pageProps} />
-            )}
-          </div>
-        ) : (
-          <div className="block sm:hidden">
-            <Component {...pageProps} />
-          </div>
-        )}
+            </div>
+          )}
+        </DetailsProvide>
         <Toaster
           position="top-right"
           toastOptions={{

@@ -66,7 +66,7 @@ const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
     };
 
     sendPostRequest?.(
-      `${USER_PROFILE_SAVE}${cookies?.userId}`,
+      `${USER_PROFILE_SAVE}${cookies?.profileId || cookies?.userId}`,
       'POST',
       body,
       getPostRes
@@ -104,7 +104,7 @@ const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
     const body = {
       type: 'ITR_REPORT',
       reportType: 'ITR',
-      userId: cookies?.userId,
+      userId: cookies?.profileId || cookies?.userId,
       request: {
         type: 'ITR_REPORT',
         username: allFields?.userName,
@@ -158,7 +158,7 @@ const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
                 register={register}
                 handleSubmit={handleSubmit}
                 watch={watch}
-                submitHandler={submitHandler}
+                submitHandler={onFetchItrSubmit}
                 setValue={setValue}
                 btnClass={OnBoardingCardBtnClass}
                 btnDivClass={'h-[1vh]'}
@@ -191,7 +191,7 @@ const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
                 register={register}
                 handleSubmit={handleSubmit}
                 watch={watch}
-                submitHandler={submitHandler}
+                submitHandler={onFetchItrSubmit}
                 setValue={setValue}
                 btnClass={OnBoardingCardBtnClass}
                 btnDivClass={'!h-[0vh]'}
@@ -199,13 +199,15 @@ const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
                 hidebtn={true}
               />
             </div>
-            <ButtonForUpload
-              btnName={'Fetch details'}
-              btnImg={UploadSvg}
-              btnClass="ml-2 rounded-sm"
-              btnType={'primary'}
-              onClick={onFetchItrSubmit}
-            />
+            <div className="pb-10">
+              <ButtonForUpload
+                btnName={'Fetch details'}
+                btnImg={UploadSvg}
+                btnClass="ml-2 rounded-sm"
+                btnType={'primary'}
+                onClick={onFetchItrSubmit}
+              />
+            </div>
           </>
         )}
       </div>

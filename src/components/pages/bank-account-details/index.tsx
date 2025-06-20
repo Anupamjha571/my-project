@@ -59,7 +59,7 @@ const BankAccountDetails: React.FC<OnBoardingProps> = ({ data }) => {
 
   const callBankDetailsAPi = useCallback(() => {
     sendGetRequestVerify?.(
-      GET_BANK_DETAILS + cookies?.userId,
+      GET_BANK_DETAILS + cookies?.profileId || cookies?.userId,
       'GET',
       null,
       getBankRes
@@ -130,7 +130,7 @@ const BankAccountDetails: React.FC<OnBoardingProps> = ({ data }) => {
     };
 
     sendSubmitRequest?.(
-      `${USER_PROFILE_SAVE}${cookies?.userId}`,
+      `${USER_PROFILE_SAVE}${cookies?.profileId || cookies?.userId}`,
       'POST',
       body,
       getPostRes
@@ -147,7 +147,7 @@ const BankAccountDetails: React.FC<OnBoardingProps> = ({ data }) => {
       }
       const updateBankBody = {
         ...values,
-        userId: cookies?.userId,
+        userId: cookies?.profileId || cookies?.userId,
       };
 
       sendSavePostRequest?.(
@@ -203,7 +203,6 @@ const BankAccountDetails: React.FC<OnBoardingProps> = ({ data }) => {
         loader={Boolean(
           loadingGetVerify || loadingSaveBank || loadingSubmitData
         )}
-        verifyBank={true}
         successMsg={successMsg}
         handleVerification={handleVerification}
         formBtn={true}
