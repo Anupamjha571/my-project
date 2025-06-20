@@ -199,13 +199,15 @@ const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
                 hidebtn={true}
               />
             </div>
-            <ButtonForUpload
-              btnName={'Fetch details'}
-              btnImg={UploadSvg}
-              btnClass="ml-2 rounded-sm"
-              btnType={'primary'}
-              onClick={onFetchItrSubmit}
-            />
+            <div className="pb-10">
+              <ButtonForUpload
+                btnName={'Fetch details'}
+                btnImg={UploadSvg}
+                btnClass="ml-2 rounded-sm"
+                btnType={'primary'}
+                onClick={onFetchItrSubmit}
+              />
+            </div>
           </>
         )}
       </div>
