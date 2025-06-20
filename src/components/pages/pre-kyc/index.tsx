@@ -1,5 +1,5 @@
 import { useRouter } from 'next/router';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
 import toast from 'react-hot-toast';
 
@@ -29,6 +29,14 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
   const loading = loaderSendOtp || loader;
   const [modal, setModal] = useState(false);
   const [promoterData, setPromoterData] = useState({});
+  const [btnDisable, setBtnDisable] = useState(true);
+
+  useEffect(() => {
+    const allVerified = data?.payload?.staticPageRes?.every(
+      (item) => item.allMatched === true && item.otpVerified === true
+    );
+    setBtnDisable(!allVerified);
+  }, [data?.payload?.staticPageRes]);
 
   async function getPostRes(data: any) {
     if (data?.payload?.nextPageId) {
@@ -120,7 +128,7 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
           onClick={onSubmit}
           loader={Boolean(loader)}
           formBtn={true}
-          disabled={true}
+          disabled={btnDisable}
         />
       </div>
       {modal ? (
