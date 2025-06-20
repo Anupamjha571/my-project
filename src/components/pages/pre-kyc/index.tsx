@@ -145,7 +145,7 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
         </div>
         {info ? (
           <div
-            className={`mt-4 flex flex-col justify-start gap-2 rounded-lg bg-[#F0F7FF] p-2`}
+            className={`my-8 flex flex-col justify-start gap-2 rounded-lg bg-blue-c5 p-2`}
           >
             <b className="text-red-100 text-xs">Your KYC has been rejected.</b>
             <p className="text-xs">Please contact support for assistance:</p>
