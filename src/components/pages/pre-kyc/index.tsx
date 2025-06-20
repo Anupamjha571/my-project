@@ -30,12 +30,25 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
   const [modal, setModal] = useState(false);
   const [promoterData, setPromoterData] = useState({});
   const [btnDisable, setBtnDisable] = useState(true);
+  const [info, setInfo] = useState(false);
 
   useEffect(() => {
+    const allMatched = data?.payload?.staticPageRes?.every(
+      (item) => item.allMatched === true
+    );
+    if (!allMatched) {
+      setInfo(true);
+    } else {
+      setInfo(false);
+    }
     const allVerified = data?.payload?.staticPageRes?.every(
       (item) => item.allMatched === true && item.otpVerified === true
     );
-    setBtnDisable(!allVerified);
+    if (!allVerified) {
+      setBtnDisable(true);
+    } else {
+      setBtnDisable(false);
+    }
   }, [data?.payload?.staticPageRes]);
 
   async function getPostRes(data: any) {
@@ -122,6 +135,18 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
             />
           ))}
         </div>
+        {info ? (
+          <div
+            className={`mt-4 flex flex-col justify-start gap-2 rounded-lg bg-[#F0F7FF] p-2`}
+          >
+            <b className="text-red-100 text-xs">Your KYC has been rejected.</b>
+            <p className="text-xs">Please contact support for assistance:</p>
+            <p className="text-xs">📞 Contact – (+91) 98183 99611</p>
+            <p className="text-xs">📧 Email: care@kredmint.com</p>
+          </div>
+        ) : (
+          ''
+        )}
         <Button
           btnName="Proceed"
           btnType="primary"

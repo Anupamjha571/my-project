@@ -3,22 +3,37 @@ import React from 'react';
 
 import MismatchSvg from '@/public/mismatch.svg';
 
-const MismatchDetails = () => (
-  <div className="flex flex-col gap-4">
-    <div className="flex gap-4">
-      <Image src={MismatchSvg} alt="Mismatchsvg" />
-      <span className="text-xs font-medium text-black-1000">Date of birth</span>
-    </div>
-    <div className="flex gap-4">
-      <Image src={MismatchSvg} alt="Mismatchsvg" />
-      <span className="text-xs font-medium text-black-1000">Address</span>
-    </div>
-    <div className="flex gap-4">
-      <Image src={MismatchSvg} alt="Mismatchsvg" />
-      <span className="text-xs font-medium text-black-1000">PAN number</span>
-    </div>
-  </div>
-);
+const MismatchDetails = ({ data, promoterData }) => {
+  console.log({ promoterData });
+
+  if (!data?.matched)
+    return (
+      <>
+        <div className="flex justify-between">
+          <p className="text-[11px] font-normal text-gray-c8">
+            Full name
+            <br />
+            <span className="text-xs font-medium text-black-1000">
+              {promoterData?.promoterName}
+            </span>
+          </p>
+          <p className="text-[11px] font-normal text-gray-c8">
+            PAN Number
+            <br />
+            <span className="text-xs font-medium text-black-1000">
+              {promoterData?.promoterPan}
+            </span>
+          </p>
+        </div>
+        <div className="flex gap-4">
+          <Image src={MismatchSvg} alt="Mismatchsvg" />
+          <span className="text-xs font-medium text-black-1000">
+            {data?.fieldName}
+          </span>
+        </div>
+      </>
+    );
+};
 
 const Card = ({ ele, onGetOtp, setPromoterData }) => {
   const className = `rounded-md border border-solid px-2 py-1 text-xxs font-normal ${
@@ -34,12 +49,18 @@ const Card = ({ ele, onGetOtp, setPromoterData }) => {
         <p className={className}>
           {!ele?.allMatched && ele?.otpVerified
             ? 'Mismatch detected'
+            : ele?.otpVerified
+            ? 'Verified'
             : 'Verification pending'}
         </p>
       </div>
       <div className="rounded-b-xl border border-t-0 border-solid border-blue-c4 bg-blue-c5 px-4  py-[10px]">
         {!ele?.allMatched && ele?.otpVerified ? (
-          <MismatchDetails />
+          <div className="flex flex-col gap-4">
+            {ele?.fieldSummaries?.map((item) => (
+              <MismatchDetails data={item} promoterData={ele} />
+            ))}
+          </div>
         ) : (
           <div className="flex justify-between">
             <p className="text-[11px] font-normal text-gray-c8">
