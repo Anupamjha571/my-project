@@ -10,6 +10,7 @@ import { CookieNames } from '@/utils/constants';
 import { formatCurrency, TitleCaseCapitalize } from '@/utils/helper';
 
 import Heading from '../heading';
+import Link from 'next/link';
 
 interface CardTypes {
   logo: string;
@@ -135,7 +136,28 @@ const PendingProfiles = ({ layout }) => {
                   </p>
                 </div>
                 <div className="mt-5">
-                  <Button
+                  <Link
+                    href={`${
+                      ele?.cta?.disable === false ? '/on-boarding' : '#'
+                    }`}
+                    legacyBehavior
+                    passHref
+                  >
+                    <a
+                      onClick={() =>
+                        setCookie('profileId', ele?.id, { path: '/' })
+                      }
+                      className={`block w-full rounded-[100px] p-3 text-center font-medium !text-xs ${
+                        ele?.cta?.disable
+                          ? '!bg-[#E8E8E8] !text-[#94979C]'
+                          : '!bg-blue-c5 !text-blue-100'
+                      }`}
+                    >
+                      {`${ele?.cta?.label || ''}`}
+                    </a>
+                  </Link>
+
+                  {/* <Button
                     btnType="primary"
                     btnName={`${ele?.cta?.label || ''}`}
                     loader={false}
@@ -150,7 +172,7 @@ const PendingProfiles = ({ layout }) => {
                         await router?.push('/on-boarding');
                       }
                     }}
-                  />
+                  /> */}
                 </div>
               </div>
             ))}
