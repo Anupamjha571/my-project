@@ -102,6 +102,9 @@ const handlePageRef = (
     case 'OFFER_DASHBOARD':
       router.push('/offers');
       break;
+    case 'GOLD_LOAN':
+      router.push('/loans/gold-loan');
+      break;
 
     default:
       break;
