@@ -33,17 +33,21 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
   const [info, setInfo] = useState(false);
 
   useEffect(() => {
-    const allMatched = data?.payload?.staticPageRes?.every(
-      (item) => item.allMatched === true
+    const array = data?.payload?.staticPageRes;
+    const allOtpVerified = array.every(
+      (item) => item.otpVerified === true && item?.fieldSummaries?.length
     );
-    if (!allMatched) {
+    const anyNotMatched = array.some((item) => item.allMatched === false);
+
+    const showInfo = allOtpVerified && anyNotMatched;
+
+    if (showInfo) {
       setInfo(true);
     } else {
       setInfo(false);
     }
-    const allVerified = data?.payload?.staticPageRes?.every(
-      (item) => item.allMatched === true && item.otpVerified === true
-    );
+
+    const allVerified = array?.every((item) => item.otpVerified === true);
     if (!allVerified) {
       setBtnDisable(true);
     } else {
@@ -63,6 +67,10 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
   }
 
   const onSubmit = () => {
+    if (info) {
+      router.push('/');
+      return;
+    }
     if (loading) return;
     const body = {
       staticPageRes: data?.payload?.staticPageRes,
@@ -148,7 +156,7 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
           ''
         )}
         <Button
-          btnName="Proceed"
+          btnName={!info ? 'Proceed' : 'Go To Dashboard'}
           btnType="primary"
           onClick={onSubmit}
           loader={Boolean(loader)}
