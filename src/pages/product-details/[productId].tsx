@@ -232,8 +232,14 @@ const ProductDetails = () => {
     setLoader(false);
   }
 
-  const onApplyNow = () => {
+  const onApplyNow = async () => {
     if (!router?.query?.productId) return;
+
+    if (router?.query?.productId === 'GOLD_LOAN') {
+      await router.push('/loans/gold-loan');
+      return;
+    }
+
     const url = attachParams(CREATE_PROFILE, {
       accId: cookies?.userId,
       productType: router?.query?.productId,
