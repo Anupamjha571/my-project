@@ -1322,8 +1322,8 @@ export const SuccessText = {
 
 export const WhatsNewConstants = [
   `Bill payments and recharges by BBPS.`,
-  `Multi-profiling is now available — access multiple profiles effortlessly .`,
-  `New products added - Business loan, Gold loan, loan against property .`,
+  `You can now apply for a loan more than once — manage multiple loans easily.`,
+  `New products added - Business loan, Gold loan, Loan against property, Personal loan .`,
 ];
 
 export const DemoLogo =

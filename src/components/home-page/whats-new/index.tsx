@@ -8,7 +8,7 @@ import { WhatsNewConstants } from '@/utils/constants';
 import CardLayout from '../card-layout';
 
 const WhatsNew = () => (
-  <div className="pt-4">
+  <div className="pt-4 mb-7">
     <CardLayout heading="What’s new on Kredmint?" img={WhatsNewSvg}>
       <div className="flex flex-col gap-6">
         {WhatsNewConstants?.map((ele, i) => (

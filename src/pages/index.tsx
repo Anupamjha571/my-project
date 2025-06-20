@@ -96,8 +96,8 @@ const Home = () => {
               </div>
               <div className="col-span-2 px-6 xl:pl-10">
                 <WhatsNew />
-                <Integration />
                 <GoToApp />
+                <Integration />
                 <SafeData />
               </div>
             </div>

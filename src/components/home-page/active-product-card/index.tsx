@@ -71,7 +71,7 @@ const ActiveProductCard: React.FC<ActiveProductTypes> = ({
               height={31}
               className="size-[31px]"
             />
-            <h1 className="text-sm font-medium text-blue-c7">
+            <h1 className="text-sm font-semibold text-blue-c7">
               {data?.title ? capitalize(data?.title) : ''}
             </h1>
           </div>

@@ -10,14 +10,14 @@ const MismatchDetails = ({ data, promoterData }) => {
     return (
       <>
         <div className="flex justify-between">
-          <p className="text-[11px] font-normal text-gray-c8">
+          <p className="text-[11px] font-normal text-gray-c17">
             Full name
             <br />
             <span className="text-xs font-medium text-black-1000">
               {promoterData?.promoterName}
             </span>
           </p>
-          <p className="text-[11px] font-normal text-gray-c8">
+          <p className="text-[11px] font-normal text-gray-c17">
             PAN Number
             <br />
             <span className="text-xs font-medium text-black-1000">
@@ -46,6 +46,8 @@ const Card = ({ ele, onGetOtp, setPromoterData }) => {
       : ''
   }`;
 
+  console.log({ ele });
+
   return (
     <div className="col-span-1 min-w-[288px] grow">
       <div className="flex items-center justify-between rounded-t-xl border border-solid  border-blue-c4 bg-white-0 px-4 py-[10px]">
@@ -67,14 +69,14 @@ const Card = ({ ele, onGetOtp, setPromoterData }) => {
           </div>
         ) : (
           <div className="flex justify-between">
-            <p className="text-[11px] font-normal text-gray-c8">
+            <p className="text-[11px] font-normal text-gray-c17">
               Full name
               <br />
               <span className="text-xs font-medium text-black-1000">
                 {ele?.promoterName}
               </span>
             </p>
-            <p className="text-[11px] font-normal text-gray-c8">
+            <p className="text-[11px] font-normal text-gray-c17">
               PAN Number
               <br />
               <span className="text-xs font-medium text-black-1000">
