@@ -26,7 +26,7 @@ const Card = ({ ele, onGetOtp, setPromoterData }) => {
   const className = `rounded-md border border-solid px-2 py-1 text-xxs font-normal ${
     ele?.otpVerified
       ? 'text-green-c2 border-green-c2'
-      : 'text-yellow-c2 border-yellow-c2'
+      : 'text-yellow-c5 border-yellow-c5'
   } ${
     !ele?.allMatched && ele?.otpVerified && ele?.fieldSummaries?.length
       ? 'text-red-c1 border-red-c1'

@@ -62,7 +62,7 @@ const VerificationModal = ({
 
   return (
     <DirectorDetailsModal
-      className={'!h-[45vh] !w-[430px] sm:!h-[36vh] sm:!w-[467px]'}
+      className={'!h-[48vh] !w-[430px] sm:!h-[36vh] sm:!w-[467px]'}
     >
       <div className="relative m-auto overflow-y-auto">
         <div className="rounded-t-xl bg-white-0">
