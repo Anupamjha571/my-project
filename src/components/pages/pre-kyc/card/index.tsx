@@ -11,11 +11,11 @@ const MismatchDetails = () => (
     </div>
     <div className="flex gap-4">
       <Image src={MismatchSvg} alt="Mismatchsvg" />
-      <span className="text-xs font-medium text-black-1000">Date of birth</span>
+      <span className="text-xs font-medium text-black-1000">Address</span>
     </div>
     <div className="flex gap-4">
       <Image src={MismatchSvg} alt="Mismatchsvg" />
-      <span className="text-xs font-medium text-black-1000">Date of birth</span>
+      <span className="text-xs font-medium text-black-1000">PAN number</span>
     </div>
   </div>
 );
