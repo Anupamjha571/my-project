@@ -40,14 +40,18 @@ const Card = ({ ele, onGetOtp, setPromoterData }) => {
     ele?.otpVerified
       ? 'text-green-c2 border-green-c2'
       : 'text-yellow-c2 border-yellow-c2'
-  } ${!ele?.allMatched && ele?.otpVerified ? 'text-red-c1 border-red-c1' : ''}`;
+  } ${
+    !ele?.allMatched && ele?.otpVerified && ele?.fieldSummaries?.length
+      ? 'text-red-c1 border-red-c1'
+      : ''
+  }`;
 
   return (
     <div className="col-span-1 min-w-[288px] grow">
       <div className="flex items-center justify-between rounded-t-xl border border-solid  border-blue-c4 bg-white-0 px-4 py-[10px]">
         <h6 className="text-xs font-medium text-black-1000">Promoter 1</h6>
         <p className={className}>
-          {!ele?.allMatched && ele?.otpVerified
+          {!ele?.allMatched && ele?.otpVerified && ele?.fieldSummaries?.length
             ? 'Mismatch detected'
             : ele?.otpVerified
             ? 'Verified'
@@ -55,7 +59,7 @@ const Card = ({ ele, onGetOtp, setPromoterData }) => {
         </p>
       </div>
       <div className="rounded-b-xl border border-t-0 border-solid border-blue-c4 bg-blue-c5 px-4  py-[10px]">
-        {!ele?.allMatched && ele?.otpVerified ? (
+        {!ele?.allMatched && ele?.otpVerified && ele?.fieldSummaries?.length ? (
           <div className="flex flex-col gap-4">
             {ele?.fieldSummaries?.map((item) => (
               <MismatchDetails data={item} promoterData={ele} />
