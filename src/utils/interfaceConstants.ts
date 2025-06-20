@@ -134,6 +134,16 @@ export interface OnBoardingProps {
         businessCategory: string;
         liabilityInterestDays: number;
       };
+      staticPageRes: {
+        promoterId: string;
+        promoterName: string;
+        promoterPan: string;
+        dob: string;
+        mobile: string;
+        otpVerified: boolean;
+        otpSent: boolean;
+        allMatched: boolean;
+      }[];
       product: string;
     };
   };

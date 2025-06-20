@@ -45,3 +45,5 @@ export const UPDATE_KYC = `${process.env.NEXT_PUBLIC_USER_V1}/user/kyc/digio/wor
 export const GET_BANK_DETAILS = `${process.env.NEXT_PUBLIC_ACCOUNT_V1}/account/bank/`;
 
 export const GET_PROFILE_DATA = `${process.env.NEXT_PUBLIC_LEAD}/lead/dashboard/profile`;
+export const SEND_PROMOTER_OTP = `${LEAD_SERVICE}/promoter/ckyc/otp`;
+export const VERIFY_PROMOTER_OTP = `${LEAD_SERVICE}/promoter/ckyc/verify/otp`;

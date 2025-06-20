@@ -1,72 +1,100 @@
-import React, { useEffect, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useRouter } from 'next/router';
+import React, { useState } from 'react';
+import { useCookies } from 'react-cookie';
+import toast from 'react-hot-toast';
 
 import Button from '@/components/Button';
-import DirectorDetailsModal from '@/components/director-details-modal';
 import Loader from '@/components/loader';
 import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
+import {
+  SEND_PROMOTER_OTP,
+  USER_PROFILE_SAVE,
+  VERIFY_PROMOTER_OTP,
+} from '@/utils/APIConstant';
+import { CookieNames } from '@/utils/constants';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
+import { attachParams } from '@/utils/urlHelper';
 
 import Card from './card';
+import VerificationModal from './verification-modal';
 
 const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
   const { isDesktopView } = useWindowDimensions();
+  const [cookies] = useCookies(CookieNames);
+  const router = useRouter();
   const [errorSendOtp, loaderSendOtp, sendOtpReq] = useNewHttp();
   const [errorSendReq, loader, sendPostRequest] = useNewHttp();
+  const [errorVerify, verifyLoader, sendVerifyOtpReq] = useNewHttp();
   const loading = loaderSendOtp || loader;
-  const [timeLeft, setTimeLeft] = useState(90);
-  const [modal, setModal] = useState('');
+  const [modal, setModal] = useState(false);
+  const [promoterData, setPromoterData] = useState({});
 
-  const { register, handleSubmit, getValues, setValue, setFocus } = useForm();
+  async function getPostRes(data: any) {
+    if (data?.payload?.nextPageId) {
+      await router.replace({
+        pathname: `/on-boarding`,
+        query: { pageId: '' },
+      });
+      toast.success('Details Submitted Successfully');
+    }
+    if (data?.errorMessage) toast.error(data?.errorMessage);
+  }
 
-  useEffect(() => {
-    if (timeLeft === 0) return;
+  const onSubmit = () => {
+    if (loading) return;
+    const body = {
+      staticPageRes: data?.payload?.staticPageRes,
+      data: null,
+      pageId: data?.payload?.pageId,
+      pageCategory: data?.payload?.page?.category,
+      prvPageId: data?.payload?.page?.prvPageId,
+    };
 
-    const timer = setInterval(() => {
-      setTimeLeft((prevTime) => prevTime - 1);
-    }, 1000);
+    sendPostRequest?.(
+      `${USER_PROFILE_SAVE}${cookies?.userId}`,
+      'POST',
+      body,
+      getPostRes
+    );
+  };
 
-    return () => clearInterval(timer);
-  }, []);
+  async function getOtpRes(otpData: { payload: boolean }) {
+    if (otpData?.payload) setModal(true);
+  }
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement>,
-    index: number
-  ) => {
-    const { value } = e.target;
-    if (!/^[a-zA-Z0-9]?$/.test(value)) {
-      e.target.value = '';
-      setValue(`pin.${index}`, '');
+  const onSendOtp = (data) => {
+    const url = attachParams(SEND_PROMOTER_OTP, {
+      userProfileId:
+        cookies?.profileId || cookies?.userId || cookies?.accountId,
+      mobile: data?.mobile,
+      pan: data?.promoterPan,
+    });
+
+    sendOtpReq(url?.href, 'POST', null, getOtpRes);
+  };
+
+  async function getVerifyOtpRes(verifyData: { payload: any }) {
+    if (!verifyData?.payload) {
+      toast.error('Please enter correct OTP');
       return;
     }
+    setModal(false);
+    setPromoterData({});
+    await router?.replace('/on-boarding');
+  }
 
-    setValue(`pin.${index}`, value);
+  const onVerifyOtpReq = (otp: string) => {
+    const url = attachParams(VERIFY_PROMOTER_OTP, {
+      userProfileId:
+        cookies?.profileId || cookies?.userId || cookies?.accountId,
+      mobile: promoterData?.mobile,
+      pan: promoterData?.promoterPan,
+      otp,
+    });
 
-    if (value.length === 1 && index < 3) {
-      setFocus(`pin.${index + 1}`);
-    }
+    sendVerifyOtpReq(url.href, 'POST', null, getVerifyOtpRes);
   };
-
-  const handleKeyDown = (
-    e: React.KeyboardEvent<HTMLInputElement>,
-    index: number
-  ) => {
-    if (e.key === 'Backspace') {
-      if (!getValues(`pin.${index}`) && index > 0) {
-        // Move to the previous input if current is empty
-        setFocus(`pin.${index - 1}`);
-      }
-    }
-  };
-
-  const onSubmit = () => {};
-
-  useEffect(() => {
-    setTimeout(() => {
-      setFocus('pin[0]');
-    }, 0);
-  }, [setFocus]);
 
   return (
     <div className="relative pb-20 sm:pb-10">
@@ -75,78 +103,33 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
           <Loader />
         </div>
       )}
-      <div className="mt-8 flex grid-cols-2 flex-col gap-8 sm:grid sm:flex-row">
-        {[1, 2, 3, 4].map((ele, i) => (
-          <Card key={i} setModal={setModal} />
-        ))}
+      <div className={`${loading ? 'opacity-50' : ''}`}>
+        <div className="my-8 flex grid-cols-2 flex-col gap-8 sm:grid sm:flex-row">
+          {data?.payload?.staticPageRes?.map((ele, i) => (
+            <Card
+              key={i}
+              ele={ele}
+              onGetOtp={onSendOtp}
+              setPromoterData={setPromoterData}
+            />
+          ))}
+        </div>
+        <Button
+          btnName="Proceed"
+          btnType="primary"
+          onClick={onSubmit}
+          loader={Boolean(loader)}
+          formBtn={true}
+          disabled={true}
+        />
       </div>
-      <Button
-        btnName="Proceed"
-        btnType="primary"
-        onClick={onSubmit}
-        loader={Boolean(loader)}
-        formBtn={true}
-        disabled={true}
-      />
       {modal ? (
-        <DirectorDetailsModal
-          className={'!h-[45vh] !w-[430px] sm:!h-[36vh] sm:!w-[467px]'}
-        >
-          <div className="relative m-auto overflow-y-auto">
-            <div className="rounded-t-xl bg-white-0">
-              <div className="flex flex-col gap-8">
-                <h1 className="text-xl font-medium text-black-1000 sm:text-2xl">
-                  Verify mobile number for CKYC
-                </h1>
-                <h4 className="text-sm font-normal text-black-c1">
-                  Enter the 6-digit OTP sent to +91-{modal}
-                </h4>
-              </div>
-
-              <form onSubmit={handleSubmit(onSubmit)}>
-                <div>
-                  <div className="mt-6 flex items-center justify-start gap-3">
-                    {[0, 1, 2, 3, 4, 5].map((i) => (
-                      <input
-                        key={i}
-                        type="number"
-                        id={`pin[${i}]`}
-                        maxLength={1}
-                        autoFocus
-                        {...register(`pin[${i}]`, { required: true })}
-                        onChange={(e) => handleChange(e, i)}
-                        onKeyDown={(e) => handleKeyDown(e, i)}
-                        placeholder="-"
-                        className="size-11 rounded-lg border border-solid border-gray-0 text-center text-base outline-[#8CB4FB]"
-                      />
-                    ))}
-                  </div>
-
-                  {timeLeft <= 0 ? (
-                    <>
-                      <p className="mt-4 text-xs font-normal text-blue-100 underline opacity-80 sm:mt-10">
-                        Resend OTP
-                      </p>
-                    </>
-                  ) : (
-                    <p className="mt-4 text-xs font-normal opacity-80 sm:mt-10">
-                      Didn&apos;t receive the OTP? Retry in <b>{timeLeft}</b>{' '}
-                      seconds via:
-                    </p>
-                  )}
-                </div>
-                <Button
-                  btnName="Proceed"
-                  btnType="primary"
-                  onClick={onSubmit}
-                  loader={Boolean(loader)}
-                  className="!mt-10"
-                  formBtn={!isDesktopView}
-                />
-              </form>
-            </div>
-          </div>
-        </DirectorDetailsModal>
+        <VerificationModal
+          onSubmit={onVerifyOtpReq}
+          loader={verifyLoader}
+          isDesktopView={isDesktopView}
+          promoterData={promoterData}
+        />
       ) : (
         ''
       )}
