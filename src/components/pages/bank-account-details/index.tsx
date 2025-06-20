@@ -203,7 +203,6 @@ const BankAccountDetails: React.FC<OnBoardingProps> = ({ data }) => {
         loader={Boolean(
           loadingGetVerify || loadingSaveBank || loadingSubmitData
         )}
-        verifyBank={true}
         successMsg={successMsg}
         handleVerification={handleVerification}
         formBtn={true}

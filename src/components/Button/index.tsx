@@ -33,6 +33,8 @@ const Button: FC<ButtonProps> = ({
       : `${`border border-solid ${borderColor || 'border-gray-100'}`}`
   } ${className}`;
 
+  const disabledStyle = '!bg-[#DDD] !text-[#606060]';
+
   return (
     <>
       {formBtn ? (
@@ -42,7 +44,7 @@ const Button: FC<ButtonProps> = ({
               btnType === 'primary'
                 ? 'bg-blue-100 text-white-300'
                 : 'border border-solid border-gray-100'
-            }`}
+            } ${disabled ? disabledStyle : ''}`}
             onClick={onClick}
             disabled={!!disabled}
           >

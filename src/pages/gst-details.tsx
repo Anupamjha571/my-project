@@ -176,13 +176,15 @@ const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
               />
               {/* <p>Your email has been automatically fetched.</p> */}
             </div>
-            <ButtonForUpload
-              btnName={'Fetch details'}
-              btnImg={UploadSvg}
-              btnClass="ml-2 rounded-sm"
-              btnType="primary"
-              onClick={onFetchGstSubmit}
-            />
+            <div className="pb-10">
+              <ButtonForUpload
+                btnName={'Fetch details'}
+                btnImg={UploadSvg}
+                btnClass="ml-2 rounded-sm"
+                btnType="primary"
+                onClick={onFetchGstSubmit}
+              />
+            </div>
           </>
         )}
       </div>

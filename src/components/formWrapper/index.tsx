@@ -33,7 +33,6 @@ const FormWrapper = (props) => {
     setFocus,
     onFileChange,
     successMsg,
-    verifyBank,
     handleVerification,
     hidebtn,
     fileDeleteHandeler,
@@ -305,6 +304,19 @@ const FormWrapper = (props) => {
             );
           }
 
+          if (item?.inputType === 'verify') {
+            return (
+              <div key={item?.id || index} className={`col-span-6 mb-5`}>
+                <p
+                  className="float-right inline-block cursor-pointer text-left text-xs text-blue-900 underline"
+                  onClick={handleVerification}
+                >
+                  {item?.heading}
+                </p>
+              </div>
+            );
+          }
+
           return (
             <Input
               key={index}
@@ -320,16 +332,6 @@ const FormWrapper = (props) => {
         })}
       </div>
 
-      {verifyBank ? (
-        <p
-          className="inline-block cursor-pointer text-left text-xs text-blue-900 underline"
-          onClick={handleVerification}
-        >
-          Verify bank details
-        </p>
-      ) : (
-        ''
-      )}
       {successMsg ? (
         <div
           className={`mt-1 text-xs ${

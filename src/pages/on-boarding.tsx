@@ -20,6 +20,7 @@ import KfsSign from '@/components/pages/kfs-sign';
 import KycDetails from '@/components/pages/kyc-details';
 import LoiSummary from '@/components/pages/loi-summary';
 import MandateSign from '@/components/pages/mandate-sign';
+import PreKyc from '@/components/pages/pre-kyc';
 import ProcessingFees from '@/components/pages/processing-fees';
 import SuccessCard from '@/components/pages/success';
 import useNewHttp from '@/hooks/useNewHttp';
@@ -149,7 +150,14 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 
     console.log(data?.payload);
 
-    if (category?.includes('kycdetail') && !data?.payload?.digioKycResponse) {
+    if (category?.includes('kycdetail') && data?.payload?.staticPageRes?.length)
+      return <PreKyc data={data} />;
+
+    if (
+      category?.includes('kycdetail') &&
+      !data?.payload?.digioKycResponse &&
+      !data?.payload?.staticPageRes?.length
+    ) {
       return <KycDetails data={data} />;
     }
 
@@ -187,7 +195,6 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 
   useEffect(() => {
     const apiFields = data?.payload?.page?.fields;
-    console.log(data?.payload);
 
     if (!apiFields?.length) return;
 
@@ -240,6 +247,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 minCount: rest?.minCount,
                 regex: rest?.regex ? new RegExp(rest?.regex) : '',
                 regexMessage: rest?.regexMessage || '',
+                accept: rest?.accept || '',
               },
             ];
         }
@@ -359,8 +367,6 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
       //   )
       //     return ele;
       // });
-
-      // console.log({ kycDocs, kycFields });
 
       // return;
 

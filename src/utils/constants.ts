@@ -810,6 +810,12 @@ export const BankAccountConstants = [
       required: 'Name is required',
     },
   },
+  {
+    heading: 'Verify bank details',
+    type: 'verify',
+    inputType: 'verify',
+    id: 'verify',
+  },
 ];
 
 export const ReviewScreenText = {

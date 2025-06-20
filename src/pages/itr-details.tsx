@@ -158,7 +158,7 @@ const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
                 register={register}
                 handleSubmit={handleSubmit}
                 watch={watch}
-                submitHandler={submitHandler}
+                submitHandler={onFetchItrSubmit}
                 setValue={setValue}
                 btnClass={OnBoardingCardBtnClass}
                 btnDivClass={'h-[1vh]'}
@@ -191,7 +191,7 @@ const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
                 register={register}
                 handleSubmit={handleSubmit}
                 watch={watch}
-                submitHandler={submitHandler}
+                submitHandler={onFetchItrSubmit}
                 setValue={setValue}
                 btnClass={OnBoardingCardBtnClass}
                 btnDivClass={'!h-[0vh]'}
@@ -199,13 +199,15 @@ const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
                 hidebtn={true}
               />
             </div>
-            <ButtonForUpload
-              btnName={'Fetch details'}
-              btnImg={UploadSvg}
-              btnClass="ml-2 rounded-sm"
-              btnType={'primary'}
-              onClick={onFetchItrSubmit}
-            />
+            <div className="pb-10">
+              <ButtonForUpload
+                btnName={'Fetch details'}
+                btnImg={UploadSvg}
+                btnClass="ml-2 rounded-sm"
+                btnType={'primary'}
+                onClick={onFetchItrSubmit}
+              />
+            </div>
           </>
         )}
       </div>

@@ -99,6 +99,7 @@ module.exports = {
         },
         red: {
           100: '#E21616',
+          c1: '#980C0C',
         },
         green: {
           0: '#58BF68',
@@ -137,6 +138,7 @@ module.exports = {
           10: '#1D910C',
           100: '#E7FBE7',
           c1: '#238C41',
+          c2: '#22770D',
         },
       },
       height: {

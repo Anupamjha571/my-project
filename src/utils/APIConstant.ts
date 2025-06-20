@@ -80,6 +80,8 @@ export const GET_WALLET_BY_ACCOUNT_ID = `${process.env.NEXT_PUBLIC_LEAD}/lead/da
 export const GET_PROFILE_BY_PRODUCT = `${process.env.NEXT_PUBLIC_LEAD}/lead/userProfile/all/product`;
 export const CREATE_PROFILE = `${LEAD_SERVICE}/userProfile/default`;
 export const GET_PROFILE_DATA = `${process.env.NEXT_PUBLIC_LEAD}/lead/dashboard/profile`;
+export const SEND_PROMOTER_OTP = `${LEAD_SERVICE}/promoter/ckyc/otp`;
+export const VERIFY_PROMOTER_OTP = `${LEAD_SERVICE}/promoter/ckyc/verify/otp`;
 
 export const NOTIFICATION_LEADS = `${process.env.NEXT_PUBLIC_LEAD}/lead/notifications`;
 

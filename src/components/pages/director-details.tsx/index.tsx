@@ -437,7 +437,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   }, [fields, setFocus]);
 
   return (
-    <div className="relative overflow-y-auto">
+    <div className="relative overflow-y-auto pb-10">
       {loader && (
         <div className="absolute left-2/4 top-1/3">
           <Loader />

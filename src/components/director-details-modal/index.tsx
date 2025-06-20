@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 
-const DirectorDetailsModal = ({ children, onClose }) => {
+const DirectorDetailsModal = ({ children, onClose, className }) => {
   const topRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -17,6 +17,7 @@ const DirectorDetailsModal = ({ children, onClose }) => {
           animate-slideUp sm:animate-zoomIn fixed inset-x-0 bottom-0 z-50
           h-[85vh] w-full max-w-3xl overflow-y-auto rounded-t-xl bg-white-0 sm:inset-0
           sm:m-auto sm:h-[80vh] sm:max-h-[90vh] sm:w-[80vw] sm:rounded-xl
+          ${className}
         `}
       >
         <div className="relative p-4" ref={topRef}>

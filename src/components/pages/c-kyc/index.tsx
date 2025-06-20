@@ -108,6 +108,8 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
     const tokenId = data?.payload?.digioKycResponse?.access_token?.id;
     const callbackUrl = `${process.env.NEXT_PUBLIC_MERCHANT_V2}/on-boarding/?pageId=`;
 
+    // https://app.digio.in/sdk/v10/digio.js?requestId=KID250612170914870MHBDQGQZMDCHH6&identifier=7897846095&tokenId=GWT250612170914975LTBHHG4D8OGM3S
+
     const url = `${process.env.NEXT_PUBLIC_DIGIO_SDK}/sdk/v10/digio.js/document/esign?requestId=${requestId}&identifier=${identifier}&tokenId=${tokenId}`;
     let isFlutterSuccess = false;
     if (window.flutter_inappwebview) {
@@ -125,7 +127,7 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
         }
       } else {
         const response = await callFlutterHandlers({
-          digioUrl: url,
+          digioUrl: `https://app.digio.in/#/gateway/login/${requestId}/vI3atY/${identifier}`,
         });
         if (response?.code !== 1001) {
           sendUpdateReq('Rejected', false, response);
@@ -191,7 +193,7 @@ const CKyc: React.FC<OnBoardingProps> = ({ data }) => {
   };
 
   useEffect(() => {
-    if (cookies?.source === 'mobile_app' && window.flutter_inappwebview) return;
+    if (cookies?.source === 'mobile_app' || window.flutter_inappwebview) return;
     setTimeout(() => {
       handleDigioSubmit();
     }, 500);
