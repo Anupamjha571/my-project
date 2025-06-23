@@ -14,6 +14,7 @@ interface AuthProps {
   route: string;
   source: string;
   profileId: string;
+  mobile: string;
 }
 
 const Auth: React.FC<AuthProps> = (props) => {
@@ -32,6 +33,7 @@ const Auth: React.FC<AuthProps> = (props) => {
     if (props?.source) setCookie('source', props?.source, { path: '/' });
     if (props?.profileId)
       setCookie('profileId', props?.profileId, { path: '/' });
+    if (props?.mobile) setCookie('mobile', props?.mobile, { path: '/' });
     if (props?.userid && props?.token) {
       // Redirect after cookies are set
       router.replace({ pathname: '/on-boarding', query: { pageId: '' } });
@@ -84,6 +86,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           route: `loans`,
           source: context.query?.source || '',
           profileId: accountId || '',
+          mobile: context.query?.mobile || '',
         },
       };
     }
@@ -98,6 +101,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         }&source=${context.query?.source || ''}`,
         source: context.query?.source || '',
         profileId: accountId || '',
+        mobile: context.query?.mobile || '',
       },
     };
   }
@@ -115,6 +119,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         accountId,
         route,
         source: context.query?.source || '',
+        mobile: context.query?.mobile || '',
       },
     };
   }
@@ -129,6 +134,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         userid: context.query?.userId || '',
         accountId: context.query?.accountId || '',
         source: context.query?.source || '',
+        mobile: context.query?.mobile || '',
       },
     };
   }
@@ -142,6 +148,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         refreshToken: context.query?.refreshToken || '',
         source: context.query?.source || '',
         accountId: context.query?.accountId || '',
+        mobile: context.query?.mobile || '',
       },
     };
   }
@@ -199,6 +206,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         refreshToken: context.query?.refreshToken || '',
         route: context.query?.route || '/',
         source: context.query?.source || '/',
+        mobile: context.query?.mobile || '',
       },
     };
   }
