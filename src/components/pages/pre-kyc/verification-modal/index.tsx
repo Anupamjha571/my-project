@@ -9,6 +9,7 @@ const VerificationModal = ({
   isDesktopView,
   loader,
   promoterData,
+  onGetOtp,
 }) => {
   const { register, handleSubmit, getValues, setValue, setFocus, watch } =
     useForm();
@@ -102,7 +103,16 @@ const VerificationModal = ({
 
               {timeLeft <= 0 ? (
                 <>
-                  <p className="mt-4 text-xs font-normal text-blue-100 underline opacity-80 sm:mt-10">
+                  <p
+                    className="mt-4 text-xs font-normal text-blue-100 underline opacity-80 sm:mt-10"
+                    onClick={() => {
+                      const data = {
+                        mobile: promoterData?.mobile,
+                        promoterPan: promoterData?.promoterPan,
+                      };
+                      onGetOtp(data);
+                    }}
+                  >
                     Resend OTP
                   </p>
                 </>

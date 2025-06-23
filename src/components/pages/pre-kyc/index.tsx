@@ -173,6 +173,7 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
           loader={verifyLoader}
           isDesktopView={isDesktopView}
           promoterData={promoterData}
+          onGetOtp={onSendOtp}
         />
       ) : (
         ''
