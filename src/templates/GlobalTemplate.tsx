@@ -143,7 +143,9 @@ const GlobalTemplate = (props: IMainProps) => {
       cookies?.accountId || cookies?.userId
     }&token=${cookies?.token}&route=${i?.pathName}&version=${
       cookies?.version
-    }&refreshToken=${cookies?.refreshToken || ''}&source=${cookies?.source}`;
+    }&refreshToken=${cookies?.refreshToken || ''}&source=${
+      cookies?.source
+    }&mobile=${cookies?.mobile}`;
     if (i?.pathName === '/') await router.push('/');
     else if (i.fieldName === 'Privacy Policy') await router.push(i?.pathName);
     else if (i.fieldName === 'Terms & Conditions')
@@ -186,12 +188,14 @@ const GlobalTemplate = (props: IMainProps) => {
 
   useEffect(() => {
     sendUserGet?.(
-      `/api/user-data/${cookies?.userId || cookies?.accountId}`,
+      `/api/user-data/${
+        cookies?.userId || cookies?.accountId || cookies?.profileId
+      }`,
       'GET',
       null,
       getUser
     );
-  }, [cookies?.userId, cookies?.accountId]);
+  }, [cookies?.userId, cookies?.accountId, cookies?.profileId]);
 
   return (
     <>

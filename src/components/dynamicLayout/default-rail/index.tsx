@@ -66,7 +66,9 @@ const DefaultRail = ({ layout, isDefaultRail }: RailInterface) => {
           cookies?.userId
         }&token=${cookies?.token}&route=${route}&version=${
           cookies?.version
-        }&refreshToken=${cookies?.refreshToken}&source=${cookies?.source || ''}`
+        }&refreshToken=${cookies?.refreshToken}&source=${
+          cookies?.source || ''
+        }&mobile=${cookies?.mobile}`
       );
       return;
     }
@@ -90,7 +92,7 @@ const DefaultRail = ({ layout, isDefaultRail }: RailInterface) => {
               res?.payload?.[0]?.id
             }&token=${cookies?.token}&route=loans&version=v2&refreshToken=${
               cookies?.refreshToken
-            }&source=${cookies?.source || ''}`
+            }&source=${cookies?.source || ''}&mobile=${cookies?.mobile}`
           );
         } else if (
           res?.payload?.length === 1 &&

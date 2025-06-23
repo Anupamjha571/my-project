@@ -261,6 +261,7 @@ export type CtaActionType =
   | 'LOAN_DASHBOARD'
   | 'OFFER_DASHBOARD'
   | `PAGE-${number}`
+  | 'GOLD_LOAN'
   | undefined;
 
 export type CtaType = {

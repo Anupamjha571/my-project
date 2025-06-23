@@ -1,9 +1,9 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
 
-import Button from '@/components/Button';
 import useNewHttp from '@/hooks/useNewHttp';
 import { GET_PROFILE_DATA } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
@@ -135,7 +135,28 @@ const PendingProfiles = ({ layout }) => {
                   </p>
                 </div>
                 <div className="mt-5">
-                  <Button
+                  <Link
+                    href={`${
+                      ele?.cta?.disable === false ? '/on-boarding' : '#'
+                    }`}
+                    legacyBehavior
+                    passHref
+                  >
+                    <a
+                      onClick={() =>
+                        setCookie('profileId', ele?.id, { path: '/' })
+                      }
+                      className={`block w-full rounded-[100px] p-3 text-center !text-xs font-medium ${
+                        ele?.cta?.disable
+                          ? '!bg-[#E8E8E8] !text-[#94979C]'
+                          : '!bg-blue-c5 !text-blue-100'
+                      }`}
+                    >
+                      {`${ele?.cta?.label || ''}`}
+                    </a>
+                  </Link>
+
+                  {/* <Button
                     btnType="primary"
                     btnName={`${ele?.cta?.label || ''}`}
                     loader={false}
@@ -150,7 +171,7 @@ const PendingProfiles = ({ layout }) => {
                         await router?.push('/on-boarding');
                       }
                     }}
-                  />
+                  /> */}
                 </div>
               </div>
             ))}

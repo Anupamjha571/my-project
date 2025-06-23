@@ -23,15 +23,9 @@ const MandateSign: React.FC<OnBoardingProps> = ({ data }) => {
       toast.error(submitData?.errorMessage);
       return;
     }
-    await router.push({
-      pathname: `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth`,
-      query: {
-        token: cookies?.token,
-        userId: cookies?.profileId || cookies?.userId,
-        version: cookies?.version,
-        refreshToken: cookies?.refreshToken || '',
-        source: cookies?.source || '',
-      },
+    await router.replace({
+      pathname: `/on-boarding`,
+      query: { pageId: '' },
     });
     toast.success('Details Submitted Successfully');
   }
