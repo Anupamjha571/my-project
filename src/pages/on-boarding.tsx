@@ -114,7 +114,9 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
         cookies?.profileId || cookies?.userId
       }&refreshToken=${cookies?.refreshToken}&version=${
         cookies?.version
-      }&route=/farmer-details&source=${cookies?.source || ''}`;
+      }&route=/farmer-details&source=${cookies?.source || ''}&mobile=${
+        cookies?.mobile
+      }`;
     }
 
     if (data?.payload?.product === 'CASH_ADVANCE') {
@@ -127,7 +129,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
         cookies?.version
       }&route=${route}&productType=CASH_ADVANCE&refreshToken=${
         cookies?.refreshToken
-      }&source=${cookies?.source || ''}`;
+      }&source=${cookies?.source || ''}&mobile=${cookies?.mobile}`;
       return;
     }
     if (data?.payload?.page?.category === undefined) router.push('/');
@@ -835,7 +837,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           cookies?.refreshToken
         }&version=${cookies?.version}&route=/farmer-details&source=${
           cookies?.source || ''
-        }`,
+        }&mobile=${cookies?.mobile}`,
         permanent: false,
       },
     };

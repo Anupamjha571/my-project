@@ -143,7 +143,9 @@ const GlobalTemplate = (props: IMainProps) => {
       cookies?.accountId || cookies?.userId
     }&token=${cookies?.token}&route=${i?.pathName}&version=${
       cookies?.version
-    }&refreshToken=${cookies?.refreshToken || ''}&source=${cookies?.source}`;
+    }&refreshToken=${cookies?.refreshToken || ''}&source=${
+      cookies?.source
+    }&mobile=${cookies?.mobile}`;
     if (i?.pathName === '/') await router.push('/');
     else if (i.fieldName === 'Privacy Policy') await router.push(i?.pathName);
     else if (i.fieldName === 'Terms & Conditions')
