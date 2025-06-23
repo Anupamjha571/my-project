@@ -1,3 +1,9 @@
+import { useRouter } from 'next/router';
+import React, { useEffect, useState } from 'react';
+import { useCookies } from 'react-cookie';
+import { useForm, useWatch } from 'react-hook-form';
+import { toast } from 'react-hot-toast';
+
 import Button from '@/components/dynamicLayout/button';
 import Loader from '@/components/loader';
 import MobileFormWrapper from '@/components/mobileFormWrapper';
@@ -13,14 +19,9 @@ import {
 import { microLapFormObject } from '@/utils/constants';
 import FetchApi from '@/utils/FetchApi';
 import { attachParams } from '@/utils/urlHelper';
-import { useRouter } from 'next/router';
-import React, { useEffect, useState } from 'react';
-import { useCookies } from 'react-cookie';
-import { useForm, useWatch } from 'react-hook-form';
-import { toast } from 'react-hot-toast';
 
 const MicroLap = () => {
-  const [cookies] = useCookies(['token', 'id', 'onboarding']);
+  const [cookies] = useCookies(['token', 'id', 'onboarding', 'mobile']);
   const router = useRouter();
   const [loader, setLoader] = useState(false);
   const [formObj, setFormObj] = useState(microLapFormObject);
@@ -211,7 +212,7 @@ const MicroLap = () => {
         ...restData,
         permanentAddress: permanentAddressObj,
         currentAddress: currentAddressObj,
-        mobile: localStorage.getItem('number') || '',
+        mobile: cookies?.mobile || '',
         productType: 'MICRO_LAP',
       };
       const res = await FetchApi(
@@ -241,7 +242,7 @@ const MicroLap = () => {
   const getExistingLead = async () => {
     const { href } = attachParams(GET_EXISTING_LEAD, {
       product: 'MICRO_LAP',
-      mobile: localStorage.getItem('number') || '',
+      mobile: cookies?.mobile || '',
     });
 
     const resData = await FetchApi(href, 'GET', {
@@ -279,12 +280,12 @@ const MicroLap = () => {
       onClick={() => router.push('/')}
     >
       {loader || isLeadDataLoading || isLeadDataFetching ? (
-        <div className='h-full flex justify-center items-center'>
+        <div className="flex h-full items-center justify-center">
           <Loader />
         </div>
       ) : (
         <form
-          className='h-full flex flex-col'
+          className="flex h-full flex-col"
           onSubmit={(e: React.SyntheticEvent) => {
             e.preventDefault();
             if (Object.keys(errors).length === 0) {
@@ -292,7 +293,7 @@ const MicroLap = () => {
             }
           }}
         >
-          <div className='h-full flex flex-col gap-4 overflow-auto'>
+          <div className="flex h-full flex-col gap-4 overflow-auto">
             <MobileFormWrapper
               errors={errors}
               register={register}
@@ -300,10 +301,10 @@ const MicroLap = () => {
             />
           </div>
           <Button
-            type='submit'
-            btnName='Submit'
-            btnType='primary'
-            className='!w-full mt-3 !text-base'
+            type="submit"
+            btnName="Submit"
+            btnType="primary"
+            className="mt-3 !w-full !text-base"
           />
         </form>
       )}
