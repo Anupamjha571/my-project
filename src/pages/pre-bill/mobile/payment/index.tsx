@@ -11,9 +11,9 @@ import useNewHttp from '@/hooks/useNewHttp';
 import BillFetchSvg from '@/public/bill-fetch.svg';
 import DetailsTemplate from '@/templates/DetailsTemplate';
 import { BILL_SESSION, BILL_SESSION_PATCH } from '@/utils/APIConstant';
+import { CookieNames, CookieNames } from '@/utils/constants';
 import FetchApi from '@/utils/FetchApi';
 import { callFlutterHandlers } from '@/utils/helper';
-import { CookieNames } from '@/utils/constants';
 
 const MobileRechargePayments = () => {
   const [cookie] = useCookies(CookieNames);
@@ -21,7 +21,7 @@ const MobileRechargePayments = () => {
   const [loader, setLoader] = useState<boolean>(false);
   useEasebuzzLoadScript(process.env.NEXT_PUBLIC_EASEBUZZ_PG_SCRIPT);
   const [errorPatchreq, sendPatchReq] = useNewHttp();
-  const [cookies, setCookie] = useCookies(['pgTxnId']);
+  const [cookies, setCookie] = useCookies(CookieNames);
 
   const [redirectSuccess, setRedirectSuccess] = useState(false);
   useEffect(() => {
@@ -43,7 +43,7 @@ const MobileRechargePayments = () => {
         pvalue: data?.planCode,
         ad1: '',
         ad2: '',
-        userId: localStorage.getItem('id') || cookie.userId,
+        userId: cookies?.accountId || cookie.userId,
         userBillId: '',
         ty: 'PRE_BILL',
         subTy: 'MOBILE',
@@ -80,7 +80,7 @@ const MobileRechargePayments = () => {
             if (response?.payload === null) return;
             const newBody = {
               transactionId: response?.txnid,
-              userId: localStorage.getItem('id') || cookie.userId,
+              userId: cookies?.accountId || cookie.userId,
               sdl: `${process.env.NEXT_PUBLIC_MERCHANT}/payment-success`,
               fdl: 'https://www.google.com/',
             };
@@ -120,70 +120,70 @@ const MobileRechargePayments = () => {
   }, []);
   if (!data) {
     return (
-      <div className='flex h-[60vh] items-center justify-center'>
+      <div className="flex h-[60vh] items-center justify-center">
         <Loader />
       </div>
     );
   }
   return (
     <DetailsTemplate
-      heading='Mobile Recharge'
-      childrenClass='overflow-hidden'
-      className='flex h-screen max-h-screen flex-col'
+      heading="Mobile Recharge"
+      childrenClass="overflow-hidden"
+      className="flex h-screen max-h-screen flex-col"
       onClick={() => {
         router.push('/pre-bill/mobile');
         setData(data);
       }}
       img={BillFetchSvg}
     >
-      <div className='flex h-full flex-col justify-between'>
+      <div className="flex h-full flex-col justify-between">
         {loader ? (
-          <div className='flex h-full items-center justify-center'>
+          <div className="flex h-full items-center justify-center">
             <Loader />
           </div>
         ) : (
           <>
-            <div className='h-full overflow-auto'>
-              <div className='!mb-2 flex flex-col gap-5 rounded-[10px] bg-[#F0F4FF] p-4'>
-                <div className='flex items-center justify-between'>
-                  <h1 className='text-xl font-medium text-black-c1'>
+            <div className="h-full overflow-auto">
+              <div className="!mb-2 flex flex-col gap-5 rounded-[10px] bg-[#F0F4FF] p-4">
+                <div className="flex items-center justify-between">
+                  <h1 className="text-xl font-medium text-black-c1">
                     ₹{data?.amount}
                   </h1>
                   <div>
-                    <span className='text-xs font-medium text-black-c1'>
+                    <span className="text-xs font-medium text-black-c1">
                       {data?.validity}
                     </span>
                     <br />
-                    <span className='text-xs font-normal text-gray-0'>
+                    <span className="text-xs font-normal text-gray-0">
                       Validity
                     </span>
                   </div>
                   <div>
-                    <span className='text-xs font-medium text-black-c1'>
+                    <span className="text-xs font-medium text-black-c1">
                       {data?.dataBenefit || 0}
                     </span>
                     <br />
-                    <span className='text-xs font-normal text-gray-0'>
+                    <span className="text-xs font-normal text-gray-0">
                       Data
                     </span>
                   </div>
                 </div>
-                <div className='flex items-center justify-between'>
-                  <div className='flex items-center gap-3'>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
                     <img
                       src={`https://static.mobikwik.com/appdata/operator_icons/op${data?.opId}.png`}
-                      alt='icon'
-                      className='h-9 w-9 rounded-[50px] object-cover'
+                      alt="icon"
+                      className="size-9 rounded-[50px] object-cover"
                     />
-                    <div className='text-black-c1'>
-                      <p className='text-xs font-medium'>{data?.name}</p>
-                      <p className='mt-1 text-xs font-normal'>{data?.number}</p>
+                    <div className="text-black-c1">
+                      <p className="text-xs font-medium">{data?.name}</p>
+                      <p className="mt-1 text-xs font-normal">{data?.number}</p>
                     </div>
                   </div>
                   <Button
-                    className='!rounded-md !bg-custom-blue2 !font-medium !text-blue-800'
-                    btnName='Change Plan'
-                    btnType='secondary'
+                    className="!rounded-md !bg-custom-blue2 !font-medium !text-blue-800"
+                    btnName="Change Plan"
+                    btnType="secondary"
                     onClick={() => {
                       router.push('/pre-bill/mobile');
                       setData(data);
@@ -192,12 +192,12 @@ const MobileRechargePayments = () => {
                 </div>
               </div>
               {data?.planDescription && (
-                <div className='my-4  flex flex-col gap-1'>
-                  <header className='text-sm font-semibold text-black-c1'>
+                <div className="my-4  flex flex-col gap-1">
+                  <header className="text-sm font-semibold text-black-c1">
                     Description
                   </header>
-                  <div className='rounded-[10px] border border-solid border-custom-g4 p-4'>
-                    <ul className='list-disc px-4 text-xs font-normal text-black-c1'>
+                  <div className="rounded-[10px] border border-solid border-custom-g4 p-4">
+                    <ul className="list-disc px-4 text-xs font-normal text-black-c1">
                       {data?.planDescription
                         ?.split('\n')
                         ?.map((ele: string) => (
@@ -221,12 +221,12 @@ const MobileRechargePayments = () => {
               </div> */}
               {Array.isArray(data?.planDetailItemList) &&
                 data?.planDetailItemList?.length > 0 && (
-                  <div className='my-4 flex flex-col gap-2'>
-                    <h1 className='text-sm font-semibold text-black-c1'>
+                  <div className="my-4 flex flex-col gap-2">
+                    <h1 className="text-sm font-semibold text-black-c1">
                       Plan details
                     </h1>
-                    <div className='rounded-[10px] border border-solid border-custom-g4 p-4'>
-                      <ul className='list-disc px-4 text-xs font-normal text-black-c1'>
+                    <div className="rounded-[10px] border border-solid border-custom-g4 p-4">
+                      <ul className="list-disc px-4 text-xs font-normal text-black-c1">
                         {data?.planDetailItemList?.map(
                           (ele: {
                             key: string;
@@ -250,14 +250,14 @@ const MobileRechargePayments = () => {
                     </div>
                   </div>
                 )}
-              <h1 className='my-2 text-sm font-semibold text-black-c1'>
+              <h1 className="my-2 text-sm font-semibold text-black-c1">
                 Payment Summary
               </h1>
-              <div className='rounded-[10px] border border-solid border-custom-g4'>
-                <div className='flex flex-col gap-3 p-4'>
-                  <div className='flex justify-between text-xs font-normal text-gray-0'>
+              <div className="rounded-[10px] border border-solid border-custom-g4">
+                <div className="flex flex-col gap-3 p-4">
+                  <div className="flex justify-between text-xs font-normal text-gray-0">
                     Total amount{' '}
-                    <span className='font-medium text-black-c1'>
+                    <span className="font-medium text-black-c1">
                       ₹{data?.amount}
                     </span>
                   </div>
@@ -266,18 +266,18 @@ const MobileRechargePayments = () => {
                 <span className='font-medium text-black-c1'>₹2</span>
               </div> */}
                 </div>
-                <div className='flex justify-between rounded bg-custom-blue3 px-4 py-2 text-xs font-normal text-gray-0'>
+                <div className="flex justify-between rounded bg-custom-blue3 px-4 py-2 text-xs font-normal text-gray-0">
                   Total payable{' '}
-                  <span className='font-medium text-black-c1'>
+                  <span className="font-medium text-black-c1">
                     ₹{data?.amount}
                   </span>
                 </div>
               </div>
             </div>
             <Button
-              btnType='primary'
+              btnType="primary"
               btnName={`PROCEED TO PAY`}
-              className='!w-full !rounded-md !bg-custom-blue1 !px-4 !py-2.5 !text-sm !font-medium !text-white-0'
+              className="!w-full !rounded-md !bg-custom-blue1 !px-4 !py-2.5 !text-sm !font-medium !text-white-0"
               onClick={() => fetchSessionId(data)}
             />
           </>

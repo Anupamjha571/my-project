@@ -73,9 +73,7 @@ const PendingBills = ({
       subType,
     };
     sendPostReq?.(
-      `${BILL_FETCH_API}/${
-        localStorage.getItem('id') || cookies?.userId
-      }/bill/fetch`,
+      `${BILL_FETCH_API}/${cookies?.accountId || cookies?.userId}/bill/fetch`,
       'POST',
       body,
       getRes

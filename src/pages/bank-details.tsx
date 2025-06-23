@@ -372,7 +372,7 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
           <ButtonForUpload
             btnName={'Fetch bank statement'}
             btnImg={UploadSvg}
-            btnClass="ml-2 rounded-sm"
+            btnClass="ml-2 rounded-sm !mb-4"
             btnType={'primary'}
             onClick={fetchHandeler}
           />

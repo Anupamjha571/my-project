@@ -112,7 +112,7 @@ const BillFetch = () => {
         if (response?.payload === null) return;
         const newBody = {
           transactionId: data?.payload?.pgTxnId,
-          userId: localStorage.getItem('id') || cookies?.userId,
+          userId: cookies?.accountId || cookies?.userId,
           sdl: `${process.env.NEXT_PUBLIC_MERCHANT}/payment-success`,
           fdl: 'https://www.google.com/',
         };
@@ -150,7 +150,7 @@ const BillFetch = () => {
       pvalue: '',
       ad1: '',
       ad2: '',
-      userId: localStorage.getItem('id') || cookies?.userId,
+      userId: cookies?.accountId || cookies?.userId,
       userBillId: renderData?.id,
       cir: renderData?.cirId,
       amt: data?.amount || renderData?.billData?.billnetamount,
