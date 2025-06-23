@@ -170,7 +170,7 @@ const ProcessingFees: React.FC<OnBoardingProps> = ({ data }) => {
         prefill: {
           name: oraPgData.name,
           email: '',
-          contact: localStorage.getItem('phone'),
+          contact: cookies?.mobile,
         },
         theme: {
           color: '#0A4492',
