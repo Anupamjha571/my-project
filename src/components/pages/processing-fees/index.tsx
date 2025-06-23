@@ -165,7 +165,7 @@ const ProcessingFees: React.FC<OnBoardingProps> = ({ data }) => {
           'https://kredmint-public.s3.ap-south-1.amazonaws.com/kredmint-logo.png',
         order_id: oraPgData.pgSessionId, // This is a sample Order ID. Pass the `id` obtained in the response of Step 1
         handler(response) {
-          window.location.href = `${window.location.origin}/payment-success?pgName=CASH_FREE&orderId=${paymentInitRes?.payload?.orderId}`;
+          window.location.href = `${window.location.origin}/payment-success?pgName=ORA&orderId=${paymentInitRes?.payload?.orderId}`;
         },
         prefill: {
           name: oraPgData.name,
@@ -195,7 +195,7 @@ const ProcessingFees: React.FC<OnBoardingProps> = ({ data }) => {
           console.log(response);
           if (response?.payload === null) return;
           if (response?.status === 'success') {
-            window.location.href = `${window.location.origin}/on-boarding`;
+            window.location.href = `${window.location.origin}/payment-success?pgName=ZEAL&orderId=${paymentInitRes?.payload?.orderId}`;
           } else {
             setLoader(false);
             if (response?.message) {
