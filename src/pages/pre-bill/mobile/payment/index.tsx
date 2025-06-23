@@ -11,7 +11,7 @@ import useNewHttp from '@/hooks/useNewHttp';
 import BillFetchSvg from '@/public/bill-fetch.svg';
 import DetailsTemplate from '@/templates/DetailsTemplate';
 import { BILL_SESSION, BILL_SESSION_PATCH } from '@/utils/APIConstant';
-import { CookieNames, CookieNames } from '@/utils/constants';
+import { CookieNames } from '@/utils/constants';
 import FetchApi from '@/utils/FetchApi';
 import { callFlutterHandlers } from '@/utils/helper';
 
