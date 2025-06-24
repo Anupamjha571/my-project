@@ -132,26 +132,26 @@ const AnchorBusiness: React.FC<AnchorBusinessProps> = ({ layout }) => {
             }}
           >
             <ProgrammAnalytics data={anchor} limit={limit} />
-            <div className="mt-8 grid grid-cols-3 gap-6">
-              {statusData?.length ? (
-                <RetailerSummary statusData={statusData} />
-              ) : (
-                ''
-              )}
-              {anchorRetailerData.length ? (
-                <TypeSummary anchorRetailerData={anchorRetailerData} />
-              ) : (
-                ''
-              )}
-              {anchorLenderData.length ? (
-                <LenderSummary
-                  anchorLenderData={anchorLenderData}
-                  limit={limit}
-                />
-              ) : (
-                ''
-              )}
-            </div>
+            {statusData?.length ||
+            anchorRetailerData?.length ||
+            anchorLenderData?.length ? (
+              <div className="mt-8 grid animate-fade-in-up grid-cols-3 gap-6 transition-all duration-500 ease-out">
+                {statusData?.length ? (
+                  <RetailerSummary statusData={statusData} />
+                ) : null}
+                {anchorRetailerData?.length ? (
+                  <TypeSummary anchorRetailerData={anchorRetailerData} />
+                ) : null}
+                {anchorLenderData?.length ? (
+                  <LenderSummary
+                    anchorLenderData={anchorLenderData}
+                    limit={limit}
+                  />
+                ) : null}
+              </div>
+            ) : (
+              ''
+            )}
           </div>
         </Heading>
       </div>
