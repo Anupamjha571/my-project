@@ -87,3 +87,8 @@ export const NOTIFICATION_LEADS = `${process.env.NEXT_PUBLIC_LEAD}/lead/notifica
 
 export const GET_COUPONS_OFFERS = `${MASTER_CONFIG_V1}/coupon/promocode/offers`;
 export const GET_COUPONS_DISCOUNT = `${MASTER_CONFIG_V1}/coupon/promocode`;
+
+export const GET_ANCHOR_LIMIT_DETAILS = `${process.env.NEXT_PUBLIC_ACCOUNT_V1}/account/anchor/dashboard/retailer/limit/statistics?userId=`;
+export const GET_ANCHOR = `${MASTER_CONFIG_V1}/anchorConfig/anchorId/`;
+export const GET_ANCHOR_STATUS = `${process.env.NEXT_PUBLIC_USER_V1}/user/anchor/dashboard/retailer/status-wise?userId=`;
+export const GET_ANCHOR_STATICS = `${process.env.NEXT_PUBLIC_USER_V1}/user/anchor/dashboard/retailer/statistics`;
