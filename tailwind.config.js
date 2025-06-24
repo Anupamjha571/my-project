@@ -68,6 +68,7 @@ module.exports = {
           c15: '#6E6E6E',
           c16: '#767676',
           c17: '#5E5E5E',
+          c18: '#737373',
         },
         blue: {
           100: '#244CA1',
@@ -88,6 +89,7 @@ module.exports = {
           c15: '#F2F8FF',
           c16: '#E3F0FF',
           c17: '#1F428C',
+          c18: '#5B8DEA',
         },
         white: {
           0: '#FFFFFF',
