@@ -224,7 +224,8 @@ export type TyType =
   | 'FAQ'
   | 'AVAILABLE_PRODUCTS'
   | 'ACTIVE_PRODUCTS'
-  | 'PENDING_PROFILES';
+  | 'PENDING_PROFILES'
+  | 'ANCHOR';
 
 export type SubType =
   | 'BROADBAND'

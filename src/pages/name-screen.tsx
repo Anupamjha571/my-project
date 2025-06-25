@@ -51,6 +51,7 @@ const NameDetails = () => {
             version: cookies?.version,
             refreshToken: cookies?.refreshToken || '',
             source: cookies?.source || '',
+            mobile: cookies?.mobile,
           },
         });
       else if (res?.errorMessage) toast.error(res?.errorMessage);

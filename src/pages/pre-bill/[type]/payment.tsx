@@ -27,7 +27,7 @@ const Payment = () => {
 
   const [loader, setLoader] = useState(true);
   const [errorPatchreq, sendPatchReq] = useNewHttp();
-  const [cookies, setCookie] = useCookies(['pgTxnId']);
+  const [cookies, setCookie] = useCookies(['pgTxnId', 'userId', 'accountId']);
   const router = useRouter();
 
   useEffect(() => {
@@ -60,7 +60,7 @@ const Payment = () => {
         pvalue: data?.planCode || null,
         ad1: '',
         ad2: '',
-        userId: localStorage.getItem('id'),
+        userId: cookies?.userId || cookies?.accountId,
         userBillId: data?.billerId,
         ty: 'BBPS_DEFAULT',
         subTy: data?.category,
