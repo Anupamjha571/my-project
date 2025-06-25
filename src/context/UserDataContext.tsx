@@ -45,8 +45,6 @@ export const UserDataProvider: React.FC<UserDataProviderProps> = ({
   };
 
   useEffect(() => {
-    console.log({ COming: 'Cjbhhjk' });
-
     if (
       (cookies?.accountId || cookies?.userId || cookies?.profileId) &&
       userData?.length === 0
