@@ -821,7 +821,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     userProfileId: cookies?.profileId || '',
     pageId: context.query?.pageId || '',
     pcId: cookies?.programId || '',
-    accId: cookies?.userId || '',
+    accId: cookies?.userId || cookies?.accountId || '',
   });
 
   const data = await fetchWithAuth(url.href, cookies.token, context);
