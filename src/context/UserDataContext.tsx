@@ -62,9 +62,7 @@ export const UserDataProvider: React.FC<UserDataProviderProps> = ({
 
 export const useUserData = (): UserDataContextType => {
   const context = useContext(UserDataContext);
-  const cond = Object.values(context || {}).some(
-    (ele) => ele === null || ele === undefined
-  );
+  const cond = Object.values(context || {}).some((ele) => ele === undefined);
   if (cond) {
     throw new Error('useUserData must be used within a UserDataProvider');
   }
