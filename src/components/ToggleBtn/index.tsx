@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+
 import type { ToggleButtonProps } from '@/utils/interfaceConstants';
 
 const ToggleButton: React.FC<ToggleButtonProps> = ({
@@ -10,6 +12,10 @@ const ToggleButton: React.FC<ToggleButtonProps> = ({
 }) => {
   const value = watch(id);
   const options = ['Owned', 'Rented'];
+
+  useEffect(() => {
+    setValue(id, value || 'Owned');
+  }, [value]);
 
   return (
     <div className="flex flex-col gap-2">
@@ -42,7 +48,7 @@ const ToggleButton: React.FC<ToggleButtonProps> = ({
       </div>
 
       {errors?.[id]?.message && (
-        <p className="text-xxs text-red-100 mt-1">{errors[id].message}</p>
+        <p className="mt-1 text-xxs text-red-100">{errors[id].message}</p>
       )}
     </div>
   );
