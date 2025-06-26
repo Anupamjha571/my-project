@@ -27,15 +27,6 @@ const Offers: React.FC<OffersProps> = ({ data }) => {
   const [pageData, setPageData] = useState<Array<any>>([]);
   const [basicDetailsCompleted, setBasicDetailsCompleted] =
     useState<boolean>(true);
-  // const [loader, setLoader] = useState<boolean>(false);
-  // const [errorGetStep, sendStepReq] = useNewHttp();
-
-  // useEffect(() => {
-  //   if (errorGetStep) {
-  //     setLoader(false);
-  //     return;
-  //   }
-  // }, [errorGetStep]);
 
   useEffect(() => {
     if (data?.payload?.basicDetailsProvided !== undefined)
@@ -61,31 +52,6 @@ const Offers: React.FC<OffersProps> = ({ data }) => {
     },
     [router]
   );
-
-  // const getResStep = async (data: {
-  //   payload: { data: { lenderStepEnable: boolean; pageType: string } };
-  // }) => {
-  //   setLoader(true);
-  //   const apiRes = await data;
-  //   if (apiRes?.payload?.data?.lenderStepEnable) {
-  //     redirectToExternalWebsite(data);
-  //   } else {
-  //     const route = getPath(data?.payload?.data?.pageType);
-  //     await router.push(route);
-  //     setLoader(false);
-  //   }
-  // };
-
-  // const redirectUser = async () => {
-  //   if (loader) return;
-  //   setLoader(true);
-  //   sendStepReq?.(
-  //     `/api/step/${localStorage.getItem('id')}`,
-  //     'GET',
-  //     null,
-  //     getResStep
-  //   );
-  // };
 
   const renderContent = useMemo(
     () =>

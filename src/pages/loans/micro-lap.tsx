@@ -14,6 +14,7 @@ import DetailsTemplate from '@/templates/DetailsTemplate';
 import {
   CREATE_LEAD,
   GET_EXISTING_LEAD,
+  PIN_CODE,
   VALIDATE_PAN_MASTER,
 } from '@/utils/APIConstant';
 import { microLapFormObject } from '@/utils/constants';
@@ -25,8 +26,8 @@ const MicroLap = () => {
   const router = useRouter();
   const [loader, setLoader] = useState(false);
   const [formObj, setFormObj] = useState(microLapFormObject);
-  const [errorGetPincode, sendGetPincodeReq] = useNewHttp();
-  const [errorGet, sendGetRequest] = useNewHttp();
+  const [errorGetPincode, loaderGetPincode, sendGetPincodeReq] = useNewHttp();
+  const [errorGet, loaderGetReq, sendGetRequest] = useNewHttp();
   const {
     register,
     formState: { errors },
@@ -139,7 +140,7 @@ const MicroLap = () => {
     if (currentPincode?.length === 6) {
       setLoader(true);
       sendGetPincodeReq?.(
-        `/api/pincode/${currentPincode}`,
+        `${PIN_CODE}${currentPincode}`,
         'GET',
         null,
         getPincodeRes
@@ -160,7 +161,7 @@ const MicroLap = () => {
     if (permanentPincode?.length === 6) {
       setLoader(true);
       sendGetPincodeReq?.(
-        `/api/pincode/${permanentPincode}`,
+        `${PIN_CODE}${permanentPincode}`,
         'GET',
         null,
         getPincodeResForPermanent

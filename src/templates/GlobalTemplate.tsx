@@ -77,16 +77,6 @@ const GlobalTemplate = (props: IMainProps) => {
       icon: HomeSvg,
       pathName: '/',
     },
-    // {
-    //   fieldName: 'Repayments',
-    //   icon: RepaymentSvg,
-    //   pathName: 'repayment',
-    // },
-    // {
-    //   fieldName: 'Invoices',
-    //   icon: InvoiceSvg,
-    //   pathName: 'invoice-list',
-    // },
     {
       fieldName: 'My Coupons',
       icon: MyCouponSvg,
@@ -157,7 +147,6 @@ const GlobalTemplate = (props: IMainProps) => {
   };
 
   const [name, setName] = useState('');
-  // console.log('name', name);
 
   if (router?.query.id) {
     setLocalStorage('id', router?.query.id);
@@ -165,17 +154,6 @@ const GlobalTemplate = (props: IMainProps) => {
   if (router?.query.token) {
     setLocalStorage('token', router?.query.token);
   }
-
-  // if (!cookies.token) {
-  //   // re-route to home
-  //   router.replace(`/login`);
-  // }
-
-  // async function getUser(apiData: any) {
-  //   const { payload } = await apiData;
-  //   setUserData(payload);
-  //   setName(capitalize(payload?.businessName));
-  // }
 
   useEffect(() => {
     if (userData?.userData?.businessName)
@@ -192,17 +170,6 @@ const GlobalTemplate = (props: IMainProps) => {
 
     return greeting;
   };
-
-  // useEffect(() => {
-  //   sendUserGet?.(
-  //     `/api/user-data/${
-  //       cookies?.userId || cookies?.accountId || cookies?.profileId
-  //     }`,
-  //     'GET',
-  //     null,
-  //     getUser
-  //   );
-  // }, [cookies?.userId, cookies?.accountId, cookies?.profileId]);
 
   return (
     <>
