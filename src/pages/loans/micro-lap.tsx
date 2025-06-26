@@ -280,7 +280,7 @@ const MicroLap = () => {
       childrenClass={'!overflow-auto'}
       onClick={() => router.push('/')}
     >
-      {loader || isLeadDataLoading || isLeadDataFetching ? (
+      {loader || isLeadDataLoading || isLeadDataFetching || loaderGetReq ? (
         <div className="flex h-full items-center justify-center">
           <Loader />
         </div>
