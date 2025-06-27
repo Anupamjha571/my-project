@@ -4,15 +4,18 @@ import { useCookies } from 'react-cookie';
 import toast from 'react-hot-toast';
 
 import Button from '@/components/Button';
+import ContactUs from '@/components/contact-us';
 import Loader from '@/components/loader';
 import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
 import {
   SEND_PROMOTER_OTP,
+  UPDATE_KYC,
   USER_PROFILE_SAVE,
   VERIFY_PROMOTER_OTP,
 } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
+import { callFlutterHandlers } from '@/utils/helper';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 import { attachParams } from '@/utils/urlHelper';
 
@@ -23,55 +26,50 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
   const { isDesktopView } = useWindowDimensions();
   const [cookies] = useCookies(CookieNames);
   const router = useRouter();
-  const [errorSendOtp, loaderSendOtp, sendOtpReq] = useNewHttp();
-  const [errorSendReq, loader, sendPostRequest] = useNewHttp();
-  const [errorVerify, verifyLoader, sendVerifyOtpReq] = useNewHttp();
-  const loading = loaderSendOtp || loader;
+
   const [modal, setModal] = useState(false);
   const [promoterData, setPromoterData] = useState({});
   const [btnDisable, setBtnDisable] = useState(true);
   const [info, setInfo] = useState(false);
 
+  const [errorSendOtp, loaderSendOtp, sendOtpReq] = useNewHttp();
+  const [errorSendReq, loader, sendPostRequest] = useNewHttp();
+  const [errorVerify, verifyLoader, sendVerifyOtpReq] = useNewHttp();
+  const [errorPatch, loadingPatchReq, sendPatchRequest] = useNewHttp();
+
+  const loading = loaderSendOtp || loader;
+
   useEffect(() => {
-    const array = data?.payload?.staticPageRes;
-    const allOtpVerified = array.every(
-      (item) => item.otpVerified === true && item?.fieldSummaries?.length
+    const script = document.createElement('script');
+    script.src = `${process.env.NEXT_PUBLIC_DIGIO_SDK}/sdk/v10/digio.js`;
+    script.async = true;
+    script.onload = () => console.info('Digio SDK Loaded');
+    document.body.appendChild(script);
+    return () => document.body.removeChild(script);
+  }, []);
+
+  useEffect(() => {
+    const pages = data?.payload?.staticPageRes || [];
+    const allOtpVerified = pages.every(
+      (p) => p.otpVerified && p?.fieldSummaries?.length
     );
-    const anyNotMatched = array.some((item) => item.allMatched === false);
+    const anyNotMatched = pages.some((p) => p.allMatched === false);
 
-    const showInfo = allOtpVerified && anyNotMatched;
-
-    if (showInfo) {
-      setInfo(true);
-    } else {
-      setInfo(false);
-    }
-
-    const allVerified = array?.every((item) => item.otpVerified === true);
-    if (!allVerified) {
-      setBtnDisable(true);
-    } else {
-      setBtnDisable(false);
-    }
+    setInfo(allOtpVerified && anyNotMatched);
+    setBtnDisable(!pages.every((p) => p.otpVerified));
   }, [data?.payload?.staticPageRes]);
 
-  async function getPostRes(data: any) {
-    if (data?.payload?.nextPageId) {
-      await router.replace({
-        pathname: `/on-boarding`,
-        query: { pageId: '' },
-      });
+  const getPostRes = async (res: any) => {
+    if (res?.payload?.nextPageId) {
+      await router.replace({ pathname: '/on-boarding', query: { pageId: '' } });
       toast.success('Details Submitted Successfully');
-    }
-    if (data?.errorMessage) toast.error(data?.errorMessage);
-  }
+    } else if (res?.errorMessage) toast.error(res.errorMessage);
+  };
 
   const onSubmit = () => {
-    if (info) {
-      router.push('/');
-      return;
-    }
+    if (info) return router.push('/');
     if (loading) return;
+
     const body = {
       staticPageRes: data?.payload?.staticPageRes,
       data: null,
@@ -90,30 +88,29 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
     );
   };
 
-  async function getOtpRes(otpData: { payload: boolean }) {
-    if (otpData?.payload) setModal(true);
-  }
+  const getOtpRes = (res: { payload: boolean }) =>
+    res?.payload && setModal(true);
 
-  const onSendOtp = (data) => {
+  const onSendOtp = (promoter: any) => {
     const url = attachParams(SEND_PROMOTER_OTP, {
       userProfileId:
         cookies?.profileId || cookies?.userId || cookies?.accountId,
-      mobile: data?.mobile,
-      pan: data?.promoterPan,
+      mobile: promoter?.mobile,
+      pan: promoter?.promoterPan,
     });
-
-    sendOtpReq(url?.href, 'POST', null, getOtpRes);
+    sendOtpReq(url.href, 'POST', null, getOtpRes);
   };
 
-  async function getVerifyOtpRes(verifyData: { payload: any }) {
-    if (!verifyData?.payload) {
-      toast.error('Please enter correct OTP');
-      return;
-    }
+  const getVerifyOtpRes = async (res: {
+    payload: any;
+    errorMessage?: string;
+  }) => {
+    if (!res?.payload)
+      return toast.error(res.errorMessage || 'Please enter correct OTP');
     setModal(false);
     setPromoterData({});
-    await router?.replace('/on-boarding');
-  }
+    await router.replace('/on-boarding');
+  };
 
   const onVerifyOtpReq = (otp: string) => {
     const url = attachParams(VERIFY_PROMOTER_OTP, {
@@ -122,9 +119,93 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
       mobile: promoterData?.mobile,
       pan: promoterData?.promoterPan,
       otp,
+      ckycEnable: promoterData?.ckycEnable,
     });
-
     sendVerifyOtpReq(url.href, 'POST', null, getVerifyOtpRes);
+  };
+
+  const sendUpdateReq = async (
+    status: string,
+    success: boolean,
+    response: any,
+    digioKycResponse: any,
+    panNumber: string
+  ) => {
+    const url = attachParams(UPDATE_KYC, {
+      status,
+      userId: cookies?.profileId || cookies?.userId,
+      success,
+      kid: digioKycResponse?.access_token?.entity_id,
+      pan: panNumber || '',
+    });
+    const getRes = async (res: any) => {
+      if (res?.payload === 'Success') {
+        await router.replace({
+          pathname: '/on-boarding',
+          query: { pageId: '' },
+        });
+      }
+    };
+    sendPatchRequest?.(url.href, 'PATCH', { digioRes: response }, getRes);
+  };
+
+  const handleDigioSubmit = async (digioKycResponse, panNumber) => {
+    if (loadingPatchReq) return;
+    const { entity_id: requestId } = digioKycResponse?.access_token || {};
+    const identifier = digioKycResponse?.customer_identifier;
+    const tokenId = digioKycResponse?.access_token?.id;
+
+    const digioUrl = `${process.env.NEXT_PUBLIC_DIGIO_SDK}/sdk/v10/digio.js/document/esign?requestId=${requestId}&identifier=${identifier}&tokenId=${tokenId}`;
+
+    if (window.flutter_inappwebview) {
+      const flutterUrl = cookies.source
+        ? digioUrl
+        : `https://app.digio.in/#/gateway/login/${requestId}/vI3atY/${identifier}`;
+
+      const response = await callFlutterHandlers({
+        digioUrl: flutterUrl,
+        documentId: requestId,
+      });
+
+      const status = response?.code === 1001 ? 'Accepted' : 'Pending';
+      const success = response?.code === 1001;
+
+      return sendUpdateReq(
+        status,
+        success,
+        response,
+        digioKycResponse,
+        panNumber
+      );
+    }
+
+    if (typeof window !== 'undefined' && (window as any).Digio) {
+      const digio = new (window as any).Digio({
+        environment: 'production',
+        callback: (res: any) => {
+          const success = !res?.error_code;
+          sendUpdateReq(
+            success ? 'Accepted' : 'Pending',
+            success,
+            res,
+            digioKycResponse,
+            panNumber
+          );
+        },
+        is_iframe: !cookies?.source,
+        Is_redirection_approach: false,
+        logo: 'https://kredmint-public.s3.ap-south-1.amazonaws.com/kredmint_icon.jpg',
+        theme: {
+          primaryColor: '#AB3498',
+          secondaryColor: '#000000',
+        },
+      });
+
+      digio.init();
+      digio.submit(requestId, identifier, tokenId);
+    } else {
+      console.error('Digio SDK not loaded');
+    }
   };
 
   return (
@@ -134,7 +215,7 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
           <Loader />
         </div>
       )}
-      <div className={`${loading ? 'opacity-50' : ''}`}>
+      <div className={loading ? 'opacity-50' : ''}>
         <div className="my-8 flex grid-cols-2 flex-col gap-8 sm:grid sm:flex-row">
           {data?.payload?.staticPageRes?.map((ele, i) => (
             <Card
@@ -143,21 +224,11 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
               ele={ele}
               onGetOtp={onSendOtp}
               setPromoterData={setPromoterData}
+              handleDigioSubmit={handleDigioSubmit}
             />
           ))}
         </div>
-        {info ? (
-          <div
-            className={`my-8 flex flex-col justify-start gap-2 rounded-lg bg-blue-c5 p-2`}
-          >
-            <b className="text-xs text-red-100">Your KYC has been rejected.</b>
-            <p className="text-xs">Please contact support for assistance:</p>
-            <p className="text-xs">📞 Contact – (+91) 98183 99611</p>
-            <p className="text-xs">📧 Email: care@kredmint.com</p>
-          </div>
-        ) : (
-          ''
-        )}
+        {info && <ContactUs />}
         <Button
           btnName={!info ? 'Proceed' : 'Go To Dashboard'}
           btnType="primary"
@@ -167,7 +238,7 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
           disabled={btnDisable}
         />
       </div>
-      {modal ? (
+      {modal && (
         <VerificationModal
           onSubmit={onVerifyOtpReq}
           loader={verifyLoader}
@@ -175,8 +246,6 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
           promoterData={promoterData}
           onGetOtp={onSendOtp}
         />
-      ) : (
-        ''
       )}
     </div>
   );
