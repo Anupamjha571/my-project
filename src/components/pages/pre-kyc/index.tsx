@@ -68,7 +68,7 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
 
   const onSubmit = () => {
     if (info) return router.push('/');
-    if (loading) return;
+    if (loading || btnDisable) return '';
 
     const body = {
       staticPageRes: data?.payload?.staticPageRes,
