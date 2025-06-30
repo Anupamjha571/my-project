@@ -59,7 +59,7 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
     const anyNotMatched = pages.some((p) => p.allMatched === false);
 
     setInfo(allOtpVerified && anyNotMatched);
-    setBtnDisable(!pages.every((p) => p?.digitalKycDone));
+    setBtnDisable(!pages.every((p) => p?.digitalKycDone || p?.manualKycDone));
   }, [data?.payload?.staticPageRes]);
 
   const getPostRes = async (res: any) => {

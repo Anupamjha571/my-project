@@ -158,6 +158,7 @@ export interface OnBoardingProps {
         otpSent: boolean;
         allMatched: boolean;
         digitalKycDone: boolean;
+        manualKycDone: boolean;
       }[];
       profileId: string;
       product: string;
