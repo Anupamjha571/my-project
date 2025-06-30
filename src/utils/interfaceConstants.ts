@@ -164,6 +164,7 @@ export interface OnBoardingProps {
       allowSkip: boolean;
     };
   };
+  onSubmit?: (() => void) | undefined;
 }
 
 export interface AvaliableProductTypes {

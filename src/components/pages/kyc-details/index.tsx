@@ -12,7 +12,7 @@ import { USER_PROFILE_SAVE } from '@/utils/APIConstant';
 import { CookieNames, KycConstantTest } from '@/utils/constants';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 
-const KycDetails: React.FC<OnBoardingProps> = ({ data }) => {
+const KycDetails: React.FC<OnBoardingProps> = ({ data, onSubmit }) => {
   const { isDesktopView } = useWindowDimensions();
   const router = useRouter();
   const [cookies] = useCookies(CookieNames);
@@ -135,7 +135,7 @@ const KycDetails: React.FC<OnBoardingProps> = ({ data }) => {
           <Button
             btnName={'Proceed'}
             btnType={'primary'}
-            onClick={submitHandler}
+            onClick={onSubmit || submitHandler}
             formBtn={true}
           />
         </div>

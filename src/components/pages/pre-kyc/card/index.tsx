@@ -124,15 +124,21 @@ const Card = ({ ele, onGetOtp, setPromoterData, ind, handleDigioSubmit }) => {
           ''
         )}
 
-        {ele?.digitalKycEnable &&
+        {(ele?.digitalKycEnable || ele?.manualKycEnable) &&
         !ele?.digitalKycDone &&
+        !ele?.manualKycDone &&
         ((ele?.otpVerified && ele?.ckycEnable) ||
+          (ele?.otpVerified && ele?.manualKycEnable) ||
           (!ele?.ckycEnable && !ele?.otpVerified)) ? (
           <Button
             btnName={btnName}
             btnType="primary"
             onClick={() => {
-              handleDigioSubmit(ele?.digioKycInitResponse, ele?.promoterPan);
+              handleDigioSubmit(
+                ele?.digioKycInitResponse,
+                ele?.promoterPan,
+                ele?.manualKycEnable
+              );
             }}
             className={btnClassName}
             loader={false}

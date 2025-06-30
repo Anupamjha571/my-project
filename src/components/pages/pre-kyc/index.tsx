@@ -5,6 +5,7 @@ import toast from 'react-hot-toast';
 
 import Button from '@/components/Button';
 import ContactUs from '@/components/contact-us';
+import DirectorDetailsModal from '@/components/director-details-modal';
 import Loader from '@/components/loader';
 import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
@@ -19,6 +20,7 @@ import { callFlutterHandlers } from '@/utils/helper';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 import { attachParams } from '@/utils/urlHelper';
 
+import KycDetails from '../kyc-details';
 import Card from './card';
 import VerificationModal from './verification-modal';
 
@@ -31,6 +33,7 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
   const [promoterData, setPromoterData] = useState({});
   const [btnDisable, setBtnDisable] = useState(true);
   const [info, setInfo] = useState(false);
+  const [manualKyc, setManualKyc] = useState(false);
 
   const [errorSendOtp, loaderSendOtp, sendOtpReq] = useNewHttp();
   const [errorSendReq, loader, sendPostRequest] = useNewHttp();
@@ -149,7 +152,11 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
     sendPatchRequest?.(url.href, 'PATCH', { digioRes: response }, getRes);
   };
 
-  const handleDigioSubmit = async (digioKycResponse, panNumber) => {
+  const handleDigioSubmit = async (digioKycResponse, panNumber, customKyc) => {
+    if (customKyc) {
+      setManualKyc(true);
+      return;
+    }
     if (loadingPatchReq) return;
     const { entity_id: requestId } = digioKycResponse?.access_token || {};
     const identifier = digioKycResponse?.customer_identifier;
@@ -246,6 +253,13 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
           promoterData={promoterData}
           onGetOtp={onSendOtp}
         />
+      )}
+      {manualKyc ? (
+        <DirectorDetailsModal className={''} onClose={() => {}}>
+          <KycDetails data={data} />
+        </DirectorDetailsModal>
+      ) : (
+        ''
       )}
     </div>
   );
