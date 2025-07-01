@@ -46,7 +46,7 @@ const Card = ({ ele, onGetOtp, setPromoterData, ind, handleDigioSubmit }) => {
     if (!ele?.allMatched && ele?.otpVerified && ele?.fieldSummaries?.length) {
       return 'Mismatch detected';
     }
-    if (ele?.digitalKycDone) {
+    if (ele?.digitalKycDone || ele?.manualKycDone) {
       return 'KYC done';
     }
     if (ele?.otpVerified) {
@@ -134,10 +134,12 @@ const Card = ({ ele, onGetOtp, setPromoterData, ind, handleDigioSubmit }) => {
             btnName={btnName}
             btnType="primary"
             onClick={() => {
+              setPromoterData(ele);
               handleDigioSubmit(
                 ele?.digioKycInitResponse,
                 ele?.promoterPan,
-                ele?.manualKycEnable
+                ele?.manualKycEnable,
+                ele?.manualKycDocs
               );
             }}
             className={btnClassName}

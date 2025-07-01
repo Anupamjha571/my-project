@@ -151,6 +151,7 @@ const KycDetails: React.FC<OnBoardingProps> = ({
           <Button
             btnName={'Proceed'}
             btnType={'primary'}
+            disabled={allFiles?.length !== 5}
             onClick={onSubmit || submitHandler}
             formBtn={true}
           />

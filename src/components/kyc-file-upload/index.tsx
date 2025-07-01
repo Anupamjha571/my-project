@@ -10,8 +10,8 @@ import deleteBin from '@/public/deleteBin.svg';
 import selfieFrame from '@/public/selfieFrame.svg';
 import selfieGuy from '@/public/selfieGuy.svg';
 import {
-  DELETE_DOC_URL,
-  DOC_UPLOAD_URL,
+  DELETE_DOC_URL_MANUAL_KYC,
+  DOC_UPLOAD_URL_MANUAL_KYC,
   REFRESH_TOKEN_V1,
 } from '@/utils/APIConstant';
 import { FileUploadApi } from '@/utils/apiUtils';
@@ -85,9 +85,9 @@ const KYCFileUploader = ({
   }, [allFiles]);
 
   const uploadInvoice = async (formData: FormData) => {
-    const docUploadUrl = attachParams(DOC_UPLOAD_URL, {
+    const docUploadUrl = attachParams(DOC_UPLOAD_URL_MANUAL_KYC, {
       userId: cookies?.profileId || '',
-      pageCategory: data?.payload?.page?.coategory || '',
+      pageCategory: data?.payload?.pageCategory || '',
       pan: promoterData?.promoterPan || '',
     });
     try {
@@ -223,11 +223,11 @@ const KYCFileUploader = ({
 
   const handleDelete = (e: React.SyntheticEvent) => {
     e.preventDefault();
-    if (docId && (router?.query?.userId || cookies?.profileId)) {
+    if (docId && router?.query?.profileId) {
       setLoader(true);
-      const stepUrl = attachParams(DELETE_DOC_URL, {
+      const stepUrl = attachParams(DELETE_DOC_URL_MANUAL_KYC, {
         id: docId,
-        uid: cookies?.profileId,
+        uid: cookies?.profileId || '',
         pageCategory: data?.payload?.page?.coategory || '',
         pan: promoterData?.promoterPan || '',
       });

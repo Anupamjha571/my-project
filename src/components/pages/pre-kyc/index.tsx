@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
@@ -9,6 +10,7 @@ import DirectorDetailsModal from '@/components/director-details-modal';
 import Loader from '@/components/loader';
 import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
+import CrossIcon from '@/public/cross-icon.svg';
 import {
   SEND_PROMOTER_OTP,
   UPDATE_KYC,
@@ -153,8 +155,14 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
     sendPatchRequest?.(url.href, 'PATCH', { digioRes: response }, getRes);
   };
 
-  const handleDigioSubmit = async (digioKycResponse, panNumber, customKyc) => {
+  const handleDigioSubmit = async (
+    digioKycResponse,
+    panNumber,
+    customKyc,
+    manualKycDocs
+  ) => {
     if (customKyc) {
+      setAllFiles(manualKycDocs);
       setManualKyc(true);
       return;
     }
@@ -216,26 +224,14 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
     }
   };
 
-  const onSubmitManualKyc = () => {
-    const url = attachParams(UPDATE_KYC, {
-      userId: cookies?.profileId || cookies?.userId,
-      manualKycEnable: true,
-      manualKycDone: true,
+  const onSubmitManualKyc = async () => {
+    if (allFiles?.length !== 5) return;
+    setManualKyc(false);
+    setPromoterData({});
+    await router.replace({
+      pathname: '/on-boarding',
+      query: { pageId: '' },
     });
-    const getRes = async (res: any) => {
-      if (res?.payload === 'Success') {
-        await router.replace({
-          pathname: '/on-boarding',
-          query: { pageId: '' },
-        });
-      }
-    };
-    sendPatchRequest?.(
-      url.href,
-      'PATCH',
-      { manualKycDocs: allFiles, manualKycEnable: true, manualKycDone: true },
-      getRes
-    );
   };
 
   return (
@@ -279,6 +275,20 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
       )}
       {manualKyc ? (
         <DirectorDetailsModal className={''} onClose={() => {}}>
+          <div className="mb-5 flex items-start justify-between gap-24">
+            <div className="flex flex-col gap-2">
+              <h1 className="text-2xl font-medium text-black-1000">KYC</h1>
+            </div>
+            <Image
+              src={CrossIcon}
+              alt="CrossIcon"
+              className="cursor-pointer"
+              onClick={() => {
+                setPromoterData({});
+                setManualKyc(false);
+              }}
+            />
+          </div>
           <KycDetails
             data={data}
             onSubmit={onSubmitManualKyc}
