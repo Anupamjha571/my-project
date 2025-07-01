@@ -223,12 +223,12 @@ const KYCFileUploader = ({
 
   const handleDelete = (e: React.SyntheticEvent) => {
     e.preventDefault();
-    if (docId && router?.query?.profileId) {
+    if (docId) {
       setLoader(true);
       const stepUrl = attachParams(DELETE_DOC_URL_MANUAL_KYC, {
         id: docId,
         uid: cookies?.profileId || '',
-        pageCategory: data?.payload?.page?.coategory || '',
+        pageCategory: data?.payload?.pageCategory || '',
         pan: promoterData?.promoterPan || '',
       });
 
