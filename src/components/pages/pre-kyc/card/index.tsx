@@ -28,7 +28,7 @@ const MismatchDetails: React.FC<MismatchDetailsProps> = ({ data }) => (
 
 const Card = ({ ele, onGetOtp, setPromoterData, ind, handleDigioSubmit }) => {
   const className = `rounded-md border border-solid px-2 py-1 text-xxs font-normal ${
-    ele?.otpVerified
+    ele?.otpVerified || ele?.digitalKycDone || ele?.manualKycDone
       ? 'text-green-c2 border-green-c2'
       : 'text-yellow-c5 border-yellow-c5'
   } ${
