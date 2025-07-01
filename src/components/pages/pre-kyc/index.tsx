@@ -34,6 +34,7 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
   const [btnDisable, setBtnDisable] = useState(true);
   const [info, setInfo] = useState(false);
   const [manualKyc, setManualKyc] = useState(false);
+  const [allFiles, setAllFiles] = useState([]);
 
   const [errorSendOtp, loaderSendOtp, sendOtpReq] = useNewHttp();
   const [errorSendReq, loader, sendPostRequest] = useNewHttp();
@@ -215,6 +216,28 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
     }
   };
 
+  const onSubmitManualKyc = () => {
+    const url = attachParams(UPDATE_KYC, {
+      userId: cookies?.profileId || cookies?.userId,
+      manualKycEnable: true,
+      manualKycDone: true,
+    });
+    const getRes = async (res: any) => {
+      if (res?.payload === 'Success') {
+        await router.replace({
+          pathname: '/on-boarding',
+          query: { pageId: '' },
+        });
+      }
+    };
+    sendPatchRequest?.(
+      url.href,
+      'PATCH',
+      { manualKycDocs: allFiles, manualKycEnable: true, manualKycDone: true },
+      getRes
+    );
+  };
+
   return (
     <div className="relative pb-20 sm:pb-10">
       {loading && (
@@ -256,7 +279,13 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
       )}
       {manualKyc ? (
         <DirectorDetailsModal className={''} onClose={() => {}}>
-          <KycDetails data={data} />
+          <KycDetails
+            data={data}
+            onSubmit={onSubmitManualKyc}
+            promoterData={promoterData}
+            allFiles={allFiles}
+            setAllFiles={setAllFiles}
+          />
         </DirectorDetailsModal>
       ) : (
         ''

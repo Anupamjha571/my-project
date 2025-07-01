@@ -12,12 +12,18 @@ import { USER_PROFILE_SAVE } from '@/utils/APIConstant';
 import { CookieNames, KycConstantTest } from '@/utils/constants';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 
-const KycDetails: React.FC<OnBoardingProps> = ({ data, onSubmit }) => {
+const KycDetails: React.FC<OnBoardingProps> = ({
+  data,
+  onSubmit,
+  promoterData,
+  allFiles,
+  setAllFiles,
+}) => {
   const { isDesktopView } = useWindowDimensions();
   const router = useRouter();
   const [cookies] = useCookies(CookieNames);
   const [errors, setErrors] = useState<string[]>(KycConstantTest.Required_doc);
-  const [allFiles, setAllFiles] = useState([]);
+  // const [allFiles, setAllFiles] = useState([]);
   const [errorSendReq, loader, sendPostRequest] = useNewHttp();
   const [error, setError] = useState('');
 
@@ -77,6 +83,8 @@ const KycDetails: React.FC<OnBoardingProps> = ({ data, onSubmit }) => {
             errors={errors}
             setErrors={setErrors}
             placeholderText="Front side of PAN"
+            data={data}
+            promoterData={promoterData}
           />
           <KYCFileUploader
             setAllFiles={setAllFiles}
@@ -86,6 +94,8 @@ const KycDetails: React.FC<OnBoardingProps> = ({ data, onSubmit }) => {
             errors={errors}
             setErrors={setErrors}
             placeholderText="Back side of PAN"
+            data={data}
+            promoterData={promoterData}
           />
         </div>
 
@@ -104,6 +114,8 @@ const KycDetails: React.FC<OnBoardingProps> = ({ data, onSubmit }) => {
             errors={errors}
             setErrors={setErrors}
             placeholderText="Front side of aadhar"
+            data={data}
+            promoterData={promoterData}
           />
           <KYCFileUploader
             setAllFiles={setAllFiles}
@@ -113,6 +125,8 @@ const KycDetails: React.FC<OnBoardingProps> = ({ data, onSubmit }) => {
             errors={errors}
             placeholderText="Back side of aadhar"
             setErrors={setErrors}
+            data={data}
+            promoterData={promoterData}
           />
         </div>
 
@@ -129,6 +143,8 @@ const KycDetails: React.FC<OnBoardingProps> = ({ data, onSubmit }) => {
           isDesktopView={isDesktopView}
           errors={errors}
           setErrors={setErrors}
+          data={data}
+          promoterData={promoterData}
         />
         {error ? <p className="text-xs text-red-100">{error}</p> : null}
         <div className="float-right mt-4 pb-20">

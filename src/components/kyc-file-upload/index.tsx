@@ -43,6 +43,8 @@ const KYCFileUploader = ({
   errors,
   placeholderText2,
   setErrors,
+  data,
+  promoterData,
 }: KYCFileUploaderProps) => {
   const router = useRouter();
   const [cookies, setCookie, removeCookie] = useCookies(CookieNames);
@@ -85,6 +87,8 @@ const KYCFileUploader = ({
   const uploadInvoice = async (formData: FormData) => {
     const docUploadUrl = attachParams(DOC_UPLOAD_URL, {
       userId: cookies?.profileId || '',
+      pageCategory: data?.payload?.page?.coategory || '',
+      pan: promoterData?.promoterPan || '',
     });
     try {
       const makeRequest = async (authToken?: string | null) => {
@@ -224,6 +228,8 @@ const KYCFileUploader = ({
       const stepUrl = attachParams(DELETE_DOC_URL, {
         id: docId,
         uid: cookies?.profileId,
+        pageCategory: data?.payload?.page?.coategory || '',
+        pan: promoterData?.promoterPan || '',
       });
 
       sendDeleteReq?.(stepUrl.href, 'DELETE', null, getRes);
