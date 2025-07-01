@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
@@ -5,9 +6,11 @@ import toast from 'react-hot-toast';
 
 import Button from '@/components/Button';
 import ContactUs from '@/components/contact-us';
+import DirectorDetailsModal from '@/components/director-details-modal';
 import Loader from '@/components/loader';
 import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
+import CrossIcon from '@/public/cross-icon.svg';
 import {
   SEND_PROMOTER_OTP,
   UPDATE_KYC,
@@ -19,6 +22,7 @@ import { callFlutterHandlers } from '@/utils/helper';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 import { attachParams } from '@/utils/urlHelper';
 
+import KycDetails from '../kyc-details';
 import Card from './card';
 import VerificationModal from './verification-modal';
 
@@ -31,6 +35,8 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
   const [promoterData, setPromoterData] = useState({});
   const [btnDisable, setBtnDisable] = useState(true);
   const [info, setInfo] = useState(false);
+  const [manualKyc, setManualKyc] = useState(false);
+  const [allFiles, setAllFiles] = useState([]);
 
   const [errorSendOtp, loaderSendOtp, sendOtpReq] = useNewHttp();
   const [errorSendReq, loader, sendPostRequest] = useNewHttp();
@@ -56,7 +62,7 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
     const anyNotMatched = pages.some((p) => p.allMatched === false);
 
     setInfo(allOtpVerified && anyNotMatched);
-    setBtnDisable(!pages.every((p) => p?.digitalKycDone));
+    setBtnDisable(!pages.every((p) => p?.digitalKycDone || p?.manualKycDone));
   }, [data?.payload?.staticPageRes]);
 
   const getPostRes = async (res: any) => {
@@ -149,7 +155,17 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
     sendPatchRequest?.(url.href, 'PATCH', { digioRes: response }, getRes);
   };
 
-  const handleDigioSubmit = async (digioKycResponse, panNumber) => {
+  const handleDigioSubmit = async (
+    digioKycResponse,
+    panNumber,
+    customKyc,
+    manualKycDocs
+  ) => {
+    if (customKyc) {
+      setAllFiles(manualKycDocs || []);
+      setManualKyc(true);
+      return;
+    }
     if (loadingPatchReq) return;
     const { entity_id: requestId } = digioKycResponse?.access_token || {};
     const identifier = digioKycResponse?.customer_identifier;
@@ -208,6 +224,17 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
     }
   };
 
+  const onSubmitManualKyc = async () => {
+    if (allFiles?.length !== 5) return;
+    setManualKyc(false);
+    setPromoterData({});
+    setAllFiles([]);
+    await router.replace({
+      pathname: '/on-boarding',
+      query: { pageId: '' },
+    });
+  };
+
   return (
     <div className="relative pb-20 sm:pb-10">
       {loading && (
@@ -246,6 +273,34 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
           promoterData={promoterData}
           onGetOtp={onSendOtp}
         />
+      )}
+      {manualKyc ? (
+        <DirectorDetailsModal className={''} onClose={() => {}}>
+          <div className="mb-5 flex items-start justify-between gap-24">
+            <div className="flex flex-col gap-2">
+              <h1 className="text-2xl font-medium text-black-1000">KYC</h1>
+            </div>
+            <Image
+              src={CrossIcon}
+              alt="CrossIcon"
+              className="cursor-pointer"
+              onClick={async () => {
+                await router.replace('/on-boarding');
+                setPromoterData({});
+                setManualKyc(false);
+              }}
+            />
+          </div>
+          <KycDetails
+            data={data}
+            onSubmit={onSubmitManualKyc}
+            promoterData={promoterData}
+            allFiles={allFiles}
+            setAllFiles={setAllFiles}
+          />
+        </DirectorDetailsModal>
+      ) : (
+        ''
       )}
     </div>
   );

@@ -21,7 +21,9 @@ export const CHECK_ACCOUNT_V2 = `${process.env.NEXT_PUBLIC_AUTH}/account`;
 export const CHECK_ACCOUNT = `${process.env.NEXT_PUBLIC_AUTH_V1}/account`;
 export const NET_BANKING = `${process.env.NEXT_PUBLIC_UNDERWRITING_V1}/underwriting/bank-statement?userId=`;
 export const DOC_UPLOAD_URL = `${process.env.NEXT_PUBLIC_USER_V1}/user/document/upload`;
+export const DOC_UPLOAD_URL_MANUAL_KYC = `${process.env.NEXT_PUBLIC_USER_V1}/user/document/upload/profile/stage`;
 export const DELETE_DOC_URL = `${process.env.NEXT_PUBLIC_USER_V1}/user/document`;
+export const DELETE_DOC_URL_MANUAL_KYC = `${process.env.NEXT_PUBLIC_USER_V1}/user/document/profile/stage`;
 export const SUBMIT_ITR_FORM = `${process.env.NEXT_PUBLIC_UNDERWRITING_V1}/underwriting/scoreme/report`;
 export const GST_ANALYSIS = `${process.env.NEXT_PUBLIC_UNDERWRITING_V1}/underwriting/scoreme`;
 export const UPDATE_LOI_STATUS = `${process.env.NEXT_PUBLIC_USER_V1}/user/loi`;
@@ -41,6 +43,7 @@ export const VALIDATE_PAN = `${MASTER_CONFIG_V1}/kyc/validate/pan`;
 export const MASTER_BANK_V1 = `${MASTER_CONFIG_V1}/kyc/validate/bank`;
 export const VALIDATE_IFSC_V1 = `${MASTER_CONFIG_V1}/kyc/validate/ifsc?ifsc=`;
 export const UPDATE_KYC = `${process.env.NEXT_PUBLIC_USER_V1}/user/kyc/digio/workflow`;
+export const MANUAL_KYC_UPDATE = `${LEAD_SERVICE}/promoter/ckyc/digital/kyc`;
 
 export const GET_BANK_DETAILS = `${process.env.NEXT_PUBLIC_ACCOUNT_V1}/account/bank/`;
 export const ALL_PRODUCTS = `${LEAD_SERVICE}/dashboard/product`;
