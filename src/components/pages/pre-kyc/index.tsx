@@ -144,6 +144,7 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
       success,
       kid: digioKycResponse?.access_token?.entity_id,
       pan: panNumber || '',
+      type: 'digital',
     });
     const getRes = async (res: any) => {
       if (res?.payload === 'Success') {
