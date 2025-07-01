@@ -256,7 +256,9 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
             />
           ))}
         </div>
+
         {info && <ContactUs />}
+
         <Button
           btnName={!info ? 'Proceed' : 'Go To Dashboard'}
           btnType="primary"
@@ -266,6 +268,7 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
           disabled={btnDisable}
         />
       </div>
+
       {modal && (
         <VerificationModal
           onSubmit={onVerifyOtpReq}
@@ -275,6 +278,7 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
           onGetOtp={onSendOtp}
         />
       )}
+
       {manualKyc ? (
         <DirectorDetailsModal className={''} onClose={() => {}}>
           <div className="mb-5 flex items-start justify-between gap-24">
