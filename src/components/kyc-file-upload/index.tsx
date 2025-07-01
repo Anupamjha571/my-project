@@ -74,7 +74,7 @@ const KYCFileUploader = ({
   useEffect(() => {
     function prefillDoc() {
       allFiles?.forEach((element) => {
-        if (element?.docType === docType) {
+        if (element?.docType === docType || element?.documentType === docType) {
           setImagePreview(element.url);
           setDocId(element.id);
           setFileName(element?.name);

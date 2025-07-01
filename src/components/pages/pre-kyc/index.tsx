@@ -162,7 +162,7 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
     manualKycDocs
   ) => {
     if (customKyc) {
-      setAllFiles(manualKycDocs);
+      setAllFiles(manualKycDocs || []);
       setManualKyc(true);
       return;
     }
@@ -228,6 +228,7 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
     if (allFiles?.length !== 5) return;
     setManualKyc(false);
     setPromoterData({});
+    setAllFiles([]);
     await router.replace({
       pathname: '/on-boarding',
       query: { pageId: '' },
@@ -283,7 +284,8 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
               src={CrossIcon}
               alt="CrossIcon"
               className="cursor-pointer"
-              onClick={() => {
+              onClick={async () => {
+                await router.replace('/on-boarding');
                 setPromoterData({});
                 setManualKyc(false);
               }}
