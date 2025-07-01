@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
@@ -280,16 +281,19 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
             <div className="flex flex-col gap-2">
               <h1 className="text-2xl font-medium text-black-1000">KYC</h1>
             </div>
-            <Image
-              src={CrossIcon}
-              alt="CrossIcon"
-              className="cursor-pointer"
+            <Link
+              href={'/on-boarding'}
               onClick={async () => {
-                await router.replace('/on-boarding');
                 setPromoterData({});
                 setManualKyc(false);
               }}
-            />
+            >
+              <Image
+                src={CrossIcon}
+                alt="CrossIcon"
+                className="cursor-pointer"
+              />
+            </Link>
           </div>
           <KycDetails
             data={data}
