@@ -157,12 +157,15 @@ export interface OnBoardingProps {
         otpVerified: boolean;
         otpSent: boolean;
         allMatched: boolean;
+        digitalKycDone: boolean;
+        manualKycDone: boolean;
       }[];
       profileId: string;
       product: string;
       allowSkip: boolean;
     };
   };
+  onSubmit?: (() => void) | undefined;
 }
 
 export interface AvaliableProductTypes {

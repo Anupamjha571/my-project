@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import React, { useState } from 'react';
 import { useCookies } from 'react-cookie';
@@ -42,12 +43,13 @@ const Header = () => {
       style={{ boxShadow: '0px 0px 11.7px 0px #E2EEFF' }}
     >
       <div className="m-auto flex  w-full max-w-[1529px] justify-between">
-        <Image
-          src={KredmintLogo}
-          alt="KredmintLogo"
-          className="cursor-pointer"
-          onClick={() => router.push('/')}
-        />
+        <Link href={'/'} className="flex">
+          <Image
+            src={KredmintLogo}
+            alt="KredmintLogo"
+            className="cursor-pointer"
+          />
+        </Link>
         <div
           className="relative flex items-center gap-2"
           onMouseEnter={() => setShowTooltip(true)}

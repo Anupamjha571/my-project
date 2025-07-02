@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
+import toast from 'react-hot-toast';
 
 import useNewHttp from '@/hooks/useNewHttp';
 import { CREATE_PROFILE } from '@/utils/APIConstant';
@@ -45,6 +46,7 @@ const AvaliableProductcard: React.FC<AvaliableProductTypes> = ({
   }, [avaliableProducts]);
 
   async function getProfileRes(data) {
+    if (data?.errorMessage) toast.error(data?.errorMessage);
     if (data?.payload) {
       setCookie('profileId', data?.payload, { path: '/' });
       await router.push('/on-boarding');
