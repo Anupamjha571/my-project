@@ -3,6 +3,8 @@ import router from 'next/router';
 import type { ReactNode } from 'react';
 import React from 'react';
 
+import CreditScoreFooter from '@/components/credit-score/CreditScoreFooter';
+
 interface DetailsTemplateProps {
   heading: string;
   children: ReactNode;
@@ -12,6 +14,10 @@ interface DetailsTemplateProps {
   onClick?: any;
   headingClass?: string;
   notShowGlobalTemp?: boolean;
+  creditScore?: boolean;
+  paddingX?: string;
+  paddingY?: string;
+  headerBottomMargin?: string;
 }
 
 const DetailsTemplate = ({
@@ -23,8 +29,12 @@ const DetailsTemplate = ({
   onClick,
   headingClass,
   notShowGlobalTemp,
+  creditScore,
+  paddingX,
+  paddingY,
+  headerBottomMargin,
 }: DetailsTemplateProps) => {
-  if (!!notShowGlobalTemp) {
+  if (notShowGlobalTemp) {
     return (
       <div className={`h-full px-4 py-3 ${childrenClass || ''}`}>
         {children}
@@ -32,19 +42,20 @@ const DetailsTemplate = ({
     );
   }
   return (
-    <div className={` ${className || 'overflow-auto'} h-[100dvh]`}>
+    <div className={` ${className || 'overflow-auto'} h-dvh`}>
       <div
-        className={`mb-5 flex items-start gap-5 px-4 py-3 shadow-md ${
-          img ? 'justify-between' : null
-        }`}
+        className={`sticky top-0 z-50 ${headerBottomMargin || 'mb-5'} 
+         flex items-start gap-5 bg-white-0 px-4 py-3 shadow-md ${
+           img ? 'justify-between' : null
+         }`}
       >
-        <div className='flex gap-3 items-center'>
-          <div className='w-6'>
+        <div className="flex items-center gap-3">
+          <div className="w-6">
             <img
               onClick={() => (onClick ? onClick() : router.back())}
-              className='cursor-pointer'
-              src='/arrowLeft.svg'
-              alt='go back'
+              className="cursor-pointer"
+              src="/arrowLeft.svg"
+              alt="go back"
             />
           </div>
           <h3 className={`text-base font-semibold ${headingClass || ''}`}>
@@ -52,11 +63,20 @@ const DetailsTemplate = ({
           </h3>
         </div>
         {img ? (
-          <Image src={img} alt='img' className='h-[25.8px] w-16 object-cover' />
+          <Image src={img} alt="img" className="h-[25.8px] w-16 object-cover" />
         ) : null}
       </div>
-      <div className={`h-full px-4 py-3 ${childrenClass || ''}`}>
+      <div
+        className={`h-fit  ${paddingX || 'px-4'} ${paddingY || 'py-3'} ${
+          childrenClass || ''
+        }`}
+      >
         {children}
+        {creditScore && (
+          <div className="mt-10">
+            <CreditScoreFooter />
+          </div>
+        )}
       </div>
     </div>
   );

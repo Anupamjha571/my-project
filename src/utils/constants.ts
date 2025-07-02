@@ -1328,3 +1328,53 @@ export const WhatsNewConstants = [
 
 export const DemoLogo =
   'https://kredmint-public.s3.ap-south-1.amazonaws.com/brand_logo/Zambar';
+export const CreditScoreFields = [
+  {
+    label: 'Full Name',
+    type: 'text',
+    inputType: 'text',
+    id: 'fullName',
+    placeholder: 'Enter full name',
+    form: {
+      required: 'Full number is required',
+    },
+    span: 'one',
+  },
+  {
+    label: 'PAN',
+    type: 'text',
+    inputType: 'text',
+    id: 'pan',
+    placeholder: 'PAN',
+    max: 10,
+    form: {
+      required: 'PAN number is required',
+      minLength: { value: 10, message: 'PAN number must have 10 characters' },
+      maxLength: { value: 10, message: 'PAN number must have 10 characters' },
+    },
+    span: 'two',
+  },
+  {
+    label: 'DOB as per PAN',
+    type: 'date',
+    inputType: 'date',
+    id: 'dob',
+    placeholder: 'DOB as per PAN',
+    form: {
+      required: 'DOB is required',
+    },
+    span: 'two',
+  },
+  {
+    label:
+      'I agree to terms & conditions and authorize Kredmint Technologies to access credit report from credit bureau',
+    type: 'checkbox',
+    inputType: 'checkbox',
+    id: 'gstCheckbox',
+    placeholder: 'GST number',
+    form: {
+      required: false,
+    },
+    span: 'one',
+  },
+];

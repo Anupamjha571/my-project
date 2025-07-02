@@ -2,6 +2,7 @@ const MASTER_CONFIG = `${process.env.NEXT_PUBLIC_MASTER_CONFIG}/`;
 const LEAD_SERVICE = `${process.env.NEXT_PUBLIC_LEAD}/lead`;
 const AUTH_SERVICE = `${process.env.NEXT_PUBLIC_AUTH}/auth`;
 const MASTER_CONFIG_V1 = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}`;
+const UNDERWRITING = `${process.env.NEXT_PUBLIC_UNDERWRITING}`;
 
 export const did = '05080095516537368704280141537360914412301670571511763';
 export const bn = '123';
@@ -87,3 +88,4 @@ export const NOTIFICATION_LEADS = `${process.env.NEXT_PUBLIC_LEAD}/lead/notifica
 
 export const GET_COUPONS_OFFERS = `${MASTER_CONFIG_V1}/coupon/promocode/offers`;
 export const GET_COUPONS_DISCOUNT = `${MASTER_CONFIG_V1}/coupon/promocode`;
+export const GET_CIBIL = `${UNDERWRITING}/underwriting/cibil/soft/cibil/`;

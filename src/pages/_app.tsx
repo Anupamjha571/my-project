@@ -11,6 +11,7 @@ import { useEffect, useMemo } from 'react';
 import { Toaster } from 'react-hot-toast';
 import { QueryClient, QueryClientProvider } from 'react-query';
 
+import { CibilProvider } from '@/context/CibilContext';
 import { DetailsProvide } from '@/context/DetailsContext';
 import { SidebarDataProvider } from '@/context/SidebarDataContext';
 import useDisableRightClick from '@/hooks/useDisableRightClick';
@@ -64,42 +65,44 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
                 `}
       </Script>
       <QueryClientProvider client={queryClient}>
-        <NextTopLoader />
-        <DetailsProvide>
-          {isDesktopView ? (
-            <div className="relative hidden sm:block">
-              {isStepperRoute ? (
-                getOnBoardingLayout(<Component {...pageProps} />)
-              ) : (
+        <CibilProvider>
+          <NextTopLoader />
+          <DetailsProvide>
+            {isDesktopView ? (
+              <div className="relative hidden sm:block">
+                {isStepperRoute ? (
+                  getOnBoardingLayout(<Component {...pageProps} />)
+                ) : (
+                  <Component {...pageProps} />
+                )}
+              </div>
+            ) : (
+              <div className="block sm:hidden">
                 <Component {...pageProps} />
-              )}
-            </div>
-          ) : (
-            <div className="block sm:hidden">
-              <Component {...pageProps} />
-            </div>
-          )}
-        </DetailsProvide>
-        <Toaster
-          position="top-right"
-          toastOptions={{
-            success: {
-              style: {
-                background: 'green',
-                color: 'white',
+              </div>
+            )}
+          </DetailsProvide>
+          <Toaster
+            position="top-right"
+            toastOptions={{
+              success: {
+                style: {
+                  background: 'green',
+                  color: 'white',
+                },
               },
-            },
-            error: {
-              style: {
-                background: 'red',
-                color: 'white',
+              error: {
+                style: {
+                  background: 'red',
+                  color: 'white',
+                },
               },
-            },
-          }}
-        />
+            }}
+          />
 
-        <Script src="https://checkout.razorpay.com/v1/checkout.js" />
-        {/* <Script src='https://sdk.cashfree.com/js/v3/cashfree.js' /> */}
+          <Script src="https://checkout.razorpay.com/v1/checkout.js" />
+          {/* <Script src='https://sdk.cashfree.com/js/v3/cashfree.js' /> */}
+        </CibilProvider>
       </QueryClientProvider>
     </>
   );
