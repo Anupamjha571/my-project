@@ -198,14 +198,14 @@ const ProductDetails = () => {
 
   const fetchPageData = async (view: string) => {
     return FetchApi(
-      `${HOME_PAGE_LAYOUT}/type?type=${router?.query?.productId}`,
+      `${HOME_PAGE_LAYOUT}?type=${router?.query?.productId}`,
       'GET',
       {
         Authorization: `Bearer ${cookies?.token}`,
         os: view === 'true' ? 'WEB' : 'MWEB',
         // dt: view === 'true' ? 'BROWSER' : 'MOBILE',
         dt: 'BROWSER',
-        bn: '3',
+        bn: isDesktopView ? '2' : '1',
       }
     );
   };
