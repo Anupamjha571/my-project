@@ -207,6 +207,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         route: context.query?.route || '/',
         source: context.query?.source || '/',
         mobile: context.query?.mobile || '',
+        accountId: context.query?.accountId || '',
       },
     };
   }
