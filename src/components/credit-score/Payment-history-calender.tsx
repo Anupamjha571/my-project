@@ -62,12 +62,12 @@ function PaymentHistoryCalender({ chartData }) {
             (month) => month?.startsWith('000') || month?.startsWith('XXX')
           )?.length
       )
-      ?.reduce((acc, curr) => acc + curr);
+      ?.reduce((acc, curr) => acc + curr, 0);
   const totalNotIncludeMonths =
     data?.length > 0 &&
     data
       ?.map((d) => d.months?.filter((month) => month === '')?.length)
-      ?.reduce((acc, curr) => acc + curr);
+      ?.reduce((acc, curr) => acc + curr, 0);
   const totalDelayed =
     data?.length * 12 - (totalNotIncludeMonths + totalOnTime);
 
