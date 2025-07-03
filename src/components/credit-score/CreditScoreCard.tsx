@@ -17,7 +17,7 @@ const CreditScoreCard: React.FC<CardProps> = ({
   paymentStats,
 }) => {
   return (
-    <div className="flex flex-col items-center justify-center gap-3 rounded-md bg-white-0 p-4">
+    <div className="flex flex-col items-center justify-center gap-3 rounded-xl bg-white-0 p-4">
       <div className="text-center">
         <h1 className="text-base font-semibold text-blue-950">{`Hi, ${TitleCaseCapitalize(
           name
@@ -28,14 +28,14 @@ const CreditScoreCard: React.FC<CardProps> = ({
       </div>
       <Guage value={scores ? scores[0]?.value : 0} />
       <h3 className="rounded-md bg-blue-50 px-2 py-1 text-center text-xxs font-normal text-blue-950 opacity-60">
-        Refresh after 24hrs
+        Recheck available after 24 hrs
       </h3>
       <div className="flex w-full items-center justify-between">
         {paymentStats?.map((stat: any, i: number) => (
           <div key={i} className="flex flex-col items-center gap-1">
             <Image src={stat?.img} alt={'check-mark'} />
             <h1 className="text-xs font-medium text-blue-950 opacity-60">
-              {stat?.label || '---'}
+              {stat?.label}
             </h1>
             <h1 className="text-xs font-medium text-blue-950">
               {stat?.value ?? ''}

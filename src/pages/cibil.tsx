@@ -1,10 +1,12 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 
 import CreditScoreForm from '@/components/credit-score/CreditScoreForm';
 import DetailsTemplate from '@/templates/DetailsTemplate';
 
 const Cibil = () => {
-  // localStorage.removeItem('cibilData');
+  useEffect(() => {
+    localStorage.removeItem('cibilData');
+  }, []);
   return (
     <DetailsTemplate
       heading={'Credit score'}

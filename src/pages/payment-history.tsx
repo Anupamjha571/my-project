@@ -1,6 +1,5 @@
 /* eslint-disable no-nested-ternary */
-import router from 'next/router';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 
 import BottomSheet from '@/components/bottomSheet';
 import CreditCard from '@/components/credit-score/CreditCard';
@@ -11,56 +10,165 @@ import { useCibil } from '@/context/CibilContext';
 import CreditCardSvg from '@/public/credit-card.svg';
 import DetailsTemplate from '@/templates/DetailsTemplate';
 import { TitleCaseCapitalize } from '@/utils/helper';
+type StatItem = {
+  id: string;
+  label: string;
+  value: string | number;
+};
 
+type CreditCardData = {
+  heading: string;
+  subHeading: string;
+  status: string;
+  stats: StatItem[];
+};
+type BottomSheetData = {
+  acctType: string;
+  creditGrantor?: string;
+  accountStatus?: string;
+  paymentStartDt?: string;
+  closedDt?: string;
+  creditLimit?: number;
+  currentBal?: number;
+  paymentHistory?: [];
+};
 const PaymentHistoryPage = () => {
   const [bottomSheet, setBottomSheet] = useState(false);
-  const [bottomSheetData, setBottomSheetData] = useState(null);
+  const [bottomSheetData, setBottomSheetData] =
+    useState<BottomSheetData | null>(null);
 
   const { cibilData } = useCibil();
-  useEffect(() => {
-    if (!cibilData) {
-      router.replace('/cibil');
-    }
-  }, [cibilData]);
+  // useEffect(() => {
+  //   if (!cibilData) {
+  //     router.replace('/cibil');
+  //   }
+  // }, [cibilData]);
 
-  if (!cibilData) return null;
-  const activeListData = cibilData?.accountTradeLines
-    ?.filter((item) => item?.accountStatus === 'Active')
-    .map((ele) => {
-      return {
-        id: 1,
-        label: TitleCaseCapitalize(ele?.acctType) || '---',
-        subLabel: TitleCaseCapitalize(ele?.creditGrantor),
-        img: CreditCardSvg,
-        onClick: () => {
-          setBottomSheet(true);
-          setBottomSheetData(ele);
-        },
-      };
-    });
+  if (!cibilData)
+    return (
+      <div className="flex h-screen w-full items-center justify-center">
+        No data found!
+      </div>
+    );
+  const activeListData =
+    cibilData?.accountTradeLines &&
+    cibilData?.accountTradeLines
+      ?.filter((item: any) => item?.accountStatus === 'Active')
+      .map((ele: any) => {
+        return {
+          id: 1,
+          label: TitleCaseCapitalize(ele?.acctType),
+          subLabel: TitleCaseCapitalize(ele?.creditGrantor),
+          img: CreditCardSvg,
+          onClick: () => {
+            setBottomSheet(true);
+            setBottomSheetData(ele);
+          },
+        };
+      });
 
-  const closedListData = cibilData?.accountTradeLines
-    ?.filter((item) => item?.accountStatus === 'Closed')
-    .map((ele) => {
-      return {
-        id: 1,
-        label: TitleCaseCapitalize(ele?.acctType) || '---',
-        subLabel: TitleCaseCapitalize(ele?.creditGrantor),
-        img: CreditCardSvg,
-        onClick: () => {
-          setBottomSheet(true);
-          setBottomSheetData(ele);
-        },
-      };
-    });
+  const closedListData =
+    cibilData?.accountTradeLines &&
+    cibilData?.accountTradeLines
+      ?.filter((item: any) => item?.accountStatus === 'Closed')
+      .map((ele: any) => {
+        return {
+          id: 1,
+          label: TitleCaseCapitalize(ele?.acctType),
+          subLabel: TitleCaseCapitalize(ele?.creditGrantor),
+          img: CreditCardSvg,
+          onClick: () => {
+            setBottomSheet(true);
+            setBottomSheetData(ele);
+          },
+        };
+      });
 
-  const score = cibilData.totalInstallments - cibilData.bouncedDpds;
-  const statusStyle =
-    score < 3
-      ? 'bg-green-50 text-green-700 outline-green-600'
-      : score < 6
-      ? 'bg-yellow-0 text-yellow-900 outline-yellow-600'
-      : 'bg-red-50 text-amber-800 outline-red-600';
+  const successfullPayments = () => {
+    if (
+      typeof cibilData.totalInstallments !== 'number' ||
+      typeof cibilData.bouncedDpds !== 'number'
+    )
+      return '-';
+    return cibilData.totalInstallments - cibilData.bouncedDpds;
+  };
+
+  const stats = [
+    {
+      label:
+        cibilData?.bouncedDpds === cibilData?.totalInstallments
+          ? 'No late payments'
+          : 'Total payments',
+      value: `${successfullPayments()} / ${cibilData?.totalInstallments}`,
+    },
+    {
+      label: 'Delayed payments',
+      value: cibilData?.bouncedDpds ?? '-',
+    },
+  ];
+
+  const repaymentStatus = (totalInstallments: number, bouncedDpds: number) => {
+    const isValid =
+      typeof totalInstallments === 'number' &&
+      typeof bouncedDpds === 'number' &&
+      totalInstallments > 0;
+
+    if (!isValid) return '-';
+    const successRatio = (totalInstallments - bouncedDpds) / totalInstallments;
+
+    return successRatio >= 0.95
+      ? {
+          status: 'Excellent',
+          style: 'bg-green-50 text-green-700 outline-green-600',
+        }
+      : successRatio >= 0.8
+      ? {
+          status: 'Average',
+          style: 'bg-yellow-50 text-yellow-900 outline-yellow-600',
+        }
+      : {
+          status: 'Poor',
+          style: 'bg-red-50 text-amber-800 outline-red-600',
+        };
+  };
+
+  const creditCardData: CreditCardData = {
+    heading: TitleCaseCapitalize(bottomSheetData?.acctType || ''),
+    subHeading: TitleCaseCapitalize(bottomSheetData?.creditGrantor || ''),
+    status: bottomSheetData?.accountStatus || '-',
+    stats: bottomSheetData
+      ? [
+          {
+            id: '1',
+            label: 'Start date',
+            value: bottomSheetData.paymentStartDt || '-',
+          },
+          {
+            id: '2',
+            label: 'End date',
+            value: bottomSheetData.closedDt || '-',
+          },
+          {
+            id: '3',
+            label: 'Credit limit',
+            value:
+              typeof bottomSheetData.creditLimit === 'number'
+                ? bottomSheetData.creditLimit
+                : '-',
+          },
+          {
+            id: '4',
+            label: 'Used limit',
+            value:
+              typeof bottomSheetData.creditLimit === 'number' &&
+              typeof bottomSheetData.currentBal === 'number'
+                ? bottomSheetData.creditLimit - bottomSheetData.currentBal
+                : '-',
+          },
+        ]
+      : [],
+  };
+
   return (
     <DetailsTemplate
       heading="Payment history"
@@ -71,33 +179,33 @@ const PaymentHistoryPage = () => {
         <div className="flex flex-col gap-7">
           <SummaryCard
             heading={'Overall payment history'}
-            status={score < 3 ? 'Excellent' : score < 6 ? 'Avarage' : 'Poor'}
-            statusStyle={statusStyle}
-            stats={[
-              {
-                label:
-                  cibilData?.bouncedDpds === cibilData?.totalInstallments
-                    ? 'No late payments'
-                    : 'Total payments',
-                value: `${score} / ${cibilData?.totalInstallments}`,
-              },
-              {
-                label: 'Delayed payments',
-                value: cibilData?.bouncedDpds || '---',
-              },
-            ]}
+            status={
+              repaymentStatus(
+                cibilData.totalInstallments,
+                cibilData.bouncedDpds
+              )?.status
+            }
+            statusStyle={
+              repaymentStatus(
+                cibilData.totalInstallments,
+                cibilData.bouncedDpds
+              )?.style
+            }
+            stats={stats}
           />
           <KeyFactor heading={'Active accounts'} listData={activeListData} />
           <KeyFactor heading={'Closed accounts'} listData={closedListData} />
         </div>
 
-        {bottomSheet && (
+        {bottomSheet && bottomSheetData ? (
           <>
             <div className="fixed inset-0 bg-black-10 bg-opacity-50" />
             <div className="fixed bottom-0 left-0 z-50 w-full">
               <BottomSheet
                 heading={
-                  TitleCaseCapitalize(bottomSheetData?.acctType) || '---'
+                  (bottomSheetData &&
+                    TitleCaseCapitalize(bottomSheetData.acctType)) ||
+                  '-'
                 }
                 toggleSupplierModal={() => {
                   setBottomSheet(false);
@@ -105,39 +213,9 @@ const PaymentHistoryPage = () => {
                 }}
               >
                 <CreditCard
-                  data={{
-                    heading: TitleCaseCapitalize(bottomSheetData?.acctType),
-                    subHeading: TitleCaseCapitalize(
-                      bottomSheetData?.creditGrantor
-                    ),
-                    status: bottomSheetData?.accountStatus,
-                    stats: [
-                      {
-                        id: '1',
-                        label: 'Start date',
-                        value: bottomSheetData?.acctStartDate || '---',
-                      },
-                      {
-                        id: 2,
-                        label: 'End date',
-                        value: bottomSheetData?.closedDt || '---',
-                      },
-                      {
-                        id: 3,
-                        label: 'Credit limit',
-                        value: bottomSheetData?.creditLimit,
-                      },
-                      {
-                        id: 4,
-                        label: 'Used limit',
-                        value:
-                          bottomSheetData.currentBal -
-                            bottomSheetData.creditLimit || '---',
-                      },
-                    ],
-                  }}
+                  data={creditCardData}
                   statusStyle={
-                    bottomSheetData?.accountStatus === 'Active'
+                    bottomSheetData.accountStatus === 'Active'
                       ? 'bg-green-50 text-green-800 outline-green-600'
                       : 'bg-red-50 text-amber-800 outline-red-600'
                   }
@@ -148,13 +226,32 @@ const PaymentHistoryPage = () => {
                   </h1>
                   <div className="rounded-xl border p-4">
                     <PaymentHistoryCalender
-                      chartData={bottomSheetData?.paymentHistory}
+                      chartData={bottomSheetData.paymentHistory}
                     />
                   </div>
                 </div>
               </BottomSheet>
             </div>
           </>
+        ) : (
+          bottomSheet && (
+            <>
+              <div className="fixed inset-0 bg-black-10 bg-opacity-50" />
+              <div className="fixed bottom-0 left-0 z-50 w-full">
+                <BottomSheet
+                  heading={''}
+                  toggleSupplierModal={() => {
+                    setBottomSheet(false);
+                    setBottomSheetData(null);
+                  }}
+                >
+                  <div className="flex items-center justify-center h-64">
+                    <h1>No data available!</h1>
+                  </div>
+                </BottomSheet>
+              </div>
+            </>
+          )
         )}
       </div>
     </DetailsTemplate>

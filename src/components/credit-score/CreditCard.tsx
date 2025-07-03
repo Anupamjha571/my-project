@@ -4,6 +4,7 @@ import React from 'react';
 import CalenderIcon from '@/public/calender-icon.svg';
 
 const CreditCard = ({ data, statusStyle }) => {
+  if (!data) return null;
   return (
     <div className="p-4">
       <div className="w-full rounded-xl border bg-white-0">

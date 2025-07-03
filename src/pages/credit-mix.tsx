@@ -1,5 +1,5 @@
-import router from 'next/router';
-import React, { useEffect, useState } from 'react';
+
+import React, { useState } from 'react';
 
 import BottomSheet from '@/components/bottomSheet';
 import CreditCard from '@/components/credit-score/CreditCard';
@@ -16,13 +16,19 @@ const CreditMix = () => {
   const [bottomSheetData, setBottomSheetData] = useState(false);
 
   const { cibilData } = useCibil();
-  useEffect(() => {
-    if (!cibilData) {
-      router.replace('/cibil');
-    }
-  }, [cibilData]);
+  // useEffect(() => {
+  //   if (!cibilData) {
+  //     router.replace('/cibil');
+  //   }
+  // }, [cibilData]);
 
-  if (!cibilData) return null;
+  if (!cibilData) {
+    return (
+      <div className="flex h-screen w-full items-center justify-center">
+        No data found!
+      </div>
+    );
+  }
   const activeListData = cibilData?.accountTradeLines
     ?.filter((item) => item?.accountStatus === 'Active')
     .map((ele) => {

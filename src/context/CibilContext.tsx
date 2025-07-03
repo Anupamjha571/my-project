@@ -56,10 +56,7 @@ export const CibilProvider = ({ children }: { children: ReactNode }) => {
   );
 };
 
-export const useCibil = (): CibilContextType => {
+export const useCibil = (): CibilContextType | undefined => {
   const context = useContext(CibilContext);
-  if (!context) {
-    throw new Error('useCibil must be used within a CibilProvider');
-  }
   return context;
 };

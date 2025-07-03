@@ -30,64 +30,47 @@ function CreditScore() {
       </div>
     );
   }
-  const historyPercent =
-    cibilData.totalInstallments &&
-    cibilData.bouncedDpds &&
-    (
-      ((cibilData.totalInstallments - cibilData.bouncedDpds) /
-        cibilData.totalInstallments) *
-      100
-    ).toFixed(2);
 
-  const status = (min: number, max: number) => {
-    if (historyPercent < min) {
-      return { text: 'Poor', style: '' };
-    }
-    if (historyPercent < max) {
-      return { text: 'Average', style: '' };
-    }
-    return { text: 'Excellent', style: 'text-[#15803d]' };
-  };
   const listData = [
     {
       id: 1,
       label: 'Payment history',
       img: CalenderSvg,
-      percent: `${historyPercent}%`,
-      status: status(70, 90).text,
-      statusStyle: status(70, 90).style,
+      // percent: '100%',
+      // status: 'Excellent',
+      // statusStyle: '',
       onClick: () => router?.push('/payment-history'),
     },
     {
       id: 2,
       label: 'Credit Usage',
       img: UsageSvg,
-      percent: '100%',
-      status: 'Excellent',
+      // percent: '100%',
+      // status: 'Excellent',
       onClick: () => router?.push('/credit-usage'),
     },
     {
       id: 3,
       label: 'Credit mix',
       img: MixSvg,
-      percent: '100%',
-      status: 'Excellent',
+      // percent: '100%',
+      // status: 'Excellent',
       onClick: () => router?.push('/credit-mix'),
     },
     {
       id: 1,
       label: 'Credit age',
       img: AgeSvg,
-      percent: '100%',
-      status: 'Excellent',
+      // percent: '100%',
+      // status: 'Excellent',
       onClick: () => router?.push('/credit-age'),
     },
     {
       id: 1,
       label: 'Credit enquiry',
       img: EnquireSvg,
-      percent: '100%',
-      status: 'Excellent',
+      // percent: '100%',
+      // status: 'Excellent',
       onClick: () => router?.push('/credit-enquiry'),
     },
   ];

@@ -17,6 +17,7 @@ const KeyFactor: React.FC<KeyFactorProps> = ({
   heading,
   vector = true,
 }) => {
+  if (!listData || listData?.length === 0) return null;
   return (
     <div className="">
       <header className="mb-4 text-sm font-semibold text-blue-950">
@@ -45,19 +46,24 @@ const KeyFactor: React.FC<KeyFactorProps> = ({
           >
             <div className="flex justify-between rounded-[11px] bg-white-0 p-3 shadow-sm">
               <div className="flex items-center gap-3">
-                <div className="rounded-full bg-[#EDF4FF] px-[9px] py-[7px]">
-                  <Image src={data?.img} alt="logo" />
+                <div className="w-8 h-8 rounded-full bg-[#EDF4FF] flex items-center justify-center">
+                  <Image
+                    src={data?.img}
+                    alt="logo"
+                    className="w-5 h-5 object-contain"
+                  />
                 </div>
+
                 <div>
                   <h1 className="text-xs font-medium text-blue-950">
-                    {TitleCaseCapitalize(data?.label) || '---'}
+                    {TitleCaseCapitalize(data?.label)}
                   </h1>
                   <h2
                     className={`text-xs font-medium text-blue-950 opacity-60 ${
                       !data?.subLabel && 'hidden'
                     }`}
                   >
-                    {TitleCaseCapitalize(data?.subLabel) || '---'}
+                    {TitleCaseCapitalize(data?.subLabel)}
                   </h2>
                 </div>
               </div>

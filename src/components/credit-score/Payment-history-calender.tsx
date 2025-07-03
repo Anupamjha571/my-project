@@ -1,7 +1,11 @@
+/* eslint-disable no-nested-ternary */
 import moment from 'moment';
 import React, { useMemo } from 'react';
 
 function PaymentHistoryCalender({ chartData }) {
+  if (!chartData || chartData?.length === 0) {
+    return <div className="text-center text-xs">No history available!</div>;
+  }
   const data = useMemo(() => {
     const months = {
       Jan: 0,
@@ -53,13 +57,20 @@ function PaymentHistoryCalender({ chartData }) {
     data?.length > 0 &&
     data
       ?.map(
-        (d) => d.months?.filter((month) => month?.startsWith('000'))?.length
+        (d) =>
+          d.months?.filter(
+            (month) => month?.startsWith('000') || month?.startsWith('XXX')
+          )?.length
       )
       ?.reduce((acc, curr) => acc + curr);
-  const totalDelayed = data?.length * 12 - totalOnTime;
-  if (data?.length === 0) {
-    return <div className="text-center text-xs">No history available!</div>;
-  }
+  const totalNotIncludeMonths =
+    data?.length > 0 &&
+    data
+      ?.map((d) => d.months?.filter((month) => month === '')?.length)
+      ?.reduce((acc, curr) => acc + curr);
+  const totalDelayed =
+    data?.length * 12 - (totalNotIncludeMonths + totalOnTime);
+
   return (
     <div className="">
       <div
@@ -91,7 +102,11 @@ function PaymentHistoryCalender({ chartData }) {
             <div key={i} className="flex justify-center">
               <div
                 className={`size-2 rounded-full ${
-                  item?.startsWith('000') ? 'bg-green-600' : 'bg-red-500'
+                  item?.startsWith('000') || item?.startsWith('XXX')
+                    ? 'bg-green-600'
+                    : item === ''
+                    ? 'bg-gray-300'
+                    : 'bg-red-500'
                 }`}
               ></div>
             </div>
