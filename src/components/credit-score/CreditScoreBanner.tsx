@@ -1,13 +1,9 @@
 import Image from 'next/image';
 import React from 'react';
 
+import { CreditScoreBannerTabs } from '@/utils/constants';
+
 function CreditScoreBanner() {
-  const tabsText = [
-    'Detailed insights',
-    '100% safe',
-    'No impact on CIBIL',
-    'Reliable',
-  ];
   return (
     <div className="flex w-full flex-col gap-4 bg-gradient-to-br from-indigo-50 via-green-50 p-4">
       <div className="flex">
@@ -16,7 +12,7 @@ function CreditScoreBanner() {
             Your credit score is just few steps away!
           </div>
           <div className="mt-4 flex flex-wrap items-center justify-start gap-3">
-            {tabsText?.map((tab, i) => (
+            {CreditScoreBannerTabs?.map((tab, i) => (
               <div className="w-fit rounded-md bg-white-0 px-2 py-1" key={i}>
                 <div className="justify-start whitespace-nowrap  text-xs font-medium text-sky-600">
                   {tab}

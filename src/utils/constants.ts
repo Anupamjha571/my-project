@@ -1378,3 +1378,10 @@ export const CreditScoreFields = [
     span: 'one',
   },
 ];
+
+export const CreditScoreBannerTabs = [
+  'Detailed insights',
+  '100% safe',
+  'No impact on CIBIL',
+  'Reliable',
+];
