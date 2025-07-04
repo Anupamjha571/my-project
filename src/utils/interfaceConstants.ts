@@ -157,12 +157,15 @@ export interface OnBoardingProps {
         otpVerified: boolean;
         otpSent: boolean;
         allMatched: boolean;
+        digitalKycDone: boolean;
+        manualKycDone: boolean;
       }[];
       profileId: string;
       product: string;
       allowSkip: boolean;
     };
   };
+  onSubmit?: (() => void) | undefined;
 }
 
 export interface AvaliableProductTypes {
@@ -225,7 +228,8 @@ export type TyType =
   | 'AVAILABLE_PRODUCTS'
   | 'ACTIVE_PRODUCTS'
   | 'PENDING_PROFILES'
-  | 'CIBIL';
+  | 'CIBIL'
+  | 'ANCHOR';
 
 export type SubType =
   | 'BROADBAND'

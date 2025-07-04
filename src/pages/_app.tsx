@@ -13,10 +13,9 @@ import { QueryClient, QueryClientProvider } from 'react-query';
 
 import { CibilProvider } from '@/context/CibilContext';
 import { DetailsProvide } from '@/context/DetailsContext';
-import { SidebarDataProvider } from '@/context/SidebarDataContext';
+import { UserDataProvider } from '@/context/UserDataContext';
 import useDisableRightClick from '@/hooks/useDisableRightClick';
 import useWindowDimesions from '@/hooks/useWindowDimensions';
-import MainForDesktop from '@/templates/MainForDesktop';
 import { StepperData } from '@/utils/constants';
 
 type NextPageWithLayout = {
@@ -39,13 +38,9 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
     }
   }, []);
 
-  const getOnBoardingLayout =
+  const getUserContextData =
     (Component as NextPageWithLayout).getLayout ??
-    ((page) => (
-      <SidebarDataProvider workflowId={'67ac471deadff94935217195'}>
-        <MainForDesktop title={isStepperRoute?.headings}>{page}</MainForDesktop>
-      </SidebarDataProvider>
-    ));
+    ((page) => <UserDataProvider>{page}</UserDataProvider>);
 
   return (
     <>
@@ -71,14 +66,18 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
             {isDesktopView ? (
               <div className="relative hidden sm:block">
                 {isStepperRoute ? (
-                  getOnBoardingLayout(<Component {...pageProps} />)
+                  getUserContextData(<Component {...pageProps} />)
                 ) : (
                   <Component {...pageProps} />
                 )}
               </div>
             ) : (
               <div className="block sm:hidden">
-                <Component {...pageProps} />
+                {isStepperRoute ? (
+                  getUserContextData(<Component {...pageProps} />)
+                ) : (
+                  <Component {...pageProps} />
+                )}
               </div>
             )}
           </DetailsProvide>
@@ -90,11 +89,11 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
                   background: 'green',
                   color: 'white',
                 },
-              },
-              error: {
-                style: {
-                  background: 'red',
-                  color: 'white',
+                error: {
+                  style: {
+                    background: 'red',
+                    color: 'white',
+                  },
                 },
               },
             }}

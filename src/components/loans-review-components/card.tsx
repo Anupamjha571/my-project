@@ -101,7 +101,7 @@ const Card: React.FC<CardProps> = ({ data }) => {
                   cookies?.version
                 }&refreshToken=${cookies?.refreshToken}&source=${
                   cookies?.source || ''
-                }`
+                }&mobile=${cookies?.mobile}`
               );
             }}
           />

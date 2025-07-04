@@ -3,12 +3,13 @@ import moment from 'moment';
 import Image from 'next/image';
 import router, { useRouter } from 'next/router';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useCookies } from 'react-cookie';
 import { toast } from 'react-hot-toast';
 
 import BottomSheet from '@/components/bottomSheet';
-import Button from '@/components/oldButton';
 import BillView from '@/components/invoice/BillView';
 import Loader from '@/components/loader';
+import Button from '@/components/oldButton';
 import CustomerCard from '@/components/payment-success-components/customer-card';
 import SearchInput from '@/components/searchInput';
 import { useFetch } from '@/hooks/useFetch';
@@ -24,6 +25,7 @@ import ShareIcon from '@/public/share-icon.svg';
 import TickLogo from '@/public/white-check.svg';
 import GlobalTemplate from '@/templates/GlobalTemplate';
 import { GET_HISTORY_DETAILS, GET_HISTORY_LIST } from '@/utils/APIConstant';
+import { CookieNames } from '@/utils/constants';
 import FetchApi from '@/utils/FetchApi';
 import {
   capitalize,
@@ -32,8 +34,6 @@ import {
   setLocalStorage,
 } from '@/utils/helper';
 import { attachParams } from '@/utils/urlHelper';
-import { useCookies } from 'react-cookie';
-import { CookieNames } from '@/utils/constants';
 
 const getStatusAndIcon: any = {
   PAID: {
@@ -99,33 +99,33 @@ const SuccessCard = ({
         statusBasedDetails?.bgColor || 'border-custom-g3 bg-custom-g2'
       }  py-4`}
     >
-      <div className='flex flex-col gap-1 items-center'>
+      <div className="flex flex-col items-center gap-1">
         {data?.opName && (
-          <header className='text-xs text-black-10'>{data?.opName}</header>
+          <header className="text-xs text-black-10">{data?.opName}</header>
         )}
-        <div className='flex h-12 w-12 items-center justify-center rounded-full bg-white-0'>
+        <div className="flex size-12 items-center justify-center rounded-full bg-white-0">
           {data?.op && (
             <img
               src={`https://static.mobikwik.com/appdata/operator_icons/op${data?.op}.png`}
-              alt='icon'
-              className='h-9 w-9 rounded-[50px] object-cover'
+              alt="icon"
+              className="size-9 rounded-[50px] object-cover"
             />
           )}
         </div>
         {data?.payload?.opName && (
-          <header className='text-center text-sm font-medium text-black-c1'>
+          <header className="text-center text-sm font-medium text-black-c1">
             {data?.payload?.opName}
           </header>
         )}
       </div>
-      <h1 className='text-xl font-medium text-black-c1'>
+      <h1 className="text-xl font-medium text-black-c1">
         ₹{formatCurrency(data?.amt)}
       </h1>
-      <div className='flex items-center gap-3'>
+      <div className="flex items-center gap-3">
         {statusBasedDetails?.icon && (
           <Image
             src={statusBasedDetails?.icon}
-            alt='TickLogo'
+            alt="TickLogo"
             height={22}
             width={22}
             className={`rounded-full ${statusBasedDetails?.iconBg || ''}`}
@@ -139,7 +139,7 @@ const SuccessCard = ({
           </label>
         )}
       </div>
-      <header className='text-xs font-normal text-black-c1'>
+      <header className="text-xs font-normal text-black-c1">
         Paid on - {moment(data?.creationDate).format('DD MMM YYYY, h:mm a')}
       </header>
     </div>
@@ -187,44 +187,44 @@ const HistoryDetails = ({
 
   return (
     <>
-      <div className='h-fit'>
+      <div className="h-fit">
         <div
           className={`flex h-fit items-center justify-between gap-5 px-4 py-3 shadow-md`}
         >
-          <div className='flex gap-3'>
-            <div className='w-6'>
+          <div className="flex gap-3">
+            <div className="w-6">
               <img
                 onClick={() => {
                   setSessionHistoryDetails(null);
                   setSearchValue('');
                 }}
-                className='cursor-pointer'
-                src='/arrowLeft.svg'
-                alt='go back'
+                className="cursor-pointer"
+                src="/arrowLeft.svg"
+                alt="go back"
               />
             </div>
           </div>
           <Image
             src={BillFetchSvg}
-            alt='bharat-connect'
-            className='h-[25.8px] w-16 object-cover'
+            alt="bharat-connect"
+            className="h-[25.8px] w-16 object-cover"
           />
         </div>
       </div>
-      <div className='flex h-full flex-col gap-2 overflow-auto bg-custom-g2'>
-        <div className='bg-white-0 p-4'>
+      <div className="flex h-full flex-col gap-2 overflow-auto bg-custom-g2">
+        <div className="bg-white-0 p-4">
           <SuccessCard
             data={historyDetails || null}
             sessionHistoryDetails={sessionHistoryDetails}
           />
           {historyDetails?.billData?.paySuccessNote && (
-            <div className='mt-4 flex items-center gap-3 rounded-lg bg-orange-100 p-3'>
-              <div className='flex h-4 w-4 items-center justify-center rounded-full bg-orange-400 p-3 text-sm font-medium text-white-0'>
+            <div className="mt-4 flex items-center gap-3 rounded-lg bg-orange-100 p-3">
+              <div className="flex size-4 items-center justify-center rounded-full bg-orange-400 p-3 text-sm font-medium text-white-0">
                 !
               </div>
-              <div className='text-xs'>
-                <span className='font-semibold text-orange-400'>Note:</span>
-                <span className='ml-2 text-custom-b2'>
+              <div className="text-xs">
+                <span className="font-semibold text-orange-400">Note:</span>
+                <span className="ml-2 text-custom-b2">
                   {historyDetails?.billData?.paySuccessNote || '---'}
                 </span>
               </div>
@@ -232,7 +232,7 @@ const HistoryDetails = ({
           )}
         </div>
         {historyDetails?.ty === 'POST_BILL' ? (
-          <div className='bg-white-0 p-4 text-xs'>
+          <div className="bg-white-0 p-4 text-xs">
             {Object.keys(historyDetails?.billData || {})?.length ? (
               <CustomerCard
                 data={historyDetails?.billData}
@@ -241,27 +241,27 @@ const HistoryDetails = ({
             ) : null}
           </div>
         ) : null}
-        <div className='bg-white-0 p-4 text-xs h-full flex flex-col justify-between'>
+        <div className="flex h-full flex-col justify-between bg-white-0 p-4 text-xs">
           {/* {historyDetails?.ty !== 'POST_BILL' && (
             <header className='mb-3 text-sm font-semibold'>More Details</header>
           )} */}
-          <div className='flex flex-col gap-4'>
+          <div className="flex flex-col gap-4">
             {historyDetails?.ty !== 'POST_BILL' ? (
               <>
-                <header className='mb-2 text-sm font-semibold'>
+                <header className="mb-2 text-sm font-semibold">
                   More Details
                 </header>
-                <div className='relative grid grid-cols-2 gap-2 rounded-lg border border-custom-g4 p-3'>
-                  <div className='even:text-right'>
-                    <header className='text-custom-g3'>Service Id</header>
-                    <header className='font-medium text-custom-b2'>
+                <div className="relative grid grid-cols-2 gap-2 rounded-lg border border-custom-g4 p-3">
+                  <div className="even:text-right">
+                    <header className="text-custom-g3">Service Id</header>
+                    <header className="font-medium text-custom-b2">
                       {historyDetails?.cn || '---'}
                     </header>
                   </div>
                   {historyDetails?.ty && (
-                    <div className='even:text-right'>
-                      <header className='text-custom-g3'>Payment Type</header>
-                      <header className='font-medium text-custom-b2'>
+                    <div className="even:text-right">
+                      <header className="text-custom-g3">Payment Type</header>
+                      <header className="font-medium text-custom-b2">
                         {historyDetails?.ty === 'PRE_BILL'
                           ? 'Prepaid'
                           : historyDetails?.ty === 'POST_BILL'
@@ -271,46 +271,46 @@ const HistoryDetails = ({
                     </div>
                   )}
                   <div
-                    className='even:text-right'
+                    className="even:text-right"
                     onClick={() => {
                       navigator.clipboard.writeText(historyDetails?.pgTxnId);
                       toast.success('Transaction id copied successfully');
                     }}
                   >
-                    <div className='flex gap-2'>
-                      <header className='text-custom-g3'>Transaction Id</header>
-                      <Image src={CopyIcon} alt='copy' />
+                    <div className="flex gap-2">
+                      <header className="text-custom-g3">Transaction Id</header>
+                      <Image src={CopyIcon} alt="copy" />
                     </div>
-                    <header className='font-medium text-custom-blue1'>
+                    <header className="font-medium text-custom-blue1">
                       {historyDetails?.pgTxnId || '---'}
                     </header>
                   </div>
 
-                  <div className='even:text-right'>
-                    <header className='text-custom-g3'>Payment Method</header>
-                    <header className='font-medium text-custom-b2'>
+                  <div className="even:text-right">
+                    <header className="text-custom-g3">Payment Method</header>
+                    <header className="font-medium text-custom-b2">
                       {historyDetails?.cardType || '---'}
                     </header>
                   </div>
-                  <div className='even:text-right'>
-                    <header className='text-custom-g3'>Type</header>
-                    <header className='font-medium capitalize text-custom-b2'>
+                  <div className="even:text-right">
+                    <header className="text-custom-g3">Type</header>
+                    <header className="font-medium capitalize text-custom-b2">
                       {historyDetails?.subTy || '---'}
                     </header>
                   </div>
                   {historyDetails?.bcTxnId && (
                     <div
-                      className='even:text-right'
+                      className="even:text-right"
                       onClick={() => {
                         navigator.clipboard.writeText(historyDetails?.pgTxnId);
                         toast.success('BBPS ref id copied successfully');
                       }}
                     >
-                      <div className='flex justify-end gap-2'>
-                        <header className='text-custom-g3'>BBPS Ref ID</header>
-                        <Image src={CopyIcon} alt='copy' />
+                      <div className="flex justify-end gap-2">
+                        <header className="text-custom-g3">BBPS Ref ID</header>
+                        <Image src={CopyIcon} alt="copy" />
                       </div>
-                      <header className='font-medium text-custom-blue1'>
+                      <header className="font-medium text-custom-blue1">
                         {historyDetails?.bcTxnId || '---'}
                       </header>
                     </div>
@@ -325,8 +325,8 @@ const HistoryDetails = ({
               </>
             ) : null}
             {historyDetails?.billStatuses && (
-              <div className='rounded-lg border border-custom-g4  p-3 '>
-                <div className='flex flex-col gap-3'>
+              <div className="rounded-lg border border-custom-g4  p-3 ">
+                <div className="flex flex-col gap-3">
                   {historyDetails?.billStatuses?.map(
                     (ele: string, i: number, arr) => {
                       return (
@@ -336,7 +336,7 @@ const HistoryDetails = ({
                           } before:left-2.5 before:top-2/3 before:h-full before:w-[1.5px]`}
                           key={i}
                         >
-                          <div className='flex items-center justify-between'>
+                          <div className="flex items-center justify-between">
                             <Image
                               src={StepColor[ele?.status]?.icon}
                               alt={ele?.label}
@@ -349,10 +349,10 @@ const HistoryDetails = ({
                             />
                           </div>
                           <div>
-                            <p className='!m-0 font-medium'>
+                            <p className="!m-0 font-medium">
                               {ele?.label ? formatText(ele?.label) : ''}
                             </p>
-                            <p className='!m-0 font-normal'>
+                            <p className="!m-0 font-normal">
                               {ele?.date
                                 ? moment(ele?.date).format(
                                     'DD MMM YYYY, h:mm a'
@@ -360,7 +360,7 @@ const HistoryDetails = ({
                                 : ''}
                             </p>
                             {ele?.comment ? (
-                              <p className='!m-0 font-normal'>{ele?.comment}</p>
+                              <p className="!m-0 font-normal">{ele?.comment}</p>
                             ) : null}
                           </div>
                         </div>
@@ -369,15 +369,15 @@ const HistoryDetails = ({
                   )}
                 </div>
                 {historyDetails?.ty === 'POST_BILL' ? (
-                  <div className='flex flex-col gap-5 rounded-b-lg p-4 text-xs text-black-c1'>
-                    <div className='flex justify-between gap-3'>
-                      <p className='!m-0 font-normal'>Transaction Ref Id</p>
-                      <div className='flex items-center gap-1'>
-                        <p className='!m-0 font-medium'>
+                  <div className="flex flex-col gap-5 rounded-b-lg p-4 text-xs text-black-c1">
+                    <div className="flex justify-between gap-3">
+                      <p className="!m-0 font-normal">Transaction Ref Id</p>
+                      <div className="flex items-center gap-1">
+                        <p className="!m-0 font-medium">
                           {historyDetails?.mbTxnId}
                         </p>{' '}
                         <div
-                          className='even:text-right'
+                          className="even:text-right"
                           onClick={() => {
                             navigator.clipboard.writeText(
                               historyDetails?.mbTxnId
@@ -387,19 +387,19 @@ const HistoryDetails = ({
                             );
                           }}
                         >
-                          <Image src={CopyIcon} alt='copy' />
+                          <Image src={CopyIcon} alt="copy" />
                         </div>
                       </div>
                     </div>
                     {historyDetails?.bcTxnId ? (
-                      <div className='flex justify-between gap-3'>
-                        <p className='!m-0 font-normal'>Bharat Connect Id</p>
-                        <div className='flex items-center gap-1'>
-                          <p className='!m-0 font-medium'>
+                      <div className="flex justify-between gap-3">
+                        <p className="!m-0 font-normal">Bharat Connect Id</p>
+                        <div className="flex items-center gap-1">
+                          <p className="!m-0 font-medium">
                             {historyDetails?.bcTxnId}
                           </p>
                           <div
-                            className='even:text-right'
+                            className="even:text-right"
                             onClick={() => {
                               navigator.clipboard.writeText(
                                 historyDetails?.bcTxnId
@@ -409,7 +409,7 @@ const HistoryDetails = ({
                               );
                             }}
                           >
-                            <Image src={CopyIcon} alt='copy' />
+                            <Image src={CopyIcon} alt="copy" />
                           </div>
                         </div>
                       </div>
@@ -419,7 +419,7 @@ const HistoryDetails = ({
               </div>
             )}
           </div>
-          <div className='mt-4 flex items-center justify-between'>
+          <div className="mt-4 flex items-center justify-between">
             <button
               onClick={() => {
                 setLocalStorage(
@@ -429,7 +429,7 @@ const HistoryDetails = ({
 
                 router.push('/help');
               }}
-              className='w-28 rounded-lg bg-[#E8F0FF] p-2 text-xs font-normal text-blue-900'
+              className="w-28 rounded-lg bg-[#E8F0FF] p-2 text-xs font-normal text-blue-900"
             >
               Need Help?
             </button>
@@ -444,16 +444,16 @@ const HistoryDetails = ({
 
                 // router.push('/help');
               }}
-              className='flex w-28 justify-center gap-3 rounded-lg bg-[#E8F0FF] p-2 text-xs font-normal text-blue-900'
+              className="flex w-28 justify-center gap-3 rounded-lg bg-[#E8F0FF] p-2 text-xs font-normal text-blue-900"
             >
               Share
-              <Image src={ShareIcon} alt='share' />
+              <Image src={ShareIcon} alt="share" />
               {/* receipt url form api to be use to download pdf  */}
             </button>
           </div>
         </div>
       </div>
-      <div className='hidden'>
+      <div className="hidden">
         <div ref={reportTemplateRef}>
           <BillView data={historyDetails} />
         </div>
@@ -475,7 +475,7 @@ const History = () => {
   const fetchHistoryList = async () => {
     if (!router?.isReady) return;
     const url = attachParams(GET_HISTORY_LIST, {
-      userId: localStorage.getItem('id') || cookies?.userId,
+      userId: cookies?.accountId || cookies?.userId,
       startDate: startDate ? moment(startDate)?.valueOf() : '',
       endDate: toDate ? moment(toDate)?.valueOf() : '',
       mobileNumber:
@@ -533,7 +533,7 @@ const History = () => {
     isHistoryDetailsFetching
   ) {
     return (
-      <div className='flex h-[60vh] items-center justify-center'>
+      <div className="flex h-[60vh] items-center justify-center">
         <Loader />
       </div>
     );
@@ -547,11 +547,11 @@ const History = () => {
         className={'!m-0 !p-0'}
         headerBgColor={'bg-blue-900'}
         hideNavBar={!!sessionHistoryDetails}
-        tColor='text-white-0'
+        tColor="text-white-0"
         isShowTabHidden={true}
         img={BillFetchSvg}
       >
-        <div className='h-full bg-white-300 flex flex-col'>
+        <div className="flex h-full flex-col bg-white-300">
           {historyDetails?.payload ? (
             <HistoryDetails
               historyDetails={historyDetails?.payload}
@@ -561,24 +561,24 @@ const History = () => {
             />
           ) : (
             <div className={`${bottomSheet ? 'opacity-25' : ''} bg-white-0`}>
-              <div className='sticky top-0 flex gap-2 bg-white-0 p-4'>
-                <div className='w-full'>
+              <div className="sticky top-0 flex gap-2 bg-white-0 p-4">
+                <div className="w-full">
                   <SearchInput
                     SearchIcon={LensIcon}
                     placeholder={'Search....'}
                     handleOnChange={searchHandle}
-                    className='rounded-full border border-custom-g4 !bg-white-0'
-                    inputClass='!bg-white-0'
+                    className="rounded-full border border-custom-g4 !bg-white-0"
+                    inputClass="!bg-white-0"
                   />
                 </div>
                 <Image
                   src={FilterSvg}
-                  alt='FilterSvg'
-                  className='h-10 w-8'
+                  alt="FilterSvg"
+                  className="h-10 w-8"
                   onClick={() => setBottomSheet(!bottomSheet)}
                 />
               </div>
-              <div className='flex flex-col gap-2 px-4 text-sm'>
+              <div className="flex flex-col gap-2 px-4 text-sm">
                 {scrollData?.payload?.length
                   ? scrollData?.payload
                       ?.filter((data: any) =>
@@ -588,29 +588,29 @@ const History = () => {
                         <div
                           onClick={() => setSessionHistoryDetails(data)}
                           key={data?.id}
-                          className='flex items-center justify-between gap-2 rounded-lg bg-white-0 p-2'
+                          className="flex items-center justify-between gap-2 rounded-lg bg-white-0 p-2"
                         >
                           <img
                             src={`https://static.mobikwik.com/appdata/operator_icons/op${data?.op}.png`}
-                            alt='JvnlLogo'
-                            className='h-10 w-10 rounded-full border border-custom-g2 object-cover p-1'
+                            alt="JvnlLogo"
+                            className="size-10 rounded-full border border-custom-g2 object-cover p-1"
                           />
-                          <div className='w-full'>
-                            <div className='flex w-full justify-between'>
-                              <div className='flex flex-col justify-between font-medium text-gray-0'>
-                                <header className='text-xxs capitalize'>
+                          <div className="w-full">
+                            <div className="flex w-full justify-between">
+                              <div className="flex flex-col justify-between font-medium text-gray-0">
+                                <header className="text-xxs capitalize">
                                   {data?.subTy}
                                 </header>
-                                <header className='font-semibold text-custom-b2'>
+                                <header className="font-semibold text-custom-b2">
                                   {data?.cn || '9580107870'}
                                 </header>
                               </div>
-                              <header className='text-sm font-normal text-custom-b2'>
+                              <header className="text-sm font-normal text-custom-b2">
                                 ₹{data?.amount}
                               </header>
                             </div>
-                            <div className='flex items-center justify-between'>
-                              <header className='mt-2 text-xxs'>
+                            <div className="flex items-center justify-between">
+                              <header className="mt-2 text-xxs">
                                 {moment(data?.creationDate).format(
                                   'DD-MM-YYYY, hh:mm A'
                                 )}
@@ -650,26 +650,26 @@ const History = () => {
         </div>
       </GlobalTemplate>
       {bottomSheet && (
-        <div className='h-screen bg-black-10 absolute left-0 w-full z-50 bg-opacity-50 top-0'>
-          <div className='fixed bottom-0 left-0 w-full'>
+        <div className="absolute left-0 top-0 z-50 h-screen w-full bg-black-10 bg-opacity-50">
+          <div className="fixed bottom-0 left-0 w-full">
             <BottomSheet
-              heading='Filter'
+              heading="Filter"
               toggleSupplierModal={() => setBottomSheet(!bottomSheet)}
             >
-              <div className='flex flex-col px-4 py-0 text-black-10'>
-                <div className='flex gap-5 px-5'>
+              <div className="flex flex-col px-4 py-0 text-black-10">
+                <div className="flex gap-5 px-5">
                   {['Mobile No./CN', 'Reference Id'].map((ele, i) => (
                     <label
                       key={i}
-                      className='flex cursor-pointer items-center space-x-2 text-sm font-medium'
+                      className="flex cursor-pointer items-center space-x-2 text-sm font-medium"
                     >
                       <input
-                        type='radio'
-                        name='complaintType'
+                        type="radio"
+                        name="complaintType"
                         value={ele}
                         checked={selectedOption === ele}
                         onChange={() => setSelectedOption(ele)}
-                        className='h-4 w-4 border-gray-300 text-blue-600 focus:ring-blue-500'
+                        className="size-4 border-gray-300 text-blue-600 focus:ring-blue-500"
                       />
                       <span>{ele}</span>
                     </label>
@@ -677,42 +677,42 @@ const History = () => {
                 </div>
               </div>
 
-              <div className='flex gap-5 py-4'>
-                <div className='flex flex-col gap-2 p-4 px-5'>
-                  <label className='flex cursor-pointer items-center space-x-2 text-sm font-medium'>
+              <div className="flex gap-5 py-4">
+                <div className="flex flex-col gap-2 p-4 px-5">
+                  <label className="flex cursor-pointer items-center space-x-2 text-sm font-medium">
                     From Date
                   </label>
                   <input
-                    type='date'
-                    name='from_date'
+                    type="date"
+                    name="from_date"
                     value={startDate}
-                    className='rounded border border-solid border-black-10 p-2 text-xs text-black-10 focus:ring-blue-500'
+                    className="rounded border border-solid border-black-10 p-2 text-xs text-black-10 focus:ring-blue-500"
                     onChange={(e) => setStartDate(e.target.value)}
                   />
                 </div>
-                <div className='flex flex-col gap-2 p-4 px-5'>
-                  <label className='flex cursor-pointer items-center space-x-2 text-sm font-medium'>
+                <div className="flex flex-col gap-2 p-4 px-5">
+                  <label className="flex cursor-pointer items-center space-x-2 text-sm font-medium">
                     To Date
                   </label>
                   <input
-                    type='date'
-                    name='to_date'
+                    type="date"
+                    name="to_date"
                     value={toDate}
-                    className='rounded border border-solid border-black-10 p-2 text-xs text-black-10 focus:ring-blue-500'
+                    className="rounded border border-solid border-black-10 p-2 text-xs text-black-10 focus:ring-blue-500"
                     onChange={(e) => setToDate(e.target.value)}
                   />
                 </div>
               </div>
 
-              <div className='mb-5 flex flex-col gap-3 px-4'>
+              <div className="mb-5 flex flex-col gap-3 px-4">
                 <div
-                  className={`flex h-10 mb-4 w-full flex-col justify-center rounded border border-solid border-black-10 p-3 ${
+                  className={`mb-4 flex h-10 w-full flex-col justify-center rounded border border-solid border-black-10 p-3 ${
                     textValue ? 'py-1' : ''
                   }`}
                 >
                   <input
                     className={`w-full text-xs outline-none placeholder:text-xs placeholder:text-gray-1000`}
-                    type='text'
+                    type="text"
                     placeholder={`${selectedOption}   *`}
                     id={'data'}
                     value={textValue}

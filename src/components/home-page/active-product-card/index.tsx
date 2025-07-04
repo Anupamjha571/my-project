@@ -124,7 +124,7 @@ const ActiveProductCard: React.FC<ActiveProductTypes> = ({
                   cookies?.version
                 }&refreshToken=${cookies?.refreshToken}&source=${
                   cookies?.source || ''
-                }`
+                }&mobile=${cookies?.mobile}`
               );
             } else if (data?.count > 1) {
               if (isDesktopView) setSideModal(true);

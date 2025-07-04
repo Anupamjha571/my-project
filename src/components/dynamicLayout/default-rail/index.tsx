@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { useRouter } from 'next/router';
-import React from 'react';
+import React, { useState } from 'react';
 import { useCookies } from 'react-cookie';
 
 import useNewHttp from '@/hooks/useNewHttp';
@@ -50,6 +50,7 @@ const DefaultRail = ({ layout, isDefaultRail }: RailInterface) => {
   const router = useRouter();
   const [cookies, setCookie] = useCookies(CookieNames);
   const [errorLoadReq, loadingGetReq, sendGetReq] = useNewHttp();
+  const [loader, setLoader] = useState(false);
   const redirectToScreen = async (
     ty: TyType,
     subTy: SubType,
@@ -66,21 +67,26 @@ const DefaultRail = ({ layout, isDefaultRail }: RailInterface) => {
           cookies?.userId
         }&token=${cookies?.token}&route=${route}&version=${
           cookies?.version
-        }&refreshToken=${cookies?.refreshToken}&source=${cookies?.source || ''}`
+        }&refreshToken=${cookies?.refreshToken}&source=${
+          cookies?.source || ''
+        }&mobile=${cookies?.mobile}`
       );
       return;
     }
 
     if (ty === 'LOAN_DASHBOARD' && subTy) {
+      setLoader(true);
       const url = attachParams(GET_PROFILE_BY_PRODUCT, {
         accId: cookies?.userId,
         productType: subTy,
       });
-      sendGetReq(url.href, 'GET', null, (res: { payload: [] }) => {
+      sendGetReq(url.href, 'GET', null, async (res: { payload: [] }) => {
         if (res?.payload?.length > 1) {
           router.push(`loans-review/${subTy}`);
+          setLoader(false);
         } else if (res?.payload?.length === 0) {
           router.push(`product-details/${subTy}`);
+          setLoader(false);
         } else if (
           res?.payload?.length === 1 &&
           res?.payload?.[0]?.state?.toLowerCase() === 'active'
@@ -90,14 +96,16 @@ const DefaultRail = ({ layout, isDefaultRail }: RailInterface) => {
               res?.payload?.[0]?.id
             }&token=${cookies?.token}&route=loans&version=v2&refreshToken=${
               cookies?.refreshToken
-            }&source=${cookies?.source || ''}`
+            }&source=${cookies?.source || ''}&mobile=${cookies?.mobile}`
           );
+          setLoader(false);
         } else if (
           res?.payload?.length === 1 &&
           res?.payload?.[0]?.state?.toLowerCase() !== 'active'
         ) {
           setCookie('profileId', res?.payload?.[0]?.id, { path: '/' });
-          router.push('/on-boarding');
+          await router.push('/on-boarding');
+          setLoader(false);
         }
       });
 
@@ -168,7 +176,9 @@ const DefaultRail = ({ layout, isDefaultRail }: RailInterface) => {
           layout?.cts?.length && layout?.cts?.length === 3
             ? 'grid-cols-3'
             : `grid-cols-4`
-        }  gap-3 rounded-lg border border-[#EEE] bg-white-0 p-3`}
+        }  gap-3 rounded-lg border border-[#EEE] bg-white-0 p-3 ${
+          loader || loadingGetReq ? 'opacity-60' : ''
+        }`}
       >
         {layout?.cts?.map((item) => (
           <div

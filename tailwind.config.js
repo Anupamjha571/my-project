@@ -30,9 +30,14 @@ module.exports = {
           '70%': { transform: 'scale(1.2)' },
           '100%': { transform: 'scale(1)' },
         },
+        fadeInUp: {
+          '0%': { opacity: 0, transform: 'translateY(20px)' },
+          '100%': { opacity: 1, transform: 'translateY(0)' },
+        },
       },
       animation: {
         popBounce: 'popBounce 0.8s ease-out',
+        'fade-in-up': 'fadeInUp 0.5s ease-out forwards',
       },
       colors: {
         custom: {
@@ -68,6 +73,7 @@ module.exports = {
           c15: '#6E6E6E',
           c16: '#767676',
           c17: '#5E5E5E',
+          c18: '#737373',
         },
         blue: {
           100: '#244CA1',
@@ -88,7 +94,8 @@ module.exports = {
           c15: '#F2F8FF',
           c16: '#E3F0FF',
           c17: '#1F428C',
-          c18: '#EDF4FF',
+          c18: '#5B8DEA',
+          c19: '#EDF4FF',
         },
         white: {
           0: '#FFFFFF',

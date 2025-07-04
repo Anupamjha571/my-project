@@ -8,6 +8,7 @@ import { useCookies } from 'react-cookie';
 import Navbar from '@/components/navbar';
 import SideBar from '@/components/sidebar';
 import TemplateHeader from '@/components/templeteHeader';
+import { useUserData } from '@/context/UserDataContext';
 import useNewHttp from '@/hooks/useNewHttp';
 import HomeSvg from '@/public/homesidebar.svg';
 import LogoutSvg from '@/public/logout.svg';
@@ -50,7 +51,8 @@ const GlobalTemplate = (props: IMainProps) => {
   const [showSideBar, setShowSideBar] = useState(false);
   const [errorUser, loadingDelete, sendUserGet] = useNewHttp();
   const [cookies] = useCookies(CookieNames);
-  const [userData, setUserData] = useState(null);
+
+  const userData = useUserData();
   const [isFlutterWebView, setIsFlutterWebView] = useState(false);
 
   useEffect(() => {
@@ -75,16 +77,6 @@ const GlobalTemplate = (props: IMainProps) => {
       icon: HomeSvg,
       pathName: '/',
     },
-    // {
-    //   fieldName: 'Repayments',
-    //   icon: RepaymentSvg,
-    //   pathName: 'repayment',
-    // },
-    // {
-    //   fieldName: 'Invoices',
-    //   icon: InvoiceSvg,
-    //   pathName: 'invoice-list',
-    // },
     {
       fieldName: 'My Coupons',
       icon: MyCouponSvg,
@@ -143,7 +135,9 @@ const GlobalTemplate = (props: IMainProps) => {
       cookies?.accountId || cookies?.userId
     }&token=${cookies?.token}&route=${i?.pathName}&version=${
       cookies?.version
-    }&refreshToken=${cookies?.refreshToken || ''}&source=${cookies?.source}`;
+    }&refreshToken=${cookies?.refreshToken || ''}&source=${
+      cookies?.source
+    }&mobile=${cookies?.mobile}`;
     if (i?.pathName === '/') await router.push('/');
     else if (i.fieldName === 'Privacy Policy') await router.push(i?.pathName);
     else if (i.fieldName === 'Terms & Conditions')
@@ -153,7 +147,6 @@ const GlobalTemplate = (props: IMainProps) => {
   };
 
   const [name, setName] = useState('');
-  // console.log('name', name);
 
   if (router?.query.id) {
     setLocalStorage('id', router?.query.id);
@@ -162,16 +155,10 @@ const GlobalTemplate = (props: IMainProps) => {
     setLocalStorage('token', router?.query.token);
   }
 
-  // if (!cookies.token) {
-  //   // re-route to home
-  //   router.replace(`/login`);
-  // }
-
-  async function getUser(apiData: any) {
-    const { payload } = await apiData;
-    setUserData(payload);
-    setName(capitalize(payload?.businessName));
-  }
+  useEffect(() => {
+    if (userData?.userData?.businessName)
+      setName(capitalize(userData?.userData?.businessName));
+  }, [userData?.userData?.businessName]);
 
   const titleName = () => {
     let greeting: string = 'Hello';
@@ -183,17 +170,6 @@ const GlobalTemplate = (props: IMainProps) => {
 
     return greeting;
   };
-
-  useEffect(() => {
-    sendUserGet?.(
-      `/api/user-data/${
-        cookies?.userId || cookies?.accountId || cookies?.profileId
-      }`,
-      'GET',
-      null,
-      getUser
-    );
-  }, [cookies?.userId, cookies?.accountId, cookies?.profileId]);
 
   return (
     <>
@@ -221,17 +197,19 @@ const GlobalTemplate = (props: IMainProps) => {
               {!props?.isShowTabHidden && (
                 <div className="flex gap-4 px-4 pt-4">
                   {props.tabs &&
-                    userData?.dashboards?.map((ele: string, i: number) => (
-                      <p
-                        key={i}
-                        onClick={() => props.setUserType(ele)}
-                        className={`mb-3 cursor-pointer rounded-3xl p-2 text-xs font-medium text-white-0 ${
-                          ele === props.userType ? 'bg-blue-900' : 'bg-gray-0'
-                        }`}
-                      >
-                        {capitalize(ele)}
-                      </p>
-                    ))}
+                    userData?.userData?.dashboards?.map(
+                      (ele: string, i: number) => (
+                        <p
+                          key={i}
+                          onClick={() => props.setUserType(ele)}
+                          className={`mb-3 cursor-pointer rounded-3xl p-2 text-xs font-medium text-white-0 ${
+                            ele === props.userType ? 'bg-blue-900' : 'bg-gray-0'
+                          }`}
+                        >
+                          {capitalize(ele)}
+                        </p>
+                      )
+                    )}
                 </div>
               )}
             </>

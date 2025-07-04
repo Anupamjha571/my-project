@@ -88,7 +88,7 @@ const GoldLoan = () => {
       const body = {
         ...data,
         existingLoan: data?.existingLoan === 'true',
-        mobile: localStorage.getItem('number') || cookies.mobile || '',
+        mobile: cookies.mobile || '',
         productType: 'GOLD_LOAN',
       };
       const res = await FetchApi(
@@ -115,7 +115,7 @@ const GoldLoan = () => {
   const getExistingLead = async () => {
     const { href } = attachParams(GET_EXISTING_LEAD, {
       product: 'GOLD_LOAN',
-      mobile: localStorage.getItem('number') || cookies.mobile || '',
+      mobile: cookies.mobile || '',
     });
 
     const resData = await FetchApi(href, 'GET', {

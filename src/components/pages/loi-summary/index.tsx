@@ -43,22 +43,22 @@ const LoiSummary: React.FC<OnBoardingProps> = ({ data }) => {
     const response: any = data?.payload?.loiSummary;
     const renderData = Object.keys(summaryDetailsHeaders || {}).reduce(
       (acc: any, cur) => {
-        if (Array.isArray(response[cur])) {
-          acc[summaryDetailsHeaders[cur]] = response[cur].join(' ,') || '-';
+        if (Array.isArray(response?.[cur])) {
+          acc[summaryDetailsHeaders?.[cur]] = response?.[cur].join(' ,') || '-';
         } else if (
           ['penalInterest', 'apr', 'processingFee', 'interestRate'].some(
             (ele) => ele === cur
           )
         ) {
-          acc[summaryDetailsHeaders[cur]] = `${response[cur] || '0'}%`;
+          acc[summaryDetailsHeaders?.[cur]] = `${response?.[cur] || '0'}%`;
         } else if (
           ['liabilityInterestDays', 'loanAmount', 'tenure'].some(
             (ele) => ele === cur
           )
         ) {
-          acc[summaryDetailsHeaders[cur]] = `${response[cur] || '0'}`;
-        } else if (response[cur]) {
-          acc[summaryDetailsHeaders[cur]] = response[cur];
+          acc[summaryDetailsHeaders?.[cur]] = `${response?.[cur] || '0'}`;
+        } else if (response?.[cur]) {
+          acc[summaryDetailsHeaders?.[cur]] = response?.[cur];
         }
         return acc;
       },

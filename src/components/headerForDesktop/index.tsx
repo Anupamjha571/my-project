@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import React, { useState } from 'react';
 import { useCookies } from 'react-cookie';
@@ -6,6 +7,7 @@ import { useCookies } from 'react-cookie';
 import KredmintLogo from '@/public/kredmint-logo.svg';
 import LogoutSvg from '@/public/logout.svg';
 import ProfileLogo from '@/public/profile.svg';
+import ProfileVectorSvg from '@/public/profile-vector.svg';
 import { LOG_OUT } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
 import FetchApi from '@/utils/FetchApi';
@@ -41,12 +43,13 @@ const Header = () => {
       style={{ boxShadow: '0px 0px 11.7px 0px #E2EEFF' }}
     >
       <div className="m-auto flex  w-full max-w-[1529px] justify-between">
-        <Image
-          src={KredmintLogo}
-          alt="KredmintLogo"
-          className="cursor-pointer"
-          onClick={() => router.push('/')}
-        />
+        <Link href={'/'} className="flex">
+          <Image
+            src={KredmintLogo}
+            alt="KredmintLogo"
+            className="cursor-pointer"
+          />
+        </Link>
         <div
           className="relative flex items-center gap-2"
           onMouseEnter={() => setShowTooltip(true)}
@@ -56,21 +59,7 @@ const Header = () => {
           <div className="flex size-10 cursor-pointer items-center justify-center rounded-[50px] bg-blue-c10">
             <Image src={ProfileLogo} alt="ProfileLogo" />
           </div>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="12"
-            height="8"
-            viewBox="0 0 12 8"
-            fill="none"
-          >
-            <path
-              d="M1.39062 1.59741L6.19578 6.40256L11.0009 1.59741"
-              stroke="#264CA7"
-              stroke-width="1.44155"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
+          <Image src={ProfileVectorSvg} alt="ProfileVectorSvg" />
 
           {showTooltip && (
             <div className="absolute top-11 z-10 flex w-24 flex-col gap-2 rounded-lg border border-gray-300 bg-white-0 !p-2 shadow-md">

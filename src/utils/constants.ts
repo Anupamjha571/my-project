@@ -403,40 +403,25 @@ export const ItrDetailsScreenText = {
 
 export const StepperData = [
   {
-    pageName: 'Business Details',
-    route: '/business-details/',
+    pageName: 'Home',
+    route: '/',
     headings: BusinessDetailsScreenText,
   },
-  // {
-  //   pageName: 'Pan Details',
-  //   route: '/pan-details/',
-  //   headings: PanDetailScreenText,
-  // },
   {
-    pageName: 'Director Details',
-    route: '/director-details/',
+    pageName: 'Offers',
+    route: '/offers',
     headings: DirectorDetailsScreenText,
   },
   {
-    pageName: 'Bank Details',
-    route: '/bank-details/',
+    pageName: 'History',
+    route: '/history',
     headings: BankDetailsScreenText,
   },
   {
-    pageName: 'ITR Details',
-    route: '/itr-details/',
+    pageName: 'Loans',
+    route: '/loans',
     headings: ItrDetailsScreenText,
   },
-  {
-    pageName: 'GST Details',
-    route: '/gst-details/',
-    headings: GstInfoScreenText,
-  },
-  // {
-  //   pageName: 'Confirm Kyc',
-  //   route: '/confirm-kyc/',
-  //   headings: ConfirmKycScreenText,
-  // },
 ];
 
 export const SeecureText = `Your data is 100% safe and secure.`;
@@ -1384,4 +1369,14 @@ export const CreditScoreBannerTabs = [
   '100% safe',
   'No impact on CIBIL',
   'Reliable',
+];
+export const RetailerPieChartColor = ['#5B8DEA', '#DBE8FF', '#A1C2FF'];
+
+export const PieChartColors = [
+  '#14B8A6',
+  '#3B82F6',
+  '#6366F1',
+  '#EC4899',
+  '#F59E0B',
+  '#FACC15',
 ];

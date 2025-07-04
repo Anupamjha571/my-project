@@ -1,10 +1,14 @@
 import { useRouter } from 'next/router';
 import { useState } from 'react';
+import { useCookies } from 'react-cookie';
+
+import { CookieNames } from '@/utils/constants';
 import { callFlutterHandlers } from '@/utils/helper';
 
 const useHttp = () => {
   const [errorMessage, setErrorMessage] = useState(null);
   const router = useRouter();
+  const [cookies] = useCookies(CookieNames);
 
   const sendHttpRequest = (
     url: any,
@@ -19,7 +23,7 @@ const useHttp = () => {
       method,
       body: body ? JSON.stringify(body) : null,
       headers: {
-        Authorization: token || `Bearer ${localStorage.getItem('token')}`,
+        Authorization: token || `Bearer ${cookies?.token}`,
         'content-type': 'application/json',
         ...customHeaders,
       },

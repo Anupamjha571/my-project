@@ -1,21 +1,23 @@
+import moment from 'moment';
 import type { GetServerSidePropsContext } from 'next';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
+import { useCookies } from 'react-cookie';
 import { useForm, useWatch } from 'react-hook-form';
 import { toast } from 'react-hot-toast';
 
 import BottomSheet from '@/components/bottomSheet';
-import Button from '@/components/oldButton';
 import Loader from '@/components/loader';
+import Button from '@/components/oldButton';
 import useNewHttp from '@/hooks/useNewHttp';
 import BillFetchSvg from '@/public/bill-fetch.svg';
 import NoBillSvg from '@/public/no-bill.svg';
 import DetailsTemplate from '@/templates/DetailsTemplate';
 import { BILL_FETCH_API, GET_ALL_OPERATORS } from '@/utils/APIConstant';
+import { CookieNames } from '@/utils/constants';
 import { capitalize, fetchWithAuth } from '@/utils/helper';
-import moment from 'moment';
-import { FormFieldProps } from '@/utils/interfaceConstants';
+import type { FormFieldProps } from '@/utils/interfaceConstants';
 
 export const Input = ({
   id,
@@ -45,7 +47,7 @@ export const Input = ({
         >
           <span className={`text-xxs ${value ? 'block' : 'hidden'}`}>
             {placeholder}{' '}
-            {form?.required ? <span className='text-red-100'>*</span> : ''}
+            {form?.required ? <span className="text-red-100">*</span> : ''}
           </span>
           <input
             className={`w-full text-xs outline-none placeholder:text-xs placeholder:text-gray-1000`}
@@ -72,7 +74,7 @@ export const Input = ({
           />
         </div>
       </div>
-      <div className='mt-1 text-xxs text-red-100'>{errors?.[id]?.message}</div>
+      <div className="mt-1 text-xxs text-red-100">{errors?.[id]?.message}</div>
     </div>
   );
 };
@@ -94,6 +96,7 @@ const DetailsToFetchBills = ({ data }) => {
     setValue,
   } = useForm();
   const router = useRouter();
+  const [cookies] = useCookies(CookieNames);
   const [heading, setHeading] = useState('');
   const [form, setForm] = useState([]);
   const [errorPostReq, sendPostReq] = useNewHttp();
@@ -214,7 +217,7 @@ const DetailsToFetchBills = ({ data }) => {
       subType: router?.query?.subType,
     };
     sendPostReq?.(
-      `${BILL_FETCH_API}/${localStorage.getItem('id')}/bill/fetch`,
+      `${BILL_FETCH_API}/${cookies?.accountId || cookies?.userId}/bill/fetch`,
       'POST',
       body,
       getRes
@@ -222,20 +225,20 @@ const DetailsToFetchBills = ({ data }) => {
   };
 
   return (
-    <div className='relative h-screen'>
+    <div className="relative h-screen">
       <div className={`${noDataFound && 'opacity-25'}`}>
         <DetailsTemplate
           heading={`${heading} bill`}
-          className='pb-24'
+          className="pb-24"
           img={BillFetchSvg}
         >
-          <div className='relative'>
+          <div className="relative">
             {loader && (
-              <div className='absolute top-2/4 left-2/4'>
+              <div className="absolute left-2/4 top-2/4">
                 <Loader />
               </div>
             )}
-            <h1 className='rounded-lg bg-gray-100 p-3 text-center text-xs font-medium text-black-c1'>
+            <h1 className="rounded-lg bg-gray-100 p-3 text-center text-xs font-medium text-black-c1">
               {billerName}
             </h1>
             <div className={`mt-5 ${loader ? 'opacity-50' : ''}`}>
@@ -247,7 +250,7 @@ const DetailsToFetchBills = ({ data }) => {
                   }
                 }}
               >
-                <div className='grid w-full grid-cols-1 gap-x-4'>
+                <div className="grid w-full grid-cols-1 gap-x-4">
                   {form?.map((item, index: number) => {
                     const errorById = !!errors[item.id];
                     if (item?.inputType !== 'option') {
@@ -264,7 +267,7 @@ const DetailsToFetchBills = ({ data }) => {
                     }
 
                     return (
-                      <div key={index} className='mb-5'>
+                      <div key={index} className="mb-5">
                         <select
                           className={`w-full rounded-lg border  border-solid bg-white-0 p-3 text-xs leading-5 text-black-c1 outline-none ${
                             errorById ? 'border-[#FF0000]' : 'border-[#F0F0F0]'
@@ -272,7 +275,7 @@ const DetailsToFetchBills = ({ data }) => {
                           id={item?.id}
                           {...register(item?.id)}
                         >
-                          <option key={index} value=''>
+                          <option key={index} value="">
                             Select Value
                           </option>
                           {item?.options?.map((option, index) => (
@@ -286,11 +289,11 @@ const DetailsToFetchBills = ({ data }) => {
                   })}
                 </div>
                 <div className={`flex h-[18vh] flex-col justify-end `}>
-                  <div className='mt-5'></div>
+                  <div className="mt-5"></div>
                   <Button
                     ctaText={'Proceed'}
                     btnType={'primary'}
-                    type='submit'
+                    type="submit"
                   />
                 </div>
               </form>
@@ -299,20 +302,20 @@ const DetailsToFetchBills = ({ data }) => {
         </DetailsTemplate>
       </div>
       {noDataFound ? (
-        <div className='h-screen bg-black-10 absolute left-0 w-full bg-opacity-50 top-0'>
-          <div className='fixed bottom-0 left-0 w-full'>
-            <BottomSheet heading='' hideCloseButton={true}>
-              <div className='flex flex-col items-center justify-center gap-1 p-4 pt-0 text-center text-black-10'>
-                <Image src={NoBillSvg} alt='NoBillSvg' className='mb-3' />
-                <h3 className='text-base font-medium'>
+        <div className="absolute left-0 top-0 h-screen w-full bg-black-10 bg-opacity-50">
+          <div className="fixed bottom-0 left-0 w-full">
+            <BottomSheet heading="" hideCloseButton={true}>
+              <div className="flex flex-col items-center justify-center gap-1 p-4 pt-0 text-center text-black-10">
+                <Image src={NoBillSvg} alt="NoBillSvg" className="mb-3" />
+                <h3 className="text-base font-medium">
                   You`ve no outstanding {capitalize(heading)} bill
                 </h3>
-                <p className='text-xs font-normal'>
+                <p className="text-xs font-normal">
                   Currently, there are no outstanding {capitalize(heading)}{' '}
                   bills. New bills will be displayed when available.
                 </p>
                 <button
-                  className='mt-4 w-full rounded  bg-blue-900 p-3 text-base font-medium text-white-0'
+                  className="mt-4 w-full rounded  bg-blue-900 p-3 text-base font-medium text-white-0"
                   onClick={() =>
                     router.push(
                       `/bill-screen?subType=${router?.query?.subType}`
