@@ -1,6 +1,6 @@
 import moment from 'moment';
 import { useRouter } from 'next/router';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useCookies } from 'react-cookie';
 import { useForm } from 'react-hook-form';
 
@@ -13,11 +13,11 @@ import {
 } from '@/utils/constants';
 import FetchApi from '@/utils/FetchApi';
 
-
 import FormWrapper from '../formWrapper';
 import CreditScoreBanner from './CreditScoreBanner';
+import toast from 'react-hot-toast';
 
-function CreditScoreForm() {
+function CreditScoreForm({ fullName, dob, pan }) {
   const [cookies, setCookie] = useCookies(CookieNames);
   const { setCibilData, setCibilDataLoading, cibilDataLoading } = useCibil();
   const {
@@ -33,6 +33,11 @@ function CreditScoreForm() {
   } = useForm();
   const router = useRouter();
   const filedValues = watch();
+  useEffect(() => {
+    setValue('fullName', fullName || '');
+    setValue('dob', dob ? moment(dob).format('YYYY-MM-DD') : '');
+    setValue('pan', pan || '');
+  }, [fullName, dob, pan]);
   const submitHandler = async (data) => {
     setCibilDataLoading(true);
     try {
@@ -49,9 +54,11 @@ function CreditScoreForm() {
         }
       );
 
-      if (res?.payload) {
+      if (res?.payload?.success) {
         router.push('/credit-score');
         setCibilData(res?.payload);
+      } else {
+        toast.error(res?.payload?.message);
       }
     } catch (error) {
       setCibilDataLoading(false);

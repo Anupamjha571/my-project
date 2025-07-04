@@ -27,9 +27,8 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
   const pathname = usePathname();
 
   const isStepperRoute = useMemo(() => {
-    return StepperData.find((step) => step.route === pathname);
+    return StepperData.find((step) => step.route === pathname || `${step.route}/`=== pathname);
   }, [StepperData, pathname]);
-
   useDisableRightClick();
   const queryClient = new QueryClient();
   useEffect(() => {

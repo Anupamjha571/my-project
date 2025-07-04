@@ -10,7 +10,6 @@ import Integration from '@/components/home-page/integration';
 import SafeData from '@/components/home-page/safe-data';
 import WhatsNew from '@/components/home-page/whats-new';
 import Loader from '@/components/loader';
-import { useUserData } from '@/context/UserDataContext';
 import { useFetch } from '@/hooks/useFetch';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
 import DesktopTemplate from '@/templates/DesktopTemplate';
@@ -25,8 +24,6 @@ const Home = () => {
   const { isDesktopView } = useWindowDimensions();
   const [cookies] = useCookies(CookieNames);
 
-  const userData = useUserData();
-
   useEffect(() => {
     if (window.flutter_inappwebview) {
       callFlutterHandlers({
@@ -37,17 +34,12 @@ const Home = () => {
   }, [cookies?.source]);
 
   const fetchPageData = async () => {
-    // if (!userData?.userData?.userType && isDesktopView) return {};
-    return FetchApi(
-      `${HOME_PAGE_LAYOUT}?userType=${userData?.userData?.userType || 'USER'}`,
-      'GET',
-      {
-        Authorization: `Bearer ${cookies?.token}`,
-        os: isDesktopView ? 'WEB' : 'MWEB',
-        dt: 'BROWSER',
-        bn: isDesktopView ? '2' : '1',
-      }
-    );
+    return FetchApi(HOME_PAGE_LAYOUT, 'GET', {
+      Authorization: `Bearer ${cookies?.token}`,
+      os: isDesktopView ? 'WEB' : 'MWEB',
+      dt: 'BROWSER',
+      bn: isDesktopView ? '2' : '1',
+    });
   };
 
   const {
@@ -57,10 +49,9 @@ const Home = () => {
   } = useFetch({
     name: ['getinvoicesTableData', String(isDesktopView)],
     fn: fetchPageData,
-    enabled: !!userData?.userData?.userType,
   });
 
-  const isLoading = pageDataLoading || isPageDataFetching || userData?.loading;
+  const isLoading = pageDataLoading || isPageDataFetching;
 
   if (!isDesktopView) {
     return (
