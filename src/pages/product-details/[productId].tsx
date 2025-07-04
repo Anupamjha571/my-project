@@ -30,7 +30,7 @@ import {
   IntroductionScreenConstant,
 } from '@/utils/constants';
 import FetchApi from '@/utils/FetchApi';
-import { TitleCaseCapitalize } from '@/utils/helper';
+import { setLocalStorage, TitleCaseCapitalize } from '@/utils/helper';
 import { attachParams } from '@/utils/urlHelper';
 
 const Title = ({ title }: { title: string }) => (
@@ -198,8 +198,20 @@ const ProductDetails = () => {
   }, [cookies?.source]);
 
   const fetchPageData = async (view: string) => {
-    return FetchApi(
-      `${HOME_PAGE_LAYOUT}?type=${router?.query?.productId}`,
+    if (typeof window === undefined) return '';
+    const now = new Date().getTime();
+
+    const productName = router?.query?.productId;
+
+    const storageData = JSON.parse(localStorage.getItem(productName));
+    if (storageData?.value?.payload?.id && now < storageData?.expiry) {
+      return storageData?.value;
+    }
+
+    localStorage.removeItem(productId);
+
+    const pageData = FetchApi(
+      `${HOME_PAGE_LAYOUT}?type=${productName || ''}`,
       'GET',
       {
         Authorization: `Bearer ${cookies?.token}`,
@@ -209,6 +221,18 @@ const ProductDetails = () => {
         bn: isDesktopView ? '2' : '1',
       }
     );
+    const jsonData = await pageData;
+
+    const expiry = now + 30 * 60 * 1000;
+    setLocalStorage(
+      productName,
+      JSON.stringify({
+        value: jsonData,
+        expiry,
+      })
+    );
+
+    return pageData;
   };
 
   const {
