@@ -1,7 +1,13 @@
 import Lottie from 'lottie-web';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
-import React, { useCallback, useEffect, useRef } from 'react';
+import React, {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useState,
+} from 'react';
 import { useCookies } from 'react-cookie';
 import toast from 'react-hot-toast';
 
@@ -24,6 +30,13 @@ const SuccessCard: React.FC<OnBoardingProps> = ({ data }) => {
   const { isDesktopView } = useWindowDimensions();
   const [cookies] = useCookies(CookieNames);
   const [errorSendReq, loader, sendPostRequest] = useNewHttp();
+  const [isFlutterWebView, setIsFlutterWebView] = useState(false);
+
+  useEffect(() => {
+    if (!window.flutter_inappwebview) return;
+    if (cookies?.source === 'mobile_app') setIsFlutterWebView(true);
+    else setIsFlutterWebView(false);
+  }, [cookies?.source]);
 
   async function getPostRes(apiRes: any) {
     if (apiRes?.payload) {
@@ -77,7 +90,7 @@ const SuccessCard: React.FC<OnBoardingProps> = ({ data }) => {
           <Loader />
         </div>
       )}
-      <Header />
+      {!isFlutterWebView ? <Header /> : ''}
       <div
         ref={lottieContainerRef}
         className="absolute inset-x-0 top-0 z-10 h-4/5"
