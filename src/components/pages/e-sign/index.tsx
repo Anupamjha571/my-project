@@ -105,7 +105,7 @@ const ESign: React.FC<OnBoardingProps> = ({ data }) => {
             data?.payload?.esignUrl?.split('/')[6],
         };
         sendPatchRequest?.(
-          UPDATE_ESIGN + cookies?.userId,
+          UPDATE_ESIGN + cookies?.profileId || cookies?.userId,
           'PATCH',
           body,
           getPatchRes,

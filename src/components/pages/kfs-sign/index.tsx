@@ -110,7 +110,7 @@ const KfsSign: React.FC<OnBoardingProps> = ({ data }) => {
             data?.payload?.esignUrl?.split('/')[6],
         };
         sendPatchRequest?.(
-          UPDATE_KFS_ESIGN + cookies?.userId,
+          UPDATE_KFS_ESIGN + cookies?.profileId || cookies?.userId,
           'PATCH',
           body,
           getPatchRes,
