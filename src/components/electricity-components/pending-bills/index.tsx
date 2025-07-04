@@ -29,7 +29,7 @@ const PendingBills = ({
 }) => {
   const router = useRouter();
   const [cookies] = useCookies(CookieNames);
-  const [errorPostReq, sendPostReq] = useNewHttp();
+  const [errorPostReq, loading, sendPostReq] = useNewHttp();
   const [noDataFound, setNoDataFound] = useState(false);
 
   async function getRes(data: any) {

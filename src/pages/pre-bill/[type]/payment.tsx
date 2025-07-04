@@ -26,7 +26,7 @@ const Payment = () => {
   useEasebuzzLoadScript(process.env.NEXT_PUBLIC_EASEBUZZ_PG_SCRIPT);
 
   const [loader, setLoader] = useState(true);
-  const [errorPatchreq, sendPatchReq] = useNewHttp();
+  const [errorPatchreq, loadPatch, sendPatchReq] = useNewHttp();
   const [cookies, setCookie] = useCookies(['pgTxnId', 'userId', 'accountId']);
   const router = useRouter();
 

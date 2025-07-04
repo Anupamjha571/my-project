@@ -3,12 +3,11 @@ import { useRouter } from 'next/router';
 import React, { useCallback, useEffect, useState } from 'react';
 
 import CreateNewElectricityBill from '@/components/electricity-components/new-electricity-bill';
-import useNewHttp from '@/hooks/useNewHttp';
+import Loader from '@/components/loader';
 import BillFetchSvg from '@/public/bill-fetch.svg';
 import DetailsTemplate from '@/templates/DetailsTemplate';
 import { GET_ALL_OPERATORS } from '@/utils/APIConstant';
 import { fetchWithAuth } from '@/utils/helper';
-import Loader from '@/components/loader';
 
 export function formatHeading(text: string) {
   return text
@@ -20,7 +19,6 @@ const BillScreen = ({ data }) => {
   const router = useRouter();
   const [heading, setHeading] = useState('');
   const [showData, setShowData] = useState(data);
-  const [errorGet, sendGetReq] = useNewHttp();
   const [loader, setLoader] = useState(true);
 
   const searchHandle = useCallback(
@@ -60,7 +58,7 @@ const BillScreen = ({ data }) => {
       }}
     >
       {loader ? (
-        <div className='h-full justify-center items-center flex'>
+        <div className="flex h-full items-center justify-center">
           <Loader />
         </div>
       ) : (

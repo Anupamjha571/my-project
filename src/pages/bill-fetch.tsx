@@ -32,9 +32,9 @@ const BillFetch = () => {
   const [cookies, setCookie] = useCookies(['pgTxnId']);
   const [renderData, setRenderData] = useState({});
   useEasebuzzLoadScript(process.env.NEXT_PUBLIC_EASEBUZZ_PG_SCRIPT);
-  const [errorPostReq, sendPostReq] = useNewHttp();
+  const [errorPostReq, load, sendPostReq] = useNewHttp();
   const [loader, setLoader] = useState(false);
-  const [errorPatchreq, sendPatchReq] = useNewHttp();
+  const [errorPatchreq, loadPatch, sendPatchReq] = useNewHttp();
 
   const {
     register,
