@@ -1,13 +1,7 @@
 import Lottie from 'lottie-web';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
-import React, {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  useState,
-} from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useCookies } from 'react-cookie';
 import toast from 'react-hot-toast';
 
