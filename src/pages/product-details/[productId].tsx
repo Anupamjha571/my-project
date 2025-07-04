@@ -208,8 +208,6 @@ const ProductDetails = () => {
       return storageData?.value;
     }
 
-    localStorage.removeItem(productId);
-
     const pageData = FetchApi(
       `${HOME_PAGE_LAYOUT}?type=${productName || ''}`,
       'GET',
