@@ -37,6 +37,7 @@ import FetchApi from '@/utils/FetchApi';
 import {
   callFlutterHandlers,
   fetchWithAuth,
+  flutterPaymentHandlers,
   formatCurrency,
 } from '@/utils/helper';
 import { attachParams } from '@/utils/urlHelper';
@@ -666,12 +667,26 @@ const Offer = ({ data }) => {
     async function getRes2(res2) {
       if (!res2?.payload) return;
       if (window.flutter_inappwebview) {
-        callFlutterHandlers({
+        if (cookies.source) {
+          const res = await flutterPaymentHandlers(res2);
+          if (res?.success) {
+            const newBody = {
+              userId,
+              myCouponId: res2?.payload?.myCouponId,
+              transactionId: res2?.payload?.transactionRefId,
+            };
+            sendCopuponPatch?.(EASE_BUZZ_PG, 'PATCH', newBody, getPatchRes);
+          } else {
+            // setState((prev) => ({ ...prev, loader: false }));
+            toast.error('Payment process incomplete. Please try again.');
+            router.push('/offers');
+          }
+          return;
+        }
+        const data = await callFlutterHandlers({
           link: `/initiate-payment?transactionId=${res2?.payload?.key}&pgOrderId=${res2?.payload?.orderId}&pgSessionId=${res2?.payload?.pgSessionId}&history=${router.pathname}`,
         });
-        // router.push(
-        //   `/initiate-payment?transactionId=${paymentInitRes?.payload?.key}&pgOrderId=${paymentInitRes?.payload?.orderId}&pgSessionId=${paymentInitRes?.payload?.pgSessionId}&history=${router.pathname}`
-        // );
+        setState((prev) => ({ ...prev, loader: false }));
         return;
       }
       const key = res2?.payload?.key;
