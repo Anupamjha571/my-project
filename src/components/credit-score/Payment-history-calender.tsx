@@ -116,11 +116,11 @@ function PaymentHistoryCalender({ chartData }) {
       <div className="ml-6 mt-5 flex items-center gap-4 text-xxs">
         <div className="flex items-center gap-1">
           <div className="size-2 rounded-full bg-green-600"></div>
-          <div className="text-[#1E3252]">{`${totalOnTime} on Time`}</div>
+          <div className="text-blue-c7">{`${totalOnTime} on Time`}</div>
         </div>
         <div className="flex items-center gap-1">
           <div className="size-2 rounded-full bg-red-500"></div>
-          <div className="text-[#1E3252]">{`${totalDelayed} delayed`}</div>
+          <div className="text-blue-c7">{`${totalDelayed} delayed`}</div>
         </div>
       </div>
     </div>

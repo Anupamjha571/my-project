@@ -1,17 +1,21 @@
+import moment from 'moment';
 import { useRouter } from 'next/router';
 import React from 'react';
 import { useCookies } from 'react-cookie';
 import { useForm } from 'react-hook-form';
 
 import { useCibil } from '@/context/CibilContext';
-import { CookieNames, CreditScoreFields } from '@/utils/constants';
+import { GET_CIBIL } from '@/utils/APIConstant';
+import {
+  CookieNames,
+  CreditScoreBannerTabs,
+  CreditScoreFields,
+} from '@/utils/constants';
+import FetchApi from '@/utils/FetchApi';
+
 
 import FormWrapper from '../formWrapper';
 import CreditScoreBanner from './CreditScoreBanner';
-import moment from 'moment';
-import { GET_CIBIL } from '@/utils/APIConstant';
-import { attachParams } from '@/utils/urlHelper';
-import FetchApi from '@/utils/FetchApi';
 
 function CreditScoreForm() {
   const [cookies, setCookie] = useCookies(CookieNames);
@@ -32,22 +36,23 @@ function CreditScoreForm() {
   const submitHandler = async (data) => {
     setCibilDataLoading(true);
     try {
-      const apiUrl = attachParams(GET_CIBIL, {
-        fullName: data.fullName,
-        dob: moment(data.dob, 'YYYY-MM-DD').valueOf(),
-        pan: data.pan,
-        userId: cookies?.userId,
-      });
-      const res = await FetchApi(apiUrl.href, 'GET', {
-        Authorization: `Bearer ${cookies?.token}`,
-      });
+      const res = await FetchApi(
+        `${GET_CIBIL}?fullName=${data.fullName}&dob=${moment(
+          data.dob,
+          'YYYY-MM-DD'
+        ).valueOf()}&${data.pan}&userId=${
+          cookies?.userId || cookies?.accountId
+        }`,
+        'GET',
+        {
+          Authorization: `Bearer ${cookies?.token}`,
+        }
+      );
+
       if (res?.payload) {
-        setCibilData(res?.payload);
         router.push('/credit-score');
+        setCibilData(res?.payload);
       }
-    
-      setCibilData(res?.payload);
-      router.push('/credit-score');
     } catch (error) {
       setCibilDataLoading(false);
     } finally {
@@ -62,7 +67,10 @@ function CreditScoreForm() {
     );
   return (
     <div className="flex flex-col gap-7">
-      <CreditScoreBanner />
+      <CreditScoreBanner
+        tabs={CreditScoreBannerTabs}
+        subHeading="Your credit score is just few steps away!"
+      />
 
       <div className="p-4">
         <div className="mb-4 text-base font-semibold leading-normal text-blue-950">

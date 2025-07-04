@@ -16,6 +16,7 @@ interface GuageProps {
   progressColor?: string;
   backgroundColor?: string;
   textColor?: string;
+  shadow?: string;
 }
 
 const Guage: React.FC<GuageProps> = ({
@@ -29,12 +30,20 @@ const Guage: React.FC<GuageProps> = ({
   dateText = `as on ${moment(new Date()).format('ll')}`,
   valueClassName,
   dateClassName,
-  progressColor = value < 500 ? '#F08B5F' : value < 700 ? '#F1AF1D' : '#288444',
+  progressColor = value <= 600
+    ? '#F08B5F'
+    : value <= 800
+    ? '#F1AF1D'
+    : '#288444',
   backgroundColor = '#e5e7eb',
   textColor = '#1f2937',
+  shadow = value <= 600
+    ? 'drop-shadow(0px 0px 11.600000381469727px rgba(255,213,206,1.00))'
+    : value <= 800
+    ? 'drop-shadow(0px 0px 11.600000381469727px rgba(255,240,206,1.00))'
+    : 'drop-shadow(0px 0px 11.600000381469727px rgba(208,255,223,1.00))',
 }) => {
   const radius = (size - strokeWidth) / 2;
-
   // Gauge angle - from 135 degrees to 405 degrees (270 degree arc)
   const startAngle = 135; // 7 o'clock position
   const endAngle = 405; // 5 o'clock position (270 degrees total)
@@ -108,8 +117,9 @@ const Guage: React.FC<GuageProps> = ({
               fill="transparent"
               className="transition-all duration-1000 ease-out"
               style={{
-                filter: 'drop-shadow(0px 0px 11.6px rgba(208, 255, 223, 1))',
+                filter: shadow,
               }}
+              // shadow-[0px_0px_11.600000381469727px_5px_rgba(255,182,150,1.00)]
             />
           )}
         </svg>

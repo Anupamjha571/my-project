@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 
 import BottomSheet from '@/components/bottomSheet';
@@ -86,24 +85,22 @@ const CreditMix = () => {
                     {
                       id: '1',
                       label: 'Start date',
-                      value: bottomSheetData?.acctStartDate || '---',
+                      value: bottomSheetData?.acctStartDate || '-',
                     },
                     {
                       id: 2,
                       label: 'End date',
-                      value: bottomSheetData?.closedDt || '---',
+                      value: bottomSheetData?.closedDt || '-',
                     },
                     {
                       id: 3,
                       label: 'Credit limit',
-                      value: bottomSheetData?.creditLimit,
+                      value: bottomSheetData?.creditLimit ?? '-',
                     },
                     {
                       id: 4,
                       label: 'Used limit',
-                      value:
-                        bottomSheetData.currentBal -
-                          bottomSheetData.creditLimit || '---',
+                      value: bottomSheetData.currentBal ?? '-',
                     },
                   ],
                 }}

@@ -8,7 +8,6 @@ import { useCibil } from '@/context/CibilContext';
 import CalenderSvg from '@/public/calender-icon.svg';
 import CheckMark from '@/public/checkMark-bg-breen.svg';
 import EnquireSvg from '@/public/doc.svg';
-import MixSvg from '@/public/mix.svg';
 import UsageSvg from '@/public/pi-svg.svg';
 import WarnSvg from '@/public/warn.svg';
 import AgeSvg from '@/public/watch.svg';
@@ -49,16 +48,16 @@ function CreditScore() {
       // status: 'Excellent',
       onClick: () => router?.push('/credit-usage'),
     },
+    // {
+    //   id: 3,
+    //   label: 'Credit mix',
+    //   img: MixSvg,
+    //   // percent: '100%',
+    //   // status: 'Excellent',
+    //   onClick: () => router?.push('/credit-mix'),
+    // },
     {
       id: 3,
-      label: 'Credit mix',
-      img: MixSvg,
-      // percent: '100%',
-      // status: 'Excellent',
-      onClick: () => router?.push('/credit-mix'),
-    },
-    {
-      id: 1,
       label: 'Credit age',
       img: AgeSvg,
       // percent: '100%',
@@ -66,7 +65,7 @@ function CreditScore() {
       onClick: () => router?.push('/credit-age'),
     },
     {
-      id: 1,
+      id: 4,
       label: 'Credit enquiry',
       img: EnquireSvg,
       // percent: '100%',

@@ -1,5 +1,4 @@
-import { useRouter } from 'next/navigation';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 
 import BottomSheet from '@/components/bottomSheet';
 import CreditCard from '@/components/credit-score/CreditCard';
@@ -9,30 +8,38 @@ import SummaryCard from '@/components/credit-score/SummaryCard';
 import { useCibil } from '@/context/CibilContext';
 import CreditCardSvg from '@/public/credit-card.svg';
 import DetailsTemplate from '@/templates/DetailsTemplate';
-import { TitleCaseCapitalize } from '@/utils/helper';
+import {
+  calculateYearsFromToday,
+  getOldestDate,
+  TitleCaseCapitalize,
+} from '@/utils/helper';
 
 const CreditAge = () => {
   const [bottomSheet, setBottomSheet] = useState(false);
   const [bottomSheetData, setBottomSheetData] = useState(false);
 
   const { cibilData } = useCibil();
-  const router = useRouter();
 
-  useEffect(() => {
-    if (!cibilData) {
-      router.replace('/cibil');
-    }
-  }, [cibilData]);
+  // useEffect(() => {
+  //   if (!cibilData) {
+  //     router.replace('/cibil');
+  //   }
+  // }, [cibilData]);
 
-  if (!cibilData) return null;
+  if (!cibilData)
+    return (
+      <div className="flex h-screen w-full items-center justify-center">
+        No data found!
+      </div>
+    );
   const activeListData = cibilData?.accountTradeLines
-    ?.filter((item) => item?.accountStatus === 'Active')
-    .map((ele) => {
+    ?.filter((item: any) => item?.accountStatus === 'Active')
+    .map((ele: any) => {
       return {
         id: 1,
         label: TitleCaseCapitalize(ele?.acctType) || '---',
         subLabel: TitleCaseCapitalize(ele?.creditGrantor),
-        percent: '---yrs',
+        percent: `${calculateYearsFromToday(ele?.paymentStartDt)} yrs`,
         img: CreditCardSvg,
         onClick: () => {
           setBottomSheet(true);
@@ -40,6 +47,15 @@ const CreditAge = () => {
         },
       };
     });
+
+  const getTotalAge = () => {
+    const allPaymentDatesArray = cibilData?.accountTradeLines?.map(
+      (item: any) => item?.paymentStartDt
+    );
+    const oldestAcct = getOldestDate(allPaymentDatesArray);
+    return calculateYearsFromToday(oldestAcct);
+  };
+
   return (
     <DetailsTemplate
       heading="Credit age"
@@ -49,11 +65,11 @@ const CreditAge = () => {
       <div className="mb-7">
         <SummaryCard
           heading={'Total credit age'}
-          status="-------"
+          // status="-"
           stats={[
             {
               label: 'Total age',
-              value: '---',
+              value: `${getTotalAge()}yrs`,
             },
             {
               label: 'Lifetime accounts',
@@ -72,7 +88,7 @@ const CreditAge = () => {
           <div className="fixed inset-0 bg-black-10 bg-opacity-50" />
           <div className="fixed bottom-0 left-0 z-50 w-full">
             <BottomSheet
-              heading="Loan Details"
+              heading={TitleCaseCapitalize(bottomSheetData?.acctType)}
               toggleSupplierModal={() => setBottomSheet(false)}
             >
               <CreditCard
@@ -86,24 +102,22 @@ const CreditAge = () => {
                     {
                       id: '1',
                       label: 'Start date',
-                      value: bottomSheetData?.acctStartDate || '---',
+                      value: bottomSheetData?.paymentStartDt || '-',
                     },
                     {
                       id: 2,
                       label: 'End date',
-                      value: bottomSheetData?.closedDt || '---',
+                      value: bottomSheetData?.closedDt || '-',
                     },
                     {
                       id: 3,
-                      label: 'Credit limit',
-                      value: bottomSheetData?.creditLimit,
+                      label: 'Disbursed Amount',
+                      value: bottomSheetData?.disbursedAmt ?? '-',
                     },
                     {
                       id: 4,
-                      label: 'Used limit',
-                      value:
-                        bottomSheetData.currentBal -
-                          bottomSheetData.creditLimit || '---',
+                      label: 'Current Balence',
+                      value: bottomSheetData.currentBal ?? '-',
                     },
                   ],
                 }}

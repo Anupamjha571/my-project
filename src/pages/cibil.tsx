@@ -5,7 +5,9 @@ import DetailsTemplate from '@/templates/DetailsTemplate';
 
 const Cibil = () => {
   useEffect(() => {
-    localStorage.removeItem('cibilData');
+    if (typeof window !== undefined) {
+      localStorage.removeItem('cibilData');
+    }
   }, []);
   return (
     <DetailsTemplate

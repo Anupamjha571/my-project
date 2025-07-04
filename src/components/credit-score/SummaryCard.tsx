@@ -7,7 +7,9 @@ const SummaryCard = ({ heading, status, stats, statusStyle }) => {
         <h1 className="text-xs font-medium text-blue-950">{heading}</h1>
 
         <div
-          className={`justify-start rounded-md  px-2 py-1 text-center text-xxs font-medium  outline outline-1 outline-offset-[-1px] ${statusStyle}`}
+          className={`${
+            !status && 'hidden'
+          } justify-start rounded-md  px-2 py-1 text-center text-xxs font-medium  outline outline-1 outline-offset-[-1px] ${statusStyle}`}
         >
           {status}
         </div>
@@ -17,13 +19,13 @@ const SummaryCard = ({ heading, status, stats, statusStyle }) => {
         <div className="flex justify-between gap-2">
           {stats?.map((stat, i) => (
             <div key={i}>
-              <h1 className="whitespace-nowrap text-xs text-[#1E3252] opacity-60">
+              <h1 className="whitespace-nowrap text-xs text-blue-c7 opacity-60">
                 {stat?.label}
               </h1>
               <h2
                 className={`${i === 1 && 'text-center'} ${
                   i === stats.length - 1 && 'text-end'
-                } text-xs font-medium text-[#1E3252]`}
+                } text-xs font-medium text-blue-c7`}
               >
                 {stat?.value}
               </h2>

@@ -1,4 +1,4 @@
-
+/* eslint-disable no-nested-ternary */
 import React from 'react';
 
 import KeyFactor from '@/components/credit-score/key-factor';
@@ -18,7 +18,7 @@ const CreditUsage = () => {
 
   if (!cibilData)
     return (
-      <div className="flex justify-center items-center">No data found!</div>
+      <div className="flex items-center justify-center">No data found!</div>
     );
 
   const activeListData = cibilData?.accountTradeLines
@@ -28,24 +28,27 @@ const CreditUsage = () => {
         id: 1,
         label: TitleCaseCapitalize(ele?.acctType) || '---',
         subLabel: TitleCaseCapitalize(ele?.creditGrantor),
-        percent: '---%',
+        percent: `${(
+          (Number(ele?.currentBal) / Number(ele?.disbursedAmt)) *
+          100
+        ).toFixed(2)}%`,
         img: CreditCardSvg,
       };
     });
 
   const creditUsagePerformance = (
-    totalSanctionedAmt: number,
+    totalDisbursedAmt: number,
     totalCurrentBal: number
   ) => {
     if (
-      typeof totalSanctionedAmt !== 'number' ||
+      typeof totalDisbursedAmt !== 'number' ||
       typeof totalCurrentBal !== 'number' ||
-      totalSanctionedAmt === 0
+      totalDisbursedAmt === 0
     ) {
       return '-';
     }
 
-    const ratio = totalCurrentBal / totalSanctionedAmt;
+    const ratio = totalCurrentBal / totalDisbursedAmt;
 
     return ratio <= 0.3
       ? {
@@ -74,13 +77,13 @@ const CreditUsage = () => {
           heading={'Total usage'}
           status={
             creditUsagePerformance(
-              Number(cibilData?.accountSummaries?.totalSanctionedAmount),
+              Number(cibilData?.accountSummaries?.totalDisbursedAmount),
               Number(cibilData?.accountSummaries?.totalCurrentBalance)
             )?.status
           }
           statusStyle={
             creditUsagePerformance(
-              Number(cibilData?.accountSummaries?.totalSanctionedAmount),
+              Number(cibilData?.accountSummaries?.totalDisbursedAmount),
               Number(cibilData?.accountSummaries?.totalCurrentBalance)
             )?.style
           }
@@ -90,9 +93,7 @@ const CreditUsage = () => {
               value:
                 `${(
                   (Number(cibilData?.accountSummaries?.totalCurrentBalance) /
-                    Number(
-                      cibilData?.accountSummaries?.totalSanctionedAmount
-                    )) *
+                    Number(cibilData?.accountSummaries?.totalDisbursedAmount)) *
                   100
                 ).toFixed(2)}%` || '---',
             },
@@ -102,17 +103,14 @@ const CreditUsage = () => {
             },
             {
               label: 'Total used',
-              value: `₹${
-                cibilData?.accountSummaries?.totalSanctionedAmount -
-                cibilData?.accountSummaries?.totalCurrentBalance
-              }`,
+              value: `₹${cibilData?.accountSummaries?.totalCurrentBalance}`,
             },
           ]}
         />
       </div>
 
       <KeyFactor
-        heading={'Active cards'}
+        heading={'Active accounts'}
         listData={activeListData}
         vector={false}
       />

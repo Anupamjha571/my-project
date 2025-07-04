@@ -745,3 +745,21 @@ export function formatToDDMMYYYY(dateInput: Date) {
 
   return `${day}/${month}/${year}`;
 }
+// calculate number of years from a specific date to current date
+export function calculateYearsFromToday(pastDateStr: string) {
+  const [day, month, year] = pastDateStr.split('-');
+  const formattedDate = new Date(`${year}-${month}-${day}`);
+  const msPerYear = 1000 * 60 * 60 * 24 * 365;
+  const years = (Date.now() - formattedDate.getTime()) / msPerYear;
+  return +years.toFixed(1);
+}
+// oldest date
+export function getOldestDate(dates: string) {
+  return dates.reduce((oldest, current) => {
+    const [cd, cm, cy] = current.split('-').map(Number);
+    const [od, om, oy] = oldest.split('-').map(Number);
+    const currDate = new Date(cy, cm - 1, cd);
+    const oldDate = new Date(oy, om - 1, od);
+    return currDate < oldDate ? current : oldest;
+  });
+}

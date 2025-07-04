@@ -10,6 +10,7 @@ import { useCibil } from '@/context/CibilContext';
 import CreditCardSvg from '@/public/credit-card.svg';
 import DetailsTemplate from '@/templates/DetailsTemplate';
 import { TitleCaseCapitalize } from '@/utils/helper';
+
 type StatItem = {
   id: string;
   label: string;
@@ -150,19 +151,18 @@ const PaymentHistoryPage = () => {
           },
           {
             id: '3',
-            label: 'Credit limit',
+            label: 'Disbursed Amount',
             value:
-              typeof bottomSheetData.creditLimit === 'number'
-                ? bottomSheetData.creditLimit
+              typeof bottomSheetData.disbursedAmt === 'number'
+                ? bottomSheetData.disbursedAmt
                 : '-',
           },
           {
             id: '4',
-            label: 'Used limit',
+            label: 'Current Balence',
             value:
-              typeof bottomSheetData.creditLimit === 'number' &&
               typeof bottomSheetData.currentBal === 'number'
-                ? bottomSheetData.creditLimit - bottomSheetData.currentBal
+                ? bottomSheetData.currentBal
                 : '-',
           },
         ]
@@ -245,7 +245,7 @@ const PaymentHistoryPage = () => {
                     setBottomSheetData(null);
                   }}
                 >
-                  <div className="flex items-center justify-center h-64">
+                  <div className="flex h-64 items-center justify-center">
                     <h1>No data available!</h1>
                   </div>
                 </BottomSheet>

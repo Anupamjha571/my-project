@@ -46,11 +46,11 @@ const KeyFactor: React.FC<KeyFactorProps> = ({
           >
             <div className="flex justify-between rounded-[11px] bg-white-0 p-3 shadow-sm">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-[#EDF4FF] flex items-center justify-center">
+                <div className="flex size-8 items-center justify-center rounded-full bg-blue-c18">
                   <Image
                     src={data?.img}
                     alt="logo"
-                    className="w-5 h-5 object-contain"
+                    className="size-5 object-contain"
                   />
                 </div>
 

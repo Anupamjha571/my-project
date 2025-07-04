@@ -25,20 +25,26 @@ export const CibilProvider = ({ children }: { children: ReactNode }) => {
   const [cibilDataLoading, setCibilDataLoading] = useState(false);
 
   useEffect(() => {
-    const stored = localStorage.getItem('cibilData');
-    if (stored) {
-      setCibilDataState(JSON.parse(stored));
+    if (typeof window !== undefined) {
+      const stored = localStorage.getItem('cibilData');
+      if (stored) {
+        setCibilDataState(JSON.parse(stored));
+      }
     }
   }, []);
 
   const setCibilData = (data: CibilData) => {
     setCibilDataState(data);
-    localStorage.setItem('cibilData', JSON.stringify(data));
+    if (typeof window !== undefined) {
+      localStorage.setItem('cibilData', JSON.stringify(data));
+    }
   };
 
   const clearCibilData = () => {
     setCibilDataState(null);
-    localStorage.removeItem('cibilData');
+    if (typeof window !== undefined) {
+      localStorage.removeItem('cibilData');
+    }
   };
 
   return (
@@ -56,7 +62,7 @@ export const CibilProvider = ({ children }: { children: ReactNode }) => {
   );
 };
 
-export const useCibil = (): CibilContextType | undefined => {
+export const useCibil = (): CibilContextType => {
   const context = useContext(CibilContext);
   return context;
 };

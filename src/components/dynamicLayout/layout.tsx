@@ -1,14 +1,17 @@
+import router from 'next/router';
 import React, { useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
 
+import { useCibil } from '@/context/CibilContext';
 import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
-import { ALL_PRODUCTS } from '@/utils/APIConstant';
+import { ALL_PRODUCTS, GET_CIBIL } from '@/utils/APIConstant';
 import { CookieNames, HomePageSectionNames } from '@/utils/constants';
 import type { CtaType, SubType, TyType } from '@/utils/interfaceConstants';
 import { attachParams } from '@/utils/urlHelper';
 
 import Accordion from '../accordion';
+import CreditScoreBanner from '../credit-score/CreditScoreBanner';
 import ActiveProduct from '../home-page/active-product-card/active-product';
 import AvaliableProductcard from '../home-page/avaliable-product-card';
 import Heading from '../home-page/heading';
@@ -16,6 +19,7 @@ import PendingProfiles from '../home-page/pending-profile';
 import BannerRail from './banner-rail';
 import Carousel from './carousel';
 import DefaultRail from './default-rail';
+import FetchApi from '@/utils/FetchApi';
 import NotificationRail from './notification-rail';
 
 export interface InnerLayoutData {
@@ -98,7 +102,11 @@ export const getSliderSetting = (
   };
   return settings;
 };
+
 const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
+  const { cibilData, setCibilData, setCibilDataLoading, cibilDataLoading } =
+    useCibil();
+
   let counter = 0;
   const { isDesktopView } = useWindowDimensions();
   const [cookies] = useCookies(CookieNames);
@@ -173,6 +181,32 @@ const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
                   }
                 />
               </Heading>
+            );
+          }
+
+          if (layout?.ty === 'CIBIL') {
+            return (
+              <div
+                className="mb-4 bg-gradient-to-br from-indigo-50 via-green-50 to-white-0 p-4"
+                key={ind}
+              >
+                <CreditScoreBanner
+                  heading="CREDIT SCORE"
+                  subHeading={
+                    cibilData
+                      ? 'Your credit score is'
+                      : 'Check your Credit Score on Kredmint - Fast & Simple!'
+                  }
+                  page={'home'}
+                  button={!cibilData}
+                  onBtnClick={() => {
+                    if (cibilData) return;
+                    router?.push('/cibil');
+                  }}
+                  cibilData={cibilData}
+                  imgTopMargin={'-mt-4'}
+                />
+              </div>
             );
           }
 
