@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import router from 'next/router';
 import React, { useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
@@ -75,7 +76,7 @@ const LoanDocumentationPending: React.FC<LoanDocumentationPendingProps> = ({
 
       <div className="block sm:hidden">
         <div className="flex w-full gap-4 overflow-auto">
-          <div className="flex min-h-20 !min-w-[333px] items-center justify-between gap-3 rounded-xl border bg-white-0 px-4 py-3">
+          <div className="flex min-h-20 items-center justify-between gap-3 rounded-xl border bg-white-0 px-4 py-3">
             <div className="flex size-[34px] shrink-0">
               <Image
                 src={data?.[currentStep - 1]?.logo}
@@ -95,19 +96,15 @@ const LoanDocumentationPending: React.FC<LoanDocumentationPendingProps> = ({
               </p>
             </div>
             <div>
-              <Button
-                btnName="Continue"
-                btnType="primary"
+              <Link
+                href={'/on-boarding'}
+                className="rounded-md bg-blue-100 !p-2 text-xxs text-white-0"
                 onClick={() =>
-                  onContinue(
-                    data?.[currentStep - 1]?.cta,
-                    data?.[currentStep - 1]?.id
-                  )
+                  setCookie('profileId', data?.[currentStep - 1]?.id)
                 }
-                loader={false}
-                className="rounded-md !py-2 text-xxs"
-                borderColor="border-[#244CA1]"
-              />
+              >
+                Continue
+              </Link>
             </div>
           </div>
         </div>
