@@ -12,7 +12,7 @@ function LoanMsgBanner() {
         {loanMsgBanner?.map((item, i) => (
           <div key={i} className="mb-5">
             <div className="flex items-center gap-5">
-              <div className="flex h-[21px] min-w-[21px] items-center justify-center rounded-full border border-[#477DFF] px-[6px] text-xxs text-[#477DFF]">
+              <div className="flex h-[21px] min-w-[21px] items-center justify-center rounded-full border border-custom-b1 px-[6px] text-xxs text-custom-b1">
                 {i + 1}
               </div>
 
