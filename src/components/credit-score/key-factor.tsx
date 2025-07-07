@@ -106,8 +106,8 @@ const KeyFactor: React.FC<KeyFactorProps> = ({
           </div>
         ))}
       {listData?.length === 0 && (
-        <h1 className="rounded-xl bg-white-0 p-4 text-center text-xs text-red-500">
-          No {activeTab}
+        <h1 className="rounded-xl bg-white-0 p-4 text-center text-xs">
+          No {activeTab}!
         </h1>
       )}
     </div>

@@ -320,5 +320,5 @@ export type ChartData = {
   value: string;
 }[];
 export interface PaymentHistoryProps {
-  chartData: ChartData;
+  chartData?: ChartData;
 }

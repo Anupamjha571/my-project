@@ -45,7 +45,7 @@ function CreditScoreForm({ fullName, dob, pan }) {
         `${GET_CIBIL}?fullName=${data.fullName}&dob=${moment(
           data.dob,
           'YYYY-MM-DD'
-        ).valueOf()}&${data.pan.toUpperCase()}&userId=${
+        ).valueOf()}&pan=${data.pan.toUpperCase()}&userId=${
           cookies?.userId || cookies?.accountId
         }`,
         'GET',

@@ -159,7 +159,7 @@ const PaymentHistoryPage = () => {
           },
           {
             id: '4',
-            label: 'Current Balence',
+            label: 'Current Balance',
             value:
               typeof bottomSheetData.currentBal === 'number'
                 ? bottomSheetData.currentBal
