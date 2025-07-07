@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import React, { useMemo } from 'react';
 import { useCookies } from 'react-cookie';
@@ -189,12 +190,30 @@ const NotificationRail = ({ layout }: { layout: LayoutDataInterface }) => {
                           </header>
                         </div>
                       </div>
-                      <Button
+
+                      <Link
+                        href={
+                          notification?.type === 'LOAN_APPLICATION'
+                            ? '/on-boarding'
+                            : '#'
+                        }
+                        className="rounded-md bg-blue-100 p-2 text-xxs text-white-0"
+                        onClick={() =>
+                          notification?.type === 'LOAN_APPLICATION'
+                            ? setCookie('profileId', notification?.profileId, {
+                                path: '/',
+                              })
+                            : ''
+                        }
+                      >
+                        Continue
+                      </Link>
+                      {/* <Button
                         btnName="Continue"
                         btnType="primary"
                         className="h-fit !p-[7px]"
                         onClick={() => handleClick(notification)}
-                      />
+                      /> */}
                     </div>
                   )
                 )
