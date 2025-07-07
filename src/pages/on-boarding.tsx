@@ -149,8 +149,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 
   const renderComponent = () => {
     const category = data?.payload?.page?.category?.toLowerCase();
-
-    console.log(data?.payload);
+    if (process.env.NODE_ENV === 'development') console.log(data?.payload);
 
     if (category?.includes('kycdetail') && data?.payload?.staticPageRes?.length)
       return <PreKyc data={data} />;

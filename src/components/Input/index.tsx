@@ -182,7 +182,6 @@ export const Input = ({
               } else if (id?.toLowerCase()?.includes('gst')) {
                 maxLength = 15;
               }
-              console.log({ maxLength });
 
               if (maxLength) {
                 e.currentTarget.value = value.slice(0, maxLength);
