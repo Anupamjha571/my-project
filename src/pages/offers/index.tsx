@@ -142,8 +142,8 @@ const Offers: React.FC<OffersProps> = ({ data }) => {
         <SearchInput
           placeholder={'Please search your categories & coupons.'}
           handleOnChange={searchHandle}
-          className="bg-white-c1"
-          inputClass="bg-white-c1"
+          className="rounded-[111px] !bg-white-0"
+          inputClass="!bg-white-0"
         />
         {renderContent}
       </div>

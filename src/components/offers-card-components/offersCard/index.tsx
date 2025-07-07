@@ -17,10 +17,7 @@ const OffersCard: React.FC<OffersCardProps> = ({ item }) => {
   return (
     <Link
       href={`/offers/${item?.id}`}
-      className="col-span-1 flex h-full flex-col overflow-hidden rounded-xl bg-white-0 text-black-10"
-      style={{
-        boxShadow: `rgba(17, 17, 26, 0.1) 0px 0px 10px, rgba(17, 17, 26, 0.1) 0px 0px 10px, rgba(17, 17, 26, 0.1) 0px 5px 8px`,
-      }}
+      className="col-span-1 flex h-full flex-col overflow-hidden rounded-xl border border-solid border-[E8E8E8] bg-white-0 text-black-10"
     >
       <div className="!h-24 w-full">
         <Image
