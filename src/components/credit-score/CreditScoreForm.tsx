@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import React, { useEffect } from 'react';
 import { useCookies } from 'react-cookie';
 import { useForm } from 'react-hook-form';
+import toast from 'react-hot-toast';
 
 import { useCibil } from '@/context/CibilContext';
 import { GET_CIBIL } from '@/utils/APIConstant';
@@ -15,7 +16,6 @@ import FetchApi from '@/utils/FetchApi';
 
 import FormWrapper from '../formWrapper';
 import CreditScoreBanner from './CreditScoreBanner';
-import toast from 'react-hot-toast';
 
 function CreditScoreForm({ fullName, dob, pan }) {
   const [cookies, setCookie] = useCookies(CookieNames);
@@ -45,7 +45,7 @@ function CreditScoreForm({ fullName, dob, pan }) {
         `${GET_CIBIL}?fullName=${data.fullName}&dob=${moment(
           data.dob,
           'YYYY-MM-DD'
-        ).valueOf()}&${data.pan}&userId=${
+        ).valueOf()}&${data.pan.toUpperCase()}&userId=${
           cookies?.userId || cookies?.accountId
         }`,
         'GET',
@@ -56,7 +56,10 @@ function CreditScoreForm({ fullName, dob, pan }) {
 
       if (res?.payload?.success) {
         router.push('/credit-score');
-        setCibilData(res?.payload);
+        setCibilData({
+          ...res?.payload,
+          timestamp: res?.timestamp,
+        });
       } else {
         toast.error(res?.payload?.message);
       }

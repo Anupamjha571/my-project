@@ -5,7 +5,7 @@ import { useCookies } from 'react-cookie';
 import { useCibil } from '@/context/CibilContext';
 import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
-import { ALL_PRODUCTS, GET_CIBIL } from '@/utils/APIConstant';
+import { ALL_PRODUCTS } from '@/utils/APIConstant';
 import { CookieNames, HomePageSectionNames } from '@/utils/constants';
 import type { CtaType, SubType, TyType } from '@/utils/interfaceConstants';
 import { attachParams } from '@/utils/urlHelper';
@@ -20,7 +20,6 @@ import AnchorBusiness from './anchor-business';
 import BannerRail from './banner-rail';
 import Carousel from './carousel';
 import DefaultRail from './default-rail';
-import FetchApi from '@/utils/FetchApi';
 import NotificationRail from './notification-rail';
 
 export interface InnerLayoutData {
@@ -194,17 +193,21 @@ const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
                 <CreditScoreBanner
                   heading="CREDIT SCORE"
                   subHeading={
-                    cibilData
+                    Object.keys(cibilData || {}).length > 0
                       ? 'Your credit score is'
                       : 'Check your Credit Score on Kredmint - Fast & Simple!'
                   }
                   page={'home'}
-                  button={!cibilData}
+                  button={!cibilData || Object.keys(cibilData)?.length === 0}
                   onBtnClick={() => {
-                    if (cibilData) return;
+                    if (Object.keys(cibilData || {}).length > 0) return;
                     router?.push('/cibil');
                   }}
-                  cibilData={cibilData}
+                  cibilData={
+                    Object.keys(cibilData || {}).length > 0
+                      ? cibilData
+                      : undefined
+                  }
                   imgTopMargin={'-mt-4'}
                 />
               </div>

@@ -3,16 +3,17 @@ import Image from 'next/image';
 import React from 'react';
 
 import Button from '@/components/Button';
+import { calculateWaitTime } from '@/utils/helper';
 
 interface BannerProps {
-  heading: string;
+  heading?: string;
   subHeading?: string;
   page?: string;
   tabs?: string[];
   button?: boolean;
   onBtnClick?: () => void;
   imgTopMargin?: string;
-  cibilData: any;
+  cibilData?: any;
 }
 
 const CreditScoreBanner: React.FC<BannerProps> = ({
@@ -45,7 +46,7 @@ const CreditScoreBanner: React.FC<BannerProps> = ({
                 <div className="flex items-center gap-2 font-semibold">
                   <div>
                     <span className="text-green-700">
-                      {cibilData?.scores[0]?.value}
+                      {cibilData?.scores && cibilData?.scores[0]?.value}
                     </span>
                     <span>/</span>
                     <span>900</span>
@@ -53,23 +54,27 @@ const CreditScoreBanner: React.FC<BannerProps> = ({
                   <div className="size-1 rounded-full bg-blue-950 opacity-60"></div>
                   <div
                     className={`${
-                      cibilData?.scores[0]?.value <= 600
+                      cibilData?.scores && cibilData?.scores[0]?.value <= 600
                         ? 'text-red-700'
-                        : cibilData?.scores[0]?.value <= 800
+                        : cibilData?.scores &&
+                          cibilData?.scores[0]?.value <= 800
                         ? 'text-yellow-700'
                         : 'text-green-700'
                     }`}
                   >
-                    {cibilData?.scores[0]?.value <= 600
+                    {cibilData?.scores && cibilData?.scores[0]?.value <= 600
                       ? 'Poor'
-                      : cibilData?.scores[0]?.value <= 800
+                      : cibilData?.scores && cibilData?.scores[0]?.value <= 800
                       ? 'Avarage'
                       : 'Excellent'}
                   </div>
                 </div>
-                <div className="mt-4 w-fit rounded-xl bg-white-0 px-3 py-1 text-xxs font-medium text-blue-950 opacity-60">
-                  New refresh available in 24hrs
-                </div>
+                {cibilData && cibilData?.waitTime && (
+                  <div className="mt-4 w-fit rounded-xl bg-white-0 px-3 py-1 text-xxs font-medium text-blue-950 opacity-60">
+                    New refresh available in{' '}
+                    {calculateWaitTime(cibilData?.waitTime)}
+                  </div>
+                )}
               </>
             )}
             {button && (

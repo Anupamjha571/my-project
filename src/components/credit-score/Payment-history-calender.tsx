@@ -2,30 +2,16 @@
 import moment from 'moment';
 import React, { useMemo } from 'react';
 
-function PaymentHistoryCalender({ chartData }) {
-  if (!chartData || chartData?.length === 0) {
-    return <div className="text-center text-xs">No history available!</div>;
-  }
+import { months } from '@/utils/constants';
+import type { PaymentHistoryProps } from '@/utils/interfaceConstants';
+
+const PaymentHistoryCalender: React.FC<PaymentHistoryProps> = ({
+  chartData,
+}) => {
   const data = useMemo(() => {
-    const months = {
-      Jan: 0,
-      Feb: 1,
-      Mar: 2,
-      Apr: 3,
-      May: 4,
-      Jun: 5,
-      Jul: 6,
-      Aug: 7,
-      Sep: 8,
-      Oct: 9,
-      Nov: 10,
-      Dec: 11,
-    };
     const res =
       chartData?.length > 0 &&
       chartData?.reduce((acc, cur) => {
-        // console.log({cur});
-
         const currYear = cur.month.split(':');
         if (currYear[1] !== undefined) {
           if (acc[currYear[1]]) {
@@ -59,18 +45,21 @@ function PaymentHistoryCalender({ chartData }) {
       ?.map(
         (d) =>
           d.months?.filter(
-            (month) => month?.startsWith('000') || month?.startsWith('XXX')
+            (month: string) =>
+              month?.startsWith('000') || month?.startsWith('XXX')
           )?.length
       )
       ?.reduce((acc, curr) => acc + curr, 0);
   const totalNotIncludeMonths =
     data?.length > 0 &&
     data
-      ?.map((d) => d.months?.filter((month) => month === '')?.length)
+      ?.map((d) => d.months?.filter((month: string) => month === '')?.length)
       ?.reduce((acc, curr) => acc + curr, 0);
-  const totalDelayed =
-    data?.length * 12 - (totalNotIncludeMonths + totalOnTime);
+  const totalDelayed = data.length * 12 - (totalNotIncludeMonths + totalOnTime);
 
+  if (!chartData || chartData?.length === 0) {
+    return <div className="text-center text-xs">No history available!</div>;
+  }
   return (
     <div className="">
       <div
@@ -80,16 +69,16 @@ function PaymentHistoryCalender({ chartData }) {
         }}
       >
         <div></div>
-        {moment.monthsShort().map((month) => (
+        {moment?.monthsShort()?.map((month) => (
           <div
             key={month}
-            className="text-black/50 col-span-1 text-center text-xxs font-medium"
+            className="col-span-1 text-center text-xxs font-medium text-black-10/50"
           >
             {month}
           </div>
         ))}
       </div>
-      {data.map((row) => (
+      {data?.map((row) => (
         <div
           style={{
             gridTemplateColumns: 'repeat(13, minmax(0, 1fr))',
@@ -97,7 +86,7 @@ function PaymentHistoryCalender({ chartData }) {
           key={row.year}
           className="mb-2 grid items-center"
         >
-          <div className="text-black text-xxs  font-medium">{row.year}</div>
+          <div className="text-xxs font-medium  text-black-10">{row.year}</div>
           {row?.months?.map((item, i) => (
             <div key={i} className="flex justify-center">
               <div
@@ -125,6 +114,6 @@ function PaymentHistoryCalender({ chartData }) {
       </div>
     </div>
   );
-}
+};
 
 export default PaymentHistoryCalender;

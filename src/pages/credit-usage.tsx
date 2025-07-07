@@ -21,12 +21,12 @@ const CreditUsage = () => {
       <div className="flex items-center justify-center">No data found!</div>
     );
 
-  const activeListData = cibilData?.accountTradeLines
-    ?.filter((item) => item?.accountStatus === 'Active')
-    .map((ele) => {
+  const activeListData = cibilData.accountTradeLines
+    ?.filter((item: any) => item?.accountStatus === 'Active')
+    .map((ele: any) => {
       return {
         id: 1,
-        label: TitleCaseCapitalize(ele?.acctType) || '---',
+        label: TitleCaseCapitalize(ele?.acctType) || '-',
         subLabel: TitleCaseCapitalize(ele?.creditGrantor),
         percent: `${(
           (Number(ele?.currentBal) / Number(ele?.disbursedAmt)) *
@@ -95,7 +95,7 @@ const CreditUsage = () => {
                   (Number(cibilData?.accountSummaries?.totalCurrentBalance) /
                     Number(cibilData?.accountSummaries?.totalDisbursedAmount)) *
                   100
-                ).toFixed(2)}%` || '---',
+                ).toFixed(2)}%` || '-',
             },
             {
               label: 'Total limit',

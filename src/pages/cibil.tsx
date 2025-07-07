@@ -1,21 +1,20 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 
 import CreditScoreForm from '@/components/credit-score/CreditScoreForm';
-import DetailsTemplate from '@/templates/DetailsTemplate';
-import { useUserData } from '@/context/UserDataContext';
 import Loader from '@/components/loader';
+import { useUserData } from '@/context/UserDataContext';
+import DetailsTemplate from '@/templates/DetailsTemplate';
 
 const Cibil = () => {
   const userData: any = useUserData();
-  useEffect(() => {
-    if (typeof window !== undefined) {
-      localStorage.removeItem('cibilData');
-    }
-  }, []);
-  console.log(userData);
+  // useEffect(() => {
+  //   if (typeof window !== undefined) {
+  //     localStorage.removeItem('cibilData');
+  //   }
+  // }, []);
   if (userData?.loading) {
     return (
-      <div className="flex justify-center items-center h-screen">
+      <div className="flex h-screen items-center justify-center">
         <Loader />
       </div>
     );

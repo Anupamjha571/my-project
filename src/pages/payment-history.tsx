@@ -32,12 +32,13 @@ type BottomSheetData = {
   creditLimit?: number;
   currentBal?: number;
   paymentHistory?: [];
+  disbursedAmt?: number;
 };
 const PaymentHistoryPage = () => {
   const [bottomSheet, setBottomSheet] = useState(false);
   const [bottomSheetData, setBottomSheetData] =
     useState<BottomSheetData | null>(null);
-
+  const [activeTab, setActiveTab] = useState('All');
   const { cibilData } = useCibil();
   // useEffect(() => {
   //   if (!cibilData) {
@@ -51,39 +52,38 @@ const PaymentHistoryPage = () => {
         No data found!
       </div>
     );
-  const activeListData =
-    cibilData?.accountTradeLines &&
-    cibilData?.accountTradeLines
-      ?.filter((item: any) => item?.accountStatus === 'Active')
-      .map((ele: any) => {
-        return {
-          id: 1,
-          label: TitleCaseCapitalize(ele?.acctType),
-          subLabel: TitleCaseCapitalize(ele?.creditGrantor),
-          img: CreditCardSvg,
-          onClick: () => {
-            setBottomSheet(true);
-            setBottomSheetData(ele);
-          },
-        };
-      });
+  const getFilteredAccounts = (status: string) => {
+    return (cibilData.accountTradeLines || [])
+      .filter((item: any) => {
+        const acctType = item?.acctType?.toUpperCase() || '';
+        const isStatusMatch = item?.accountStatus === status;
 
-  const closedListData =
-    cibilData?.accountTradeLines &&
-    cibilData?.accountTradeLines
-      ?.filter((item: any) => item?.accountStatus === 'Closed')
-      .map((ele: any) => {
-        return {
-          id: 1,
-          label: TitleCaseCapitalize(ele?.acctType),
-          subLabel: TitleCaseCapitalize(ele?.creditGrantor),
-          img: CreditCardSvg,
-          onClick: () => {
-            setBottomSheet(true);
-            setBottomSheetData(ele);
-          },
-        };
-      });
+        if (activeTab === 'All') return isStatusMatch;
+
+        if (activeTab === 'Credit cards') {
+          return (
+            isStatusMatch &&
+            acctType.includes('CARD') &&
+            acctType !== 'KISAN CREDIT CARD'
+          );
+        }
+
+        return (
+          isStatusMatch ||
+          (acctType === 'KISAN CREDIT CARD' && !acctType.includes('CARD'))
+        );
+      })
+      .map((ele: any, i: number) => ({
+        id: i + 1,
+        label: TitleCaseCapitalize(ele?.acctType),
+        subLabel: TitleCaseCapitalize(ele?.creditGrantor),
+        img: CreditCardSvg,
+        onClick: () => {
+          setBottomSheet(true);
+          setBottomSheetData(ele);
+        },
+      }));
+  };
 
   const successfullPayments = () => {
     if (
@@ -97,14 +97,14 @@ const PaymentHistoryPage = () => {
   const stats = [
     {
       label:
-        cibilData?.bouncedDpds === cibilData?.totalInstallments
+        cibilData.bouncedDpds === cibilData.totalInstallments
           ? 'No late payments'
           : 'Total payments',
-      value: `${successfullPayments()} / ${cibilData?.totalInstallments}`,
+      value: `${successfullPayments()} / ${cibilData.totalInstallments}`,
     },
     {
       label: 'Delayed payments',
-      value: cibilData?.bouncedDpds ?? '-',
+      value: cibilData.bouncedDpds ?? '-',
     },
   ];
 
@@ -193,13 +193,24 @@ const PaymentHistoryPage = () => {
             }
             stats={stats}
           />
-          <KeyFactor heading={'Active accounts'} listData={activeListData} />
-          <KeyFactor heading={'Closed accounts'} listData={closedListData} />
+          <KeyFactor
+            heading={'Active accounts'}
+            listData={getFilteredAccounts('Active')}
+            tabs={['All', 'Credit cards', 'Loans']}
+            setActiveTab={setActiveTab}
+            activeTab={activeTab}
+          />
+          <KeyFactor
+            heading={'Closed accounts'}
+            listData={getFilteredAccounts('Closed')}
+            setActiveTab={setActiveTab}
+            activeTab={activeTab}
+          />
         </div>
 
         {bottomSheet && bottomSheetData ? (
           <>
-            <div className="fixed inset-0 bg-black-10 bg-opacity-50" />
+            <div className="fixed inset-0 bg-black-10/50" />
             <div className="fixed bottom-0 left-0 z-50 w-full">
               <BottomSheet
                 heading={
@@ -236,7 +247,7 @@ const PaymentHistoryPage = () => {
         ) : (
           bottomSheet && (
             <>
-              <div className="fixed inset-0 bg-black-10 bg-opacity-50" />
+              <div className="fixed inset-0 bg-black-10/50" />
               <div className="fixed bottom-0 left-0 z-50 w-full">
                 <BottomSheet
                   heading={''}

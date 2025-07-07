@@ -16,7 +16,12 @@ const CreditEnquiry = () => {
     }
   }, [cibilData]);
 
-  if (!cibilData) return null;
+  if (!cibilData)
+    return (
+      <div className="flex h-screen w-full items-center justify-center">
+        No data found!
+      </div>
+    );
   if (!cibilData?.inquiryHistory || cibilData?.inquiryHistory?.length === 0) {
     return (
       <div className="flex h-screen w-full flex-col items-center justify-center gap-10">
@@ -32,13 +37,13 @@ const CreditEnquiry = () => {
       </div>
     );
   }
-  const listData = cibilData?.inquiryHistory?.map((enquiry) => {
+  const listData = cibilData?.inquiryHistory?.map((enquiry: any) => {
     return {
-      id: enquiry?.index || '---',
-      label: enquiry?.creditInqPurpsType || '---',
-      subLabel: enquiry?.lenderName || '---',
+      id: enquiry?.index || '-',
+      label: enquiry?.creditInqPurpsType || '-',
+      subLabel: enquiry?.lenderName || '-',
       img: BankSvg,
-      percent: enquiry?.inquiryDt || '---',
+      percent: enquiry?.inquiryDt || '-',
       // status: enquiry?.ownershipType || '---',
     };
   });
@@ -55,12 +60,11 @@ const CreditEnquiry = () => {
           stats={[
             {
               label: 'Total enquiries',
-              value:
-                cibilData?.inquiryHistory && cibilData?.inquiryHistory?.length,
+              value: cibilData?.inquiryHistory?.length ?? '-',
             },
             {
               label: 'Lifetime accounts',
-              value: cibilData?.accountSummaries?.noOfAccounts,
+              value: cibilData?.accountSummaries?.noOfAccounts ?? '-',
             },
           ]}
         />

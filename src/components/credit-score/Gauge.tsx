@@ -1,8 +1,8 @@
 /* eslint-disable no-nested-ternary */
 import moment from 'moment';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
-interface GuageProps {
+interface GaugeProps {
   value?: number;
   maxValue?: number;
   minValue?: number;
@@ -17,9 +17,10 @@ interface GuageProps {
   backgroundColor?: string;
   textColor?: string;
   shadow?: string;
+  animationDuration?: number;
 }
 
-const Guage: React.FC<GuageProps> = ({
+const Gauge: React.FC<GaugeProps> = ({
   value = 700,
   maxValue = 900,
   minValue = 300,
@@ -30,66 +31,92 @@ const Guage: React.FC<GuageProps> = ({
   dateText = `as on ${moment(new Date()).format('ll')}`,
   valueClassName,
   dateClassName,
-  progressColor = value <= 600
-    ? '#F08B5F'
-    : value <= 800
-    ? '#F1AF1D'
-    : '#288444',
   backgroundColor = '#e5e7eb',
   textColor = '#1f2937',
-  shadow = value <= 600
-    ? 'drop-shadow(0px 0px 11.600000381469727px rgba(255,213,206,1.00))'
-    : value <= 800
-    ? 'drop-shadow(0px 0px 11.600000381469727px rgba(255,240,206,1.00))'
-    : 'drop-shadow(0px 0px 11.600000381469727px rgba(208,255,223,1.00))',
+  animationDuration = 1000,
 }) => {
+  const [animatedVal, setAnimatedVal] = useState(minValue);
+
+  const animateValue = (
+    min: number,
+    max: number,
+    duration: number,
+    callback: (val: number) => void
+  ) => {
+    const startTime = performance.now();
+
+    function step(currentTime: number) {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const newValue = Math.floor(min + (max - min) * progress);
+      callback(newValue);
+
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      }
+    }
+
+    requestAnimationFrame(step);
+  };
+
+  useEffect(() => {
+    animateValue(minValue, value, animationDuration, setAnimatedVal);
+  }, []);
+
   const radius = (size - strokeWidth) / 2;
-  // Gauge angle - from 135 degrees to 405 degrees (270 degree arc)
-  const startAngle = 135; // 7 o'clock position
-  const endAngle = 405; // 5 o'clock position (270 degrees total)
+  const startAngle = 135;
+  const endAngle = 405;
   const totalAngle = endAngle - startAngle;
 
   const percentage = Math.min(
-    ((value - minValue) / (maxValue - minValue)) * 100,
+    ((animatedVal - minValue) / (maxValue - minValue)) * 100,
     100
   );
 
-  // Calculate the arc path
   const centerX = size / 2;
   const centerY = size / 2;
 
-  // Convert angles to radians
   const startAngleRad = (startAngle * Math.PI) / 180;
-  const endAngleRad = (endAngle * Math.PI) / 180;
   const progressAngleRad =
     startAngleRad + ((percentage / 100) * totalAngle * Math.PI) / 180;
 
-  // Calculate start and end points for background arc
-  const bgStartX = centerX + radius * Math.cos(startAngleRad);
-  const bgStartY = centerY + radius * Math.sin(startAngleRad);
-  const bgEndX = centerX + radius * Math.cos(endAngleRad);
-  const bgEndY = centerY + radius * Math.sin(endAngleRad);
+  const polarToCartesian = (angle: number) => [
+    centerX + radius * Math.cos(angle),
+    centerY + radius * Math.sin(angle),
+  ];
 
-  // Calculate end point for progress arc
-  const progressEndX = centerX + radius * Math.cos(progressAngleRad);
-  const progressEndY = centerY + radius * Math.sin(progressAngleRad);
+  const [bgStartX, bgStartY] = polarToCartesian(startAngleRad);
+  const [bgEndX, bgEndY] = polarToCartesian((endAngle * Math.PI) / 180);
+  const [progressStartX, progressStartY] = polarToCartesian(startAngleRad);
+  const [progressEndX, progressEndY] = polarToCartesian(progressAngleRad);
 
-  // Create SVG path for background arc
   const backgroundPath = `
     M ${bgStartX} ${bgStartY}
     A ${radius} ${radius} 0 1 1 ${bgEndX} ${bgEndY}
   `;
 
-  // Create SVG path for progress arc
+  const angleDelta = progressAngleRad - startAngleRad;
+  const isLargeArc = angleDelta > Math.PI;
+  const largeArcFlag = isLargeArc ? 1 : 0;
+  const sweepFlag = 1;
+
   const progressPath =
     percentage > 0
       ? `
-    M ${bgStartX} ${bgStartY}
-    A ${radius} ${radius} 0 ${
-          percentage > 50 ? 1 : 0
-        } 1 ${progressEndX} ${progressEndY}
+    M ${progressStartX} ${progressStartY}
+    A ${radius} ${radius} 0 ${largeArcFlag} ${sweepFlag} ${progressEndX} ${progressEndY}
   `
       : '';
+
+  const dynamicColor =
+    animatedVal <= 549 ? '#F08B5F' : animatedVal <= 749 ? '#F1AF1D' : '#288444';
+
+  const dynamicShadow =
+    animatedVal <= 549
+      ? 'drop-shadow(0px 0px 11.6px rgba(255,213,206,1))'
+      : animatedVal <= 749
+      ? 'drop-shadow(0px 0px 11.6px rgba(255,240,206,1))'
+      : 'drop-shadow(0px 0px 11.6px rgba(208,255,223,1))';
 
   return (
     <div
@@ -99,7 +126,6 @@ const Guage: React.FC<GuageProps> = ({
     >
       <div className="relative">
         <svg width={size} height={size} className="overflow-visible">
-          {/* Background arc */}
           <path
             d={backgroundPath}
             stroke={backgroundColor}
@@ -108,23 +134,17 @@ const Guage: React.FC<GuageProps> = ({
             className="opacity-20"
           />
 
-          {/* Progress arc */}
           {percentage > 0 && (
             <path
               d={progressPath}
-              stroke={progressColor}
+              stroke={dynamicColor}
               strokeWidth={strokeWidth}
               fill="transparent"
-              className="transition-all duration-1000 ease-out"
-              style={{
-                filter: shadow,
-              }}
-              // shadow-[0px_0px_11.600000381469727px_5px_rgba(255,182,150,1.00)]
+              style={{ filter: dynamicShadow }}
             />
           )}
         </svg>
 
-        {/* Center content */}
         <div className="absolute inset-0 flex flex-col items-center justify-between">
           <div className="mt-10 flex flex-col items-center">
             <div
@@ -133,7 +153,7 @@ const Guage: React.FC<GuageProps> = ({
               }`}
               style={{ color: textColor }}
             >
-              {value?.toLocaleString()}
+              {animatedVal.toLocaleString()}
             </div>
             <div
               className={`text-xs text-blue-950 opacity-60 ${
@@ -145,9 +165,9 @@ const Guage: React.FC<GuageProps> = ({
           </div>
 
           {showMinMax && (
-            <div className=" flex  w-4/5 justify-between text-xs font-normal text-blue-950">
-              <h1>{minValue}</h1>
-              <h1>{maxValue}</h1>
+            <div className="flex w-4/5 justify-between text-xs font-normal text-blue-950">
+              <span>{minValue}</span>
+              <span>{maxValue}</span>
             </div>
           )}
         </div>
@@ -156,4 +176,4 @@ const Guage: React.FC<GuageProps> = ({
   );
 };
 
-export default Guage;
+export default Gauge;

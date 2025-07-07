@@ -6,21 +6,23 @@ import { TitleCaseCapitalize } from '@/utils/helper';
 import Guage from './Gauge';
 
 interface CardProps {
-  name: string;
+  name?: string;
   paymentStats: any;
   scores: any[];
+  waitTime?: number | string;
 }
 
 const CreditScoreCard: React.FC<CardProps> = ({
   name,
   scores,
   paymentStats,
+  waitTime,
 }) => {
   return (
     <div className="flex flex-col items-center justify-center gap-3 rounded-xl bg-white-0 p-4">
       <div className="text-center">
         <h1 className="text-base font-semibold text-blue-950">{`Hi, ${TitleCaseCapitalize(
-          name
+          name || ''
         )}`}</h1>
         <h2 className="text-xs text-blue-950 opacity-60">
           Your credit score is
@@ -28,7 +30,9 @@ const CreditScoreCard: React.FC<CardProps> = ({
       </div>
       <Guage value={scores ? scores[0]?.value : 0} />
       <h3 className="rounded-md bg-blue-50 px-2 py-1 text-center text-xxs font-normal text-blue-950 opacity-60">
-        Recheck available after 24 hrs
+        {waitTime === 0
+          ? 'Recheck available'
+          : `Recheck available after ${waitTime}`}
       </h3>
       <div className="flex w-full items-center justify-between">
         {paymentStats?.map((stat: any, i: number) => (

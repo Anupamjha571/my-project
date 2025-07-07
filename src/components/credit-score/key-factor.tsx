@@ -4,40 +4,56 @@ import React from 'react';
 import SideVector from '@/public/side-vector.svg';
 import { TitleCaseCapitalize } from '@/utils/helper';
 
+type ListData = {
+  id: number;
+  label: string;
+  subLabel?: string;
+  img: string;
+  percent?: string;
+  status?: string;
+  statusStyle?: string;
+  onClick?: () => void;
+}[];
 interface KeyFactorProps {
-  listData: Number[];
-  tabs?: boolean;
+  listData?: ListData;
+  tabs?: string[];
   heading?: string;
   vector?: boolean;
-  onClick?: () => void;
+  activeTab?: string;
+  setActiveTab?: React.Dispatch<React.SetStateAction<string>>;
 }
 const KeyFactor: React.FC<KeyFactorProps> = ({
-  listData = [1, 2, 3, 4],
-  tabs = false,
+  listData,
   heading,
   vector = true,
+  tabs,
+  activeTab,
+  setActiveTab,
 }) => {
-  if (!listData || listData?.length === 0) return null;
   return (
     <div className="">
       <header className="mb-4 text-sm font-semibold text-blue-950">
         {heading || ''}
       </header>
-      {tabs && (
+      {tabs && tabs?.length > 0 && (
         <div className="mb-4 flex items-center justify-start gap-2.5 self-stretch">
-          {[1, 2, 3].map((tab, i) => (
+          {tabs?.map((tab, i) => (
             <div
-              className="flex flex-col items-center justify-center gap-2.5 rounded-xl bg-blue-500 px-3.5 py-1.5"
+              className={`${
+                activeTab === tab
+                  ? 'bg-blue-400 text-white-0'
+                  : 'bg-gray-200 text-black-10'
+              } rounded-md px-3 py-1 text-center text-xs font-normal`}
               key={i}
+              onClick={() => setActiveTab && setActiveTab(tab)}
             >
-              <div className="justify-start text-center font-['Inter'] text-xs font-normal text-white-0">
-                All
-              </div>
+              {tab}
             </div>
           ))}
         </div>
       )}
       {listData &&
+        listData?.length > 0 &&
         listData?.map((data, i) => (
           <div
             className={`${i !== listData.length - 1 && 'mb-4'}`}
@@ -58,13 +74,13 @@ const KeyFactor: React.FC<KeyFactorProps> = ({
                   <h1 className="text-xs font-medium text-blue-950">
                     {TitleCaseCapitalize(data?.label)}
                   </h1>
-                  <h2
-                    className={`text-xs font-medium text-blue-950 opacity-60 ${
-                      !data?.subLabel && 'hidden'
-                    }`}
-                  >
-                    {TitleCaseCapitalize(data?.subLabel)}
-                  </h2>
+                  {data?.subLabel && (
+                    <h2
+                      className={`text-xs font-medium text-blue-950 opacity-60`}
+                    >
+                      {TitleCaseCapitalize(data?.subLabel)}
+                    </h2>
+                  )}
                 </div>
               </div>
               <div className="flex gap-4">
@@ -74,14 +90,14 @@ const KeyFactor: React.FC<KeyFactorProps> = ({
                       !data?.percent && 'hidden'
                     }`}
                   >
-                    {data?.percent || '---'}
+                    {data?.percent}
                   </h1>
                   <h1
                     className={`text-xs font-semibold ${data?.statusStyle} ${
                       !data?.status && 'hidden'
                     }`}
                   >
-                    {data?.status || '---'}
+                    {data?.status}
                   </h1>
                 </div>
                 {vector && <Image src={SideVector} alt="vector" />}
@@ -89,6 +105,11 @@ const KeyFactor: React.FC<KeyFactorProps> = ({
             </div>
           </div>
         ))}
+      {listData?.length === 0 && (
+        <h1 className="rounded-xl bg-white-0 p-4 text-center text-xs text-red-500">
+          No {activeTab}
+        </h1>
+      )}
     </div>
   );
 };

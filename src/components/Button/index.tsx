@@ -10,7 +10,7 @@ interface ButtonProps {
   btnType: string;
   className?: string;
   onClick?: () => void;
-  loader: boolean;
+  loader?: boolean;
   formBtn?: boolean;
   disabled?: boolean;
   borderColor?: string;
