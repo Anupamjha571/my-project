@@ -73,6 +73,13 @@ const CreditScoreForm: React.FC<CreditScoreFormProps> = ({
           ...res?.payload,
           timestamp: res?.timestamp,
         });
+      } else if (
+        res?.payload?.message ===
+        'Authenticate Questionaire comes for this user.'
+      ) {
+        toast.error(
+          'Service is temporarily down for maintenance. Try again after sometime.'
+        );
       } else {
         toast.error(res?.payload?.message || 'Something went wrong!');
       }

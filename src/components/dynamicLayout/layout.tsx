@@ -139,10 +139,10 @@ const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
   };
   useEffect(() => {
     if (
-      userData?.userData?.pan &&
+      userData?.userData?.panNumber &&
       layoutData?.map((ele) => ele?.ty).includes('CIBIL_SUMMARY')
     ) {
-      fetchCibilData(userData?.userData?.pan);
+      fetchCibilData(userData?.userData?.panNumber);
     }
   }, [userData, layoutData]);
   async function getAllProducts() {
