@@ -1,0 +1,113 @@
+import moment from 'moment';
+import { useRouter } from 'next/router';
+import React, { useEffect } from 'react';
+import { useCookies } from 'react-cookie';
+import { useForm } from 'react-hook-form';
+import toast from 'react-hot-toast';
+
+import { useCibil } from '@/context/CibilContext';
+import { GET_CIBIL } from '@/utils/APIConstant';
+import {
+  CookieNames,
+  CreditScoreBannerTabs,
+  CreditScoreFields,
+} from '@/utils/constants';
+import FetchApi from '@/utils/FetchApi';
+
+import FormWrapper from '../formWrapper';
+import CreditScoreBanner from './CreditScoreBanner';
+
+function CreditScoreForm({ fullName, dob, pan }) {
+  const [cookies, setCookie] = useCookies(CookieNames);
+  const { setCibilData, setCibilDataLoading, cibilDataLoading } = useCibil();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    watch,
+    setValue,
+    reset,
+    setFocus,
+    setError,
+    clearErrors,
+  } = useForm();
+  const router = useRouter();
+  const filedValues = watch();
+  useEffect(() => {
+    setValue('fullName', fullName || '');
+    setValue('dob', dob ? moment(dob).format('YYYY-MM-DD') : '');
+    setValue('pan', pan || '');
+  }, [fullName, dob, pan]);
+  const submitHandler = async (data) => {
+    setCibilDataLoading(true);
+    try {
+      const res = await FetchApi(
+        `${GET_CIBIL}?fullName=${data.fullName}&dob=${moment(
+          data.dob,
+          'YYYY-MM-DD'
+        ).valueOf()}&pan=${data.pan.toUpperCase()}&userId=${
+          cookies?.userId || cookies?.accountId
+        }`,
+        'GET',
+        {
+          Authorization: `Bearer ${cookies?.token}`,
+        }
+      );
+
+      if (res?.payload?.success) {
+        router.push('/credit-score');
+        setCibilData({
+          ...res?.payload,
+          timestamp: res?.timestamp,
+        });
+      } else {
+        toast.error(res?.payload?.message || 'Something went wrong!');
+      }
+    } catch (error) {
+      setCibilDataLoading(false);
+    } finally {
+      setCibilDataLoading(false);
+    }
+  };
+  if (cibilDataLoading) {
+    return (
+      <div className="flex h-screen w-full items-center justify-center">
+        Fetching your credit score...
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-7">
+      <CreditScoreBanner
+        tabs={CreditScoreBannerTabs}
+        subHeading="Your credit score is just few steps away!"
+      />
+
+      <div className="p-4">
+        <div className="mb-4 text-base font-semibold leading-normal text-blue-950">
+          Please provide your basic details to fetch the credit score
+        </div>
+        <FormWrapper
+          form={CreditScoreFields}
+          errors={errors}
+          watch={watch}
+          register={register}
+          setValue={setValue}
+          setFocus={setFocus}
+          setError={setError}
+          clearErrors={clearErrors}
+          reset={reset}
+          handleSubmit={handleSubmit}
+          submitHandler={submitHandler}
+          btnType={'primary'}
+          btnText={'Proceed'}
+          formBtn={true}
+          disableBtn={!filedValues?.gstCheckbox}
+        />
+      </div>
+    </div>
+  );
+}
+
+export default CreditScoreForm;

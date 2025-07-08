@@ -11,6 +11,7 @@ import { useEffect, useMemo } from 'react';
 import { Toaster } from 'react-hot-toast';
 import { QueryClient, QueryClientProvider } from 'react-query';
 
+import { CibilProvider } from '@/context/CibilContext';
 import { DetailsProvide } from '@/context/DetailsContext';
 import { UserDataProvider } from '@/context/UserDataContext';
 import useDisableRightClick from '@/hooks/useDisableRightClick';
@@ -26,9 +27,8 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
   const pathname = usePathname();
 
   const isStepperRoute = useMemo(() => {
-    return StepperData.find((step) => step.route === pathname);
+    return StepperData.find((step) => step.route === pathname || `${step.route}/`=== pathname);
   }, [StepperData, pathname]);
-
   useDisableRightClick();
   const queryClient = new QueryClient();
   useEffect(() => {
@@ -59,46 +59,48 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
                 `}
       </Script>
       <QueryClientProvider client={queryClient}>
-        <NextTopLoader />
-        <DetailsProvide>
-          {isDesktopView ? (
-            <div className="relative hidden sm:block">
-              {isStepperRoute ? (
-                getUserContextData(<Component {...pageProps} />)
-              ) : (
-                <Component {...pageProps} />
-              )}
-            </div>
-          ) : (
-            <div className="block sm:hidden">
-              {isStepperRoute ? (
-                getUserContextData(<Component {...pageProps} />)
-              ) : (
-                <Component {...pageProps} />
-              )}
-            </div>
-          )}
-        </DetailsProvide>
-        <Toaster
-          position="top-right"
-          toastOptions={{
-            success: {
-              style: {
-                background: 'green',
-                color: 'white',
+        <CibilProvider>
+          <NextTopLoader />
+          <DetailsProvide>
+            {isDesktopView ? (
+              <div className="relative hidden sm:block">
+                {isStepperRoute ? (
+                  getUserContextData(<Component {...pageProps} />)
+                ) : (
+                  <Component {...pageProps} />
+                )}
+              </div>
+            ) : (
+              <div className="block sm:hidden">
+                {isStepperRoute ? (
+                  getUserContextData(<Component {...pageProps} />)
+                ) : (
+                  <Component {...pageProps} />
+                )}
+              </div>
+            )}
+          </DetailsProvide>
+          <Toaster
+            position="top-right"
+            toastOptions={{
+              success: {
+                style: {
+                  background: 'green',
+                  color: 'white',
+                },
+                error: {
+                  style: {
+                    background: 'red',
+                    color: 'white',
+                  },
+                },
               },
-            },
-            error: {
-              style: {
-                background: 'red',
-                color: 'white',
-              },
-            },
-          }}
-        />
+            }}
+          />
 
-        <Script src="https://checkout.razorpay.com/v1/checkout.js" />
-        {/* <Script src='https://sdk.cashfree.com/js/v3/cashfree.js' /> */}
+          <Script src="https://checkout.razorpay.com/v1/checkout.js" />
+          {/* <Script src='https://sdk.cashfree.com/js/v3/cashfree.js' /> */}
+        </CibilProvider>
       </QueryClientProvider>
     </>
   );

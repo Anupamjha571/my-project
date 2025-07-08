@@ -238,7 +238,7 @@ export const Checkbox = ({
           type="checkbox"
           id={id}
           disabled={disable}
-          className={`size-5 cursor-pointer rounded border border-gray-100 text-blue-600 outline-none focus:ring-2 focus:ring-blue-500 ${
+          className={`size-5 cursor-pointer rounded border border-gray-100 text-blue-600 outline-none ${
             errorFields ? 'border-[#FF0000]' : ''
           }`}
           {...register(id, { ...form })}
@@ -246,7 +246,7 @@ export const Checkbox = ({
 
         <label
           htmlFor={id}
-          className={`ml-2 text-sm text-black-1000 ${
+          className={`ml-2 text-xxs text-black-1000  ${
             disable ? 'text-gray-400' : ''
           }`}
         >
