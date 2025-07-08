@@ -20,7 +20,7 @@ const MobileRechargePayments = () => {
   const { data, setData } = details();
   const [loader, setLoader] = useState<boolean>(false);
   useEasebuzzLoadScript(process.env.NEXT_PUBLIC_EASEBUZZ_PG_SCRIPT);
-  const [errorPatchreq, sendPatchReq] = useNewHttp();
+  const [errorPatchreq, loadPatch, sendPatchReq] = useNewHttp();
   const [cookies, setCookie] = useCookies(CookieNames);
 
   const [redirectSuccess, setRedirectSuccess] = useState(false);

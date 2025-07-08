@@ -38,7 +38,7 @@ const FastTagPayment = () => {
   useEasebuzzLoadScript(process.env.NEXT_PUBLIC_EASEBUZZ_PG_SCRIPT);
 
   const [loader, setLoader] = useState(true);
-  const [errorPatchreq, sendPatchReq] = useNewHttp();
+  const [errorPatchreq, loading, sendPatchReq] = useNewHttp();
   const [cookies, setCookie] = useCookies(['pgTxnId']);
   const router = useRouter();
   const [data, setData] = useState(null);

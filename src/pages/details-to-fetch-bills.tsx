@@ -99,7 +99,7 @@ const DetailsToFetchBills = ({ data }) => {
   const [cookies] = useCookies(CookieNames);
   const [heading, setHeading] = useState('');
   const [form, setForm] = useState([]);
-  const [errorPostReq, sendPostReq] = useNewHttp();
+  const [errorPostReq, loadPost, sendPostReq] = useNewHttp();
   const [filteredData, setFilteredData] = useState([]);
   const [loader, setLoader] = useState(false);
   const [billerName, setBillerName] = useState('');

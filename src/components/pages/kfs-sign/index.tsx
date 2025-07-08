@@ -20,8 +20,8 @@ import { KYCSection } from '../c-kyc';
 const KfsSign: React.FC<OnBoardingProps> = ({ data }) => {
   const router = useRouter();
   const [cookies] = useCookies(CookieNames);
-  const [loadingPatch, errorPatch, sendPatchRequest] = useNewHttp();
-  const [loadingSubmitData, errorSubmitData, sendSubmitRequest] = useNewHttp();
+  const [errorPatch, loadingPatch, sendPatchRequest] = useNewHttp();
+  const [errorSubmitData, loadingSubmitData, sendSubmitRequest] = useNewHttp();
 
   async function getPostRes(data: any) {
     if (data?.payload?.nextPageId) {
@@ -110,7 +110,7 @@ const KfsSign: React.FC<OnBoardingProps> = ({ data }) => {
             data?.payload?.esignUrl?.split('/')[6],
         };
         sendPatchRequest?.(
-          UPDATE_KFS_ESIGN + cookies?.userId,
+          UPDATE_KFS_ESIGN + cookies?.profileId || cookies?.userId,
           'PATCH',
           body,
           getPatchRes,

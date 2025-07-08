@@ -103,7 +103,7 @@ const DthProvide = () => {
   });
 
   const [isLoading, setIsLoading] = useState(true);
-  const [errorPatchreq, sendPatchReq] = useNewHttp();
+  const [errorPatchreq, loadPatch, sendPatchReq] = useNewHttp();
   const [cookies, setCookie] = useCookies(['pgTxnId', 'accountId']);
 
   useEasebuzzLoadScript(process.env.NEXT_PUBLIC_EASEBUZZ_PG_SCRIPT);

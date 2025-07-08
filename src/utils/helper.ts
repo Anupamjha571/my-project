@@ -776,3 +776,65 @@ export const calculateWaitTime = (lastTime: number) => {
   }
   return 0;
 };
+
+export async function flutterPaymentHandlers(paymentInitRes: {
+  payload: {
+    pgName?: 'ORA' | 'CASH_FREE' | 'ZEAL';
+    pgSessionId: string;
+    orderId: string;
+    meta?: { key: string; description?: string; name?: string };
+    name: string;
+    orderAmount: string | number;
+  };
+}) {
+  if (!paymentInitRes?.payload) return;
+  const { pgName, pgSessionId, orderId, meta, name, orderAmount } =
+    paymentInitRes?.payload;
+  let pgOptions = null;
+  if (pgName === 'ORA') {
+    pgOptions = {
+      key: meta?.key, // Enter the Key ID generated from the Dashboard
+      amount: orderAmount, // Amount is in currency subunits. Default currency is INR. Hence, 50000 refers to 50000 paise
+      currency: 'INR',
+      name: meta?.name || 'Kredmint',
+      description: meta?.description || 'Payment',
+      image:
+        'https://kredmint-public.s3.ap-south-1.amazonaws.com/kredmint-logo.png',
+      order_id: pgSessionId, // This is a sample Order ID. Pass the `id` obtained in the response of Step 1
+      handler(response: {
+        razorpay_order_id?: string;
+        razorpay_signature?: string;
+        razorpay_payment_id?: string;
+      }) {
+        window.location.href = `${window.location.origin}/repayment-payment-details?pgName=ORA&pgOrderId=${response?.razorpay_order_id}&paymentSignature=${response?.razorpay_signature}&pgSessionId=${response?.razorpay_payment_id}&orderId=${orderId}`;
+      },
+      prefill: {
+        name,
+        email: '',
+        contact: localStorage.getItem('phone'),
+      },
+      theme: {
+        color: '#0A4492',
+      },
+    };
+  } else if (pgName === 'CASH_FREE') {
+    pgOptions = {
+      pgSessionId,
+      orderId,
+    };
+  } else if (['ZEAL', 'EaseBuzz'].some((ele) => pgName === ele)) {
+    pgOptions = {
+      pgSessionId,
+      orderId,
+      accessKey: pgSessionId,
+    };
+  }
+
+  const response = await callFlutterHandlers({
+    pgData: {
+      pgName,
+      pgOptions,
+    },
+  });
+  return response;
+}

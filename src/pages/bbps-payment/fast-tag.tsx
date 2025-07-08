@@ -41,7 +41,7 @@ const FastTagPayment = () => {
   const [cookies] = useCookies(CookieNames);
 
   const [loader, setLoader] = useState(true);
-  const [errorPatchreq, sendPatchReq] = useNewHttp();
+  const [errorPatchreq, loadPatch, sendPatchReq] = useNewHttp();
   const [_, setCookie] = useCookies(['pgTxnId']);
   const router = useRouter();
   const [data, setData] = useState(null);
