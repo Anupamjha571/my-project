@@ -65,7 +65,7 @@ const CreditScoreBanner: React.FC<BannerProps> = ({
                     {cibilData?.score && cibilData?.score <= 600
                       ? 'Poor'
                       : cibilData?.score && cibilData?.score <= 800
-                      ? 'Avarage'
+                      ? 'Average'
                       : 'Excellent'}
                   </div>
                 </div>
