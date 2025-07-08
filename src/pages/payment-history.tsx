@@ -9,7 +9,7 @@ import SummaryCard from '@/components/credit-score/SummaryCard';
 import { useCibil } from '@/context/CibilContext';
 import CreditCardSvg from '@/public/credit-card.svg';
 import DetailsTemplate from '@/templates/DetailsTemplate';
-import { TitleCaseCapitalize } from '@/utils/helper';
+import { formatCurrency, TitleCaseCapitalize } from '@/utils/helper';
 
 type StatItem = {
   id: string;
@@ -154,7 +154,7 @@ const PaymentHistoryPage = () => {
             label: 'Disbursed Amount',
             value:
               typeof bottomSheetData.disbursedAmt === 'number'
-                ? bottomSheetData.disbursedAmt
+                ? `₹${formatCurrency(bottomSheetData.disbursedAmt)}`
                 : '-',
           },
           {
@@ -162,7 +162,7 @@ const PaymentHistoryPage = () => {
             label: 'Current Balance',
             value:
               typeof bottomSheetData.currentBal === 'number'
-                ? bottomSheetData.currentBal
+                ? `₹${formatCurrency(bottomSheetData.currentBal)}`
                 : '-',
           },
         ]

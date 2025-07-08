@@ -26,6 +26,7 @@ const CreditScoreBanner: React.FC<BannerProps> = ({
   imgTopMargin,
   cibilData,
 }) => {
+  console.log(cibilData);
   return (
     <div
       className={`w-full bg-gradient-to-br from-indigo-50 via-green-50 ${
@@ -46,7 +47,7 @@ const CreditScoreBanner: React.FC<BannerProps> = ({
                 <div className="flex items-center gap-2 font-semibold">
                   <div>
                     <span className="text-green-700">
-                      {cibilData?.scores && cibilData?.scores[0]?.value}
+                      {cibilData?.score && cibilData?.score}
                     </span>
                     <span>/</span>
                     <span>900</span>
@@ -54,17 +55,16 @@ const CreditScoreBanner: React.FC<BannerProps> = ({
                   <div className="size-1 rounded-full bg-blue-950 opacity-60"></div>
                   <div
                     className={`${
-                      cibilData?.scores && cibilData?.scores[0]?.value <= 600
+                      cibilData?.score && cibilData?.score <= 600
                         ? 'text-red-700'
-                        : cibilData?.scores &&
-                          cibilData?.scores[0]?.value <= 800
+                        : cibilData?.score && cibilData?.score <= 800
                         ? 'text-yellow-700'
                         : 'text-green-700'
                     }`}
                   >
-                    {cibilData?.scores && cibilData?.scores[0]?.value <= 600
+                    {cibilData?.score && cibilData?.score <= 600
                       ? 'Poor'
-                      : cibilData?.scores && cibilData?.scores[0]?.value <= 800
+                      : cibilData?.score && cibilData?.score <= 800
                       ? 'Avarage'
                       : 'Excellent'}
                   </div>

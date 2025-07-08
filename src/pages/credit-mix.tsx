@@ -8,7 +8,7 @@ import SummaryCard from '@/components/credit-score/SummaryCard';
 import { useCibil } from '@/context/CibilContext';
 import CreditCardSvg from '@/public/credit-card.svg';
 import DetailsTemplate from '@/templates/DetailsTemplate';
-import { TitleCaseCapitalize } from '@/utils/helper';
+import { formatCurrency, TitleCaseCapitalize } from '@/utils/helper';
 
 const CreditMix = () => {
   const [bottomSheet, setBottomSheet] = useState(false);
@@ -95,12 +95,16 @@ const CreditMix = () => {
                     {
                       id: 3,
                       label: 'Credit limit',
-                      value: bottomSheetData?.creditLimit ?? '-',
+                      value: `₹${formatCurrency(
+                        bottomSheetData.creditLimit ?? '-'
+                      )}`,
                     },
                     {
                       id: 4,
                       label: 'Used limit',
-                      value: bottomSheetData.currentBal ?? '-',
+                      value: `₹${formatCurrency(
+                        bottomSheetData.currentBal ?? '-'
+                      )}`,
                     },
                   ],
                 }}

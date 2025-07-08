@@ -100,7 +100,10 @@ function CreditScore() {
                 img: cibilData.bouncedDpds > 0 ? WarnSvg : CheckMark,
               },
               {
-                label: cibilData.overdueAmount > 0 ? 'Overdue' : 'No overdue',
+                label:
+                  cibilData.overdueAmount > 0
+                    ? 'Overdue accounts'
+                    : 'No overdue',
                 value: cibilData.accountSummaries?.overdueAccounts
                   ? `${cibilData.accountSummaries?.overdueAccounts} overdue`
                   : '',

@@ -29,7 +29,8 @@ const CreditUsage = () => {
         label: TitleCaseCapitalize(ele?.acctType) || '-',
         subLabel: TitleCaseCapitalize(ele?.creditGrantor),
         percent: `${(
-          (Number(ele?.currentBal) / Number(ele?.disbursedAmt)) *
+          (Number(ele?.currentBal) /
+            Number(cibilData?.accountSummaries?.totalDisbursedAmount)) *
           100
         ).toFixed(2)}%`,
         img: CreditCardSvg,

@@ -10,6 +10,7 @@ import CreditCardSvg from '@/public/credit-card.svg';
 import DetailsTemplate from '@/templates/DetailsTemplate';
 import {
   calculateYearsFromToday,
+  formatCurrency,
   getOldestDate,
   TitleCaseCapitalize,
 } from '@/utils/helper';
@@ -121,12 +122,16 @@ const CreditAge = () => {
                     {
                       id: 3,
                       label: 'Disbursed Amount',
-                      value: bottomSheetData.disbursedAmt ?? '-',
+                      value: `₹${formatCurrency(
+                        bottomSheetData.disbursedAmt ?? '-'
+                      )}`,
                     },
                     {
                       id: 4,
                       label: 'Current Balance',
-                      value: bottomSheetData.currentBal ?? '-',
+                      value: `₹${formatCurrency(
+                        bottomSheetData.currentBal ?? '-'
+                      )}`,
                     },
                   ],
                 }}
