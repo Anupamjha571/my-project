@@ -3,6 +3,7 @@ import Image from 'next/image';
 import React from 'react';
 
 import Button from '@/components/Button';
+import { ProvidedBy } from '@/utils/constants';
 import { calculateWaitTime } from '@/utils/helper';
 
 interface BannerProps {
@@ -113,7 +114,7 @@ const CreditScoreBanner: React.FC<BannerProps> = ({
         } `}
       >
         <div className="text-xxs font-medium tracking-tight text-black-10 opacity-60">
-          Provided by
+          {ProvidedBy}
         </div>
         <Image width={48} height={16} src="/crif-logo.svg" alt="icon" />
       </div>
