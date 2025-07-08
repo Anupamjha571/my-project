@@ -229,7 +229,8 @@ export type TyType =
   | 'ACTIVE_PRODUCTS'
   | 'PENDING_PROFILES'
   | 'CIBIL'
-  | 'ANCHOR';
+  | 'ANCHOR'
+  | 'CIBIL_SUMMARY';
 
 export type SubType =
   | 'BROADBAND'
