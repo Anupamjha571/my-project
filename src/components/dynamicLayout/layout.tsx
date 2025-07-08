@@ -104,6 +104,11 @@ export const getSliderSetting = (
 };
 
 const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
+  useEffect(() => {
+    if (typeof window !== undefined) {
+      localStorage.removeItem('cibilData');
+    }
+  }, []);
   const { cibilData, setCibilData, setCibilDataLoading, cibilDataLoading } =
     useCibil();
 
@@ -184,7 +189,7 @@ const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
             );
           }
 
-          if (layout?.ty === 'CIBIL') {
+          if (layout?.ty === 'CIBIL_SUMMARY') {
             return (
               <div
                 className="mb-4 bg-gradient-to-br from-indigo-50 via-green-50 to-white-0 p-4"

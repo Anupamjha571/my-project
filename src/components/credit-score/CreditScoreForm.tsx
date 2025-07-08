@@ -61,7 +61,7 @@ function CreditScoreForm({ fullName, dob, pan }) {
           timestamp: res?.timestamp,
         });
       } else {
-        toast.error(res?.payload?.message);
+        toast.error(res?.payload?.message || 'Something went wrong!');
       }
     } catch (error) {
       setCibilDataLoading(false);
@@ -69,12 +69,14 @@ function CreditScoreForm({ fullName, dob, pan }) {
       setCibilDataLoading(false);
     }
   };
-  if (cibilDataLoading)
+  if (cibilDataLoading) {
     return (
       <div className="flex h-screen w-full items-center justify-center">
         Fetching your credit score...
       </div>
     );
+  }
+
   return (
     <div className="flex flex-col gap-7">
       <CreditScoreBanner

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 
 import CreditScoreForm from '@/components/credit-score/CreditScoreForm';
 import Loader from '@/components/loader';
@@ -7,11 +7,11 @@ import DetailsTemplate from '@/templates/DetailsTemplate';
 
 const Cibil = () => {
   const userData: any = useUserData();
-  // useEffect(() => {
-  //   if (typeof window !== undefined) {
-  //     localStorage.removeItem('cibilData');
-  //   }
-  // }, []);
+  useEffect(() => {
+    if (typeof window !== undefined) {
+      localStorage.removeItem('cibilData');
+    }
+  }, []);
   if (userData?.loading) {
     return (
       <div className="flex h-screen items-center justify-center">
