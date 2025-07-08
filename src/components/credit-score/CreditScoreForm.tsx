@@ -8,6 +8,7 @@ import toast from 'react-hot-toast';
 import { useCibil } from '@/context/CibilContext';
 import { GET_CIBIL } from '@/utils/APIConstant';
 import {
+  basicDetailConsentForCibil,
   CookieNames,
   CreditScoreBannerTabs,
   CreditScoreFields,
@@ -99,7 +100,7 @@ const CreditScoreForm: React.FC<CreditScoreFormProps> = ({
 
       <div className="p-4">
         <div className="mb-4 text-base font-semibold leading-normal text-blue-950">
-          Please provide your basic details to fetch the credit score
+          {basicDetailConsentForCibil}
         </div>
         <FormWrapper
           form={CreditScoreFields}
