@@ -26,7 +26,6 @@ const CreditScoreBanner: React.FC<BannerProps> = ({
   imgTopMargin,
   cibilData,
 }) => {
-  console.log(cibilData);
   return (
     <div
       className={`w-full bg-gradient-to-br from-indigo-50 via-green-50 ${
