@@ -67,7 +67,7 @@ const GlobalTemplate = (props: IMainProps) => {
       : 'absolute top-0 bottom-0 z-[100] w-60'
   }`;
 
-  const bodyClass = `mx-auto h-screen max-w-screen-md ${
+  const bodyClass = `mx-auto h-dvh max-w-screen-md ${
     props?.apiData > 0 && 'mb-36'
   } ${props.isDesktopView && 'w-96'}`;
 
