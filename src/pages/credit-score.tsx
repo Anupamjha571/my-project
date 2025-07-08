@@ -1,0 +1,125 @@
+/* eslint-disable no-nested-ternary */
+import { useRouter } from 'next/navigation';
+import React from 'react';
+
+import CreditScoreCard from '@/components/credit-score/CreditScoreCard';
+import KeyFactor from '@/components/credit-score/key-factor';
+import { useCibil } from '@/context/CibilContext';
+import CalenderSvg from '@/public/calender-icon.svg';
+import CheckMark from '@/public/checkMark-bg-breen.svg';
+import EnquireSvg from '@/public/doc.svg';
+import UsageSvg from '@/public/pi-svg.svg';
+import WarnSvg from '@/public/warn.svg';
+import AgeSvg from '@/public/watch.svg';
+import DetailsTemplate from '@/templates/DetailsTemplate';
+import { calculateWaitTime } from '@/utils/helper';
+
+function CreditScore() {
+  const { cibilData } = useCibil();
+
+  const router = useRouter();
+  // useEffect(() => {
+  //   if (!cibilData) {
+  //     router.replace('/cibil');
+  //   }
+  // }, [cibilData]);
+  if (!cibilData) {
+    return (
+      <div className="flex h-screen w-full items-center justify-center">
+        No data found!
+      </div>
+    );
+  }
+
+  const listData = [
+    {
+      id: 1,
+      label: 'Payment history',
+      img: CalenderSvg,
+      // percent: '100%',
+      // status: 'Excellent',
+      // statusStyle: '',
+      onClick: () => router?.push('/payment-history'),
+    },
+    {
+      id: 2,
+      label: 'Credit Usage',
+      img: UsageSvg,
+      // percent: '100%',
+      // status: 'Excellent',
+      onClick: () => router?.push('/credit-usage'),
+    },
+    // {
+    //   id: 3,
+    //   label: 'Credit mix',
+    //   img: MixSvg,
+    //   // percent: '100%',
+    //   // status: 'Excellent',
+    //   onClick: () => router?.push('/credit-mix'),
+    // },
+    {
+      id: 3,
+      label: 'Credit age',
+      img: AgeSvg,
+      // percent: '100%',
+      // status: 'Excellent',
+      onClick: () => router?.push('/credit-age'),
+    },
+    {
+      id: 4,
+      label: 'Credit enquiry',
+      img: EnquireSvg,
+      // percent: '100%',
+      // status: 'Excellent',
+      onClick: () => router?.push('/credit-enquiry'),
+    },
+  ];
+
+  return (
+    <DetailsTemplate
+      heading="Credit score"
+      creditScore={true}
+      className="flex h-auto flex-col justify-between"
+      headerBottomMargin="0"
+    >
+      <div>
+        <div className="mb-7">
+          <CreditScoreCard
+            name={decodeURIComponent(cibilData.name?.replace(/\+/g, ' ') || '')}
+            scores={cibilData.scores}
+            paymentStats={[
+              {
+                label:
+                  cibilData.bouncedDpds > 0
+                    ? 'Late payments'
+                    : 'No late payments',
+
+                value: cibilData.bouncedDpds
+                  ? `${cibilData.bouncedDpds} late payments`
+                  : '',
+                img: cibilData.bouncedDpds > 0 ? WarnSvg : CheckMark,
+              },
+              {
+                label:
+                  cibilData.overdueAmount > 0
+                    ? 'Overdue accounts'
+                    : 'No overdue',
+                value: cibilData.accountSummaries?.overdueAccounts
+                  ? `${cibilData.accountSummaries?.overdueAccounts} overdue`
+                  : '',
+                img: cibilData?.overdueAmount > 0 ? WarnSvg : CheckMark,
+              },
+            ]}
+            waitTime={calculateWaitTime(cibilData.timestamp)}
+          />
+        </div>
+        <KeyFactor
+          heading={'Key factors impacting your score'}
+          listData={listData}
+        />
+      </div>
+    </DetailsTemplate>
+  );
+}
+
+export default CreditScore;

@@ -74,8 +74,8 @@ const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
   };
 
   function getGstRes(submitData: any) {
-    if (!submitData?.payload?.success) {
-      toast.error(submitData?.payload?.msg);
+    if (!submitData?.payload?.success || submitData?.errorMessage) {
+      toast.error(submitData?.payload?.msg || submitData?.errorMessage);
       return;
     }
     submitHandler(submitData);

@@ -51,7 +51,7 @@ const Card: React.FC<CardProps> = ({ data }) => {
           <div className="mb-4 mt-1 flex justify-between">
             <div className="flex flex-col gap-4">
               <div className="flex items-center gap-2">
-                <div className="size-3 rounded-[50px] bg-[#477DFF]"></div>
+                <div className="size-3 rounded-[50px] bg-custom-b1"></div>
                 <div className="flex flex-col gap-2">
                   <p className="!m-0 text-sm font-medium">
                     ₹{formatCurrency(d?.wallet?.creditLimit) ?? '--'}

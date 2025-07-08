@@ -228,6 +228,7 @@ export type TyType =
   | 'AVAILABLE_PRODUCTS'
   | 'ACTIVE_PRODUCTS'
   | 'PENDING_PROFILES'
+  | 'CIBIL'
   | 'ANCHOR';
 
 export type SubType =
@@ -288,4 +289,36 @@ export interface PanApiRes {
     nameMatched: boolean;
     dobMatched: boolean;
   };
+}
+export interface BottomSheetData {
+  acctType: string;
+  creditGrantor: string;
+  accountStatus: string;
+  paymentStartDt: string;
+  closedDt: string;
+  disbursedAmt: number;
+  currentBal: number;
+  paymentHistory: [];
+}
+export interface CreditCardData {
+  heading?: string;
+  subHeading?: string;
+  status?: string;
+  stats?: {
+    id: number | string;
+    label: string;
+    value: string | number;
+  }[];
+}
+export interface CreditCardProps {
+  data: CreditCardData;
+  statusStyle?: string;
+}
+
+export type ChartData = {
+  month: string;
+  value: string;
+}[];
+export interface PaymentHistoryProps {
+  chartData?: ChartData;
 }

@@ -745,6 +745,37 @@ export function formatToDDMMYYYY(dateInput: Date) {
 
   return `${day}/${month}/${year}`;
 }
+// calculate number of years from a specific date to current date
+export function calculateYearsFromToday(pastDateStr: string) {
+  if (!pastDateStr) return 0;
+  const [day, month, year] = pastDateStr.split('-');
+  const formattedDate = new Date(`${year}-${month}-${day}`);
+  const msPerYear = 1000 * 60 * 60 * 24 * 365;
+  const years = (Date.now() - formattedDate.getTime()) / msPerYear;
+  return +years.toFixed(1);
+}
+// oldest date
+export function getOldestDate(dates: string[]) {
+  return dates?.reduce((oldest, current) => {
+    const [cd, cm, cy] = current.split('-').map(Number);
+    const [od, om, oy] = oldest.split('-').map(Number);
+    const currDate = new Date(cy, cm - 1, cd);
+    const oldDate = new Date(oy, om - 1, od);
+    return currDate < oldDate ? current : oldest;
+  });
+}
+export const calculateWaitTime = (lastTime: number) => {
+  if (!lastTime) return 0;
+  const now = Date.now();
+  const waitTime = 24 * 60 * 60 * 1000;
+  const nextTime = lastTime + waitTime;
+  const timeLeftMs = nextTime - now;
+  if (timeLeftMs > 0) {
+    const duration = moment?.duration(timeLeftMs);
+    return `${duration?.hours()}h ${duration?.minutes()}m`;
+  }
+  return 0;
+};
 
 export async function flutterPaymentHandlers(paymentInitRes: {
   payload: {

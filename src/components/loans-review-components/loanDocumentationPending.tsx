@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import router from 'next/router';
 import React, { useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
@@ -95,19 +96,15 @@ const LoanDocumentationPending: React.FC<LoanDocumentationPendingProps> = ({
               </p>
             </div>
             <div>
-              <Button
-                btnName="Continue"
-                btnType="primary"
+              <Link
+                href={'/on-boarding'}
+                className="rounded-md bg-blue-100 !p-2 text-xxs text-white-0"
                 onClick={() =>
-                  onContinue(
-                    data?.[currentStep - 1]?.cta,
-                    data?.[currentStep - 1]?.id
-                  )
+                  setCookie('profileId', data?.[currentStep - 1]?.id)
                 }
-                loader={false}
-                className="rounded-md !py-2 text-xxs"
-                borderColor="border-[#244CA1]"
-              />
+              >
+                Continue
+              </Link>
             </div>
           </div>
         </div>

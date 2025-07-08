@@ -22,7 +22,7 @@ const DocumentRequired = () => {
     >
       <div className="mt-7 p-4">
         <div className="relative">
-          <div className="flex h-full flex-col gap-4 border-l-2 border-dotted border-[#477DFF] pb-10 pl-4 ">
+          <div className="flex h-full flex-col gap-4 border-l-2 border-dotted border-custom-b1 pb-10 pl-4 ">
             <div className="absolute -start-4 mt-1 flex size-6 w-9 items-center justify-center rounded-full   ">
               <Image src={kycInfo} alt="kyc-info" />
             </div>
@@ -36,7 +36,7 @@ const DocumentRequired = () => {
               </p>
             </div>
           </div>
-          <div className="flex h-full flex-col gap-4 border-l-2 border-dotted border-[#477DFF] pb-10 pl-4 ">
+          <div className="flex h-full flex-col gap-4 border-l-2 border-dotted border-custom-b1 pb-10 pl-4 ">
             <div className="flex flex-col gap-4">
               <div className="absolute -start-4  mt-1 flex size-6 w-9 items-center justify-center rounded-full   ">
                 <Image src={userIcon} alt="user" />

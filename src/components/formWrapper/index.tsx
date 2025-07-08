@@ -44,6 +44,7 @@ const FormWrapper = (props) => {
     setFilePassword,
     fileUploadHandeler,
     password,
+    disableBtn,
   } = props;
   const formRef = useRef();
   return (
@@ -374,6 +375,7 @@ const FormWrapper = (props) => {
             className={btnClass}
             loader={loader}
             formBtn={formBtn}
+            disabled={disableBtn}
           />
         )}
       </div>

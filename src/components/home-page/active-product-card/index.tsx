@@ -98,7 +98,7 @@ const ActiveProductCard: React.FC<ActiveProductTypes> = ({
               </p>
             </div>
             <div className="flex items-center gap-2">
-              <div className="size-3 rounded-[50px] bg-[#477DFF]"></div>
+              <div className="size-3 rounded-[50px] bg-custom-b1"></div>
               <p className="text-xs font-normal opacity-60">Limit left </p>
               <p className="text-sm font-medium">
                 ₹
