@@ -1399,3 +1399,6 @@ export const months = {
   Nov: 10,
   Dec: 11,
 };
+
+export const basicDetailConsentForCibil = `Please provide your basic details to fetch the credit score`;
+export const ProvidedBy = `Provided by`;

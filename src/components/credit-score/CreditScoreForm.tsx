@@ -8,6 +8,7 @@ import toast from 'react-hot-toast';
 import { useCibil } from '@/context/CibilContext';
 import { GET_CIBIL } from '@/utils/APIConstant';
 import {
+  basicDetailConsentForCibil,
   CookieNames,
   CreditScoreBannerTabs,
   CreditScoreFields,
@@ -17,8 +18,18 @@ import FetchApi from '@/utils/FetchApi';
 import FormWrapper from '../formWrapper';
 import CreditScoreBanner from './CreditScoreBanner';
 
-function CreditScoreForm({ fullName, dob, pan }) {
-  const [cookies, setCookie] = useCookies(CookieNames);
+interface CreditScoreFormProps {
+  fullName: string;
+  dob: Date;
+  pan: string;
+}
+
+const CreditScoreForm: React.FC<CreditScoreFormProps> = ({
+  fullName,
+  dob,
+  pan,
+}) => {
+  const [cookies] = useCookies(CookieNames);
   const { setCibilData, setCibilDataLoading, cibilDataLoading } = useCibil();
   const {
     register,
@@ -33,12 +44,14 @@ function CreditScoreForm({ fullName, dob, pan }) {
   } = useForm();
   const router = useRouter();
   const filedValues = watch();
+
   useEffect(() => {
     setValue('fullName', fullName || '');
     setValue('dob', dob ? moment(dob).format('YYYY-MM-DD') : '');
     setValue('pan', pan || '');
   }, [fullName, dob, pan]);
-  const submitHandler = async (data) => {
+
+  const submitHandler = async (data: CreditScoreFormProps) => {
     setCibilDataLoading(true);
     try {
       const res = await FetchApi(
@@ -60,6 +73,13 @@ function CreditScoreForm({ fullName, dob, pan }) {
           ...res?.payload,
           timestamp: res?.timestamp,
         });
+      } else if (
+        res?.payload?.message ===
+        'Authenticate Questionaire comes for this user.'
+      ) {
+        toast.error(
+          'Service is temporarily down for maintenance. Try again after sometime.'
+        );
       } else {
         toast.error(res?.payload?.message || 'Something went wrong!');
       }
@@ -69,6 +89,7 @@ function CreditScoreForm({ fullName, dob, pan }) {
       setCibilDataLoading(false);
     }
   };
+
   if (cibilDataLoading) {
     return (
       <div className="flex h-screen w-full items-center justify-center">
@@ -86,7 +107,7 @@ function CreditScoreForm({ fullName, dob, pan }) {
 
       <div className="p-4">
         <div className="mb-4 text-base font-semibold leading-normal text-blue-950">
-          Please provide your basic details to fetch the credit score
+          {basicDetailConsentForCibil}
         </div>
         <FormWrapper
           form={CreditScoreFields}
@@ -108,6 +129,6 @@ function CreditScoreForm({ fullName, dob, pan }) {
       </div>
     </div>
   );
-}
+};
 
 export default CreditScoreForm;

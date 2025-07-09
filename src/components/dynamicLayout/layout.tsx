@@ -3,10 +3,11 @@ import React, { useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
 import toast from 'react-hot-toast';
 
+import { useCibil } from '@/context/CibilContext';
 import { useUserData } from '@/context/UserDataContext';
 import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
-import { ALL_PRODUCTS, GET_CIBIL_SCORE } from '@/utils/APIConstant';
+import { ALL_PRODUCTS, GET_CIBIL, GET_CIBIL_SCORE } from '@/utils/APIConstant';
 import { CookieNames, HomePageSectionNames } from '@/utils/constants';
 import FetchApi from '@/utils/FetchApi';
 import type { CtaType, SubType, TyType } from '@/utils/interfaceConstants';
@@ -106,7 +107,9 @@ export const getSliderSetting = (
 };
 
 const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
-  const [cibilData, setCibilData] = useState(null);
+  const { setCibilData, setCibilDataLoading, cibilDataLoading }: any =
+    useCibil();
+  const [cibilScore, setCibilScore] = useState(null);
   useEffect(() => {
     if (typeof window !== undefined) {
       localStorage.removeItem('cibilData');
@@ -128,8 +131,7 @@ const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
       });
 
       if (res?.payload?.score) {
-        // router.push('/credit-score');
-        setCibilData(res?.payload);
+        setCibilScore(res?.payload?.score);
       } else if (res?.error) {
         toast.error(res?.payload?.error || 'Something went wrong!');
       }
@@ -139,10 +141,10 @@ const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
   };
   useEffect(() => {
     if (
-      userData?.userData?.pan &&
+      userData?.userData?.panNumber &&
       layoutData?.map((ele) => ele?.ty).includes('CIBIL_SUMMARY')
     ) {
-      fetchCibilData(userData?.userData?.pan);
+      fetchCibilData(userData?.userData?.panNumber);
     }
   }, [userData, layoutData]);
   async function getAllProducts() {
@@ -162,6 +164,52 @@ const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
     if (counter !== 0 || !isDesktopView) return;
     getAllProducts();
   }, [counter, isDesktopView]);
+
+  // cibil report fetch
+  const getCibilReport = async (fullName: string, dob: number, pan: string) => {
+    setCibilDataLoading(true);
+    try {
+      const res = await FetchApi(
+        `${GET_CIBIL}?fullName=${fullName}&dob=${dob}&pan=${pan.toUpperCase()}&userId=${
+          cookies?.userId || cookies?.accountId
+        }`,
+        'GET',
+        {
+          Authorization: `Bearer ${cookies?.token}`,
+        }
+      );
+
+      if (res?.payload?.success) {
+        router.push('/credit-score');
+        setCibilData({
+          ...res?.payload,
+          timestamp: res?.timestamp,
+        });
+      } else if (
+        res?.payload?.message ===
+        'Authenticate Questionaire comes for this user.'
+      ) {
+        toast.error(
+          'Service is temporarily down for maintenance. Try again after sometime.'
+        );
+      } else {
+        toast.error(res?.payload?.message || 'Something went wrong!');
+      }
+    } catch (error) {
+      setCibilDataLoading(false);
+    } finally {
+      setCibilDataLoading(false);
+    }
+  };
+
+  if (cibilDataLoading) {
+    return (
+      <div className="flex h-screen w-full items-center justify-center">
+        Fetching your cibil report...
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-col">
       {layoutData &&
@@ -224,21 +272,29 @@ const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
                 <CreditScoreBanner
                   heading="CREDIT SCORE"
                   subHeading={
-                    Object.keys(cibilData || {}).length > 0
+                    cibilScore
                       ? 'Your credit score is'
                       : 'Check your Credit Score on Kredmint - Fast & Simple!'
                   }
                   page={'home'}
-                  button={!cibilData || Object.keys(cibilData)?.length === 0}
+                  button={true}
                   onBtnClick={() => {
-                    if (Object.keys(cibilData || {}).length > 0) return;
-                    router?.push('/cibil');
+                    if (
+                      cibilScore &&
+                      userData?.userData?.fullName &&
+                      userData?.userData?.dob &&
+                      userData?.userData?.panNumber
+                    ) {
+                      getCibilReport(
+                        userData?.userData?.fullName,
+                        userData?.userData?.dob,
+                        userData?.userData?.panNumber
+                      );
+                    } else {
+                      router?.push('/cibil');
+                    }
                   }}
-                  cibilData={
-                    Object.keys(cibilData || {}).length > 0 || cibilData?.score
-                      ? cibilData
-                      : undefined
-                  }
+                  cibilScore={cibilScore || null}
                   imgTopMargin={'-mt-4'}
                 />
               </div>

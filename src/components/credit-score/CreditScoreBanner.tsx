@@ -3,6 +3,7 @@ import Image from 'next/image';
 import React from 'react';
 
 import Button from '@/components/Button';
+import { ProvidedBy } from '@/utils/constants';
 import { calculateWaitTime } from '@/utils/helper';
 
 interface BannerProps {
@@ -14,6 +15,7 @@ interface BannerProps {
   onBtnClick?: () => void;
   imgTopMargin?: string;
   cibilData?: any;
+  cibilScore?: string | null;
 }
 
 const CreditScoreBanner: React.FC<BannerProps> = ({
@@ -24,9 +26,9 @@ const CreditScoreBanner: React.FC<BannerProps> = ({
   button,
   onBtnClick,
   imgTopMargin,
+  cibilScore,
   cibilData,
 }) => {
-  console.log(cibilData);
   return (
     <div
       className={`w-full bg-gradient-to-br from-indigo-50 via-green-50 ${
@@ -41,13 +43,21 @@ const CreditScoreBanner: React.FC<BannerProps> = ({
       <div className="flex justify-between">
         <div>
           <div className="w-52   text-sm font-medium leading-tight text-blue-950">
-            <h1 className={!cibilData ? `mb-4` : 'mb-2'}>{subHeading}</h1>
-            {cibilData && (
+            <h1 className={!cibilScore ? `mb-4` : 'mb-2'}>{subHeading}</h1>
+            {cibilScore && (
               <>
                 <div className="flex items-center gap-2 font-semibold">
                   <div>
-                    <span className="text-green-700">
-                      {cibilData?.score && cibilData?.score}
+                    <span
+                      className={`${
+                        Number(cibilScore) <= 549
+                          ? 'text-red-700'
+                          : Number(cibilScore) <= 749
+                          ? 'text-yellow-700'
+                          : 'text-green-700'
+                      }`}
+                    >
+                      {cibilScore}
                     </span>
                     <span>/</span>
                     <span>900</span>
@@ -55,17 +65,17 @@ const CreditScoreBanner: React.FC<BannerProps> = ({
                   <div className="size-1 rounded-full bg-blue-950 opacity-60"></div>
                   <div
                     className={`${
-                      cibilData?.score && cibilData?.score <= 600
+                      Number(cibilScore) <= 549
                         ? 'text-red-700'
-                        : cibilData?.score && cibilData?.score <= 800
+                        : Number(cibilScore) <= 749
                         ? 'text-yellow-700'
                         : 'text-green-700'
                     }`}
                   >
-                    {cibilData?.score && cibilData?.score <= 600
+                    {Number(cibilScore) <= 549
                       ? 'Poor'
-                      : cibilData?.score && cibilData?.score <= 800
-                      ? 'Avarage'
+                      : Number(cibilScore) <= 749
+                      ? 'Average'
                       : 'Excellent'}
                   </div>
                 </div>
@@ -79,10 +89,12 @@ const CreditScoreBanner: React.FC<BannerProps> = ({
             )}
             {button && (
               <Button
-                btnName="Check now"
+                btnName={`${cibilScore ? 'View' : 'Check now'}`}
                 btnType="primary"
                 onClick={onBtnClick}
-                className="!w-fit rounded-md px-3 py-2"
+                className={`${
+                  cibilScore && 'mt-4'
+                } !w-fit rounded-md px-2 py-1 !text-xs`}
               />
             )}
           </div>
@@ -114,7 +126,7 @@ const CreditScoreBanner: React.FC<BannerProps> = ({
         } `}
       >
         <div className="text-xxs font-medium tracking-tight text-black-10 opacity-60">
-          Provided by
+          {ProvidedBy}
         </div>
         <Image width={48} height={16} src="/crif-logo.svg" alt="icon" />
       </div>
