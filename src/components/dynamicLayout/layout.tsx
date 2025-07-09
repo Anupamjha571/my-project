@@ -279,11 +279,20 @@ const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
                   page={'home'}
                   button={true}
                   onBtnClick={() => {
-                    getCibilReport(
-                      userData?.userData?.fullName,
-                      userData?.userData?.dob,
+                    if (
+                      cibilScore &&
+                      userData?.userData?.fullName &&
+                      userData?.userData?.dob &&
                       userData?.userData?.panNumber
-                    );
+                    ) {
+                      getCibilReport(
+                        userData?.userData?.fullName,
+                        userData?.userData?.dob,
+                        userData?.userData?.panNumber
+                      );
+                    } else {
+                      router?.push('/cibil');
+                    }
                   }}
                   cibilScore={cibilScore || null}
                   imgTopMargin={'-mt-4'}
