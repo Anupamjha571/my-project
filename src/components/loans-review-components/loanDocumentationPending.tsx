@@ -45,7 +45,7 @@ const LoanDocumentationPending: React.FC<LoanDocumentationPendingProps> = ({
             >
               <div className="flex size-[34px] shrink-0">
                 <Image
-                  src={ele?.logo}
+                  src={ele?.stateLogo}
                   alt="logo"
                   width={34}
                   height={34}
@@ -67,6 +67,7 @@ const LoanDocumentationPending: React.FC<LoanDocumentationPendingProps> = ({
                   loader={false}
                   className="rounded-md !py-2 text-xxs"
                   borderColor="border-[#244CA1]"
+                  disabled={ele?.cta?.disable}
                 />
               </div>
             </div>
