@@ -33,7 +33,7 @@ const Button: FC<ButtonProps> = ({
       : `${`border border-solid ${borderColor || 'border-gray-100'}`}`
   } ${className}`;
 
-  const disabledStyle = '!bg-[#DDD] !text-[#606060]';
+  const disabledStyle = '!bg-[#DDD] !text-[#606060] cursor-not-allowed';
 
   return (
     <>
@@ -59,7 +59,11 @@ const Button: FC<ButtonProps> = ({
           </button>
         </div>
       ) : (
-        <button className={btnStyle} onClick={onClick} disabled={!!disabled}>
+        <button
+          className={`${btnStyle} ${disabled && disabledStyle}`}
+          onClick={onClick}
+          disabled={!!disabled}
+        >
           {!loader ? (
             <>
               {btnImg ? <Image src={btnImg} alt="InfoImg" /> : null}
