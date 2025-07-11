@@ -27,7 +27,7 @@ const CategoryCard: React.FC<CategoryCardProps> = ({ ele }) => {
           className="size-full"
         />
       </div>
-      <span className="whitespace-nowrap text-xxs font-semibold tracking-[0.12px]">
+      <span className="whitespace-nowrap text-xxs font-semibold tracking-[0.12px] text-black-100">
         {ele.categoryName}
       </span>
     </Link>
