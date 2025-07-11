@@ -80,7 +80,7 @@ const LoanDocumentationPending: React.FC<LoanDocumentationPendingProps> = ({
           <div className="flex min-h-20 items-center justify-between gap-3 rounded-xl border bg-white-0 px-4 py-3">
             <div className="flex size-[34px] shrink-0">
               <Image
-                src={data?.[currentStep - 1]?.logo}
+                src={data?.[currentStep - 1]?.stateLogo}
                 alt="logo"
                 width={34}
                 height={34}
@@ -99,7 +99,10 @@ const LoanDocumentationPending: React.FC<LoanDocumentationPendingProps> = ({
             <div>
               <Link
                 href={'/on-boarding'}
-                className="rounded-md bg-blue-100 !p-2 text-xxs text-white-0"
+                className={`rounded-md bg-blue-100 !p-2 text-xxs text-white-0 ${
+                  data?.[currentStep - 1]?.cta?.disable &&
+                  '!cursor-not-allowed !bg-[#DDD] !text-[#606060]'
+                }`}
                 onClick={() =>
                   setCookie('profileId', data?.[currentStep - 1]?.id)
                 }
