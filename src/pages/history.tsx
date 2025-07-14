@@ -711,7 +711,7 @@ const History = () => {
                   }`}
                 >
                   <input
-                    className={`w-full text-xs outline-none placeholder:text-xs placeholder:text-gray-1000`}
+                    className={`z-[799] w-full text-xs outline-none placeholder:text-xs placeholder:text-gray-1000`}
                     type="text"
                     placeholder={`${selectedOption}   *`}
                     id={'data'}
