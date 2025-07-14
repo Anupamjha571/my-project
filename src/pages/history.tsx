@@ -704,7 +704,7 @@ const History = () => {
                 </div>
               </div>
 
-              <div className="mb-5 flex flex-col gap-3 px-4">
+              <div className="z-[799] mb-5 flex flex-col gap-3 px-4">
                 <div
                   className={`mb-4 flex h-10 w-full flex-col justify-center rounded border border-solid border-black-10 p-3 ${
                     textValue ? 'py-1' : ''
