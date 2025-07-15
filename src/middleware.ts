@@ -5,15 +5,19 @@ export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   const token = request.cookies.get('token');
+  const mobile = request.cookies.get('mobile');
 
   const cleanedPath = pathname.replace(/\/$/, '');
 
   const isPublicPath = ['/login', '/otp'].includes(cleanedPath);
 
   if (isPublicPath) {
-    if (token && cleanedPath === '/login') {
+    if (token && (cleanedPath === '/login' || cleanedPath === '/otp')) {
       return NextResponse.redirect(new URL('/', request.url));
     }
+
+    if (!mobile && cleanedPath === '/otp')
+      return NextResponse.redirect(new URL('/', request.url));
 
     return NextResponse.next();
   }
