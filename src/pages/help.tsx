@@ -149,6 +149,7 @@ const HelpCenter = () => {
                     />
                   );
                 }
+                return '';
               })}
             </div>
             <Button
@@ -170,7 +171,7 @@ const HelpCenter = () => {
               src={CrossIcon}
               alt="CrossIcon"
               className="cursor-pointer"
-              onClick={() => setModal('')}
+              onClick={() => setModal(null)}
             />
           </div>
 
