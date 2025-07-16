@@ -25,7 +25,7 @@ const Home = () => {
   const router = useRouter();
   const { isDesktopView } = useWindowDimensions();
   const [cookies] = useCookies(CookieNames);
-  const { userData }: any = useUserData();
+  const { userData, loading }: any = useUserData();
 
   useEffect(() => {
     if (window.flutter_inappwebview) {
@@ -59,7 +59,7 @@ const Home = () => {
     fn: fetchPageData,
   });
 
-  const isLoading = pageDataLoading || isPageDataFetching;
+  const isLoading = pageDataLoading || isPageDataFetching || loading;
 
   if (!isDesktopView) {
     return (
