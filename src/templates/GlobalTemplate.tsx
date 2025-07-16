@@ -50,7 +50,7 @@ const GlobalTemplate = (props: IMainProps) => {
   const router = useRouter();
   const [showSideBar, setShowSideBar] = useState(false);
   const [errorUser, loadingDelete, sendUserGet] = useNewHttp();
-  const [cookies] = useCookies(CookieNames);
+  const [cookies, setCookie, removeCookie] = useCookies(CookieNames);
 
   const userData = useUserData();
   const [isFlutterWebView, setIsFlutterWebView] = useState(false);
@@ -127,6 +127,11 @@ const GlobalTemplate = (props: IMainProps) => {
             logout: true,
           });
         }
+        CookieNames.forEach((cookie) => {
+          removeCookie(cookie, { path: '/' });
+        });
+        console.log({ cookies });
+
         await router.replace('/login');
         return;
       }
