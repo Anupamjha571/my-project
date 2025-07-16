@@ -1402,3 +1402,45 @@ export const months = {
 
 export const basicDetailConsentForCibil = `Please provide your basic details to fetch the credit score`;
 export const ProvidedBy = `Provided by`;
+
+export const HelpOptions = [
+  'Money debited but bill not paid',
+  'Transaction successful but you did not receive a reference ID',
+  'Money debited more than once',
+  ' Paid the same bill more than once',
+  'Paid wrong account',
+  'Others',
+];
+
+export const HelpFormConstants = [
+  {
+    label: 'Mobile Number',
+    type: 'number',
+    inputType: 'text',
+    id: 'cn',
+    placeholder: 'Enter Mobile Number',
+    form: {
+      required: 'Mobile number is required',
+    },
+  },
+  {
+    label: 'date',
+    type: 'date',
+    inputType: 'text',
+    id: 'date',
+    placeholder: 'Select date',
+    form: {
+      required: 'Date are required',
+    },
+  },
+  {
+    label: 'Describe more details',
+    type: 'text',
+    inputType: 'text',
+    id: 'moreDetails',
+    placeholder: 'Describe more details',
+    form: {
+      required: 'Details are required',
+    },
+  },
+];

@@ -68,16 +68,16 @@ const Home = () => {
         showHeader={true}
         disableTab={true}
         apiData={[]}
-        className='!m-0 !bg-white-300 !p-0'
-        headerBgColor='bg-blue-900'
-        bodyClassName='!bg-white-300 flex flex-col'
-        tColor='text-white-0'
+        className="!m-0 !bg-white-300 !p-0"
+        headerBgColor="bg-blue-900"
+        bodyClassName="!bg-white-300 flex flex-col"
+        tColor="text-white-0"
         isShowTabHidden={true}
       >
         <DynamicHomePage
           isLoading={isLoading}
           pageData={pageData}
-          className='h-full overflow-auto'
+          className="h-full overflow-auto"
         />
       </GlobalTemplate>
     );
@@ -86,7 +86,7 @@ const Home = () => {
   return (
     <div className={`relative ${isLoading ? 'h-screen' : ''} `}>
       {isLoading ? (
-        <div className='absolute left-2/4 top-2/4'>
+        <div className="absolute left-2/4 top-2/4">
           <Loader />
         </div>
       ) : (
@@ -94,15 +94,15 @@ const Home = () => {
           <Header />
 
           <DesktopTemplate>
-            <div className='mb-28 grid grid-cols-7'>
-              <div className='col-span-5 border-r border-solid border-blue-c14  px-6 xl:pr-10'>
+            <div className="mb-28 grid grid-cols-7">
+              <div className="col-span-5 border-r border-solid border-blue-c14  px-6 xl:pr-10">
                 <DynamicHomePage
                   isLoading={isLoading}
                   pageData={pageData}
                   // className="h-full overflow-hidden"
                 />
               </div>
-              <div className='col-span-2 px-6 xl:pl-10'>
+              <div className="col-span-2 px-6 xl:pl-10">
                 <WhatsNew />
                 <GoToApp />
                 <Integration />
