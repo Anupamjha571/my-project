@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useMemo, useState } from 'react';
 
-import BarChart3 from '@/public/bar-chart.svg';
 import DownCheveron from '@/public/cheveron-down.svg';
 import Home from '@/public/dashboard-home.svg';
 import Gift from '@/public/gift.svg';
@@ -47,7 +46,7 @@ export function DashboardSidebar() {
           { title: 'Bulk Upload', href: '/vouchers/bulk-upload/' },
         ],
       },
-      { title: 'Revenue analytics', icon: BarChart3, href: '/analytics/' },
+      // { title: 'Revenue analytics', icon: BarChart3, href: '/analytics/' },
       { title: 'Settings', icon: Settings, href: '/settings/' },
       { title: 'Redemption', icon: Gift, href: '/redemption/' },
       { title: 'Reports', icon: FileText, href: '/reports/' },
@@ -69,7 +68,7 @@ export function DashboardSidebar() {
   };
 
   return (
-    <aside className="flex h-screen w-64 flex-col bg-blue-100">
+    <aside className="flex h-screen w-64 basis-1/6 flex-col bg-blue-100">
       <div className="p-6">
         <Link href={'/'}>
           <Image src={KredmintLogo} alt="KredmintLogo" />
@@ -86,7 +85,7 @@ export function DashboardSidebar() {
                 onClick={() =>
                   item.hasSubmenu && toggleExpand(item.title, item.hasSubmenu)
                 }
-                className={`flex w-full items-center justify-between rounded-lg px-4 py-3 text-left transition-all duration-200 ${
+                className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left transition-all duration-200 ${
                   item.isActive ? 'bg-blue-c20 font-medium' : 'font-normal'
                 }`}
               >
