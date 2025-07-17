@@ -1,0 +1,128 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useMemo, useState } from 'react';
+
+import BarChart3 from '@/public/bar-chart.svg';
+import Home from '@/public/dashboard-home.svg';
+import Gift from '@/public/gift.svg';
+import FileText from '@/public/reports.svg';
+import Settings from '@/public/settings.svg';
+import CreditCard from '@/public/vouchers.svg';
+import KredmintLogo from '@/public/white-kredmint-logo.svg';
+
+interface SubMenuItem {
+  title: string;
+  href: string;
+  isActive?: boolean;
+}
+
+interface NavItem {
+  title: string;
+  icon: React.ComponentType<{ className?: string }>;
+  href: string;
+  hasSubmenu?: boolean;
+  isActive?: boolean;
+  submenuItems?: SubMenuItem[];
+}
+
+export function DashboardSidebar() {
+  const [expandedItems, setExpandedItems] = useState<string[]>([]);
+  const pathName = usePathname();
+
+  const navigationItems: NavItem[] = useMemo(() => {
+    return [
+      { title: 'Dashboard', icon: Home, href: '/' },
+      {
+        title: 'Vouchers',
+        icon: CreditCard,
+        href: '/vouchers/',
+        hasSubmenu: true,
+        submenuItems: [
+          { title: 'Create Voucher', href: '/vouchers/create/' },
+          { title: 'Manage Vouchers', href: '/vouchers/manage/' },
+          { title: 'Voucher Templates', href: '/vouchers/templates/' },
+          { title: 'Bulk Upload', href: '/vouchers/bulk-upload/' },
+        ],
+      },
+      { title: 'Revenue analytics', icon: BarChart3, href: '/analytics/' },
+      { title: 'Settings', icon: Settings, href: '/settings/' },
+      { title: 'Redemption', icon: Gift, href: '/redemption/' },
+      { title: 'Reports', icon: FileText, href: '/reports/' },
+    ].map((item) => ({
+      ...item,
+      isActive: pathName === item.href,
+    }));
+  }, [pathName]);
+
+  const toggleExpand = (title: string) => {
+    setExpandedItems((prev) =>
+      prev.includes(title)
+        ? prev.filter((item) => item !== title)
+        : [...prev, title]
+    );
+  };
+
+  return (
+    <aside className="flex h-screen w-64 flex-col bg-blue-100">
+      <div className="p-6">
+        <Link href={'/'}>
+          <Image src={KredmintLogo} alt="KredmintLogo" />
+        </Link>
+      </div>
+
+      {/* Navigation */}
+      <nav className="flex-1 py-6">
+        <ul className="space-y-1 px-4">
+          {navigationItems.map((item) => (
+            <li key={item.title}>
+              <Link
+                href={item.hasSubmenu ? '#' : item.href}
+                onClick={() => item.hasSubmenu && toggleExpand(item.title)}
+                className={`flex w-full items-center justify-between rounded-lg px-4 py-3 text-left transition-all duration-200 ${
+                  item.isActive ? 'bg-blue-c20 font-medium' : 'font-normal'
+                }`}
+              >
+                <div className="flex items-center space-x-3">
+                  <Image
+                    src={item.icon}
+                    alt={`${item.icon}`}
+                    className="size-5"
+                  />
+                  <span className="text-lg text-white-0">{item.title}</span>
+                </div>
+                {/* {item.hasSubmenu &&
+                  (expandedItems.includes(item.title) ? (
+                    <ChevronDown className="size-4" />
+                  ) : (
+                    <ChevronRight className="size-4" />
+                  ))} */}
+              </Link>
+
+              {item.hasSubmenu &&
+                expandedItems.includes(item.title) &&
+                item.submenuItems && (
+                  <ul className="ml-8 space-y-1">
+                    {item.submenuItems.map((subItem) => (
+                      <li key={subItem.title}>
+                        <Link
+                          href={subItem.href}
+                          className={`w-full rounded-md px-3 py-2 text-left text-sm text-white-0 transition-all duration-200 ${
+                            pathName === subItem.href
+                              ? 'bg-blue-c20 font-medium'
+                              : ''
+                          }`}
+                        >
+                          {subItem.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </aside>
+  );
+}

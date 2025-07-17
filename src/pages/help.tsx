@@ -1,6 +1,7 @@
 import moment from 'moment';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
+import { useCookies } from 'react-cookie';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
 
@@ -13,11 +14,12 @@ import CrossIcon from '@/public/cross-icon.svg';
 import SelectedIssueSvg from '@/public/selected-issue.svg';
 import DetailsTemplate from '@/templates/DetailsTemplate';
 import { REGISTER_COMPLAINT } from '@/utils/APIConstant';
-import { HelpFormConstants, HelpOptions } from '@/utils/constants';
+import { CookieNames, HelpFormConstants, HelpOptions } from '@/utils/constants';
 
 import { Input } from './details-to-fetch-bills';
 
 const HelpCenter = () => {
+  const [cookies] = useCookies(CookieNames);
   const [selectedIssue, setSelectedIssue] = useState('');
   const [loader, setLoader] = useState(false);
   const [buttonError, setButtonError] = useState('');
@@ -78,7 +80,9 @@ const HelpCenter = () => {
       txnId: localData?.pgTxnId,
     };
     sendComplaintReq?.(
-      `${REGISTER_COMPLAINT}/${localStorage.getItem('id')}/bill/complaint`,
+      `${REGISTER_COMPLAINT}/${
+        cookies?.userId || cookies?.accountId || ''
+      }/bill/complaint`,
       'POST',
       body,
       getRes
