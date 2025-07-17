@@ -98,6 +98,7 @@ module.exports = {
           c18: '#5B8DEA',
           c19: '#EDF4FF',
           c20: '#4164B1',
+          c21: '#3394FE',
         },
         white: {
           0: '#FFFFFF',
@@ -139,6 +140,8 @@ module.exports = {
           c3: '#202020',
           c4: '#000',
           c5: '#3B3B3B',
+          c6: '#10223D',
+          c7: '#696969',
         },
         shadow: {
           0: '0px 0px 14px rgba(0, 0, 0, 0.25)',

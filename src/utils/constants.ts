@@ -1,6 +1,10 @@
+import ExpiredVocuherSvg from '@/public/expired-voucher.svg';
 import PrivacySvg from '@/public/privacy.svg';
 import RbiSvg from '@/public/RBI.svg';
+import RedeemedVoucher from '@/public/redeemed-voucher.svg';
 import SecureSvg from '@/public/secure2.svg';
+import TotalVouchersSvg from '@/public/total-vouchers.svg';
+import RedeemerVoucherSvg from '@/public/vocher-redeemers.svg';
 
 export const CookieNames = [
   'pageId',
@@ -1443,4 +1447,11 @@ export const HelpFormConstants = [
       required: 'Details are required',
     },
   },
+];
+
+export const AnalyticsCardImage = [
+  TotalVouchersSvg,
+  RedeemedVoucher,
+  ExpiredVocuherSvg,
+  RedeemerVoucherSvg,
 ];
