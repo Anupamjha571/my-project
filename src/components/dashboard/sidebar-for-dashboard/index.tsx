@@ -68,7 +68,7 @@ export function DashboardSidebar() {
   };
 
   return (
-    <aside className="flex h-screen w-64 basis-1/6 flex-col bg-blue-100">
+    <aside className="flex h-screen basis-1/6 flex-col bg-blue-100">
       <div className="p-6">
         <Link href={'/'}>
           <Image src={KredmintLogo} alt="KredmintLogo" />
