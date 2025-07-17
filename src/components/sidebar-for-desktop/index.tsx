@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import { useMemo, useState } from 'react';
 
 import BarChart3 from '@/public/bar-chart.svg';
+import DownCheveron from '@/public/cheveron-down.svg';
 import Home from '@/public/dashboard-home.svg';
 import Gift from '@/public/gift.svg';
 import FileText from '@/public/reports.svg';
@@ -27,6 +28,7 @@ interface NavItem {
 }
 
 export function DashboardSidebar() {
+  const [rotate, setRotate] = useState<boolean>(false);
   const [expandedItems, setExpandedItems] = useState<string[]>([]);
   const pathName = usePathname();
 
@@ -55,12 +57,15 @@ export function DashboardSidebar() {
     }));
   }, [pathName]);
 
-  const toggleExpand = (title: string) => {
+  const toggleExpand = (title: string, hasSubMenu: boolean) => {
     setExpandedItems((prev) =>
       prev.includes(title)
         ? prev.filter((item) => item !== title)
         : [...prev, title]
     );
+
+    if (hasSubMenu) setRotate(true);
+    else setRotate(false);
   };
 
   return (
@@ -78,7 +83,9 @@ export function DashboardSidebar() {
             <li key={item.title}>
               <Link
                 href={item.hasSubmenu ? '#' : item.href}
-                onClick={() => item.hasSubmenu && toggleExpand(item.title)}
+                onClick={() =>
+                  item.hasSubmenu && toggleExpand(item.title, item.hasSubmenu)
+                }
                 className={`flex w-full items-center justify-between rounded-lg px-4 py-3 text-left transition-all duration-200 ${
                   item.isActive ? 'bg-blue-c20 font-medium' : 'font-normal'
                 }`}
@@ -91,12 +98,16 @@ export function DashboardSidebar() {
                   />
                   <span className="text-base text-white-0">{item.title}</span>
                 </div>
-                {/* {item.hasSubmenu &&
-                  (expandedItems.includes(item.title) ? (
-                    <ChevronDown className="size-4" />
-                  ) : (
-                    <ChevronRight className="size-4" />
-                  ))} */}
+
+                {item.hasSubmenu && (
+                  <Image
+                    src={DownCheveron}
+                    alt="DownCheveron"
+                    className={`transition-transform duration-200 ${
+                      rotate ? 'rotate-180' : 'rotate-0'
+                    }`}
+                  />
+                )}
               </Link>
 
               {item.hasSubmenu &&
