@@ -89,7 +89,7 @@ export function DashboardSidebar() {
                     alt={`${item.icon}`}
                     className="size-5"
                   />
-                  <span className="text-lg text-white-0">{item.title}</span>
+                  <span className="text-base text-white-0">{item.title}</span>
                 </div>
                 {/* {item.hasSubmenu &&
                   (expandedItems.includes(item.title) ? (
@@ -102,7 +102,7 @@ export function DashboardSidebar() {
               {item.hasSubmenu &&
                 expandedItems.includes(item.title) &&
                 item.submenuItems && (
-                  <ul className="ml-8 space-y-1">
+                  <ul className="ml-8 space-y-2">
                     {item.submenuItems.map((subItem) => (
                       <li key={subItem.title}>
                         <Link
