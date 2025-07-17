@@ -10,7 +10,6 @@ import Integration from '@/components/home-page/integration';
 import SafeData from '@/components/home-page/safe-data';
 import WhatsNew from '@/components/home-page/whats-new';
 import Loader from '@/components/loader';
-import { DashboardSidebar } from '@/components/sidebar-for-desktop';
 import { useUserData } from '@/context/UserDataContext';
 import { useFetch } from '@/hooks/useFetch';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
@@ -86,7 +85,6 @@ const Home = () => {
 
   return (
     <div className={`relative ${isLoading ? 'h-screen' : ''} `}>
-      <DashboardSidebar />
       {isLoading ? (
         <div className="absolute left-2/4 top-2/4">
           <Loader />
