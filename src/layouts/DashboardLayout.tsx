@@ -9,7 +9,7 @@ interface DashboardLayoutProps {
 
 const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => (
   <div className="flex h-screen overflow-hidden">
-    <div className="basis-1/6">
+    <div className="basis-1/4 xl:basis-1/6">
       <DashboardSidebar />
     </div>
 

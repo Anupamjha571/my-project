@@ -101,15 +101,17 @@ const Dashboard = () => {
                   className="size-12 xl:size-16"
                 />
                 <div>
-                  <p className="text-xl font-medium text-black-c6">
+                  <p className="text-base font-medium text-black-c6 xl:text-xl">
                     Zepto voucher redeemed
                   </p>
-                  <p className="text-base font-normal text-black-c7">
+                  <p className="text-sm font-normal text-black-c7 xl:text-base">
                     User bought ₹500 discount voucher
                   </p>
                 </div>
               </div>
-              <p className="text-base font-normal text-black-c7">05 mins ago</p>
+              <p className="text-sm font-normal text-black-c7 xl:text-base">
+                05 mins ago
+              </p>
             </div>
           ))}
         </div>
