@@ -9,7 +9,7 @@ export function middleware(request: NextRequest) {
 
   const cleanedPath = pathname.replace(/\/$/, '');
 
-  const isPublicPath = ['/login', '/otp'].includes(cleanedPath);
+  const isPublicPath = ['/login', '/otp', '/auth'].includes(cleanedPath);
 
   if (isPublicPath) {
     if (token && (cleanedPath === '/login' || cleanedPath === '/otp')) {
