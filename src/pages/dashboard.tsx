@@ -2,11 +2,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
 
+import { MultilineChart } from '@/components/charts/charts';
+import PieChart from '@/components/dynamicLayout/anchor-business/pie-chart';
 import DashboardLayout from '@/layouts/DashboardLayout';
 import ListVocherCreatedSvg from '@/public/list-voucher-created.svg';
 import ListVocherExpiredSvg from '@/public/list-voucher-expired.svg';
 import ListVocherRedeemedSvg from '@/public/list-voucher-redeemed.svg';
-import { AnalyticsCardImage } from '@/utils/constants';
+import { AnalyticsCardImage, RetailerPieChartColor } from '@/utils/constants';
 
 const ListImages = [
   ListVocherRedeemedSvg,
@@ -45,7 +47,7 @@ interface CompLayoutProps {
 
 const CompLayout: React.FC<CompLayoutProps> = ({ heading, children }) => {
   return (
-    <div className="mt-14">
+    <div className="mt-14 basis-1/2">
       <h6 className="mb-6 text-lg font-semibold text-black-c6">{heading}</h6>
       <div className="rounded-[10px] border border-solid border-gray-c19 bg-white-0 px-6 py-9">
         {children}
@@ -61,6 +63,31 @@ const Dashboard = () => {
         {[1, 2, 3, 4].map((ele, i) => (
           <AnalyticsCard key={i} index={i} />
         ))}
+      </div>
+
+      <div className="flex justify-between gap-5">
+        <CompLayout heading="Voucher sales overview" isFilter={false}>
+          <MultilineChart
+            categories={['CT-1', 'CT-2', 'CT-3']}
+            series={[
+              {
+                name: 'Transacation',
+                data: [2000, 7000, 100],
+              },
+            ]}
+            // date={dateRange?.endDate}
+          />
+        </CompLayout>
+        <CompLayout heading="Channel wise usage" isFilter={false}>
+          <div className="">
+            <PieChart
+              series={[3000, 4000, 5000, 40000]}
+              labels={['Others', 'Others', 'Others', 'Others']}
+              colors={RetailerPieChartColor}
+              className={'!w-2/5'}
+            />
+          </div>
+        </CompLayout>
       </div>
 
       <CompLayout heading="Recent activity" isFilter={false}>

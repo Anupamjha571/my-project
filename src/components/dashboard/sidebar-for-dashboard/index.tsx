@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useMemo, useState } from 'react';
 
+import BarChart3 from '@/public/bar-chart.svg';
 import DownCheveron from '@/public/cheveron-down.svg';
 import Home from '@/public/dashboard-home.svg';
 import Gift from '@/public/gift.svg';
@@ -33,7 +34,7 @@ export function DashboardSidebar() {
 
   const navigationItems: NavItem[] = useMemo(() => {
     return [
-      { title: 'Dashboard', icon: Home, href: '/' },
+      { title: 'Dashboard', icon: Home, href: '/dashboard/' },
       {
         title: 'Vouchers',
         icon: CreditCard,
@@ -46,7 +47,7 @@ export function DashboardSidebar() {
           { title: 'Bulk Upload', href: '/vouchers/bulk-upload/' },
         ],
       },
-      // { title: 'Revenue analytics', icon: BarChart3, href: '/analytics/' },
+      { title: 'Revenue', icon: BarChart3, href: '/analytics/' },
       { title: 'Settings', icon: Settings, href: '/settings/' },
       { title: 'Redemption', icon: Gift, href: '/redemption/' },
       { title: 'Reports', icon: FileText, href: '/reports/' },
@@ -69,7 +70,7 @@ export function DashboardSidebar() {
 
   return (
     <aside className="flex h-screen basis-1/6 flex-col bg-blue-100">
-      <div className="p-6">
+      <div className="p-4 xl:p-6">
         <Link href={'/'}>
           <Image src={KredmintLogo} alt="KredmintLogo" />
         </Link>
@@ -77,7 +78,7 @@ export function DashboardSidebar() {
 
       {/* Navigation */}
       <nav className="flex-1 py-6">
-        <ul className="space-y-1 px-4">
+        <ul className="space-y-1 p-3 xl:px-4">
           {navigationItems.map((item) => (
             <li key={item.title}>
               <Link
