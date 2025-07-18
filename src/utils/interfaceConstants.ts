@@ -93,6 +93,8 @@ export interface FieldsConstantFromApi {
   docCount: number;
   minCount: number;
   disabled: boolean;
+  regexMessage: string;
+  accept: string;
 }
 
 export interface OnBoardingProps {
