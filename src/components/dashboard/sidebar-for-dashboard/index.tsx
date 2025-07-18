@@ -34,7 +34,7 @@ export function DashboardSidebar() {
 
   const navigationItems: NavItem[] = useMemo(() => {
     return [
-      { title: 'Dashboard', icon: Home, href: '/dashboard/' },
+      { title: 'Dashboard', icon: Home, href: '/promocode/dashboard/' },
       {
         title: 'Vouchers',
         icon: CreditCard,
