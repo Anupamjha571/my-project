@@ -19,7 +19,6 @@ import ActiveProduct from '../home-page/active-product-card/active-product';
 import AvaliableProductcard from '../home-page/avaliable-product-card';
 import Heading from '../home-page/heading';
 import PendingProfiles from '../home-page/pending-profile';
-import AnchorBusiness from './anchor-business';
 import BannerRail from './banner-rail';
 import Carousel from './carousel';
 import DefaultRail from './default-rail';
@@ -305,9 +304,9 @@ const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
             return <PendingProfiles key={ind} layout={layout} />;
           }
 
-          if (layout?.ty === 'ANCHOR') {
-            return <AnchorBusiness key={ind} layout={layout} />;
-          }
+          // if (layout?.ty === 'ANCHOR') {
+          //   return <AnchorBusiness key={ind} layout={layout} />;
+          // }
 
           if (layout?.ty === 'AVAILABLE_PRODUCTS') {
             return (
