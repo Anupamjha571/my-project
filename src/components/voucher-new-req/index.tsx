@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { CookieNames, CreateNewVoucherReq, VoucherReqStates } from '@/utils/constants';
 
-import { SKU_SEARCH, VOUCHER_ORDER } from '@/utils/APIConstant';
+import { VOUCHER_ORDER } from '@/utils/APIConstant';
 import Button from '../Button';
 import CommonModal from '../commonModal';
 import FormWrapper from '../formWrapper';
@@ -10,6 +10,8 @@ import Table from '../Table';
 import FetchApi from '@/utils/FetchApi';
 import toast from 'react-hot-toast';
 import { useCookies } from 'react-cookie';
+import moment from 'moment';
+import { dateIntoISO } from '@/utils/helper';
 
 interface Param {
   categoryId: string;
@@ -47,16 +49,16 @@ const NewRequest = ({
     if (category?.value) {
       setValue('sku', '');
       const newFrom = [...CreateNewVoucherReq];
-      const targetObj = newFrom?.find((item) => item?.id === 'sku');
-      if (targetObj) {
-        targetObj.params = [
-          { categoryId: category?.value },
-          { status: 'Active' },
-        ];
-        targetObj.url = SKU_SEARCH;
-        targetObj.disabled = false;
-        targetObj.selectedList = data?.map((ele) => ele?.sku?.value);
-      }
+      // const targetObj = newFrom?.find((item) => item?.id === 'sku');
+      // if (targetObj) {
+      //   // targetObj.params = [
+      //   //   { categoryId: category?.value },
+      //   //   { status: 'Active' },
+      //   // ];
+      //   targetObj.url = SKU_SEARCH;
+      //   targetObj.disabled = false;
+      //   targetObj.selectedList = data?.map((ele) => ele?.sku?.value);
+      // }
       setForm(newFrom);
     }
   }, [category?.value]);
@@ -72,7 +74,6 @@ const NewRequest = ({
   }, [formData]);
 
   const onAdd = () => {
-    console.log(data);
     setData([
       ...data,
       {
@@ -92,6 +93,7 @@ const NewRequest = ({
         denomination: getValues()?.denomination,
         quantity: getValues()?.quantity,
         id: Date.now(),
+        date: moment(getValues()?.expDate)?.format('DD-MM-YYYY'),
         total:
           Object.keys(getValues()).length > 0 &&
           getValues().denomination * getValues().quantity,
@@ -102,6 +104,7 @@ const NewRequest = ({
     setValue('category', '');
     setValue('denomination', '');
     setValue('quantity', '');
+    setValue('expDate', '');
   };
   const onRemove = (id: number) => {
     const newData = data?.filter((ele) => ele?.id !== id);
@@ -110,6 +113,13 @@ const NewRequest = ({
   // table
   const columnData = useMemo(
     () => [
+      {
+        Header: 'Exp. Date',
+        accessor: 'date',
+        Cell: ({ value }: any) => (
+          <div className="whitespace-nowrap">{value ?? '---'}</div>
+        ),
+      },
       {
         Header: 'Category',
         accessor: 'category',
@@ -180,12 +190,12 @@ const NewRequest = ({
   }, [data]);
   const onSubmit = async () => {
     setLoader(true);
-    console.log(data);
     const body = data?.map((item) => {
       return {
-        sku: item?.sku?.value,
+        sku: item?.sku?.label?.split('|')[1],
         denomination: Number(item?.denomination),
         quantity: Number(item?.quantity),
+        expiryDate: dateIntoISO(item?.date),
       };
     });
     try {
@@ -216,7 +226,7 @@ const NewRequest = ({
       setModal={setModal}
       heading="New Order"
       width="96%"
-      height="max-h-[96%] h-full"
+      height="max-h-[99%] h-full"
       loader={loader}
     >
       <form
@@ -227,8 +237,8 @@ const NewRequest = ({
           }
         }}
       >
-        <div className="grid grid-cols-5 gap-x-6 mt-4">
-          <div className="col-span-4">
+        <div className="flex gap-x-6 mt-4">
+
             <FormWrapper
               form={form}
               watch={watch}
@@ -241,16 +251,16 @@ const NewRequest = ({
               trigger={trigger}
               hidebtn={true}
               getValues={getValues}
-              wraperCols={'grid-cols-4'}
+              wrapperCols={'grid-cols-7'}
             />
-          </div>
 
-          <div className="col-span-1">
+
+          <div className="col-span-2">
             <Button
               btnName={'Add'}
               btnType={'primary'}
               type="submit"
-              className="rounded-lg h-[41px]"
+              className="rounded-lg !py-[10px]"
             />
           </div>
         </div>

@@ -51,6 +51,7 @@ const FormWrapper = (props) => {
     getValues,
     trigger,
     control,
+    wrapperCols,
   } = props;
   const formRef = useRef();
   return (
@@ -71,7 +72,11 @@ const FormWrapper = (props) => {
         }
       }}
     >
-      <div className="grid w-full grid-cols-1 gap-x-4 sm:grid-cols-6">
+      <div
+        className={`grid w-full grid-cols-1 gap-x-4  ${
+          wrapperCols ? wrapperCols : 'sm:grid-cols-6'
+        }`}
+      >
         {form?.map((item, index: number) => {
           const errorById = !!errors[item.id];
 
@@ -337,10 +342,7 @@ const FormWrapper = (props) => {
           }
           if (item.inputType === 'multiSelect') {
             return (
-              <div
-                key={item.id}
-                className={``}
-              >
+              <div key={item.id} className={``}>
                 <FormMultiSelect
                   key={index}
                   register={register}
@@ -353,7 +355,6 @@ const FormWrapper = (props) => {
                   formWrapperStyle={true}
                   watch={watch}
                   errorFields={errorById}
-
                 />
               </div>
             );
@@ -366,19 +367,18 @@ const FormWrapper = (props) => {
           ) {
             return (
               <div className={item?.span || 'col-span-2'}>
-               <MultiSelectWithSearch
-                key={index}
-                url={item?.url}
-                {...item}
-                register={register}
-                setValue={setValue}
-                getValues={getValues}
-                errors={errors}
-                control={control}
-                trigger={trigger}
-              />
+                <MultiSelectWithSearch
+                  key={index}
+                  url={item?.url}
+                  {...item}
+                  register={register}
+                  setValue={setValue}
+                  getValues={getValues}
+                  errors={errors}
+                  control={control}
+                  trigger={trigger}
+                />
               </div>
-              
             );
           }
           if (item?.inputType === 'verify') {

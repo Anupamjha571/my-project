@@ -36,18 +36,18 @@ export function DashboardSidebar() {
   const navigationItems: NavItem[] = useMemo(() => {
     return [
       { title: 'Dashboard', icon: Home, href: '/promocode/dashboard/' },
-      // {
-      //   title: 'Vouchers',
-      //   icon: CreditCard,
-      //   href: '/vouchers/',
-      //   hasSubmenu: true,
-      //   submenuItems: [
-      //     { title: 'Create Voucher', href: '/vouchers/create/' },
-      //     { title: 'Manage Vouchers', href: '/vouchers/manage/' },
-      //     { title: 'Voucher Templates', href: '/vouchers/templates/' },
-      //     { title: 'Bulk Upload', href: '/vouchers/bulk-upload/' },
-      //   ],
-      // },
+      {
+        title: 'Vouchers',
+        icon: CreditCard,
+        href: '/vouchers/',
+        // hasSubmenu: true,
+        // submenuItems: [
+        //   { title: 'Create Voucher', href: '/vouchers/create/' },
+        //   { title: 'Manage Vouchers', href: '/vouchers/manage/' },
+        //   { title: 'Voucher Templates', href: '/vouchers/templates/' },
+        //   { title: 'Bulk Upload', href: '/vouchers/bulk-upload/' },
+        // ],
+      },
       { title: 'Promocode', icon: BarChart3, href: '/promocode/' },
       { title: 'Order', icon: Settings, href: '/vouchers/orders/' },
       { title: 'Product', icon: Gift, href: '/vouchers/products/' },

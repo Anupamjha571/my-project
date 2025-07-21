@@ -6,7 +6,10 @@ import SecureSvg from '@/public/secure2.svg';
 import TotalVouchersSvg from '@/public/total-vouchers.svg';
 import RedeemerVoucherSvg from '@/public/vocher-redeemers.svg';
 
-import { CATEGORIES_SEARCH } from './APIConstant';
+import {
+  CATEGORIES_SEARCH,
+  GET_CART_CONSTRAINTS_ATTRIBUTES,
+} from './APIConstant';
 
 export const CookieNames = [
   'pageId',
@@ -1465,8 +1468,9 @@ export const CreateNewVoucherReq = [
     inputType: 'asyncSelect',
     id: 'category',
     labelKey: ['name', 'id'],
-    url: CATEGORIES_SEARCH,
+    url: GET_CART_CONSTRAINTS_ATTRIBUTES,
     params: [{ status: 'Active' }],
+    apiFor: 'cartConstraintsCategory',
     placeholder: 'Select category...',
     margin: 'mb-6',
     form: {
@@ -1476,11 +1480,13 @@ export const CreateNewVoucherReq = [
   {
     label: '',
     inputType: 'asyncSelect',
+    url: GET_CART_CONSTRAINTS_ATTRIBUTES,
     id: 'sku',
+    apiFor: 'cartConstraints',
     labelKey: ['name', 'id', 'sku'],
     placeholder: 'Select SKU...',
     margin: 'mb-6',
-    disabled: true,
+    // disabled: true,
     filterSelected: true,
     form: {
       required: 'SKU is required',
@@ -1520,11 +1526,20 @@ export const CreateNewVoucherReq = [
       required: 'Please enter quantity',
     },
   },
+  {
+    label: '',
+    type: 'date',
+    id: 'expDate',
+    placeholder: 'Expiry date...',
+    form: {
+      required: 'Date required!',
+    },
+  },
 ];
 
 export const VoucherReqStates = {
   id: '',
-  // category: '',
+  expDate: '',
   denomination: '',
   quantity: '',
   // sku: '',

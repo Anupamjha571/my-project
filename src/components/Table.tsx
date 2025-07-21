@@ -115,8 +115,8 @@ const Table: FC<TableProps> = ({
     {
       columns,
       data,
-      // manualPagination: true,
-      // pageCount: controlledPageCount,
+      manualPagination: true,
+      pageCount: controlledPageCount,
     },
     useFilters,
     useSortBy,
@@ -184,11 +184,13 @@ const Table: FC<TableProps> = ({
           <SearchInput
             placeholder={searchPlaceholder || 'Search....'}
             handleOnChange={(e) => {
-              if (manualPage !== 0) {
-                // setPageIndex(0);
+              if (manualPage !== 0 && setPageIndex) {
+                setPageIndex(0);
                 gotoPage(0);
               }
-              // searchHandle(e);
+              if(searchHandle){
+                searchHandle(e);
+              }
             }}
           />
         </div>

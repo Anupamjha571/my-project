@@ -838,3 +838,9 @@ export async function flutterPaymentHandlers(paymentInitRes: {
   });
   return response;
 }
+export const dateIntoISO = (input: string) => {
+  const [day, month, year] = input.split('-');
+  const dateObj = new Date(Number(year), Number(month) - 1, Number(day));
+  const isoString = dateObj.toISOString();
+  return isoString;
+};

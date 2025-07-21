@@ -101,8 +101,16 @@ const ReactAsyncSelect = ({
     if (apiFor === 'cartConstraints') {
       const newData = resData?.payload?.sku?.map((ele: any) => {
         // const newLabel = getLabels(labelKey, ele);
+        console.log(ele?.sku)
+        return { label: `${ele?.name}|${ele?.sku}`, value: ele?.sku };
+      });
+      return newData;
+    }
+    if (apiFor === 'cartConstraintsCategory') {
+      const newData = resData?.payload?.productCategory?.map((ele: any) => {
+        // const newLabel = getLabels(labelKey, ele);
 
-        return { label: `${ele?.name} |${ele?.sku}`, value: ele?.sku };
+        return { label: ele, value: ele};
       });
       return newData;
     }

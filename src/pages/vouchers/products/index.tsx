@@ -7,9 +7,8 @@ import Button from '@/components/Button';
 import CreateProduct from '@/components/create-product';
 import Table from '@/components/Table';
 import { useFetch } from '@/hooks/useFetch';
-import { SKU_SEARCH, TOGGLE_VOUCHER_PROD } from '@/utils/APIConstant';
+import { SKU_SEARCH } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
-// import { SKU_SEARCH, TOGGLE_VOUCHER_PROD } from '@/utils/APICONSTANTS';
 import fetchApi from '@/utils/FetchApi';
 import type { RequestTable } from '@/utils/interfaceConstants';
 import { attachParams } from '@/utils/urlHelper';
@@ -48,20 +47,20 @@ const Products: FC<RequestTable> = () => {
     name: ['getAnchorTableData', pageIndex, searchQuery, enteries],
     fn: () => fetchData(enteries, pageIndex, searchQuery),
   });
-  const toggleActiveInActive = async (id) => {
-    try {
-      const res = await fetchApi(`${TOGGLE_VOUCHER_PROD}/${id}`, 'PATCH', {
-        Authorization: `Bearer ${cookies?.token}`,
-         orgId: cookies?.orgId || ""
-      });
-      if (res?.payload) {
-        await refetchProductData();
-        toast.success(
-          `Product  ${res?.payload?.name} is ${res?.payload?.status} now!`
-        );
-      }
-    } catch (error) {}
-  };
+  // const toggleActiveInActive = async (id) => {
+  //   try {
+  //     const res = await fetchApi(`${TOGGLE_VOUCHER_PROD}/${id}`, 'PATCH', {
+  //       Authorization: `Bearer ${cookies?.token}`,
+  //        orgId: cookies?.orgId || ""
+  //     });
+  //     if (res?.payload) {
+  //       await refetchProductData();
+  //       toast.success(
+  //         `Product  ${res?.payload?.name} is ${res?.payload?.status} now!`
+  //       );
+  //     }
+  //   } catch (error) {}
+  // };
   const columnData = useMemo(
     () => [
       {
@@ -85,32 +84,32 @@ const Products: FC<RequestTable> = () => {
       },
       {
         Header: 'Brand',
-        accessor: 'brandName',
+        accessor: 'brand',
         Cell: ({ value }: any) => (
           <div className="w-44 truncate whitespace-nowrap">{value}</div>
         ),
       },
-      {
-        Header: 'Toggle',
-        accessor: 'toggle',
-        Cell: ({ row }: any) => (
-          <div
-            title={`${
-              row?.original?.status === 'Active'
-                ? 'Toggle Inactive'
-                : 'Toggle Active'
-            }`}
-          >
-            <input
-              type="checkbox"
-              defaultChecked={row?.original?.status === 'Active'}
-              className="toggle toggle-success"
-              data-theme="light"
-              onClick={() => toggleActiveInActive(row?.original?.id)}
-            />
-          </div>
-        ),
-      },
+      // {
+      //   Header: 'Toggle',
+      //   accessor: 'toggle',
+      //   Cell: ({ row }: any) => (
+      //     <div
+      //       title={`${
+      //         row?.original?.status === 'Active'
+      //           ? 'Toggle Inactive'
+      //           : 'Toggle Active'
+      //       }`}
+      //     >
+      //       <input
+      //         type="checkbox"
+      //         defaultChecked={row?.original?.status === 'Active'}
+      //         className="toggle toggle-success"
+      //         data-theme="light"
+      //         onClick={() => toggleActiveInActive(row?.original?.id)}
+      //       />
+      //     </div>
+      //   ),
+      // },
     ],
     []
   );
@@ -145,6 +144,7 @@ const Products: FC<RequestTable> = () => {
           columns={columnData}
           data={productData?.payload?.content || []}
           setPageIndex={setPageIndex}
+          manualPage={pageIndex}
           loading={isProductDataLoading || productDataLoading}
           pageCount={productData?.payload?.totalPages}
           totalElements={productData?.payload?.totalElements}

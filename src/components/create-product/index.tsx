@@ -54,9 +54,9 @@ const CreateProduct: React.FC<ProductProps> = ({
       sku: data?.sku,
       name: data?.name,
       brand: data?.brandName,
-      mrp: data?.mrp,
+      mrp: Number(data?.mrp),
       category: data?.categories,
-      sellingPrice: data?.sellingPrice,
+      sellingPrice: Number(data?.sellingPrice),
       // description: data?.description || null,
       // min: data?.min,
       // max: data?.max,
@@ -73,7 +73,6 @@ const CreateProduct: React.FC<ProductProps> = ({
       // redemptionChannel: data?.redemptionChannel,
       // allowedPaymentModes: data?.allowedPaymentModes?.map((m)=> m?.value).join(',') || null,
     };
-    console.log(data);
     try {
       const res = await FetchApi(
         CREATE_VOUCHER_PRODUCT,
@@ -93,7 +92,7 @@ const CreateProduct: React.FC<ProductProps> = ({
         toast.error('Something went wrong!');
       }
     } catch (error) {
-      toast.error(error);
+      // toast.error(error);
     } finally {
       setLoader(false);
     }
