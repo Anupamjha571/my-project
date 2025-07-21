@@ -93,6 +93,8 @@ export interface FieldsConstantFromApi {
   docCount: number;
   minCount: number;
   disabled: boolean;
+  regexMessage: string;
+  accept: string;
 }
 
 export interface OnBoardingProps {
@@ -323,3 +325,11 @@ export type ChartData = {
 export interface PaymentHistoryProps {
   chartData?: ChartData;
 }
+export type RequestTable = {
+  voucherId: string;
+  voucherCode: string;
+  voucherName: string;
+  voucherType: string;
+  voucherAmount: number;
+  voucherStatus: string;
+};

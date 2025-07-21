@@ -24,6 +24,7 @@
   "dependencies": {
     "@cashfreepayments/cashfree-js": "^1.0.4",
     "@next/font": "^13.1.2",
+    "@react-google-maps/api": "^2.20.7",
     "apexcharts": "^4.7.0",
     "daisyui": "^4.12.14",
     "jspdf": "^3.0.0",
@@ -43,6 +44,8 @@
     "react-lottie": "^1.2.10",
     "react-paginate": "^8.2.0",
     "react-query": "^3.39.3",
+    "react-responsive-pagination": "^2.11.1",
+    "react-select": "^5.10.2",
     "react-slick": "^0.30.3",
     "react-table": "^7.8.0",
     "slick-carousel": "^1.8.1"

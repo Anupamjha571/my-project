@@ -25,6 +25,7 @@ interface AnchorBusinessProps {
 const AnchorBusiness: React.FC<AnchorBusinessProps> = ({ layout }) => {
   const [cookies] = useCookies(CookieNames);
   const [statusData, setStatusData] = useState([]);
+  // const [statusDataCount, setStatusDataCount] = useState(0);
   const [anchorRetailerData, setAnchorRetailerData] = useState([]);
   const [anchorLenderData, setAnchorLenderData] = useState([]);
   const [limit, setLimit] = useState({});
@@ -108,6 +109,16 @@ const AnchorBusiness: React.FC<AnchorBusinessProps> = ({ layout }) => {
 
     fetchData();
   }, [cookies]);
+
+  // useEffect(() => {
+  //   if (statusData.length) {
+  //     const val = statusData.reduce((acc, curr) => {
+  //       return (acc += curr?.retailerCount);
+  //     }, 0);
+
+  //     console.log({ val });
+  //   }
+  // }, [statusData]);
 
   return (
     <div className="relative">

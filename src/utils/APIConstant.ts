@@ -3,7 +3,7 @@ const LEAD_SERVICE = `${process.env.NEXT_PUBLIC_LEAD}/lead`;
 const AUTH_SERVICE = `${process.env.NEXT_PUBLIC_AUTH}/auth`;
 const MASTER_CONFIG_V1 = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}`;
 const UNDERWRITING = `${process.env.NEXT_PUBLIC_UNDERWRITING}`;
-
+const OMS_URL = `${process.env.NEXT_PUBLIC_OFFER}`;
 export const did = '05080095516537368704280141537360914412301670571511763';
 export const bn = '123';
 
@@ -100,3 +100,34 @@ export const GET_ANCHOR_STATUS = `${process.env.NEXT_PUBLIC_USER_V1}/user/anchor
 export const GET_ANCHOR_STATICS = `${process.env.NEXT_PUBLIC_USER_V1}/user/anchor/dashboard/retailer/statistics`;
 
 export const REGISTER_COMPLAINT = `${MASTER_CONFIG_V1}/user`;
+
+// promocode temp apis ds
+export const GET_COUPON_CONTEXT_ATT = `${OMS_URL}coupon/context/attributes`;
+export const GET_COUPON_CONTEXT = `${OMS_URL}coupon/context`;
+export const CREATE_COUPON = `${OMS_URL}coupon`;
+export const DELETE_COUPON = `${OMS_URL}coupon/delete`;
+export const GET_PRIMARY_CONSTRAINTS = `${OMS_URL}coupon/primaryConstraints`;
+export const GET_PRIMARY_CONSTRAINTS_ATTRIBUTES = `${OMS_URL}coupon/primaryConstraints/attributes`;
+export const GET_CART_CONSTRAINTS = `${OMS_URL}coupon/cartConstraints`;
+export const GET_CART_CONSTRAINTS_ATTRIBUTES = `${OMS_URL}coupon/cartConstraints/attributes`;
+export const PROMOCODE = `${OMS_URL}coupon/search`;
+export const CREATE_PROMOCODE = `${OMS_URL}coupon/code`;
+export const UPDATE_PROMOCODE = `${OMS_URL}coupon`;
+
+// vouchers apis
+export const CATEGORIES_SEARCH = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}/voucher/category/search`;
+export const VOUCHER_ORDER = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}/voucher/order`;
+export const DOWNLOAD_VOUCHER = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}/voucher`;
+export const GET_CATEGORY = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}/voucher/subCategories`;
+export const SKU_SEARCH = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}/voucher/search`;
+
+export const SEARCH_VOUCHER_ORDER = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}/voucher/order/search`;
+export const DOWNLOAD_VOUCHER_BY_ID = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}/voucher/download`;
+export const TOGGLE_VOUCHER_CAT = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}/voucher/category/toggle`;
+export const TOGGLE_VOUCHER_PROD = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}/voucher/toggle`;
+export const SYNC_VOUCHER = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}/voucher/sync`;
+export const SYNC_ORDER = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}/voucher/order/sync`;
+export const CREATE_VOUCHER_PRODUCT = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}/voucher`;
+
+export const GET_DASHBOARD_ANALYTICS = `${OMS_URL}dashboard/summary`;
+export const GET_DASHBOARD_TABLE = `${OMS_URL}dashboard/transaction?query=&page=0&size=5`;

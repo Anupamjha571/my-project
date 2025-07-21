@@ -1,6 +1,12 @@
+import ExpiredVocuherSvg from '@/public/expired-voucher.svg';
 import PrivacySvg from '@/public/privacy.svg';
 import RbiSvg from '@/public/RBI.svg';
+import RedeemedVoucher from '@/public/redeemed-voucher.svg';
 import SecureSvg from '@/public/secure2.svg';
+import TotalVouchersSvg from '@/public/total-vouchers.svg';
+import RedeemerVoucherSvg from '@/public/vocher-redeemers.svg';
+
+import { CATEGORIES_SEARCH } from './APIConstant';
 
 export const CookieNames = [
   'pageId',
@@ -19,6 +25,7 @@ export const CookieNames = [
   'sourceType',
   'profileId',
   'source',
+  'orgId',
 ];
 
 export const GST_ERROR_MSG = 'Enter Valid GST number';
@@ -1443,4 +1450,405 @@ export const HelpFormConstants = [
       required: 'Details are required',
     },
   },
+];
+
+export const AnalyticsCardImage = [
+  TotalVouchersSvg,
+  RedeemedVoucher,
+  ExpiredVocuherSvg,
+  RedeemerVoucherSvg,
+];
+
+export const CreateNewVoucherReq = [
+  {
+    label: '',
+    inputType: 'asyncSelect',
+    id: 'category',
+    labelKey: ['name', 'id'],
+    url: CATEGORIES_SEARCH,
+    params: [{ status: 'Active' }],
+    placeholder: 'Select category...',
+    margin: 'mb-6',
+    form: {
+      required: 'Category is required',
+    },
+  },
+  {
+    label: '',
+    inputType: 'asyncSelect',
+    id: 'sku',
+    labelKey: ['name', 'id', 'sku'],
+    placeholder: 'Select SKU...',
+    margin: 'mb-6',
+    disabled: true,
+    filterSelected: true,
+    form: {
+      required: 'SKU is required',
+    },
+  },
+  {
+    label: '',
+    type: 'number',
+    id: 'denomination',
+    placeholder: 'Enter denomination...',
+    form: {
+      required: 'Denomination required',
+      min: {
+        value: 50,
+        message: `Denomination can't be less than 50`,
+      },
+    },
+  },
+  {
+    label: '',
+    type: 'number',
+    id: 'quantity',
+    placeholder: 'Enter quantity...',
+    form: {
+      max: {
+        value: 10000,
+        message: 'Max quantity is 10000',
+      },
+      min: {
+        value: 1,
+        message: 'Min quantity is 1',
+      },
+      pattern: {
+        value: /^[0-9]+$/,
+        message: 'Only whole numbers are allowed',
+      },
+      required: 'Please enter quantity',
+    },
+  },
+];
+
+export const VoucherReqStates = {
+  id: '',
+  // category: '',
+  denomination: '',
+  quantity: '',
+  // sku: '',
+};
+
+export const CreateProductConst = [
+  {
+    label: 'Name',
+    id: 'name',
+    type: 'text',
+    placeholder: 'Enter name',
+    form: {
+      required: 'Required!',
+    },
+  },
+  {
+    label: 'SKU',
+    id: 'sku',
+    type: 'text',
+    placeholder: 'Enter SKU',
+    form: {
+      required: 'Required!',
+    },
+  },
+  {
+    label: 'Categories',
+    id: 'categories',
+    inputType: 'text',
+    // url: CATEGORIES_SEARCH,
+
+    // optionLabel: 'name',
+    // optionValue: 'externalId',
+    placeholder: 'Enter category',
+    form: {
+      required: 'Required!',
+    },
+  },
+  {
+    label: 'Brand Name',
+    id: 'brandName',
+    type: 'text',
+    placeholder: 'Enter brand name',
+    form: {
+      required: 'Required!',
+    },
+  },
+  // {
+  //   label: 'Min',
+  //   id: 'min',
+  //   type: 'number',
+  //   placeholder: 'Enter min',
+  //   form: {
+  //     required: 'Required!',
+  //   },
+  // },
+  // {
+  //   label: 'Max',
+  //   id: 'max',
+  //   type: 'number',
+  //   placeholder: 'Enter max',
+  //   form: {
+  //     required: 'Required!',
+  //   },
+  // },
+  {
+    label: 'MRP',
+    id: 'mrp',
+    type: 'number',
+    placeholder: 'Enter MRP',
+    form: {
+      required: 'Required!',
+    },
+  },
+  {
+    label: 'Selling Price',
+    id: 'sellingPrice',
+    type: 'number',
+    placeholder: 'Enter Selling Price',
+    form: {
+      required: 'Required!',
+    },
+  },
+  // {
+  //   label: 'Discount type',
+  //   id: 'discountType',
+  //   inputType: 'select',
+  //   placeholder: 'Select discount type!',
+  //   options: [
+  //     {
+  //       name: 'Percentage',
+  //       value: 'PERCENTAGE',
+  //     },
+  //     {
+  //       name: 'Value',
+  //       value: 'value',
+  //     },
+  //   ],
+  //   form: {
+  //     required: 'Please select type!',
+  //   },
+  // },
+  // {
+  //   label: 'Discount value',
+  //   id: 'discountValue',
+  //   type: 'number',
+  //   placeholder: 'Ente discount',
+  //   form: {
+  //     required: 'Please enter a value!',
+  //   },
+  // },
+  // {
+  //   label: 'Usage limit perUser',
+  //   id: 'usageLimitPerUser',
+  //   type: 'number',
+  //   placeholder: 'Enter usage limit perUser',
+  //   form: {
+  //     required: 'Please select a date!',
+  //   },
+  // },
+  // {
+  //   label: 'Start date',
+  //   id: 'startDate',
+  //   type: 'date',
+  //   placeholder: 'Enter start date',
+  //   form: {
+  //     required: 'Please select a date!',
+  //   },
+  // },
+  // {
+  //   label: 'Expiry date',
+  //   id: 'expiryDate',
+  //   type: 'date',
+  //   placeholder: 'Enter expiry date!',
+  // },
+  // {
+  //   label: 'Valid days of week',
+  //   id: 'validDaysOfWeek',
+  //   inputType: 'multiSelectWithSearch',
+  //   selectProps: [
+  //     { label: 'Monday', value: 'MONDAY' },
+  //     { label: 'Tuesday', value: 'TUESDAY' },
+  //     { label: 'Wednesday', value: 'WEDNESDAY' },
+  //     { label: 'Thursday', value: 'THURSDAY' },
+  //     { label: 'Friday', value: 'FRIDAY' },
+  //     { label: 'Saturday', value: 'SATURDAY' },
+  //     { label: 'Sunday', value: 'SUNDAY' },
+  //   ],
+  //   placeholder: 'Select valid days',
+  // },
+  // {
+  //   label: 'User segment',
+  //   id: 'userSegment',
+  //   inputType: 'select',
+  //   placeholder: 'Enter user segment',
+  //   options: [
+  //     { name: 'New users', value: 'NEW_USERS' },
+  //     { name: 'Old users', value: 'OLD_USERS' },
+  //   ],
+  //   form: {
+  //     required: 'Please select user segment!',
+  //   },
+  // },
+  // {
+  //   label: 'Redemption mode',
+  //   id: 'redemptionMode',
+  //   inputType: 'select',
+  //   labelMb: `mb-[6px]`,
+  //   placeholder: 'Select mode',
+  //   options: [
+  //     {
+  //       name: 'Online',
+  //       value: 'ONLINE',
+  //     },
+  //     {
+  //       name: 'Offline',
+  //       value: 'OFFLINE',
+  //     },
+  //   ],
+  //   form: {
+  //     required: 'Required!',
+  //   },
+  // },
+  // {
+  //   label: 'Redemption channel',
+  //   id: 'redemptionChannel',
+  //   inputType: 'select',
+  //   placeholder: 'Select redemption channel',
+  //   options: [
+  //     {
+  //       name: 'App',
+  //       value: 'APP',
+  //     },
+  //   ],
+  //   form: {
+  //     required: 'Required!',
+  //   },
+  // },
+  // {
+  //   label: 'Allowed payment modes',
+  //   id: 'allowedPaymentModes',
+  //   inputType: 'multiSelectWithSearch',
+  //   selectProps: [
+  //     {
+  //       label: 'Credit card',
+  //       value: 'CREDIT_CARD',
+  //     },
+  //     {
+  //       label: 'Wallet',
+  //       value: 'WALLET',
+  //     },
+  //     {
+  //       label: 'UPI',
+  //       value: 'UPI',
+  //     },
+  //   ],
+  //   placeholder: 'Payment modes',
+  //   form: {
+  //     required: 'Select payment modes!',
+  //   },
+  // },
+  // {
+  //   label: 'Description',
+  //   id: 'description',
+  //   inputType: 'textarea',
+  //   span: 'three',
+  //   placeholder: 'Enter description',
+  // },
+  // {
+  //   label: 'Terms & conditions',
+  //   id: 'termsAndConditions',
+  //   type: 'textarea',
+  //   span: 'three',
+  //   placeholder: 'Enter terms & conditions',
+  // },
+];
+
+export const CreateProductStates = {
+  sku: '',
+  name: '',
+  mrp: '',
+  sellingPrice: '',
+  description: '',
+  // min: '',
+  // max: '',
+  // categories: [],
+  // termsAndConditions: '',
+  brandName: '',
+  // discountType: '',
+  // discountValue: '',
+  // usageLimitPerUser: '',
+  // startDate: '',
+  // expiryDate: '',
+  // validDaysOfWeek: '',
+  // userSegment: '',
+  // redemptionMode: '',
+  // redemptionChannel: '',
+  // allowedPaymentModes: '',
+};
+
+export const VoucherUrls = [
+  `/promocode/dashboard/`,
+  '/vouchers/',
+  '/promocode/',
+  '/vouchers/orders/',
+  '/vouchers/products/',
+];
+export const indianStates = [
+  { label: 'Andhra Pradesh', value: 'Andhra Pradesh' },
+  { label: 'Arunachal Pradesh', value: 'Arunachal Pradesh' },
+  { label: 'Assam', value: 'Assam' },
+  { label: 'Bihar', value: 'Bihar' },
+  { label: 'Chhattisgarh', value: 'Chhattisgarh' },
+  { label: 'Goa', value: 'Goa' },
+  { label: 'Gujarat', value: 'Gujarat' },
+  { label: 'Haryana', value: 'Haryana' },
+  { label: 'Himachal Pradesh', value: 'Himachal Pradesh' },
+  { label: 'Jharkhand', value: 'Jharkhand' },
+  { label: 'Karnataka', value: 'Karnataka' },
+  { label: 'Kerala', value: 'Kerala' },
+  { label: 'Madhya Pradesh', value: 'Madhya Pradesh' },
+  { label: 'Maharashtra', value: 'Maharashtra' },
+  { label: 'Manipur', value: 'Manipur' },
+  { label: 'Meghalaya', value: 'Meghalaya' },
+  { label: 'Mizoram', value: 'Mizoram' },
+  { label: 'Nagaland', value: 'Nagaland' },
+  { label: 'Odisha', value: 'Odisha' },
+  { label: 'Punjab', value: 'Punjab' },
+  { label: 'Rajasthan', value: 'Rajasthan' },
+  { label: 'Sikkim', value: 'Sikkim' },
+  { label: 'Tamil Nadu', value: 'Tamil Nadu' },
+  { label: 'Telangana', value: 'Telangana' },
+  { label: 'Tripura', value: 'Tripura' },
+  { label: 'Uttar Pradesh', value: 'Uttar Pradesh' },
+  { label: 'Uttarakhand', value: 'Uttarakhand' },
+  { label: 'West Bengal', value: 'West Bengal' },
+  { label: 'Andaman and Nicobar Islands', value: 'Andaman and Nicobar Islands' },
+  { label: 'Chandigarh', value: 'Chandigarh' },
+  { label: 'Dadra and Nagar Haveli and Daman and Diu', value: 'Dadra and Nagar Haveli and Daman and Diu' },
+  { label: 'Delhi', value: 'Delhi' },
+  { label: 'Jammu and Kashmir', value: 'Jammu and Kashmir' },
+  { label: 'Ladakh', value: 'Ladakh' },
+  { label: 'Lakshadweep', value: 'Lakshadweep' },
+  { label: 'Puducherry', value: 'Puducherry' }
+];
+export const indianCities = [
+  { label: 'Mumbai', value: 'Mumbai' },
+  { label: 'Delhi', value: 'Delhi' },
+  { label: 'Noida', value: 'Noida' },
+  { label: 'Bengaluru', value: 'Bengaluru' },
+  { label: 'Hyderabad', value: 'Hyderabad' },
+  { label: 'Ahmedabad', value: 'Ahmedabad' },
+  { label: 'Chennai', value: 'Chennai' },
+  { label: 'Kolkata', value: 'Kolkata' },
+  { label: 'Pune', value: 'Pune' },
+  { label: 'Jaipur', value: 'Jaipur' },
+  { label: 'Surat', value: 'Surat' },
+  { label: 'Lucknow', value: 'Lucknow' },
+  { label: 'Kanpur', value: 'Kanpur' },
+  { label: 'Nagpur', value: 'Nagpur' },
+  { label: 'Indore', value: 'Indore' },
+  { label: 'Bhopal', value: 'Bhopal' },
+  { label: 'Patna', value: 'Patna' },
+  { label: 'Vadodara', value: 'Vadodara' },
+  { label: 'Ludhiana', value: 'Ludhiana' },
+  { label: 'Agra', value: 'Agra' },
+  { label: 'Nashik', value: 'Nashik' }
 ];
