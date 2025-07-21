@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { CreateNewVoucherReq, VoucherReqStates } from '@/utils/constants';
+import { CookieNames, CreateNewVoucherReq, VoucherReqStates } from '@/utils/constants';
 
 import { SKU_SEARCH, VOUCHER_ORDER } from '@/utils/APIConstant';
 import Button from '../Button';
@@ -9,6 +9,7 @@ import FormWrapper from '../formWrapper';
 import Table from '../Table';
 import FetchApi from '@/utils/FetchApi';
 import toast from 'react-hot-toast';
+import { useCookies } from 'react-cookie';
 
 interface Param {
   categoryId: string;
@@ -22,10 +23,7 @@ const NewRequest = ({
   setModal,
   refetchOrderData,
 }: CreateSupplierPropsType) => {
-  const cookies = {
-    token: 'e19225b7-50e1-46fd-987c-6cb31c53f7b6',
-  };
-
+  const [cookies] = useCookies(CookieNames);
   const [data, setData] = useState<any[]>([]);
   const [formData, setFormData] = useState(VoucherReqStates);
   const [loader, setLoader] = useState(false);

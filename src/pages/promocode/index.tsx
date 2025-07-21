@@ -10,7 +10,6 @@ import { useQueryClient } from 'react-query';
 
 import Button from '@/components/Button';
 import CancelPaymentModal from '@/components/cancelModal';
-import CreateProduct from '@/components/create-product';
 import DirectorDetailsModal from '@/components/director-details-modal';
 import Loader from '@/components/loader';
 import MultiFormWrapper from '@/components/multiFormWrapper';
@@ -32,7 +31,7 @@ import {
   PROMOCODE,
   UPDATE_PROMOCODE,
 } from '@/utils/APIConstant';
-import { CookieNames } from '@/utils/constants';
+import { CookieNames, indianCities, indianStates } from '@/utils/constants';
 import FetchApi from '@/utils/FetchApi';
 import { formatCurrency } from '@/utils/helper';
 import { attachParams } from '@/utils/urlHelper';
@@ -283,6 +282,7 @@ const newActionConst = [
   {
     label: 'Offer type',
     id: 'offerSkuType',
+    form: [{ required: 'Required!' }],
     inputType: 'select',
     placeholder: 'Select Type...',
     selectProps: [
@@ -290,14 +290,14 @@ const newActionConst = [
         label: 'Cart',
         value: 'cart',
       },
-      {
-        label: 'Item',
-        value: 'item',
-      },
-      {
-        label: 'Free SKU',
-        value: 'freeSku',
-      },
+      // {
+      //   label: 'Item',
+      //   value: 'item',
+      // },
+      // {
+      //   label: 'Free SKU',
+      //   value: 'freeSku',
+      // },
     ],
   },
   {
@@ -321,23 +321,25 @@ const newActionConst = [
     // item case
     label: 'Select SKU',
     id: 'actionSku',
-    // selectProps: cartConstraintsAttribute?.skuAttr,
+    url: GET_CART_CONSTRAINTS_ATTRIBUTES,
     inputType: 'asyncSelect',
+    apiFor: 'cartConstraints',
     placeholder: 'select...',
   },
   {
     label: 'Discount type',
     id: 'discType',
     inputType: 'select',
+    form: [{ required: 'Required!' }],
     placeholder: 'Select...',
     selectProps: [
       {
         label: 'Percent',
-        value: 'percent',
+        value: 'PERCENT',
       },
       {
         label: 'Value',
-        value: 'value',
+        value: 'VALUE',
       },
     ],
   },
@@ -345,6 +347,7 @@ const newActionConst = [
     label: 'Value',
     id: 'discVal',
     inputType: 'number',
+    form: [{ required: 'Required!' }],
     placeholder: 'Enter...',
   },
 ];
@@ -373,9 +376,10 @@ const CreatePrimaryConstraints = [
     borderRadius: 5,
     // className: '!w-full !mb-2',
     span: 'col-span-4',
+    disabled: true,
     // minHeight: 28,
     selectProps: [],
-    placeholder: 'Select...',
+    placeholder: 'Search...',
   },
 ];
 const CreateCartConstraints = [
@@ -399,12 +403,12 @@ const CreateCartConstraints = [
     selectProps: [],
     placeholder: 'Select...',
   },
-  {
-    label: 'All included',
-    type: 'checkbox',
-    className: 'flex items-center',
-    id: 'isCartConstAttr',
-  },
+  // {
+  //   label: 'All included',
+  //   type: 'checkbox',
+  //   className: 'flex items-center',
+  //   id: 'isCartConstAttr',
+  // },
 ];
 const PrimaryConstStateData = {
   primaryConstraints: '',
@@ -441,8 +445,11 @@ const Promocode = () => {
   //   token:
   //     'eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJMTVNuM21wRThkeUlnRGktVkp0c3JpS3NlV19pSGxxOGFnd0s5aklObDJFIn0.eyJleHAiOjE3ODI5MzA3OTEsImlhdCI6MTc1MTQ4MTE5MSwianRpIjoiYTNkZDk0MjctYjE3NS00YTMzLWI3NGMtY2NlMTEzYTRkZTMzIiwiaXNzIjoiaHR0cHM6Ly9rZXljbG9hay1wcm9kLmtyZWRtaW50LmluL3JlYWxtcy9kc2dyb3VwIiwiYXVkIjoiYWNjb3VudCIsInN1YiI6ImExYjFkYTNhLWUzMzQtNGE5MC05OTg3LTBkOWI3ZGRkNmQwMiIsInR5cCI6IkJlYXJlciIsImF6cCI6ImRzLWNsaWVudCIsInNlc3Npb25fc3RhdGUiOiJiMmU5NWU4OC0xNjFjLTRhZGItODY1Mi1lOTIzODcxNjYyMTEiLCJhY3IiOiIxIiwiYWxsb3dlZC1vcmlnaW5zIjpbIi8qIl0sInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJTVVBFUl9BRE1JTiIsIm9mZmxpbmVfYWNjZXNzIiwiZGVmYXVsdC1yb2xlcy1kc2dyb3VwIiwidW1hX2F1dGhvcml6YXRpb24iXX0sInJlc291cmNlX2FjY2VzcyI6eyJhY2NvdW50Ijp7InJvbGVzIjpbIm1hbmFnZS1hY2NvdW50IiwibWFuYWdlLWFjY291bnQtbGlua3MiLCJ2aWV3LXByb2ZpbGUiXX19LCJzY29wZSI6InByb2ZpbGUgZW1haWwiLCJzaWQiOiJiMmU5NWU4OC0xNjFjLTRhZGItODY1Mi1lOTIzODcxNjYyMTEiLCJlbWFpbF92ZXJpZmllZCI6ZmFsc2UsIm5hbWUiOiJBbWl0IEt1bWFyIiwicHJlZmVycmVkX3VzZXJuYW1lIjoiYW1pdC5rdW1hcjdAZHNncm91cC5jb20iLCJnaXZlbl9uYW1lIjoiQW1pdCBLdW1hciIsImVtYWlsIjoiYW1pdC5rdW1hcjdAZHNncm91cC5jb20ifQ.ZDbC50usPQ3ku2XtQ1IolTkve8ONU6LI1PzJV64oAbM6AKuan0wxyywDATXUPHXcVocDDk_zIb4ncisHoCK6LdmSz5fCevX2Cu8vCMmYwZ17bOHPGfBygnKOOGgGkqwlMdbQ-q_CwGr50d9ZOeLV2DNIDMcYtJ_BP3Om241zyJp6MdyeaadpFgeEXybmYT7EDU7YfgaivXVHQiE_S3fJMuUKDnFC5AhRMRoQDGNcPCf0fywrnGLdQvrpHrXy-ShVw_BTAhTal7y1jVHHwKpUbHoiMb3G_KsnICzleY_AKseZnbqiPF63exEVv65KQcY5emLmrCWB-ZB8_qpTn5Mu1g',
   // };
+  const [showAction, setShowAction] = useState(false);
+  const [selectedStates, setSelectedStates] = useState([]);
+  const [selectedCities, setSelectedCities] = useState([]);
   const [disableAndform, setDisableAndForm] = useState(false);
-
+  const [formType, setFormType] = useState('');
   const [enteries, setEnteries] = useState(10);
   const [deleteModal, setDeleteModal] = useState<boolean>(false);
   const [editModal, setEditModal] = useState<boolean>(false);
@@ -490,7 +497,7 @@ const Promocode = () => {
   const [copyPromocodeStateData, setCopyPromocodeStateData] = useState(
     StateDataForCopyPromocode
   );
-
+  const [skuOptions, setSkuOptions] = useState(null);
   const [couponDetails, setCouponDetails] = useState(null);
   const [detailsModal, setDetailsModal] = useState(false);
   const [disableLastRow, setDisableLastRow] = useState(false);
@@ -531,6 +538,7 @@ const Promocode = () => {
     try {
       const resData = await FetchApi(`${UPDATE_PROMOCODE}/${id}`, 'GET', {
         Authorization: `Bearer ${cookies?.token}`,
+        orgId: cookies?.orgId || '',
       });
 
       const { payload } = resData;
@@ -708,26 +716,26 @@ const Promocode = () => {
         );
       },
     },
-    {
-      Header: 'Copy Promocode',
-      accessor: 'copy',
-      Cell: ({ row }) => {
-        return (
-          <div className={`flex justify-between gap-2`}>
-            <Button
-              btnName="Copy"
-              btnType="primary"
-              type="button"
-              className="!w-fit !rounded-md !text-xs"
-              onClick={() => {
-                fetchCopyPromoDetails(row?.original?.id);
-                setEditModal(true);
-              }}
-            />
-          </div>
-        );
-      },
-    },
+    // {
+    //   Header: 'Copy Promocode',
+    //   accessor: 'copy',
+    //   Cell: ({ row }) => {
+    //     return (
+    //       <div className={`flex justify-between gap-2`}>
+    //         <Button
+    //           btnName="Copy"
+    //           btnType="primary"
+    //           type="button"
+    //           className="!w-fit !rounded-md !text-xs"
+    //           onClick={() => {
+    //             fetchCopyPromoDetails(row?.original?.id);
+    //             setEditModal(true);
+    //           }}
+    //         />
+    //       </div>
+    //     );
+    //   },
+    // },
   ];
   useEffect(() => {
     const validFromDate = new Date(stateData?.validFrom);
@@ -771,6 +779,8 @@ const Promocode = () => {
     setStateDataForCartConst(CartConstStateData);
     setOpenCartContraints(false);
     setPrimaryCount(0);
+    setSelectedCities([]);
+    setSelectedStates([]);
     setPrimaryConstraintsForm([
       {
         done: false,
@@ -806,6 +816,7 @@ const Promocode = () => {
     });
     const resData = await FetchApi(leadUrl?.href, 'GET', {
       Authorization: `Bearer ${cookies?.token}`,
+      orgId: cookies?.orgId || '',
     });
     return resData;
   };
@@ -853,6 +864,7 @@ const Promocode = () => {
       return acc;
     }, {});
   };
+  console.log(getValues());
   const onFormSubmit = async (data) => {
     const schemeConstDatesObj = {
       fromDate: data?.constraintsForm,
@@ -861,8 +873,19 @@ const Promocode = () => {
     console.log(data);
 
     const body = {
+      // offerSkuType: '',
+      // discType: '',
+      // discVal: '',
+      // applicable: '',
+      isVoucher: formType === 'voucher',
       description: data?.couponDescription,
-      primaryConstraints: buildConstraintMap(data),
+      primaryConstraints:
+        data?.states?.length > 0 && data?.cities?.length > 0
+          ? {
+              states: data?.states || null,
+              cities: data?.cities || null,
+            }
+          : null,
       mobile:
         getPrimaryConstraintsMobile(data?.ruleConfig.replace(/,/g, '')) || '',
       schemeConstraints:
@@ -884,23 +907,23 @@ const Promocode = () => {
         ),
       },
 
-      discount: data?.discount && Number(data?.discount),
+      discount: data?.discVal && Number(data?.discVal),
       autoApply: data?.autoApply === 'true',
       freeSkus: inputValues,
-      discountType:
-        data?.discountType && data?.discount ? data?.discountType : null,
+      discountType: data?.discType && data?.discVal ? data?.discType : null,
       ruleConfig: {
         condition: data?.ruleConfig.replace(/,/g, ''),
       },
     };
     console.log(body);
-    return;
+    console.log(data);
     try {
       const res = await FetchApi(
         CREATE_COUPON,
         'POST',
         {
           Authorization: `Bearer ${cookies?.token}`,
+          orgId: cookies?.orgId || '',
         },
         body
       );
@@ -908,7 +931,11 @@ const Promocode = () => {
         couponQueryClient.invalidateQueries();
         toggleModal();
         reset();
-        toast.success(`A new promocode ${res?.payload?.code} is  created.`);
+        toast.success(
+          `A new ${formType === 'voucher' ? 'Voucher' : 'Promocode'} ${
+            res?.payload?.code
+          } is  created.`
+        );
       }
       // else {
       //  toast.error(`${res?.errorMessage}`);
@@ -976,6 +1003,7 @@ const Promocode = () => {
         'POST',
         {
           Authorization: `Bearer ${cookies?.token}`,
+          orgId: cookies?.orgId || '',
         },
         body
       );
@@ -993,6 +1021,7 @@ const Promocode = () => {
   const getCouponContext = async () => {
     const res = await FetchApi(GET_COUPON_CONTEXT, 'GET', {
       Authorization: `Bearer ${cookies?.token}`,
+      orgId: cookies?.orgId || '',
     });
 
     if (res?.payload) {
@@ -1015,6 +1044,7 @@ const Promocode = () => {
   const getCouponContextAttribute = async () => {
     const res = await FetchApi(GET_COUPON_CONTEXT_ATT, 'GET', {
       Authorization: `Bearer ${cookies?.token}`,
+      orgId: cookies?.orgId || '',
     });
 
     if (res?.payload) {
@@ -1054,6 +1084,7 @@ const Promocode = () => {
   const getprimaryConstraints = async () => {
     const res = await FetchApi(GET_PRIMARY_CONSTRAINTS, 'GET', {
       Authorization: `Bearer ${cookies?.token}`,
+      orgId: cookies?.orgId || '',
     });
 
     if (res?.payload) {
@@ -1079,6 +1110,7 @@ const Promocode = () => {
   const getPrimaryConstraintsAttribute = async () => {
     const res = await FetchApi(GET_PRIMARY_CONSTRAINTS_ATTRIBUTES, 'GET', {
       Authorization: `Bearer ${cookies?.token}`,
+      orgId: cookies?.orgId || '',
     });
 
     if (res?.payload) {
@@ -1118,6 +1150,7 @@ const Promocode = () => {
   const getCartConstraints = async () => {
     const res = await FetchApi(GET_CART_CONSTRAINTS, 'GET', {
       Authorization: `Bearer ${cookies?.token}`,
+      orgId: cookies?.orgId || '',
     });
 
     if (res?.payload) {
@@ -1142,25 +1175,24 @@ const Promocode = () => {
   // fetching cart constraints attributes
   const getCartConstraintsAttribute = async (hubList: any) => {
     if (!isPrimaryConstraintsDone) return;
-    const leadUrl = attachParams(GET_CART_CONSTRAINTS_ATTRIBUTES, {
-      hubs: hubList || '',
-    });
 
-    const res = await FetchApi(leadUrl?.href, 'GET', {
+    const res = await FetchApi(GET_CART_CONSTRAINTS_ATTRIBUTES, 'GET', {
       Authorization: `Bearer ${cookies?.token}`,
+      orgId: cookies?.orgId || '',
     });
 
     if (res?.payload) {
       setOpenCartContraints(true);
       const productCategoryAttr = res?.payload?.productCategory?.map((ele) => {
-        return { label: ele?.name, value: ele?.name };
+        return { label: ele, value: ele };
       });
       const productBrandAttr = res?.payload?.productBrand?.map((ele) => {
-        return { label: ele?.name, value: ele?.name };
+        return { label: ele, value: ele };
       });
       const skuAttr = res?.payload?.sku?.map((ele) => {
         return { label: `${ele?.name} |${ele?.sku}`, value: ele?.sku };
       });
+      setSkuOptions(skuAttr);
       return {
         productCategoryAttr,
         productBrandAttr,
@@ -1285,17 +1317,14 @@ const Promocode = () => {
       item.id.startsWith('primaryConstAttr')
     )?.id;
     if (e!.target!.id === primaryConstraintsObject) {
-      if (e!.target!.value === 'hub') {
-        primaryConstattr.selectProps =
-          primaryConstraintsAttribute?.hubAttribute;
+      if (e!.target!.value === 'state') {
+        primaryConstattr.selectProps = indianStates;
       }
-      if (e!.target!.value === 'shopType') {
-        primaryConstattr.selectProps =
-          primaryConstraintsAttribute?.shopTypeAttribute;
+      if (e!.target!.value === 'city') {
+        primaryConstattr.selectProps = indianCities;
       }
-      if (e!.target!.value === 'channelType') {
-        primaryConstattr.selectProps =
-          primaryConstraintsAttribute?.channelTypeAttribute;
+      if (e!.target!.value === '') {
+        primaryConstattr.inputType = 'text';
       }
       if (e!.target!.value === 'retailerType') {
         primaryConstattr.selectProps =
@@ -1592,6 +1621,7 @@ const Promocode = () => {
       setAndObj({});
     }
     setDisableAndForm(true);
+    setShowAction(true);
   };
 
   const convertToLogicalExpressionAnd = () => {
@@ -1776,6 +1806,7 @@ const Promocode = () => {
     try {
       const res = await FetchApi(`${DELETE_COUPON}/${feidlId}`, 'DELETE', {
         Authorization: `Bearer ${cookies?.token}`,
+        orgId: cookies?.orgId || '',
       });
       if (res?.payload) {
         setDeleteModal(false);
@@ -1975,7 +2006,10 @@ const Promocode = () => {
         <Button
           btnName="Create Voucher"
           btnType="primary"
-          onClick={toggleVoucherModal}
+          onClick={() => {
+            setFormType('voucher');
+            toggleModal();
+          }}
           className="!w-fit !rounded-md !px-4"
         />
       </div>
@@ -2000,16 +2034,19 @@ const Promocode = () => {
         handleFilterChange={handleFilterChange}
         selectedFilter={selectedFilter}
       />
-      {voucherModal && (
+      {/* {voucherModal && (
         <CreateProduct
-          setModal={toggleVoucherModal}
-          refetchProductData={refetchPromocodes}
-        />
-      )}
+              setModal={toggleVoucherModal}
+              refetchProductData={refetchPromocodes}
+            />
+      )} */}
 
       {modal && (
         <DirectorDetailsModal
-          onClose={toggleModal}
+          onClose={() => {
+            toggleModal;
+            setFormType('');
+          }}
           className={
             'max-w-[95vw] p-8  sm:h-[95vh] sm:max-h-[95vh] sm:w-[95vw]'
           }
@@ -2079,6 +2116,10 @@ const Promocode = () => {
                                   trigger={trigger}
                                   watch={watch}
                                   control={control}
+                                  selectedStates={selectedStates}
+                                  setSelectedStates={setSelectedStates}
+                                  selectedCities={selectedCities}
+                                  setSelectedCities={setSelectedCities}
                                 />
                                 <div className="col-span-1 flex items-center gap-2">
                                   {primaryConstraintsForm.length - 1 === i && (
@@ -2103,6 +2144,8 @@ const Promocode = () => {
                                           primaryConstraintsForm?.map(
                                             (item) => {
                                               if (item?.count === ele?.count) {
+                                                console.log(item);
+                                                console.log(ele);
                                                 const disabledCheck =
                                                   item.form.map(
                                                     (data, index) => {
@@ -2315,7 +2358,7 @@ const Promocode = () => {
                     )}
                   </div>
 
-                  {cartConstraintsAttribute && (
+                  {showAction && (
                     <div>
                       <header
                         className={`mb-4 mt-8 w-full border-b-2 font-semibold`}
@@ -2336,6 +2379,7 @@ const Promocode = () => {
                             getValues={getValues}
                             setValue={setValue}
                             control={control}
+                            trigger={trigger}
                           />
                           {getVal?.applicable === 'sku' && (
                             <div className="col-span-2 flex gap-3">
@@ -2407,7 +2451,7 @@ const Promocode = () => {
               <div className="flex justify-end">
                 <div className="mt-6 w-[24.5%]">
                   <Button
-                    disabled={!isPrimaryConstraintsDone}
+                    disabled={!showAction}
                     type="submit"
                     btnName={'Publish Promocode'}
                     btnType={'primary'}

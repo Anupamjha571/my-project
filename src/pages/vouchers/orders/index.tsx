@@ -41,6 +41,7 @@ const Orders: FC<RequestTable> = () => {
       });
       const resData = await FetchApi(anchorUrl?.href, 'GET', {
         Authorization: `Bearer ${cookies?.token}`,
+         orgId: cookies?.orgId || ""
       });
       return resData;
     },
@@ -68,6 +69,7 @@ const Orders: FC<RequestTable> = () => {
         'GET',
         {
           Authorization: `Bearer ${cookies?.token}`,
+           orgId: cookies?.orgId || ""
         }
         // '',
         // 'csvFile'
@@ -92,6 +94,7 @@ const Orders: FC<RequestTable> = () => {
     try {
       const res = await FetchApi(`${SYNC_ORDER}/${id}`, 'PATCH', {
         Authorization: `Bearer ${cookies?.token}`,
+         orgId: cookies?.orgId || ""
       });
       if (res?.payload) {
         toast.success('Synced!');
@@ -205,6 +208,7 @@ const Orders: FC<RequestTable> = () => {
     try {
       const res = await FetchApi(SYNC_VOUCHER, 'POST', {
         Authorization: `Bearer ${cookies?.token}`,
+        orgId: cookies?.orgId || ""
       });
       if (res?.payload) {
         toast.success('Synced!');

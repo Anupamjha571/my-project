@@ -10,9 +10,9 @@ import {
   CreateProductConst,
   // CreateProductStates,
 } from '@/utils/constants';
-// import { CREATE_VOUCHER_PRODUCT } from '@/utils/APICONSTANTS';
 import FetchApi from '@/utils/FetchApi';
 import DirectorDetailsModal from '../director-details-modal';
+import { CREATE_VOUCHER_PRODUCT } from '@/utils/APIConstant';
 
 interface ProductProps {
   setModal: () => void;
@@ -53,32 +53,34 @@ const CreateProduct: React.FC<ProductProps> = ({
     const body = {
       sku: data?.sku,
       name: data?.name,
-      description: data?.description || null,
-      min: data?.min,
-      max: data?.max,
-      // categories: data?.categories?.map((cat) => cat?.value),
-      termsAndConditions: data?.termsAndConditions || null,
-      brandName: data?.brandName,
-      discountType: data?.discountType,
-      discountValue: data?.discountValue,
-      usageLimitPerUser: data?.usageLimitPerUser,
-      startDate: data?.startDate,
-      expiryDate: data?.expiryDate || null,
-      validDaysOfWeek: data?.validDaysOfWeek?.map((d)=> d?.value).join(',') || null,
-      userSegment: data?.userSegment,
-      redemptionMode: data?.redemptionMode,
-      redemptionChannel: data?.redemptionChannel,
-      allowedPaymentModes: data?.allowedPaymentModes?.map((m)=> m?.value).join(',') || null,
+      brand: data?.brandName,
+      mrp: data?.mrp,
+      category: data?.categories,
+      sellingPrice: data?.sellingPrice,
+      // description: data?.description || null,
+      // min: data?.min,
+      // max: data?.max,
+      // // categories: data?.categories?.map((cat) => cat?.value),
+      // termsAndConditions: data?.termsAndConditions || null,
+      // discountType: data?.discountType,
+      // discountValue: data?.discountValue,
+      // usageLimitPerUser: data?.usageLimitPerUser,
+      // startDate: data?.startDate,
+      // expiryDate: data?.expiryDate || null,
+      // validDaysOfWeek: data?.validDaysOfWeek?.map((d)=> d?.value).join(',') || null,
+      // userSegment: data?.userSegment,
+      // redemptionMode: data?.redemptionMode,
+      // redemptionChannel: data?.redemptionChannel,
+      // allowedPaymentModes: data?.allowedPaymentModes?.map((m)=> m?.value).join(',') || null,
     };
-    console.log(body);
-
-    return;
+    console.log(data);
     try {
       const res = await FetchApi(
         CREATE_VOUCHER_PRODUCT,
         'POST',
         {
           Authorization: `Bearer ${cookies?.token}`,
+          orgId: cookies?.orgId || ""
         },
         body
       );

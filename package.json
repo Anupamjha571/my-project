@@ -24,6 +24,7 @@
   "dependencies": {
     "@cashfreepayments/cashfree-js": "^1.0.4",
     "@next/font": "^13.1.2",
+    "@react-google-maps/api": "^2.20.7",
     "apexcharts": "^4.7.0",
     "daisyui": "^4.12.14",
     "jspdf": "^3.0.0",

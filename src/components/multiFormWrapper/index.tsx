@@ -8,6 +8,8 @@ import FormMultiSelect from '../formMultiSelect';
 import { FormTextArea } from '../inputTextarea';
 import Select, { SelectUncontrolled } from '../select';
 import MultiSelectWithSearch from '../multiSelectWithSearch';
+import StateAutocompleteInput from '../stateAutocomplete';
+import CityAutocompleteInput from '../cityAutocompleteInput';
 
 const MultiFormWrapper = (props) => {
   const {
@@ -29,6 +31,10 @@ const MultiFormWrapper = (props) => {
     watch,
     isChecked,
     control,
+    selectedStates,
+    setSelectedStates,
+    selectedCities,
+    setSelectedCities,
   } = props;
   return (
     <>
@@ -111,19 +117,18 @@ const MultiFormWrapper = (props) => {
         ) {
           return (
             <div className={item?.span || 'col-span-2'}>
-             <MultiSelectWithSearch
-              key={index}
-              url={item?.url}
-              {...item}
-              register={register}
-              setValue={setValue}
-              getValues={getValues}
-              errors={errors}
-              control={control}
-              trigger={trigger}
-            />
+              <MultiSelectWithSearch
+                key={index}
+                url={item?.url}
+                {...item}
+                register={register}
+                setValue={setValue}
+                getValues={getValues}
+                errors={errors}
+                control={control}
+                trigger={trigger}
+              />
             </div>
-            
           );
         }
         if (item.inputType === 'asyncSelect' && setValue) {
@@ -151,11 +156,11 @@ const MultiFormWrapper = (props) => {
             </div>
           );
         }
-        if (item.type === 'checkbox') {
+        if (item.inputType === 'asyncSelect' && setValue) {
           return (
             <div
               key={index}
-              className={`${item?.className} ${
+              className={`${
                 item.span === 'one'
                   ? 'col-span-6'
                   : item.span === 'two'
@@ -163,27 +168,69 @@ const MultiFormWrapper = (props) => {
                   : 'col-span-2'
               }`}
             >
-              <span className="whitespace-nowrap">
-                <input
-                  type="checkbox"
-                  name={item.id}
-                  id={item.id}
-                  checked={isChecked}
-                  onChange={onChange}
-                  className={'mr-3'}
-                  disabled={disable}
-                />
-                <label
-                  htmlFor={item.id}
-                  className={`text-black text-xs font-semibold`}
-                >
-                  {item.label}
-                </label>
-              </span>
+              <ReactAsyncSelect
+                key={index}
+                register={register}
+                setValue={setValue}
+                // url={url}
+                {...item}
+                errors={errors}
+                control={control}
+                trigger={trigger}
+              />
             </div>
           );
         }
-
+        if (item.inputType === 'stateAutoComplete') {
+          return (
+            <div
+              key={index}
+              className="col-span-4"
+              // className={`${item?.className} ${
+              //   item.span === 'one'
+              //     ? 'col-span-6'
+              //     : item.span === 'two'
+              //     ? 'col-span-3'
+              //     : 'col-span-2'
+              // }`}
+            >
+              <div>
+                <label
+                  htmlFor="states"
+                  className="block text-sm font-semibold text-black"
+                >
+                  {item?.label}
+                </label>
+                <StateAutocompleteInput
+                  name="states"
+                  control={control}
+                  setValue={setValue}
+                  selectedStates={selectedStates}
+                  setSelectedStates={setSelectedStates}
+                />
+              </div>
+            </div>
+          );
+        }
+        if (item?.inputType === 'cityAutocomplete') {
+          return (
+            <div className="col-span-4">
+              <label
+                htmlFor="cities"
+                className="block text-sm font-semibold text-black"
+              >
+                {item?.label}
+              </label>
+              <CityAutocompleteInput
+                name="cities"
+                control={control}
+                setValue={setValue}
+                selectedCities={selectedCities}
+                setSelectedCities={setSelectedCities}
+              />
+            </div>
+          );
+        }
         if (item.type === 'textarea') {
           return (
             <div
