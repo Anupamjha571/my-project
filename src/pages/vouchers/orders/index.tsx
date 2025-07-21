@@ -227,13 +227,13 @@ const Orders: FC<RequestTable> = () => {
             btnName="Sync"
             btnType="primary"
             onClick={onSync}
-            className="!w-fit !px-6"
+            className="!w-fit !rounded-lg !px-6"
           />
           <Button
             btnName="New Order"
             btnType="primary"
             onClick={toggleModal}
-            className="!w-fit !px-6"
+            className="!w-fit !rounded-lg !px-6"
           />
         </div>
         {showModal && (

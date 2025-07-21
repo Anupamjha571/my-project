@@ -154,7 +154,7 @@ const Products: FC<RequestTable> = () => {
             btnName={'Create'}
             btnType={'primary'}
             onClick={() => setCreateModal(true)}
-            className="!w-fit !px-8"
+            className="!w-fit !rounded-lg !px-8"
           />
         </div>
         {createModal && (
