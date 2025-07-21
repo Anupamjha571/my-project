@@ -3,10 +3,12 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useMemo, useState } from 'react';
 
+import APIDocSvg from '@/public/api-doc.svg';
 import BarChart3 from '@/public/bar-chart.svg';
 import DownCheveron from '@/public/cheveron-down.svg';
 import Home from '@/public/dashboard-home.svg';
 import Gift from '@/public/gift.svg';
+import NewTabSvg from '@/public/new-tab.svg';
 import Settings from '@/public/settings.svg';
 import CreditCard from '@/public/vouchers.svg';
 import KredmintLogo from '@/public/white-kredmint-logo.svg';
@@ -64,6 +66,11 @@ export function DashboardSidebar() {
 
     if (hasSubMenu) setRotate(true);
     else setRotate(false);
+  };
+
+  const openNewTab = () => {
+    const url = 'https://docs.kredmint.in';
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -131,6 +138,15 @@ export function DashboardSidebar() {
             </li>
           ))}
         </ul>
+
+        <div
+          className="flex cursor-pointer items-center gap-3 px-3 pt-3"
+          onClick={openNewTab}
+        >
+          <Image src={APIDocSvg} alt="APIDocSvg" className="ml-2 size-7" />
+          <h1 className="text-base font-medium text-white-0">Kredmint API's</h1>
+          <Image src={NewTabSvg} alt="NewTabSvg" className="size-4" />
+        </div>
       </nav>
     </aside>
   );
