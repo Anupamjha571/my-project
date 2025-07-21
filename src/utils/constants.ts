@@ -1527,10 +1527,10 @@ export const CreateNewVoucherReq = [
     },
   },
   {
-    label: 'Expiry Date',
+    label: '',
     type: 'date',
     id: 'expDate',
-    placeholder: 'Select date...',
+    placeholder: 'Expiry date...',
     form: {
       required: 'Date required!',
     },
@@ -1539,7 +1539,7 @@ export const CreateNewVoucherReq = [
 
 export const VoucherReqStates = {
   id: '',
-  // category: '',
+  expDate: '',
   denomination: '',
   quantity: '',
   // sku: '',

@@ -1,7 +1,10 @@
 import React from 'react';
+import Promocode from '../promocode';
 
 const Vouchers = () => {
-  return <>{''}</>;
+  return <>
+  <Promocode />
+  </>;
 };
 
 export default Vouchers;

@@ -1,5 +1,5 @@
 export enum OrderStatus {
-  complete = 'COMPLETE',
+  complete = 'COMPLETED',
   processing = 'PROCESSING',
   failed = 'FAILED',
 }

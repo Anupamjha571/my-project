@@ -6,7 +6,8 @@ const FetchApi = async (
   url: string,
   method: string,
   headers: any,
-  data?: any
+  data?: any,
+  responseType?: string
 ) => {
   const options = {
     method,
@@ -15,6 +16,7 @@ const FetchApi = async (
       ...headers,
     },
     body: data ? JSON.stringify(data) : null,
+    responseType,
   };
 
   const response = await fetch(url.replace(/\+/g, '%2B'), options);
@@ -29,7 +31,10 @@ const FetchApi = async (
     Router.replace('/login');
     return undefined;
   }
-  const result = await response?.json();
+  const result =
+    responseType === 'csvFile'
+      ? await response?.text()
+      : await response?.json();
 
   return result;
 };

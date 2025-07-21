@@ -16,8 +16,8 @@ import { OrderStatus } from '@/types/enums';
 import {
   DOWNLOAD_VOUCHER_BY_ID,
   SEARCH_VOUCHER_ORDER,
-  SYNC_ORDER,
-  SYNC_VOUCHER,
+  // SYNC_ORDER,
+  // SYNC_VOUCHER,
 } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
 import FetchApi from '@/utils/FetchApi';
@@ -70,9 +70,9 @@ const Orders: FC<RequestTable> = () => {
         {
           Authorization: `Bearer ${cookies?.token}`,
            orgId: cookies?.orgId || ""
-        }
-        // '',
-        // 'csvFile'
+        },
+        '',
+        'csvFile'
       );
       const blob = new Blob([response], { type: 'text/csv' });
       const url = window.URL.createObjectURL(blob);
@@ -89,25 +89,25 @@ const Orders: FC<RequestTable> = () => {
       setLoader(false);
     }
   };
-  const syncOrder = async (id: any) => {
-    setLoader(true);
-    try {
-      const res = await FetchApi(`${SYNC_ORDER}/${id}`, 'PATCH', {
-        Authorization: `Bearer ${cookies?.token}`,
-         orgId: cookies?.orgId || ""
-      });
-      if (res?.payload) {
-        toast.success('Synced!');
-        refetchOrderData();
-        setLoader(false);
-      } else if (res?.errorMessage) {
-        toast.error(res?.errorMessage);
-      }
-    } catch (error: any) {
-      setLoader(false);
-      toast.error(error.errorMessage || 'Sync failed');
-    }
-  };
+  // const syncOrder = async (id: any) => {
+  //   setLoader(true);
+  //   try {
+  //     const res = await FetchApi(`${SYNC_ORDER}/${id}`, 'PATCH', {
+  //       Authorization: `Bearer ${cookies?.token}`,
+  //        orgId: cookies?.orgId || ""
+  //     });
+  //     if (res?.payload) {
+  //       toast.success('Synced!');
+  //       refetchOrderData();
+  //       setLoader(false);
+  //     } else if (res?.errorMessage) {
+  //       toast.error(res?.errorMessage);
+  //     }
+  //   } catch (error: any) {
+  //     setLoader(false);
+  //     toast.error(error.errorMessage || 'Sync failed');
+  //   }
+  // };
   const columnData = useMemo(
     () => [
       {
@@ -171,13 +171,14 @@ const Orders: FC<RequestTable> = () => {
           <Image
             src={
               row?.original?.status === OrderStatus.complete
-                ? DownloadIcon
-                : SyncSvg
+                ? DownloadIcon: ''
+                // : SyncSvg
             }
             title={
               row?.original?.status === OrderStatus.complete
                 ? 'Download'
-                : 'sync'
+                : ''
+                // : 'sync'
             }
             alt="DownloadIcon"
             className={`size-10 cursor-pointer rounded-md border border-gray-300 p-2 hover:border-gray-0 ${
@@ -186,9 +187,10 @@ const Orders: FC<RequestTable> = () => {
             onClick={() => {
               if (row.original.status === OrderStatus.complete) {
                 downloadData(row?.original?.id);
-              } else {
-                syncOrder(row?.original?.id);
-              }
+              } 
+              // else {
+              //   syncOrder(row?.original?.id);
+              // }
             }}
           />
         ),
@@ -203,36 +205,36 @@ const Orders: FC<RequestTable> = () => {
   };
 
   const toggleModal = () => setShowModal((preVal) => !preVal);
-  const onSync = async () => {
-    setLoader(true);
-    try {
-      const res = await FetchApi(SYNC_VOUCHER, 'POST', {
-        Authorization: `Bearer ${cookies?.token}`,
-        orgId: cookies?.orgId || ""
-      });
-      if (res?.payload) {
-        toast.success('Synced!');
-        refetchOrderData();
-        setLoader(false);
-      } else if (res?.errorMessage) {
-        toast.error(res?.errorMessage);
-      }
-    } catch (error: any) {
-      setLoader(false);
-      toast.error(error || 'Failed to sync');
-    }
-  };
+  // const onSync = async () => {
+  //   setLoader(true);
+  //   try {
+  //     const res = await FetchApi(SYNC_VOUCHER, 'POST', {
+  //       Authorization: `Bearer ${cookies?.token}`,
+  //       orgId: cookies?.orgId || ""
+  //     });
+  //     if (res?.payload) {
+  //       toast.success('Synced!');
+  //       refetchOrderData();
+  //       setLoader(false);
+  //     } else if (res?.errorMessage) {
+  //       toast.error(res?.errorMessage);
+  //     }
+  //   } catch (error: any) {
+  //     setLoader(false);
+  //     toast.error(error || 'Failed to sync');
+  //   }
+  // };
 
   return (
     <>
       <div className="border border-solid px-6 py-8">
         <div className="flex justify-end gap-4">
-          <Button
+          {/* <Button
             btnName="Sync"
             btnType="primary"
             onClick={onSync}
             className="!w-fit !rounded-lg !px-6"
-          />
+          /> */}
           <Button
             btnName="New Order"
             btnType="primary"

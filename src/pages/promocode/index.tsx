@@ -7,7 +7,7 @@ import { useCookies } from 'react-cookie';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-hot-toast';
 import { useQueryClient } from 'react-query';
-
+import { useRouter } from 'next/router';
 import Button from '@/components/Button';
 import CancelPaymentModal from '@/components/cancelModal';
 import DirectorDetailsModal from '@/components/director-details-modal';
@@ -440,6 +440,7 @@ const filterOptions = [
 ];
 const Promocode = () => {
   const [cookies] = useCookies(CookieNames);
+  const router = useRouter();
   // const cookies = {
   //   // Ds temp token
   //   token:
@@ -864,14 +865,11 @@ const Promocode = () => {
       return acc;
     }, {});
   };
-  console.log(getValues());
   const onFormSubmit = async (data) => {
     const schemeConstDatesObj = {
       fromDate: data?.constraintsForm,
       toDate: data?.constraintsTill,
     };
-    console.log(data);
-
     const body = {
       // offerSkuType: '',
       // discType: '',
@@ -909,8 +907,6 @@ const Promocode = () => {
         condition: data?.ruleConfig.replace(/,/g, ''),
       },
     };
-    console.log(body);
-    console.log(data);
     try {
       const res = await FetchApi(
         CREATE_COUPON,
@@ -931,9 +927,6 @@ const Promocode = () => {
           } is  created.`
         );
       }
-      // else {
-      //  toast.error(`${res?.errorMessage}`);
-      // }
     } catch (error) {}
   };
 
@@ -1990,22 +1983,27 @@ const Promocode = () => {
     isCouponContextAttributeFetching;
   return (
     <>
-      <div className="flex flex-wrap justify-end gap-4 pr-6">
-        <Button
-          btnName="Create Promocode"
-          btnType="primary"
-          onClick={toggleModal}
-          className="!w-fit !rounded-md !px-4"
-        />
-        <Button
-          btnName="Create Voucher"
-          btnType="primary"
-          onClick={() => {
-            setFormType('voucher');
-            toggleModal();
-          }}
-          className="!w-fit !rounded-md !px-4"
-        />
+      <div className={`flex flex-wrap justify-end gap-4 pr-6`}>
+        {router?.pathname === '/promocode' && (
+          <Button
+            btnName="Create Promocode"
+            btnType="primary"
+            onClick={toggleModal}
+            className="!w-fit !rounded-md !px-4"
+          />
+        )}
+
+        {router?.pathname === '/vouchers' && (
+          <Button
+            btnName="Create Voucher"
+            btnType="primary"
+            onClick={() => {
+              setFormType('voucher');
+              toggleModal();
+            }}
+            className="!w-fit !rounded-md !px-4"
+          />
+        )}
       </div>
 
       <Table
@@ -2443,11 +2441,11 @@ const Promocode = () => {
                 </div>
               </div>
               <div className="flex justify-end">
-                <div className="mt-6 w-[24.5%]">
+                <div className="mt-6 w-[20%]">
                   <Button
                     disabled={!showAction}
                     type="submit"
-                    btnName={'Publish Promocode'}
+                    btnName={'Publish'}
                     btnType={'primary'}
                     className="!rounded-md"
                   />
