@@ -174,9 +174,9 @@ const Table: FC<TableProps> = ({
   // }
 
   return (
-    <div className='p-6'>
+    <div className="relative pt-4">
       <div
-        className={`flex items-center gap-4 rounded-md  border-t border-x ${
+        className={`flex items-center gap-4 rounded-md  border-x border-t ${
           !showTableSearch ? 'hidden' : 'block'
         }`}
       >
@@ -234,10 +234,8 @@ const Table: FC<TableProps> = ({
           )} */}
       </div>
 
-      <div className="relative border rounded-b-lg">
-        <div
-          className={`max-h-[71vh] ${tableMaxHight} overflow-x-auto overflow-y-scroll`}
-        >
+      <div className="rounded-b-lg border">
+        <div className={`${tableMaxHight} overflow-x-auto overflow-y-scroll`}>
           {loading && (
             <div className="flex h-[71vh] items-center justify-center">
               <Loader />
@@ -277,7 +275,7 @@ const Table: FC<TableProps> = ({
                     <tr {...row.getRowProps()} key={i}>
                       {row.cells.map((cell, index: number) => (
                         <td
-                          className={`${tdClassName} text-black m-0 border-b border-solid border-[#E7E7E7] px-2 py-3 text-[13px] font-medium leading-5`}
+                          className={`${tdClassName} m-0 border-b border-solid border-[#E7E7E7] px-2 py-3 text-[13px] font-medium leading-5 text-black-10`}
                           {...cell.getCellProps()}
                           key={index}
                         >
@@ -296,7 +294,7 @@ const Table: FC<TableProps> = ({
                   {!loading && (
                     <td
                       colSpan={columns.length - (hiddenColumns?.length || 0)}
-                      className="text-black text-center text-2xl font-medium"
+                      className="text-center text-2xl font-medium text-black-10"
                     >
                       No data found
                     </td>
@@ -308,7 +306,7 @@ const Table: FC<TableProps> = ({
         </div>
         {controlledPageCount && controlledPageCount > 1 && (
           <div
-            className={`sticky bottom-0 z-10 bg-white-0 pb-1 p-4 ${
+            className={`z-10 bg-white-0 p-4 pb-1 ${
               loading && 'opacity-50'
             } ${paginationClassName}`}
           >

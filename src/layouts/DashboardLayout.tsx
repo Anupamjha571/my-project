@@ -13,10 +13,10 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => (
       <DashboardSidebar />
     </div>
 
-    <div className="flex size-full grow flex-col">
+    <div className="flex size-full grow flex-col overflow-x-auto">
       <DashboardHeader />
 
-      <div className="flex-1 overflow-y-auto p-8">{children}</div>
+      <div className="flex-1 overflow-y-auto p-5">{children}</div>
     </div>
   </div>
 );

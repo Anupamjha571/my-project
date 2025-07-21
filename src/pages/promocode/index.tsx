@@ -708,7 +708,7 @@ const toggleVoucherModal=()=>{
               btnName="Copy"
               btnType="primary"
               type="button"
-              className="!rounded-md"
+              className="!w-fit !rounded-md !text-xs"
               onClick={() => {
                 fetchCopyPromoDetails(row?.original?.id);
                 setEditModal(true);
@@ -1957,12 +1957,12 @@ const toggleVoucherModal=()=>{
     isCouponContextAttributeFetching;
   return (
     <DashboardLayout>
-      <div className="flex w-full flex-wrap gap-4 justify-end pr-6">
+      <div className="flex flex-wrap justify-end pr-6">
         <Button
           btnName="Create Promocode"
           btnType="primary"
           onClick={toggleModal}
-          className="!w-fit !rounded-md !px-6"
+          className="!w-fit !rounded-md !px-4"
         />
         
       </div>
@@ -2387,7 +2387,7 @@ const toggleVoucherModal=()=>{
                     placeholder="Rule config..."
                     value={ruleConfigState.ruleConfig.replace(/,/g, '')}
                     disabled
-                    className="text-black mt-5 h-full max-h-72 rounded border border-black-10 bg-white-0 p-2 align-middle text-sm outline-none"
+                    className="mt-5 h-full max-h-72 rounded border border-black-10 bg-white-0 p-2 align-middle text-sm text-black-10 outline-none"
                   />
                 </div>
               </div>
