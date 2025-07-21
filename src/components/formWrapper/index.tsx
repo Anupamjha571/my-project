@@ -10,6 +10,9 @@ import Button from '../Button';
 import { Checkbox, FileInput, Input, LoginInput } from '../Input';
 import KYCFileUploader from '../kyc-file-upload';
 import ToggleButton from '../ToggleBtn';
+import FormMultiSelect from '../formMultiSelect';
+import MultiSelectWithSearch from '../multiSelectWithSearch';
+import ReactAsyncSelect from '../asyncSelect';
 
 const FormWrapper = (props) => {
   const { isDesktopView } = useWindowDimesions();
@@ -45,6 +48,9 @@ const FormWrapper = (props) => {
     fileUploadHandeler,
     password,
     disableBtn,
+    getValues,
+    trigger,
+    control,
   } = props;
   const formRef = useRef();
   return (
@@ -304,7 +310,77 @@ const FormWrapper = (props) => {
               </div>
             );
           }
+          if (item.inputType === 'asyncSelect' && setValue) {
+            return (
+              <div
+                key={index}
+                className={`${
+                  item.span === 'one'
+                    ? 'col-span-6'
+                    : item.span === 'two'
+                    ? 'col-span-3'
+                    : 'col-span-2'
+                }`}
+              >
+                <ReactAsyncSelect
+                  key={index}
+                  register={register}
+                  setValue={setValue}
+                  // url={url}
+                  {...item}
+                  errors={errors}
+                  control={control}
+                  trigger={trigger}
+                />
+              </div>
+            );
+          }
+          if (item.inputType === 'multiSelect') {
+            return (
+              <div
+                key={item.id}
+                className={``}
+              >
+                <FormMultiSelect
+                  key={index}
+                  register={register}
+                  setValue={setValue}
+                  getValues={getValues}
+                  disable={disable}
+                  trigger={trigger}
+                  item={item}
+                  errors={errors}
+                  formWrapperStyle={true}
+                  watch={watch}
+                  errorFields={errorById}
 
+                />
+              </div>
+            );
+          }
+          if (
+            item.inputType === 'multiSelectWithSearch' &&
+            trigger &&
+            setValue &&
+            control
+          ) {
+            return (
+              <div className={item?.span || 'col-span-2'}>
+               <MultiSelectWithSearch
+                key={index}
+                url={item?.url}
+                {...item}
+                register={register}
+                setValue={setValue}
+                getValues={getValues}
+                errors={errors}
+                control={control}
+                trigger={trigger}
+              />
+              </div>
+              
+            );
+          }
           if (item?.inputType === 'verify') {
             return (
               <div key={item?.id || index} className={`col-span-6 mb-5`}>
