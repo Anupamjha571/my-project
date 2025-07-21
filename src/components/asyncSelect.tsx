@@ -1,14 +1,14 @@
 import Image from 'next/image';
 import React from 'react';
-// import { useCookies } from 'react-cookie';
 import { useWatch } from 'react-hook-form';
 import { components } from 'react-select';
 import AsyncSelect from 'react-select/async';
 
 import LensIcon from '@/public/Lens.svg';
-// import { CookieNames } from '@/utils/constants';
 import FetchApi from '@/utils/FetchApi';
 import { attachParams } from '@/utils/urlHelper';
+import { useCookies } from 'react-cookie';
+import { CookieNames } from '@/utils/constants';
 
 const DropdownIndicator = (props: any) => {
   return (
@@ -52,13 +52,9 @@ const ReactAsyncSelect = ({
   params,
   filterSelected,
   selectedList = [],
+  apiFor,
 }: AsyncSelectInterface) => {
-  // const [cookies] = useCookies(CookieNames);
-  const cookies = {
-    token: 'e19225b7-50e1-46fd-987c-6cb31c53f7b6',
-  };
-
-
+  const [cookies] = useCookies(CookieNames);
   const selectedValue = useWatch({ control, name: id });
 
   function getLabels(labelsKey: string[], ele: any): string {
@@ -78,7 +74,7 @@ const ReactAsyncSelect = ({
       query,
     };
     console.log(baseParam);
-    
+
     if (params && params?.length > 0) {
       params?.forEach((obj: any) => {
         Object.assign(baseParam, obj);
@@ -88,6 +84,7 @@ const ReactAsyncSelect = ({
     const anchorUrl = attachParams(url, baseParam);
     const resData = await FetchApi(anchorUrl.href, 'GET', {
       Authorization: `Bearer ${cookies?.token}`,
+      orgId: cookies?.orgId || ""
     });
     if (filterSelected && selectedList?.length > 0) {
       const filteredData = resData.payload.content.filter(
@@ -99,6 +96,14 @@ const ReactAsyncSelect = ({
         value: ele?.id,
       }));
 
+      return newData;
+    }
+    if (apiFor === 'cartConstraints') {
+      const newData = resData?.payload?.sku?.map((ele: any) => {
+        // const newLabel = getLabels(labelKey, ele);
+
+        return { label: `${ele?.name} |${ele?.sku}`, value: ele?.sku };
+      });
       return newData;
     }
     const newData = resData?.payload?.content?.map((ele: any) => {
@@ -128,7 +133,12 @@ const ReactAsyncSelect = ({
         defaultOptions
         components={{ DropdownIndicator }}
         isDisabled={!!disabled}
-        placeholder={<div className='text-xs font-thin'>{placeholder || 'Select...'} <span className={`${!form?.required && 'hidden'}`}>*</span></div>}
+        placeholder={
+          <div className="text-xs font-thin">
+            {placeholder || 'Select...'}{' '}
+            <span className={`${!form?.required && 'hidden'}`}>*</span>
+          </div>
+        }
         name={id}
         {...register(id, {
           ...form,
@@ -136,7 +146,7 @@ const ReactAsyncSelect = ({
         value={selectedValue || null}
         onChange={(selectedOptions) => {
           setValue(id, selectedOptions);
-          trigger(id); 
+          trigger(id);
         }}
         theme={(theme: any) => ({
           ...theme,
@@ -148,8 +158,6 @@ const ReactAsyncSelect = ({
             borderColor: errors?.[id] ? '#e21616' : '#dadcdd',
             border: errors?.[id] ? '1px' : provided.border,
             borderRadius: '10px',
-
-            // boxShadow: errors?.[id] ? '0 0 0 1px #e21616' : '',
             ':hover': {
               borderColor: errors?.[id] ? '#e21616' : '#dadcdd',
             },

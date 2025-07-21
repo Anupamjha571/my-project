@@ -7,11 +7,12 @@ import Button from '@/components/Button';
 import CreateProduct from '@/components/create-product';
 import Table from '@/components/Table';
 import { useFetch } from '@/hooks/useFetch';
-import { TOGGLE_VOUCHER_PROD } from '@/utils/APIConstant';
+import { SKU_SEARCH, TOGGLE_VOUCHER_PROD } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
 // import { SKU_SEARCH, TOGGLE_VOUCHER_PROD } from '@/utils/APICONSTANTS';
 import fetchApi from '@/utils/FetchApi';
 import type { RequestTable } from '@/utils/interfaceConstants';
+import { attachParams } from '@/utils/urlHelper';
 
 const Products: FC<RequestTable> = () => {
   const [cookies] = useCookies(CookieNames);
@@ -21,43 +22,17 @@ const Products: FC<RequestTable> = () => {
   const [createModal, setCreateModal] = useState(false);
   const fetchData = useCallback(
     async (pageSize: number, page: number, query: string) => {
-      // const anchorUrl = attachParams(SKU_SEARCH, {
-      //   size: pageSize,
-      //   page,
-      //   query,
-      // });
+      const anchorUrl = attachParams(SKU_SEARCH, {
+        size: pageSize,
+        page,
+        query,
+      });
 
-      // const resData = await fetchApi(anchorUrl, 'GET', {
-      //   Authorization: `Bearer ${cookies?.token}`,
-      // });
-      const resData = {
-        payload: {
-          content: [
-            {
-              id: 'fdfdfd',
-              sku: 'fdfdfd',
-
-              name: 'dfdfdfdfdf',
-              brandName: 'dfdfdf',
-              status: 'Active',
-            },
-            {
-              id: 'dfdfee',
-              sku: 'fdfdfd',
-              name: 'dfdfdfdfdf',
-              brandName: 'dfdfdf',
-              status: 'Active',
-            },
-            {
-              id: 'dfdfee',
-              sku: 'fdfdfd',
-              name: 'dfdfdfdfdf',
-              brandName: 'dfdfdf',
-              status: 'Active',
-            },
-          ],
-        },
-      };
+      const resData = await fetchApi(anchorUrl?.href, 'GET', {
+        Authorization: `Bearer ${cookies?.token}`,
+        orgId: cookies?.orgId || ""
+      });
+ 
       return resData;
     },
     [cookies]
@@ -77,6 +52,7 @@ const Products: FC<RequestTable> = () => {
     try {
       const res = await fetchApi(`${TOGGLE_VOUCHER_PROD}/${id}`, 'PATCH', {
         Authorization: `Bearer ${cookies?.token}`,
+         orgId: cookies?.orgId || ""
       });
       if (res?.payload) {
         await refetchProductData();
