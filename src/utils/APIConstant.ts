@@ -130,4 +130,4 @@ export const SYNC_ORDER = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}/voucher/o
 export const CREATE_VOUCHER_PRODUCT = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}/voucher`;
 
 export const GET_DASHBOARD_ANALYTICS = `${OMS_URL}dashboard/summary`;
-export const GET_DASHBOARD_TABLE = `${OMS_URL}dashboard/transaction?query=&page=0&size=3`;
+export const GET_DASHBOARD_TABLE = `${OMS_URL}dashboard/transaction?query=&page=0&size=5`;
