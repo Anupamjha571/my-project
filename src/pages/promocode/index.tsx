@@ -34,6 +34,7 @@ import {
 import FetchApi from '@/utils/FetchApi';
 import { formatCurrency } from '@/utils/helper';
 import { attachParams } from '@/utils/urlHelper';
+import CreateProduct from '@/components/create-product';
 
 const constraintsValidityForm = [
   {
@@ -442,7 +443,7 @@ const Promocode = () => {
   const [primaryConstraintsForm, setPrimaryConstraintsForm] = useState([
     { done: false, count: 0, form: CreatePrimaryConstraints },
   ]);
-
+const [voucherModal, setVoucherModal] = useState(false);
   const [isPrimaryConstraintsDone, setIsPrimaryConstraintsDone] =
     useState(false);
 
@@ -491,7 +492,9 @@ const Promocode = () => {
     watch,
     formState: { errors },
   } = useForm({ mode: 'onSubmit' });
-
+const toggleVoucherModal=()=>{
+  setVoucherModal((preVal) => !preVal);
+}
   const handleInputChange = (value, option) => {
     setInputValues({
       ...inputValues,
@@ -802,6 +805,7 @@ const Promocode = () => {
     isLoading: promoDataLoading,
     isFetching: ispromoDataFetching,
     isError: isErrorpromoData,
+    refetch: refetchPromocodes
   } = useFetch({
     name: [
       'getLeadTableData',
@@ -1953,13 +1957,14 @@ const Promocode = () => {
     isCouponContextAttributeFetching;
   return (
     <DashboardLayout>
-      <div className="flex w-full flex-wrap justify-end pr-6">
+      <div className="flex w-full flex-wrap gap-4 justify-end pr-6">
         <Button
-          btnName="Create New Promocode"
+          btnName="Create Promocode"
           btnType="primary"
           onClick={toggleModal}
           className="!w-fit !rounded-md !px-6"
         />
+        
       </div>
 
       <Table
@@ -1982,7 +1987,13 @@ const Promocode = () => {
         handleFilterChange={handleFilterChange}
         selectedFilter={selectedFilter}
       />
-
+      {voucherModal && (
+        <CreateProduct
+              setModal={toggleVoucherModal}
+              refetchProductData={refetchPromocodes}
+            />
+      )}
+  
       {modal && (
         <DirectorDetailsModal
           onClose={toggleModal}
