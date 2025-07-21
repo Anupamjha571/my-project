@@ -54,20 +54,20 @@ const constraintsValidityForm = [
   },
 ];
 const createPromoCode = [
-  {
-    label: 'Type',
-    inputType: 'select',
-    id: 'promocodeTypeCopy',
-    placeholder: 'Select type...',
-    disabled: true,
-    selectProps: [
-      { label: 'COUPON', value: 'COUPON' },
-      { label: 'VOUCHER', value: 'VOUCHER' },
-    ],
-    form: {
-      required: 'Type is required',
-    },
-  },
+  // {
+  //   label: 'Type',
+  //   inputType: 'select',
+  //   id: 'promocodeTypeCopy',
+  //   placeholder: 'Select type...',
+  //   disabled: true,
+  //   selectProps: [
+  //     { label: 'COUPON', value: 'COUPON' },
+  //     { label: 'VOUCHER', value: 'VOUCHER' },
+  //   ],
+  //   form: {
+  //     required: 'Type is required',
+  //   },
+  // },
   {
     label: 'Valid from',
     type: 'date',
@@ -322,6 +322,7 @@ const newActionConst = [
     // item case
     label: 'Select SKU',
     id: 'actionSku',
+    // selectProps: cartConstraintsAttribute?.skuAttr,
     inputType: 'asyncSelect',
     placeholder: 'select...',
   },
@@ -673,13 +674,6 @@ const toggleVoucherModal=()=>{
           </div>
         );
       },
-    },
-    {
-      Header: 'Promocode Type',
-      accessor: 'isScheme',
-      Cell: ({ value }: any) => (
-        <div className={`whitespace-nowrap`}>{value ? 'Scheme' : 'Coupon'}</div>
-      ),
     },
     {
       Header: 'Enabled',
