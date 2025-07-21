@@ -16,7 +16,6 @@ import MultiSelect from '@/components/multiSelect';
 import PromocodeDetails from '@/components/PromocodeDetails';
 import Table from '@/components/Table';
 import { useFetch } from '@/hooks/useFetch';
-import DashboardLayout from '@/layouts/DashboardLayout';
 import CrossIcon from '@/public/cross-icon.svg';
 import DeleteLogo from '@/public/deleteBin.svg';
 import {
@@ -1966,8 +1965,8 @@ const toggleVoucherModal=()=>{
     couponContextAttributeLoading ||
     isCouponContextAttributeFetching;
   return (
-    <DashboardLayout>
-      <div className="flex flex-wrap gap-4 justify-end pr-6">
+    <>
+      <div className="flex flex-wrap justify-end pr-6">
         <Button
           btnName="Create Promocode"
           btnType="primary"
@@ -2527,7 +2526,7 @@ const toggleVoucherModal=()=>{
           setModal={setDeleteModal}
         />
       )}
-    </DashboardLayout>
+    </>
   );
 };
 

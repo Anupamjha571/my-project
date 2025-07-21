@@ -4,7 +4,6 @@ import React from 'react';
 
 import { MultilineChart } from '@/components/charts/charts';
 import PieChart from '@/components/dynamicLayout/anchor-business/pie-chart';
-import DashboardLayout from '@/layouts/DashboardLayout';
 import ListVocherCreatedSvg from '@/public/list-voucher-created.svg';
 import ListVocherExpiredSvg from '@/public/list-voucher-expired.svg';
 import ListVocherRedeemedSvg from '@/public/list-voucher-redeemed.svg';
@@ -58,7 +57,7 @@ const CompLayout: React.FC<CompLayoutProps> = ({ heading, children }) => {
 
 const Dashboard = () => {
   return (
-    <DashboardLayout>
+    <>
       <div className="flex justify-between gap-6">
         {[1, 2, 3, 4].map((ele, i) => (
           <AnalyticsCard key={i} index={i} />
@@ -116,7 +115,7 @@ const Dashboard = () => {
           ))}
         </div>
       </CompLayout>
-    </DashboardLayout>
+    </>
   );
 };
 

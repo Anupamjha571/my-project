@@ -10,7 +10,6 @@ import Button from '@/components/Button';
 import Table from '@/components/Table';
 import NewRequest from '@/components/voucher-new-req';
 import { useFetch } from '@/hooks/useFetch';
-import DashboardLayout from '@/layouts/DashboardLayout';
 import DownloadIcon from '@/public/download.svg';
 import SyncSvg from '@/public/sync.svg';
 import { OrderStatus } from '@/types/enums';
@@ -111,7 +110,9 @@ const Orders: FC<RequestTable> = () => {
       {
         Header: 'Id',
         accessor: 'id',
-        Cell: ({ value }: any) => <div>{value || '-'}</div>,
+        Cell: ({ value }: any) => (
+          <div className="w-16 truncate whitespace-nowrap">{value || '-'}</div>
+        ),
       },
       {
         Header: 'Order Id',
@@ -219,8 +220,8 @@ const Orders: FC<RequestTable> = () => {
   };
 
   return (
-    <DashboardLayout>
-      <div className="border-gray-g7 border border-solid px-6 py-8">
+    <>
+      <div className="border border-solid px-6 py-8">
         <div className="flex justify-end gap-4">
           <Button
             btnName="Sync"
@@ -258,7 +259,7 @@ const Orders: FC<RequestTable> = () => {
           totalData={orderData?.payload?.content}
         />
       </div>
-    </DashboardLayout>
+    </>
   );
 };
 

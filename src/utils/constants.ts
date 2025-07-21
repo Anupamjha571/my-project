@@ -25,6 +25,7 @@ export const CookieNames = [
   'sourceType',
   'profileId',
   'source',
+  'orgId',
 ];
 
 export const GST_ERROR_MSG = 'Enter Valid GST number';
@@ -1457,6 +1458,7 @@ export const AnalyticsCardImage = [
   ExpiredVocuherSvg,
   RedeemerVoucherSvg,
 ];
+
 export const CreateNewVoucherReq = [
   {
     label: '',
@@ -1527,6 +1529,7 @@ export const VoucherReqStates = {
   quantity: '',
   // sku: '',
 };
+
 export const CreateProductConst = [
   {
     label: 'Name',
@@ -1740,6 +1743,7 @@ export const CreateProductConst = [
     placeholder: 'Enter terms & conditions',
   },
 ];
+
 export const CreateProductStates = {
   sku: '',
   name: '',
@@ -1760,3 +1764,11 @@ export const CreateProductStates = {
   redemptionChannel: '',
   allowedPaymentModes: '',
 };
+
+export const VoucherUrls = [
+  `/promocode/dashboard/`,
+  '/vouchers/',
+  '/promocode/',
+  '/vouchers/orders/',
+  '/vouchers/products/',
+];
