@@ -3,7 +3,7 @@ const LEAD_SERVICE = `${process.env.NEXT_PUBLIC_LEAD}/lead`;
 const AUTH_SERVICE = `${process.env.NEXT_PUBLIC_AUTH}/auth`;
 const MASTER_CONFIG_V1 = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}`;
 const UNDERWRITING = `${process.env.NEXT_PUBLIC_UNDERWRITING}`;
-const OMS_URL = 'https://api.o2ronline.com';
+const OMS_URL = `${process.env.NEXT_PUBLIC_OFFER}`
 export const did = '05080095516537368704280141537360914412301670571511763';
 export const bn = '123';
 
@@ -103,17 +103,17 @@ export const REGISTER_COMPLAINT = `${MASTER_CONFIG_V1}/user`;
 
 
 // promocode temp apis ds
-export const GET_COUPON_CONTEXT_ATT = `${OMS_URL}/oms/coupon/context/attributes`;
-export const GET_COUPON_CONTEXT = `${OMS_URL}/oms/coupon/context`;
-export const CREATE_COUPON = `${OMS_URL}/oms/coupon`;
-export const DELETE_COUPON = `${OMS_URL}/oms/coupon/delete`;
-export const GET_PRIMARY_CONSTRAINTS = `${OMS_URL}/oms/coupon/primaryConstraints`;
-export const GET_PRIMARY_CONSTRAINTS_ATTRIBUTES = `${OMS_URL}/oms/coupon/primaryConstraints/attributes`;
-export const GET_CART_CONSTRAINTS = `${OMS_URL}/oms/coupon/cartConstraints`;
-export const GET_CART_CONSTRAINTS_ATTRIBUTES = `${OMS_URL}/oms/coupon/cartConstraints/attributes`;
-export const PROMOCODE = `${OMS_URL}/oms/coupon/search`;
-export const CREATE_PROMOCODE = `${OMS_URL}/oms/coupon/code`;
-export const UPDATE_PROMOCODE = `${OMS_URL}/oms/coupon`;
+export const GET_COUPON_CONTEXT_ATT = `${OMS_URL}coupon/context/attributes`;
+export const GET_COUPON_CONTEXT = `${OMS_URL}coupon/context`;
+export const CREATE_COUPON = `${OMS_URL}coupon`;
+export const DELETE_COUPON = `${OMS_URL}coupon/delete`;
+export const GET_PRIMARY_CONSTRAINTS = `${OMS_URL}coupon/primaryConstraints`;
+export const GET_PRIMARY_CONSTRAINTS_ATTRIBUTES = `${OMS_URL}coupon/primaryConstraints/attributes`;
+export const GET_CART_CONSTRAINTS = `${OMS_URL}coupon/cartConstraints`;
+export const GET_CART_CONSTRAINTS_ATTRIBUTES = `${OMS_URL}coupon/cartConstraints/attributes`;
+export const PROMOCODE = `${OMS_URL}coupon/search`;
+export const CREATE_PROMOCODE = `${OMS_URL}coupon/code`;
+export const UPDATE_PROMOCODE = `${OMS_URL}coupon`;
 
 //vouchers apis
 export const CATEGORIES_SEARCH = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}/voucher/category/search`;
