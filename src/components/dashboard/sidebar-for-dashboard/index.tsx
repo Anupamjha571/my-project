@@ -7,7 +7,6 @@ import BarChart3 from '@/public/bar-chart.svg';
 import DownCheveron from '@/public/cheveron-down.svg';
 import Home from '@/public/dashboard-home.svg';
 import Gift from '@/public/gift.svg';
-import FileText from '@/public/reports.svg';
 import Settings from '@/public/settings.svg';
 import CreditCard from '@/public/vouchers.svg';
 import KredmintLogo from '@/public/white-kredmint-logo.svg';
@@ -38,19 +37,18 @@ export function DashboardSidebar() {
       {
         title: 'Vouchers',
         icon: CreditCard,
-        href: '/vouchers/',
-        hasSubmenu: true,
-        submenuItems: [
-          { title: 'Create Voucher', href: '/vouchers/create/' },
-          { title: 'Manage Vouchers', href: '/vouchers/manage/' },
-          { title: 'Voucher Templates', href: '/vouchers/templates/' },
-          { title: 'Bulk Upload', href: '/vouchers/bulk-upload/' },
-        ],
+        href: '/promocode/vouchers/',
+        // hasSubmenu: true,
+        // submenuItems: [
+        //   { title: 'Create Voucher', href: '/vouchers/create/' },
+        //   { title: 'Manage Vouchers', href: '/vouchers/manage/' },
+        //   { title: 'Voucher Templates', href: '/vouchers/templates/' },
+        //   { title: 'Bulk Upload', href: '/vouchers/bulk-upload/' },
+        // ],
       },
-      { title: 'Revenue', icon: BarChart3, href: '/analytics/' },
-      { title: 'Settings', icon: Settings, href: '/settings/' },
-      { title: 'Redemption', icon: Gift, href: '/redemption/' },
-      { title: 'Reports', icon: FileText, href: '/reports/' },
+      { title: 'Promocode', icon: BarChart3, href: '/promocode/' },
+      { title: 'Order', icon: Settings, href: '/promocode/order/' },
+      { title: 'Product', icon: Gift, href: '/promocode/product/' },
     ].map((item) => ({
       ...item,
       isActive: pathName === item.href,
