@@ -879,13 +879,7 @@ const Promocode = () => {
       // applicable: '',
       isVoucher: formType === 'voucher',
       description: data?.couponDescription,
-      primaryConstraints:
-        data?.states?.length > 0 && data?.cities?.length > 0
-          ? {
-              states: data?.states || null,
-              cities: data?.cities || null,
-            }
-          : null,
+      primaryConstraints: buildConstraintMap(data),
       mobile:
         getPrimaryConstraintsMobile(data?.ruleConfig.replace(/,/g, '')) || '',
       schemeConstraints:
