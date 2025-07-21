@@ -163,40 +163,46 @@ const Dashboard = () => {
         </CompLayout>
       </div> */}
 
-        {tableData?.length ? (
-          <CompLayout heading="Recent activity" isFilter={false}>
-            <div className="flex flex-col gap-5">
-              {tableData?.map((ele, i) => (
-                <div className="flex items-center justify-between" key={i}>
-                  <div className="flex items-center gap-6">
-                    <Image
-                      src={ListImages[i]}
-                      alt="jghcd"
-                      className="size-12 xl:size-16"
-                    />
-                    <div>
-                      <p className="text-base font-medium text-black-c6 xl:text-xl">
-                        {ele?.redeemedBy}
-                      </p>
-                      <p className="text-sm font-normal text-black-c7 xl:text-base">
-                        User bought ₹{' '}
-                        {ele?.discountAmount
-                          ? formatCurrency(ele?.discountAmount)
-                          : 0}{' '}
-                        discount voucher
-                      </p>
+        <CompLayout heading="Recent activity" isFilter={false}>
+          <div className="flex flex-col gap-5">
+            {tableData?.length ? (
+              <>
+                {tableData?.map((ele, i) => (
+                  <div className="flex items-center justify-between" key={i}>
+                    <div className="flex items-center gap-6">
+                      <Image
+                        src={ListImages[i]}
+                        alt="jghcd"
+                        className="size-12 xl:size-16"
+                      />
+                      <div>
+                        <p className="text-base font-medium text-black-c6 xl:text-xl">
+                          {ele?.redeemedBy}
+                        </p>
+                        <p className="text-sm font-normal text-black-c7 xl:text-base">
+                          User bought ₹{' '}
+                          {ele?.discountAmount
+                            ? formatCurrency(ele?.discountAmount)
+                            : 0}{' '}
+                          discount voucher
+                        </p>
+                      </div>
                     </div>
+                    <p className="text-sm font-normal text-black-c7 xl:text-base">
+                      {ele?.redemptionDate
+                        ? formatTimeAgo(ele?.redemptionDate)
+                        : ''}
+                    </p>
                   </div>
-                  <p className="text-sm font-normal text-black-c7 xl:text-base">
-                    {ele?.redemptionDate
-                      ? formatTimeAgo(ele?.redemptionDate)
-                      : ''}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </CompLayout>
-        ) : null}
+                ))}
+              </>
+            ) : (
+              <p className="flex items-center justify-center text-base font-normal">
+                No data found!
+              </p>
+            )}
+          </div>
+        </CompLayout>
       </div>
     </div>
   );
