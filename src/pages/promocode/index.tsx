@@ -2,6 +2,7 @@
 import moment from 'moment';
 import Image from 'next/image';
 import React, { useEffect, useState } from 'react';
+import { useCookies } from 'react-cookie';
 // import { useCookies } from 'react-cookie';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-hot-toast';
@@ -9,6 +10,7 @@ import { useQueryClient } from 'react-query';
 
 import Button from '@/components/Button';
 import CancelPaymentModal from '@/components/cancelModal';
+import CreateProduct from '@/components/create-product';
 import DirectorDetailsModal from '@/components/director-details-modal';
 import Loader from '@/components/loader';
 import MultiFormWrapper from '@/components/multiFormWrapper';
@@ -30,12 +32,10 @@ import {
   PROMOCODE,
   UPDATE_PROMOCODE,
 } from '@/utils/APIConstant';
+import { CookieNames } from '@/utils/constants';
 import FetchApi from '@/utils/FetchApi';
 import { formatCurrency } from '@/utils/helper';
 import { attachParams } from '@/utils/urlHelper';
-import CreateProduct from '@/components/create-product';
-import { useCookies } from 'react-cookie';
-import { CookieNames } from '@/utils/constants';
 
 const constraintsValidityForm = [
   {
@@ -227,7 +227,7 @@ const StateDataForAddPromocode = {
   autoApply: '',
   constraintsForm: '',
   constraintsTill: '',
-  isVoucher: ''
+  isVoucher: '',
 };
 
 const createAndPromocode = [
@@ -460,7 +460,7 @@ const Promocode = () => {
   const [primaryConstraintsForm, setPrimaryConstraintsForm] = useState([
     { done: false, count: 0, form: CreatePrimaryConstraints },
   ]);
-const [voucherModal, setVoucherModal] = useState(false);
+  const [voucherModal, setVoucherModal] = useState(false);
   const [isPrimaryConstraintsDone, setIsPrimaryConstraintsDone] =
     useState(false);
 
@@ -509,9 +509,9 @@ const [voucherModal, setVoucherModal] = useState(false);
     watch,
     formState: { errors },
   } = useForm({ mode: 'onSubmit' });
-const toggleVoucherModal=()=>{
-  setVoucherModal((preVal) => !preVal);
-}
+  const toggleVoucherModal = () => {
+    setVoucherModal((preVal) => !preVal);
+  };
   const handleInputChange = (value, option) => {
     setInputValues({
       ...inputValues,
@@ -815,7 +815,7 @@ const toggleVoucherModal=()=>{
     isLoading: promoDataLoading,
     isFetching: ispromoDataFetching,
     isError: isErrorpromoData,
-    refetch: refetchPromocodes
+    refetch: refetchPromocodes,
   } = useFetch({
     name: [
       'getLeadTableData',
@@ -1945,7 +1945,6 @@ const toggleVoucherModal=()=>{
     setActionAddButton(newActionForm?.length - 1);
   };
 
-
   const getHubList = () => {
     const entry = Object.entries(getVal).find(
       ([key, value]) => key.startsWith('primaryConstraints') && value === 'hub'
@@ -1966,14 +1965,14 @@ const toggleVoucherModal=()=>{
     isCouponContextAttributeFetching;
   return (
     <>
-      <div className="flex flex-wrap justify-end pr-6">
+      <div className="flex flex-wrap justify-end gap-4 pr-6">
         <Button
           btnName="Create Promocode"
           btnType="primary"
           onClick={toggleModal}
           className="!w-fit !rounded-md !px-4"
         />
-         <Button
+        <Button
           btnName="Create Voucher"
           btnType="primary"
           onClick={toggleVoucherModal}
@@ -2003,11 +2002,11 @@ const toggleVoucherModal=()=>{
       />
       {voucherModal && (
         <CreateProduct
-              setModal={toggleVoucherModal}
-              refetchProductData={refetchPromocodes}
-            />
+          setModal={toggleVoucherModal}
+          refetchProductData={refetchPromocodes}
+        />
       )}
-  
+
       {modal && (
         <DirectorDetailsModal
           onClose={toggleModal}

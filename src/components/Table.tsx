@@ -237,7 +237,7 @@ const Table: FC<TableProps> = ({
       <div className="rounded-b-lg border">
         <div className={`${tableMaxHight} overflow-x-auto overflow-y-scroll`}>
           {loading && (
-            <div className="flex h-[71vh] items-center justify-center">
+            <div className="absolute left-2/4 top-2/4 flex items-center justify-center">
               <Loader />
             </div>
           )}
