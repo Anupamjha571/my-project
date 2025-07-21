@@ -10,9 +10,10 @@ import { useFetch } from '@/hooks/useFetch';
 import Table from '@/components/Table';
 import moment from 'moment';
 import { formatCurrency } from '@/utils/helper';
-const [pageIndex, setPageIndex] = useState(0);
 
 const Vouchers = () => {
+// const [pageIndex, setPageIndex] = useState(0);
+// 
 // const [voucherModal, setVoucherModal] = useState(false);
 // const toggleVoucherModal=()=>{
 //   setVoucherModal((preVal) => !preVal);

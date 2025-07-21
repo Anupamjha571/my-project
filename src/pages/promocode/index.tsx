@@ -1934,8 +1934,7 @@ const toggleVoucherModal=()=>{
 
     setActionAddButton(newActionForm?.length - 1);
   };
-  console.log(actionAddButton);
-  console.log(newActionForm);
+
 
   const getHubList = () => {
     const entry = Object.entries(getVal).find(
@@ -1957,14 +1956,19 @@ const toggleVoucherModal=()=>{
     isCouponContextAttributeFetching;
   return (
     <DashboardLayout>
-      <div className="flex flex-wrap justify-end pr-6">
+      <div className="flex flex-wrap gap-4 justify-end pr-6">
         <Button
           btnName="Create Promocode"
           btnType="primary"
           onClick={toggleModal}
           className="!w-fit !rounded-md !px-4"
         />
-        
+         <Button
+          btnName="Create Voucher"
+          btnType="primary"
+          onClick={toggleVoucherModal}
+          className="!w-fit !rounded-md !px-4"
+        />
       </div>
 
       <Table
