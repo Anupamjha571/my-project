@@ -171,7 +171,7 @@ const Dashboard = () => {
                   <div className="flex items-center justify-between" key={i}>
                     <div className="flex items-center gap-6">
                       <Image
-                        src={ListImages[i]}
+                        src={ele?.logo || ListImages[i] || ListImages[0]}
                         alt="jghcd"
                         className="size-12 xl:size-16"
                       />
