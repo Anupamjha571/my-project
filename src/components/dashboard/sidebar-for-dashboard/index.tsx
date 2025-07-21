@@ -37,7 +37,7 @@ export function DashboardSidebar() {
       {
         title: 'Vouchers',
         icon: CreditCard,
-        href: '/promocode/vouchers/',
+        href: '/vouchers/',
         // hasSubmenu: true,
         // submenuItems: [
         //   { title: 'Create Voucher', href: '/vouchers/create/' },
@@ -47,8 +47,8 @@ export function DashboardSidebar() {
         // ],
       },
       { title: 'Promocode', icon: BarChart3, href: '/promocode/' },
-      { title: 'Order', icon: Settings, href: '/promocode/order/' },
-      { title: 'Product', icon: Gift, href: '/promocode/product/' },
+      { title: 'Order', icon: Settings, href: '/vouchers/orders/' },
+      { title: 'Product', icon: Gift, href: '/vouchers/products/' },
     ].map((item) => ({
       ...item,
       isActive: pathName === item.href,

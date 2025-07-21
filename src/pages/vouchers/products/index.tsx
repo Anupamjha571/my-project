@@ -7,7 +7,8 @@ import Button from '@/components/Button';
 import CreateProduct from '@/components/create-product';
 import Table from '@/components/Table';
 import { useFetch } from '@/hooks/useFetch';
-import DesktopTemplate from '@/templates/DesktopTemplate';
+import DashboardLayout from '@/layouts/DashboardLayout';
+import { TOGGLE_VOUCHER_PROD } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
 // import { SKU_SEARCH, TOGGLE_VOUCHER_PROD } from '@/utils/APICONSTANTS';
 import fetchApi from '@/utils/FetchApi';
@@ -147,7 +148,7 @@ const Products: FC<RequestTable> = () => {
     setCreateModal((preVal) => !preVal);
   };
   return (
-    <DesktopTemplate height={'h-screen'}>
+    <DashboardLayout>
       <div className="h-full border border-solid px-6 py-8">
         <div className="mb-4 flex w-full justify-end">
           <Button
@@ -179,7 +180,7 @@ const Products: FC<RequestTable> = () => {
           totalData={productData?.payload?.content}
         />
       </div>
-    </DesktopTemplate>
+    </DashboardLayout>
   );
 };
 

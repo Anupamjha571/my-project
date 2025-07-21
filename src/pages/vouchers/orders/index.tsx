@@ -10,16 +10,17 @@ import Button from '@/components/Button';
 import Table from '@/components/Table';
 import NewRequest from '@/components/voucher-new-req';
 import { useFetch } from '@/hooks/useFetch';
+import DashboardLayout from '@/layouts/DashboardLayout';
 import DownloadIcon from '@/public/download.svg';
 import SyncSvg from '@/public/sync.svg';
 import { OrderStatus } from '@/types/enums';
-import { CookieNames } from '@/utils/constants';
 import {
   DOWNLOAD_VOUCHER_BY_ID,
   SEARCH_VOUCHER_ORDER,
   SYNC_ORDER,
   SYNC_VOUCHER,
 } from '@/utils/APIConstant';
+import { CookieNames } from '@/utils/constants';
 import FetchApi from '@/utils/FetchApi';
 import type { RequestTable } from '@/utils/interfaceConstants';
 import { attachParams } from '@/utils/urlHelper';
@@ -63,26 +64,26 @@ const Orders: FC<RequestTable> = () => {
     const apiUrl = attachParams(DOWNLOAD_VOUCHER_BY_ID, { id });
 
     try {
-        const response = await FetchApi(
-          apiUrl?.href,
-          'GET',
-          {
-            Authorization: `Bearer ${cookies?.token}`,
-          },
-          // '',
-          // 'csvFile'
-        );
-        const blob = new Blob([response], { type: 'text/csv' });
-        const url = window.URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `voucher${id}.csv`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        window.URL.revokeObjectURL(url);
-      } catch (error: any) {
-        toast.error(error.message || 'Download failed');
+      const response = await FetchApi(
+        apiUrl?.href,
+        'GET',
+        {
+          Authorization: `Bearer ${cookies?.token}`,
+        }
+        // '',
+        // 'csvFile'
+      );
+      const blob = new Blob([response], { type: 'text/csv' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `voucher${id}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.URL.revokeObjectURL(url);
+    } catch (error: any) {
+      toast.error(error.message || 'Download failed');
     } finally {
       setLoader(false);
     }
@@ -218,36 +219,46 @@ const Orders: FC<RequestTable> = () => {
   };
 
   return (
-    // <Main meta={null} heading="Anchor Details">
-    <div className="border-gray-g7 border border-solid px-6 py-8">
-      <div className="flex justify-end gap-4">
-        <Button btnName="Sync" btnType="primary" onClick={onSync} className='!w-fit !px-6'/>
-        <Button btnName="New Order" btnType="primary" onClick={toggleModal} className='!w-fit !px-6' />
-      </div>
-      {showModal && (
-        <div className="fixed inset-0 bg-black-10/50" style={{ zIndex: 999 }}>
-          <NewRequest
-            setModal={toggleModal}
-            refetchOrderData={refetchOrderData}
+    <DashboardLayout>
+      <div className="border-gray-g7 border border-solid px-6 py-8">
+        <div className="flex justify-end gap-4">
+          <Button
+            btnName="Sync"
+            btnType="primary"
+            onClick={onSync}
+            className="!w-fit !px-6"
+          />
+          <Button
+            btnName="New Order"
+            btnType="primary"
+            onClick={toggleModal}
+            className="!w-fit !px-6"
           />
         </div>
-      )}
+        {showModal && (
+          <div className="fixed inset-0 bg-black-10/50" style={{ zIndex: 999 }}>
+            <NewRequest
+              setModal={toggleModal}
+              refetchOrderData={refetchOrderData}
+            />
+          </div>
+        )}
 
-      <Table
-        columns={columnData}
-        data={orderData?.payload?.content || []}
-        setPageIndex={setPageIndex}
-        loading={isOrderDataFetching || orderDataLoading || loader}
-        pageCount={orderData?.payload?.totalPages}
-        totalElements={orderData?.payload?.totalElements}
-        isError={isErrorOrderData}
-        searchHandle={searchHandle}
-        selectedData={enteries}
-        setSelectedData={setEnteries}
-        totalData={orderData?.payload?.content}
-      />
-    </div>
-    // </Main>
+        <Table
+          columns={columnData}
+          data={orderData?.payload?.content || []}
+          setPageIndex={setPageIndex}
+          loading={isOrderDataFetching || orderDataLoading || loader}
+          pageCount={orderData?.payload?.totalPages}
+          totalElements={orderData?.payload?.totalElements}
+          isError={isErrorOrderData}
+          searchHandle={searchHandle}
+          selectedData={enteries}
+          setSelectedData={setEnteries}
+          totalData={orderData?.payload?.content}
+        />
+      </div>
+    </DashboardLayout>
   );
 };
 

@@ -10,15 +10,15 @@ import { useQueryClient } from 'react-query';
 import Button from '@/components/Button';
 import CancelPaymentModal from '@/components/cancelModal';
 import DirectorDetailsModal from '@/components/director-details-modal';
-
+import Loader from '@/components/loader';
 import MultiFormWrapper from '@/components/multiFormWrapper';
-
 import MultiSelect from '@/components/multiSelect';
+import PromocodeDetails from '@/components/PromocodeDetails';
 import Table from '@/components/Table';
 import { useFetch } from '@/hooks/useFetch';
+import DashboardLayout from '@/layouts/DashboardLayout';
 import CrossIcon from '@/public/cross-icon.svg';
 import DeleteLogo from '@/public/deleteBin.svg';
-import DesktopTemplate from '@/templates/DesktopTemplate';
 import {
   CREATE_COUPON,
   DELETE_COUPON,
@@ -34,8 +34,6 @@ import {
 import FetchApi from '@/utils/FetchApi';
 import { formatCurrency } from '@/utils/helper';
 import { attachParams } from '@/utils/urlHelper';
-import PromocodeDetails from '@/components/PromocodeDetails';
-import Loader from '@/components/loader';
 
 const constraintsValidityForm = [
   {
@@ -421,7 +419,8 @@ const filterOptions = [
 const Promocode = () => {
   // const [cookies] = useCookies(CookieNames);
   const cookies = {
-    token:   // Ds temp token
+    // Ds temp token
+    token:
       'eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJMTVNuM21wRThkeUlnRGktVkp0c3JpS3NlV19pSGxxOGFnd0s5aklObDJFIn0.eyJleHAiOjE3ODI5MzA3OTEsImlhdCI6MTc1MTQ4MTE5MSwianRpIjoiYTNkZDk0MjctYjE3NS00YTMzLWI3NGMtY2NlMTEzYTRkZTMzIiwiaXNzIjoiaHR0cHM6Ly9rZXljbG9hay1wcm9kLmtyZWRtaW50LmluL3JlYWxtcy9kc2dyb3VwIiwiYXVkIjoiYWNjb3VudCIsInN1YiI6ImExYjFkYTNhLWUzMzQtNGE5MC05OTg3LTBkOWI3ZGRkNmQwMiIsInR5cCI6IkJlYXJlciIsImF6cCI6ImRzLWNsaWVudCIsInNlc3Npb25fc3RhdGUiOiJiMmU5NWU4OC0xNjFjLTRhZGItODY1Mi1lOTIzODcxNjYyMTEiLCJhY3IiOiIxIiwiYWxsb3dlZC1vcmlnaW5zIjpbIi8qIl0sInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJTVVBFUl9BRE1JTiIsIm9mZmxpbmVfYWNjZXNzIiwiZGVmYXVsdC1yb2xlcy1kc2dyb3VwIiwidW1hX2F1dGhvcml6YXRpb24iXX0sInJlc291cmNlX2FjY2VzcyI6eyJhY2NvdW50Ijp7InJvbGVzIjpbIm1hbmFnZS1hY2NvdW50IiwibWFuYWdlLWFjY291bnQtbGlua3MiLCJ2aWV3LXByb2ZpbGUiXX19LCJzY29wZSI6InByb2ZpbGUgZW1haWwiLCJzaWQiOiJiMmU5NWU4OC0xNjFjLTRhZGItODY1Mi1lOTIzODcxNjYyMTEiLCJlbWFpbF92ZXJpZmllZCI6ZmFsc2UsIm5hbWUiOiJBbWl0IEt1bWFyIiwicHJlZmVycmVkX3VzZXJuYW1lIjoiYW1pdC5rdW1hcjdAZHNncm91cC5jb20iLCJnaXZlbl9uYW1lIjoiQW1pdCBLdW1hciIsImVtYWlsIjoiYW1pdC5rdW1hcjdAZHNncm91cC5jb20ifQ.ZDbC50usPQ3ku2XtQ1IolTkve8ONU6LI1PzJV64oAbM6AKuan0wxyywDATXUPHXcVocDDk_zIb4ncisHoCK6LdmSz5fCevX2Cu8vCMmYwZ17bOHPGfBygnKOOGgGkqwlMdbQ-q_CwGr50d9ZOeLV2DNIDMcYtJ_BP3Om241zyJp6MdyeaadpFgeEXybmYT7EDU7YfgaivXVHQiE_S3fJMuUKDnFC5AhRMRoQDGNcPCf0fywrnGLdQvrpHrXy-ShVw_BTAhTal7y1jVHHwKpUbHoiMb3G_KsnICzleY_AKseZnbqiPF63exEVv65KQcY5emLmrCWB-ZB8_qpTn5Mu1g',
   };
   const [disableAndform, setDisableAndForm] = useState(false);
@@ -1319,7 +1318,7 @@ const Promocode = () => {
     if (e.target.type === 'checkbox') {
       setStateDataForCartConst({
         ...stateDataForCartConst,
-        [e.target.id]: e.target.checked ? true : false,
+        [e.target.id]: !!e.target.checked,
         cartConstAttr: getVal?.cartConstattrId,
       });
     }
@@ -1890,11 +1889,10 @@ const Promocode = () => {
       const updatedNewActionConst = newActionConst.map((item) => ({
         ...item,
         id: `${item.id}_${nextLevel}`,
-        disabled:
+        disabled: !!(
           item?.id?.startsWith('applicable') ||
           item?.id?.startsWith('offerSkuType')
-            ? true
-            : false,
+        ),
       }));
 
       return [
@@ -1917,23 +1915,23 @@ const Promocode = () => {
     setNewActionForm((prevForm) =>
       prevForm.filter((formObj) => formObj.level !== levelToRemove)
     );
-  
+
     setStateSkuActionData((prevData) => {
       const updatedData = { ...prevData };
-  
+
       Object.keys(updatedData).forEach((key) => {
         if (key.endsWith(`_${levelToRemove}`)) {
           delete updatedData[key];
         }
       });
-  
+
       return updatedData;
     });
-  
-    setActionAddButton(newActionForm?.length-1);
+
+    setActionAddButton(newActionForm?.length - 1);
   };
-  console.log(actionAddButton)
-  console.log(newActionForm)
+  console.log(actionAddButton);
+  console.log(newActionForm);
 
   const getHubList = () => {
     const entry = Object.entries(getVal).find(
@@ -1954,13 +1952,13 @@ const Promocode = () => {
     couponContextAttributeLoading ||
     isCouponContextAttributeFetching;
   return (
-    <DesktopTemplate height="h-screen">
+    <DashboardLayout>
       <div className="flex w-full flex-wrap justify-end pr-6">
         <Button
           btnName="Create New Promocode"
           btnType="primary"
           onClick={toggleModal}
-          className="!w-fit !px-6 !rounded-md"
+          className="!w-fit !rounded-md !px-6"
         />
       </div>
 
@@ -1989,7 +1987,7 @@ const Promocode = () => {
         <DirectorDetailsModal
           onClose={toggleModal}
           className={
-            'max-w-[95vw] p-8  sm:w-[95vw] sm:h-[95vh] sm:max-h-[95vh]'
+            'max-w-[95vw] p-8  sm:h-[95vh] sm:max-h-[95vh] sm:w-[95vw]'
           }
         >
           <div className="rounded-t-xl bg-white-0">
@@ -2031,7 +2029,7 @@ const Promocode = () => {
                   <div>
                     <div>
                       <header
-                        className={`mt-8 mb-4 w-full  border-b-2 font-semibold`}
+                        className={`mb-4 mt-8 w-full  border-b-2 font-semibold`}
                       >
                         Primary Constraints
                       </header>
@@ -2065,7 +2063,7 @@ const Promocode = () => {
                                       btnType={'primary'}
                                       type="button"
                                       className={
-                                        '!mt-3 !px-3 !py-2 !rounded-md'
+                                        '!mt-3 !rounded-md !px-3 !py-2'
                                       }
                                       disabled={
                                         isPrimaryConstraintsDone ||
@@ -2119,7 +2117,7 @@ const Promocode = () => {
                                           btnType={'secondary'}
                                           type="button"
                                           className={
-                                            '!mt-[10px] !w-auto !px-3 !py-2 !rounded-md'
+                                            '!mt-[10px] !w-auto !rounded-md !px-3 !py-2'
                                           }
                                           disabled={isPrimaryConstraintsDone}
                                           onClick={() =>
@@ -2171,7 +2169,7 @@ const Promocode = () => {
                       {cartConstraintsAttribute && openCartContraints && (
                         <div className="w-full">
                           <header
-                            className={`mt-5 mb-4 w-full  border-b-2 font-semibold`}
+                            className={`mb-4 mt-5 w-full  border-b-2 font-semibold`}
                           >
                             Secondary Constraints
                           </header>
@@ -2316,16 +2314,14 @@ const Promocode = () => {
                             control={control}
                           />
                           {getVal?.applicable === 'sku' && (
-                            <div className="flex gap-3 col-span-2">
-                              {i === newActionForm?.length-1 && (
+                            <div className="col-span-2 flex gap-3">
+                              {i === newActionForm?.length - 1 && (
                                 <Button
                                   btnName="+"
                                   btnType="primary"
                                   type="button"
-                                  onClick={() =>
-                                    onActionAdd(ele?.level)
-                                  }
-                                  className="!p-2 !mt-3 !rounded-md"
+                                  onClick={() => onActionAdd(ele?.level)}
+                                  className="!mt-3 !rounded-md !p-2"
                                 />
                               )}
                               <Button
@@ -2333,7 +2329,7 @@ const Promocode = () => {
                                 btnType="secondary"
                                 type="button"
                                 onClick={() => onActionRemove(ele?.level)}
-                                className="!p-2 !mt-3 !rounded-md"
+                                className="!mt-3 !rounded-md !p-2"
                               />
                             </div>
                           )}
@@ -2403,12 +2399,12 @@ const Promocode = () => {
         <DirectorDetailsModal
           onClose={toggleEditModal}
           className={
-            'max-w-[95vw] p-8  sm:w-[95vw] sm:h-[95vh] sm:max-h-[95vh]'
+            'max-w-[95vw] p-8  sm:h-[95vh] sm:max-h-[95vh] sm:w-[95vw]'
           }
         >
           <div className="rounded-t-xl bg-white-0">
             {promoLoader && (
-              <div className="flex justify-center items-center h-screen">
+              <div className="flex h-screen items-center justify-center">
                 <Loader />
               </div>
             )}
@@ -2482,7 +2478,7 @@ const Promocode = () => {
                     type="submit"
                     btnName={'Create'}
                     btnType={'primary'}
-                    className="!px-6 !rounded-md"
+                    className="!rounded-md !px-6"
                   />
                 </div>
               </div>
@@ -2505,7 +2501,7 @@ const Promocode = () => {
           setModal={setDeleteModal}
         />
       )}
-    </DesktopTemplate>
+    </DashboardLayout>
   );
 };
 
