@@ -177,7 +177,7 @@ const Dashboard = () => {
                       />
                       <div>
                         <p className="text-base font-medium text-black-c6 xl:text-xl">
-                          {ele?.redeemedBy}
+                          {ele?.customerName || ele?.redeemedBy}
                         </p>
                         <p className="text-sm font-normal text-black-c7 xl:text-base">
                           User bought ₹{' '}
