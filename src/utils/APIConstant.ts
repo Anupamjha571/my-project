@@ -115,19 +115,19 @@ export const CREATE_PROMOCODE = `${OMS_URL}coupon/code`;
 export const UPDATE_PROMOCODE = `${OMS_URL}coupon`;
 
 // vouchers apis
-export const CATEGORIES_SEARCH = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}/voucher/category/search`;
-export const VOUCHER_ORDER = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}/voucher/order`;
-export const DOWNLOAD_VOUCHER = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}/voucher`;
-export const GET_CATEGORY = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}/voucher/subCategories`;
-export const SKU_SEARCH = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}/voucher/search`;
+// export const CATEGORIES_SEARCH = `${OMS_URL}voucher/category/search`;
+export const VOUCHER_ORDER = `${OMS_URL}v2/client/coupon/voucher`;
+// export const DOWNLOAD_VOUCHER = `${OMS_URL}voucher`;
+// export const GET_CATEGORY = `${OMS_URL}voucher/subCategories`;
+// export const SKU_SEARCH = `${OMS_URL}voucher/search`;
 
-export const SEARCH_VOUCHER_ORDER = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}/voucher/order/search`;
-export const DOWNLOAD_VOUCHER_BY_ID = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}/voucher/download`;
-export const TOGGLE_VOUCHER_CAT = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}/voucher/category/toggle`;
-export const TOGGLE_VOUCHER_PROD = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}/voucher/toggle`;
-export const SYNC_VOUCHER = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}/voucher/sync`;
-export const SYNC_ORDER = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}/voucher/order/sync`;
-export const CREATE_VOUCHER_PRODUCT = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}/voucher`;
+export const SEARCH_VOUCHER_ORDER = `${OMS_URL}order/search`;
+export const DOWNLOAD_VOUCHER_BY_ID = `${OMS_URL}v2/client/coupon/voucher`;
+// export const TOGGLE_VOUCHER_CAT = `${OMS_URL}category/toggle`;
+// export const TOGGLE_VOUCHER_PROD = `${OMS_URL}voucher/toggle`;
+// export const SYNC_VOUCHER = `${OMS_URL}voucher/sync`;
+// export const SYNC_ORDER = `${OMS_URL}voucher/order/sync`;
+// export const CREATE_VOUCHER_PRODUCT = `${OMS_URL}voucher`;
 
 export const GET_DASHBOARD_ANALYTICS = `${OMS_URL}dashboard/summary`;
 export const GET_DASHBOARD_TABLE = `${OMS_URL}dashboard/transaction?query=&page=0&size=5`;

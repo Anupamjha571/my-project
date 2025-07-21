@@ -47,16 +47,16 @@ const NewRequest = ({
     if (category?.value) {
       setValue('sku', '');
       const newFrom = [...CreateNewVoucherReq];
-      const targetObj = newFrom?.find((item) => item?.id === 'sku');
-      if (targetObj) {
-        targetObj.params = [
-          { categoryId: category?.value },
-          { status: 'Active' },
-        ];
-        targetObj.url = SKU_SEARCH;
-        targetObj.disabled = false;
-        targetObj.selectedList = data?.map((ele) => ele?.sku?.value);
-      }
+      // const targetObj = newFrom?.find((item) => item?.id === 'sku');
+      // if (targetObj) {
+      //   // targetObj.params = [
+      //   //   { categoryId: category?.value },
+      //   //   { status: 'Active' },
+      //   // ];
+      //   targetObj.url = SKU_SEARCH;
+      //   targetObj.disabled = false;
+      //   targetObj.selectedList = data?.map((ele) => ele?.sku?.value);
+      // }
       setForm(newFrom);
     }
   }, [category?.value]);
@@ -178,12 +178,13 @@ const NewRequest = ({
       setGrandTotal(total);
     }
   }, [data]);
+  console.log(data);
   const onSubmit = async () => {
     setLoader(true);
     console.log(data);
     const body = data?.map((item) => {
       return {
-        sku: item?.sku?.value,
+        sku: item?.sku?.label?.split('|')[1],
         denomination: Number(item?.denomination),
         quantity: Number(item?.quantity),
       };
