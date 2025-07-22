@@ -5,6 +5,8 @@ import Select from 'react-select';
 import { toast } from 'react-hot-toast';
 
 import FetchApi from '@/utils/FetchApi';
+import { useCookies } from 'react-cookie';
+import { CookieNames } from '@/utils/constants';
 
 const MultiSelectWithSearch = ({
   id,
@@ -23,11 +25,9 @@ const MultiSelectWithSearch = ({
   borderRadius = 8,
   borderColor = '#dadcdd',
 }) => {
-  // const [cookies] = useCookies();
+  const [cookies] = useCookies(CookieNames);
   const getVal = getValues();
-  const cookies = {
-    token: 'e19225b7-50e1-46fd-987c-6cb31c53f7b6',
-  };
+  
   const [availableOptions, setAvailableOptions] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [isLoading, setIsLoading] = useState(false);
