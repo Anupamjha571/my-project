@@ -189,7 +189,13 @@ export const Input = ({
             }}
             {...register(id, {
               ...form,
-              validate: (value: string) => {},
+              validate: (val) => {
+                if (id === 'denomination') {
+                  return (
+                    Number(val) % 50 === 0 || 'Should be in the multiple of 50'
+                  );
+                }
+              },
               pattern: {
                 value: regex,
                 message: regexMessage,
@@ -220,6 +226,7 @@ export const Checkbox = ({
   disable,
   onCheckboxChange,
   span,
+  margins,
 }: {
   id: string;
   label: string;
@@ -230,10 +237,11 @@ export const Checkbox = ({
   disable?: boolean;
   onCheckboxChange?: any;
   span: string;
+  margins: string;
 }) => {
   return (
     <div className={`mb-5 ${getColSpanValue(span)}`}>
-      <div className="flex">
+      <div className={`flex ${margins}`}>
         <input
           type="checkbox"
           id={id}

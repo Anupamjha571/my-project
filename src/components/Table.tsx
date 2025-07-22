@@ -60,6 +60,7 @@ interface TableProps {
   paginationClassName?: string;
   handleFilterChange?: any;
   tableMaxHight?: string;
+  autoResetSelectedRows?: boolean;
 }
 
 const Table: FC<TableProps> = ({
@@ -94,6 +95,7 @@ const Table: FC<TableProps> = ({
   paginationClassName,
   headerAlignment,
   tableMaxHight,
+  autoResetSelectedRows,
 }: TableProps) => {
   const router = useRouter();
   const currentDate = new Date();
@@ -117,6 +119,7 @@ const Table: FC<TableProps> = ({
       data,
       manualPagination: true,
       pageCount: controlledPageCount,
+      autoResetSelectedRows: autoResetSelectedRows || false,
     },
     useFilters,
     useSortBy,
@@ -137,12 +140,12 @@ const Table: FC<TableProps> = ({
     }
   }, [manualPage]);
 
-  // useEffect(() => {
-  //   if (router?.isReady && selectedDataId) {
-  //     const newData = selectedFlatRows?.map((row) => row?.original);
-  //     setSelectedDataId([...newData]);
-  //   }
-  // }, [router?.isReady, selectedFlatRows?.length]);
+  useEffect(() => {
+    if (router?.isReady && selectedDataId) {
+      const newData = selectedFlatRows?.map((row) => row?.original);
+      setSelectedDataId([...newData]);
+    }
+  }, [router?.isReady, selectedFlatRows?.length]);
 
   if (isError) {
     return (
@@ -152,13 +155,13 @@ const Table: FC<TableProps> = ({
     );
   }
 
-  // const handleSelectChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-  //   setSelectedData(e.target.value);
-  //   if (manualPage !== 0) {
-  //     setPageIndex(0);
-  //     gotoPage(0);
-  //   }
-  // };
+  const handleSelectChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    setSelectedData(e.target.value);
+    if (manualPage !== 0) {
+      setPageIndex(0);
+      gotoPage(0);
+    }
+  };
 
   // function downloadCSV(downloadData: any[], filename: string) {
   //   const csv = Papa.unparse(downloadData);
