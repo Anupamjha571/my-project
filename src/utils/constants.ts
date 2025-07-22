@@ -1540,6 +1540,7 @@ export const VoucherReqStates = {
   expDate: '',
   denomination: '',
   quantity: '',
+  withPin: '',
   // sku: '',
 };
 

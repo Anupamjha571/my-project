@@ -895,9 +895,11 @@ const Promocode = () => {
     const body = {
       isVoucher: formType === 'voucher',
       description: data?.couponDescription,
-      primaryConstraints: buildConstraintMap(data),
-      mobile:
-        getPrimaryConstraintsMobile(data?.ruleConfig.replace(/,/g, '')) || '',
+      primaryConstraints: {
+        ...buildConstraintMap(data),
+        mobile:
+          getPrimaryConstraintsMobile(data?.ruleConfig.replace(/,/g, '')) || '',
+      },
       schemeConstraints:
         Object.keys(mergedSchemeConstrints)?.length > 0
           ? mergedSchemeConstrints

@@ -16,6 +16,7 @@ import { dateIntoISO } from '@/utils/helper';
 import Button from '../Button';
 import CommonModal from '../commonModal';
 import FormWrapper from '../formWrapper';
+import IndeterminateCheckbox from '../indeterminateCheckbox';
 import Table from '../Table';
 
 interface Param {
@@ -35,6 +36,7 @@ const NewRequest = ({
   const [formData, setFormData] = useState(VoucherReqStates);
   const [loader, setLoader] = useState(false);
   const [grandTotal, setGrandTotal] = useState(0);
+  const [selectedRowsId, setSelectedRowsId] = useState([]);
   const {
     register,
     handleSubmit,
@@ -67,32 +69,34 @@ const NewRequest = ({
       setForm(newFrom);
     }
   }, [category?.value]);
-  const handleFormChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData({ ...formData, [e.target.id]: e.target.value });
-  };
+  // console.log(getValues())
+  // const handleFormChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  //   console.log(e.target);
+  //   setFormData({ ...formData, [e.target.id]: e.target.value });
+  // };
   useEffect(() => {
     if (Object.keys(formData).length > 0) {
       Object.entries(formData).forEach(([name, value]: any) =>
         setValue(name, value)
       );
     }
-  }, [formData]);
+  }, []);
 
   const onAdd = () => {
     setData([
       ...data,
       {
-        ...formData,
-        ...{
-          category: {
-            label: getValues()?.category?.label,
-            value: getValues()?.category?.value,
-          },
-        },
+        // ...formData,
+        // ...{
+        //   category: {
+        //     label: getValues()?.category?.label,
+        //     value: getValues()?.category?.value,
+        //   },
+        // },
         ...{
           sku: {
             label: getValues()?.sku?.label,
-            value: getValues()?.sku?.sku,
+            value: getValues()?.sku?.id,
           },
         },
         denomination: getValues()?.denomination,
@@ -118,6 +122,22 @@ const NewRequest = ({
   // table
   const columnData = useMemo(
     () => [
+      {
+        accessor: 'selection',
+        Header: ({ getToggleAllRowsSelectedProps }) => (
+          <div className="flex items-center gap-1 text-xs">
+            <IndeterminateCheckbox {...getToggleAllRowsSelectedProps()} />
+            <label htmlFor="withPin">With pin</label>
+          </div>
+        ),
+
+        Cell: ({ row, value }) => (
+          <div className="flex items-center gap-1 text-xs">
+            <IndeterminateCheckbox {...row.getToggleRowSelectedProps()} />
+            <label htmlFor="withPin">With pin</label>
+          </div>
+        ),
+      },
       {
         Header: 'Exp. Date',
         accessor: 'date',
@@ -197,10 +217,11 @@ const NewRequest = ({
     setLoader(true);
     const body = data?.map((item) => {
       return {
-        sku: item?.sku?.label,
+        sku: item?.sku?.value,
         denomination: Number(item?.denomination),
         quantity: Number(item?.quantity),
         expiryDate: dateIntoISO(item?.date),
+        withPin: !!selectedRowsId?.map((ele) => ele?.id).includes(item?.id),
       };
     });
     try {
@@ -226,7 +247,6 @@ const NewRequest = ({
       setLoader(false);
     }
   };
-  console.log(getValues())
   return (
     <CommonModal
       setModal={setModal}
@@ -248,7 +268,7 @@ const NewRequest = ({
             form={form}
             watch={watch}
             stateData={formData}
-            onChange={handleFormChange}
+            // onChange={handleFormChange}
             register={register}
             errors={errors}
             setValue={setValue}
@@ -277,6 +297,10 @@ const NewRequest = ({
           hideSearch={true}
           hide={true}
           hideDownload={true}
+          setSelectedRowsId={setSelectedRowsId}
+          setSelectedDataId={setSelectedRowsId}
+          selectedDataId={selectedRowsId}
+          autoResetSelectedRows={false}
         />
       )}
       <div className="mt-8 flex justify-end">
