@@ -230,6 +230,7 @@ const NewRequest = ({
         'POST',
         {
           Authorization: `Bearer ${cookies?.token}`,
+          orgId: cookies?.orgId || '',
         },
         body
       );
