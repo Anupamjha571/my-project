@@ -182,7 +182,7 @@ const Orders: FC<RequestTable> = () => {
             }
             alt="DownloadIcon"
             className={`size-10 cursor-pointer rounded-md border border-gray-300 p-2 hover:border-gray-0 ${
-              row?.original?.status === OrderStatus.failed && 'hidden'
+              row?.original?.status !== OrderStatus.complete && 'hidden'
             }`}
             onClick={() => {
               if (row.original.status === OrderStatus.complete) {
