@@ -1,17 +1,22 @@
+import moment from 'moment';
 import { useEffect, useMemo, useState } from 'react';
+import { useCookies } from 'react-cookie';
 import { useForm } from 'react-hook-form';
-import { CookieNames, CreateNewVoucherReq, VoucherReqStates } from '@/utils/constants';
+import toast from 'react-hot-toast';
 
 import { VOUCHER_ORDER } from '@/utils/APIConstant';
+import {
+  CookieNames,
+  CreateNewVoucherReq,
+  VoucherReqStates,
+} from '@/utils/constants';
+import FetchApi from '@/utils/FetchApi';
+import { dateIntoISO } from '@/utils/helper';
+
 import Button from '../Button';
 import CommonModal from '../commonModal';
 import FormWrapper from '../formWrapper';
 import Table from '../Table';
-import FetchApi from '@/utils/FetchApi';
-import toast from 'react-hot-toast';
-import { useCookies } from 'react-cookie';
-import moment from 'moment';
-import { dateIntoISO } from '@/utils/helper';
 
 interface Param {
   categoryId: string;
@@ -120,15 +125,15 @@ const NewRequest = ({
           <div className="whitespace-nowrap">{value ?? '---'}</div>
         ),
       },
-      {
-        Header: 'Category',
-        accessor: 'category',
-        Cell: ({ value }: any) => (
-          <div className="w-44 truncate whitespace-nowrap">
-            {value?.label || '---'}
-          </div>
-        ),
-      },
+      // {
+      //   Header: 'Category',
+      //   accessor: 'category',
+      //   Cell: ({ value }: any) => (
+      //     <div className="w-44 truncate whitespace-nowrap">
+      //       {value?.label || '---'}
+      //     </div>
+      //   ),
+      // },
       {
         Header: 'SKU',
         accessor: 'sku',
@@ -192,7 +197,7 @@ const NewRequest = ({
     setLoader(true);
     const body = data?.map((item) => {
       return {
-        sku: item?.sku?.label?.split('|')[1],
+        sku: item?.sku?.label,
         denomination: Number(item?.denomination),
         quantity: Number(item?.quantity),
         expiryDate: dateIntoISO(item?.date),
@@ -221,12 +226,13 @@ const NewRequest = ({
       setLoader(false);
     }
   };
+  console.log(getValues())
   return (
     <CommonModal
       setModal={setModal}
       heading="New Order"
-      width="96%"
-      height="max-h-[99%] h-full"
+      width="74%"
+      height="max-h-[90%] h-full !p-6"
       loader={loader}
     >
       <form
@@ -237,30 +243,28 @@ const NewRequest = ({
           }
         }}
       >
-        <div className="flex gap-x-6 mt-4">
+        <div className="mt-4 flex justify-between">
+          <FormWrapper
+            form={form}
+            watch={watch}
+            stateData={formData}
+            onChange={handleFormChange}
+            register={register}
+            errors={errors}
+            setValue={setValue}
+            control={control}
+            trigger={trigger}
+            hidebtn={true}
+            getValues={getValues}
+            wrapperCols={'grid-cols-5'}
+          />
 
-            <FormWrapper
-              form={form}
-              watch={watch}
-              stateData={formData}
-              onChange={handleFormChange}
-              register={register}
-              errors={errors}
-              setValue={setValue}
-              control={control}
-              trigger={trigger}
-              hidebtn={true}
-              getValues={getValues}
-              wrapperCols={'grid-cols-7'}
-            />
-
-
-          <div className="col-span-2">
+          <div className="">
             <Button
               btnName={'Add'}
               btnType={'primary'}
               type="submit"
-              className="rounded-lg !py-[10px]"
+              className="rounded-lg !py-[10px] px-6"
             />
           </div>
         </div>
@@ -275,20 +279,20 @@ const NewRequest = ({
           hideDownload={true}
         />
       )}
-      <div className="flex justify-end ">
+      <div className="mt-8 flex justify-end">
         <div className="mb-6 flex gap-2 rounded-md bg-green-50 px-24 py-4 text-center font-semibold text-green-600">
           <h1>Grand total:</h1>
           <h2>{grandTotal}</h2>
         </div>
       </div>
       {data?.length > 0 && (
-        <div className="flex w-full justify-end mt-8">
+        <div className="mt-8 flex w-full justify-end">
           <Button
             btnName="Submit"
             btnType="primary"
             type="button"
             onClick={() => onSubmit()}
-            className="rounded-lg px-10 !w-fit"
+            className="!w-fit rounded-lg px-10"
           />
         </div>
       )}

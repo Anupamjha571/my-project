@@ -6,10 +6,7 @@ import SecureSvg from '@/public/secure2.svg';
 import TotalVouchersSvg from '@/public/total-vouchers.svg';
 import RedeemerVoucherSvg from '@/public/vocher-redeemers.svg';
 
-import {
-  CATEGORIES_SEARCH,
-  GET_CART_CONSTRAINTS_ATTRIBUTES,
-} from './APIConstant';
+import { PROMOCODE } from './APIConstant';
 
 export const CookieNames = [
   'pageId',
@@ -1463,26 +1460,27 @@ export const AnalyticsCardImage = [
 ];
 
 export const CreateNewVoucherReq = [
+  // {
+  //   label: '',
+  //   inputType: 'asyncSelect',
+  //   id: 'category',
+  //   labelKey: ['name', 'id'],
+  //   url: GET_CART_CONSTRAINTS_ATTRIBUTES,
+  //   params: [{ status: 'Active' }],
+  //   apiFor: 'cartConstraintsCategory',
+  //   placeholder: 'Select category...',
+  //   margin: 'mb-6',
+  //   form: {
+  //     required: 'Category is required',
+  //   },
+  // },
   {
     label: '',
     inputType: 'asyncSelect',
-    id: 'category',
-    labelKey: ['name', 'id'],
-    url: GET_CART_CONSTRAINTS_ATTRIBUTES,
-    params: [{ status: 'Active' }],
-    apiFor: 'cartConstraintsCategory',
-    placeholder: 'Select category...',
-    margin: 'mb-6',
-    form: {
-      required: 'Category is required',
-    },
-  },
-  {
-    label: '',
-    inputType: 'asyncSelect',
-    url: GET_CART_CONSTRAINTS_ATTRIBUTES,
+    url: PROMOCODE,
+    params: [{ isVoucher: true }],
     id: 'sku',
-    apiFor: 'cartConstraints',
+    // apiFor: 'cartConstraints',
     labelKey: ['name', 'id', 'sku'],
     placeholder: 'Select SKU...',
     margin: 'mb-6',
@@ -1835,14 +1833,20 @@ export const indianStates = [
   { label: 'Uttar Pradesh', value: 'Uttar Pradesh' },
   { label: 'Uttarakhand', value: 'Uttarakhand' },
   { label: 'West Bengal', value: 'West Bengal' },
-  { label: 'Andaman and Nicobar Islands', value: 'Andaman and Nicobar Islands' },
+  {
+    label: 'Andaman and Nicobar Islands',
+    value: 'Andaman and Nicobar Islands',
+  },
   { label: 'Chandigarh', value: 'Chandigarh' },
-  { label: 'Dadra and Nagar Haveli and Daman and Diu', value: 'Dadra and Nagar Haveli and Daman and Diu' },
+  {
+    label: 'Dadra and Nagar Haveli and Daman and Diu',
+    value: 'Dadra and Nagar Haveli and Daman and Diu',
+  },
   { label: 'Delhi', value: 'Delhi' },
   { label: 'Jammu and Kashmir', value: 'Jammu and Kashmir' },
   { label: 'Ladakh', value: 'Ladakh' },
   { label: 'Lakshadweep', value: 'Lakshadweep' },
-  { label: 'Puducherry', value: 'Puducherry' }
+  { label: 'Puducherry', value: 'Puducherry' },
 ];
 export const indianCities = [
   { label: 'Mumbai', value: 'Mumbai' },
@@ -1865,5 +1869,5 @@ export const indianCities = [
   { label: 'Vadodara', value: 'Vadodara' },
   { label: 'Ludhiana', value: 'Ludhiana' },
   { label: 'Agra', value: 'Agra' },
-  { label: 'Nashik', value: 'Nashik' }
+  { label: 'Nashik', value: 'Nashik' },
 ];
