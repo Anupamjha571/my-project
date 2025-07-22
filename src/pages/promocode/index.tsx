@@ -1,13 +1,14 @@
 /* eslint-disable no-nested-ternary */
 import moment from 'moment';
 import Image from 'next/image';
+import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
 // import { useCookies } from 'react-cookie';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-hot-toast';
 import { useQueryClient } from 'react-query';
-import { useRouter } from 'next/router';
+
 import Button from '@/components/Button';
 import CancelPaymentModal from '@/components/cancelModal';
 import DirectorDetailsModal from '@/components/director-details-modal';
@@ -294,10 +295,10 @@ const newActionConst = [
       //   label: 'Item',
       //   value: 'item',
       // },
-      // {
-      //   label: 'Free SKU',
-      //   value: 'freeSku',
-      // },
+      {
+        label: 'Free SKU',
+        value: 'freeSku',
+      },
     ],
   },
   {
@@ -685,7 +686,7 @@ const Promocode = () => {
     },
     {
       Header: 'Enabled',
-      accessor: 'isEnabled',
+      accessor: 'enabled',
       Cell: ({ value }: any) => (
         <div className={`whitespace-nowrap`}>{value ? 'True' : 'False'}</div>
       ),
@@ -697,17 +698,17 @@ const Promocode = () => {
         return (
           <div className={`flex justify-between gap-2`}>
             <div
-              data-tip={`${row?.original?.isEnabled && 'Delete'}`}
-              className={`${row?.original?.isEnabled && 'tooltip'} `}
+              data-tip={`${row?.original?.enabled && 'Delete'}`}
+              className={`${row?.original?.enabled && 'tooltip'} `}
             >
               <Image
                 src={DeleteLogo}
                 alt="DeleteLogo"
                 className={
-                  row?.original?.isEnabled ? 'cursor-pointer' : ' opacity-50'
+                  row?.original?.enabled ? 'cursor-pointer' : ' opacity-50'
                 }
                 onClick={() => {
-                  if (!row?.original?.isEnabled) return;
+                  if (!row?.original?.enabled) return;
                   setDeleteModal(true);
                   setFeidlId(row.original.id);
                 }}
@@ -813,6 +814,7 @@ const Promocode = () => {
       page,
       query,
       paged: true,
+      isVoucher: router?.pathname === '/vouchers',
       // isScheme: selectedFilter,
     });
     const resData = await FetchApi(leadUrl?.href, 'GET', {
@@ -835,6 +837,7 @@ const Promocode = () => {
       searchQuery,
       enteries,
       selectedFilter,
+      router?.pathname,
     ],
     fn: () => fetchData(enteries, pageIndex, searchQuery),
   });
@@ -2441,7 +2444,7 @@ const Promocode = () => {
                 </div>
               </div>
               <div className="flex justify-end">
-                <div className="mt-6 w-[20%]">
+                <div className="mt-6 w-1/5">
                   <Button
                     disabled={!showAction}
                     type="submit"
