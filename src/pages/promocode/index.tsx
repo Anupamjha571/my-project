@@ -868,24 +868,39 @@ const Promocode = () => {
       return acc;
     }, {});
   };
+  function extractSchemeConstraints(data) {
+    const schemeConstraintsObj = {};
+    Object.keys(data).forEach((key) => {
+      if (key.startsWith('andAttribute')) {
+        const index = key?.replace('andAttribute', '');
+        const correspondingValueKey = `andValue${index}`;
+        if (data[correspondingValueKey]) {
+          schemeConstraintsObj[data[key]] = Number(data[correspondingValueKey]);
+        }
+      }
+    });
+
+    return schemeConstraintsObj;
+  }
   const onFormSubmit = async (data) => {
+    const schemeConstObj1 = extractSchemeConstraints(data);
     const schemeConstDatesObj = {
       fromDate: data?.constraintsForm,
       toDate: data?.constraintsTill,
     };
+    const mergedSchemeConstrints = {
+      ...schemeConstObj1,
+      ...schemeConstDatesObj,
+    };
     const body = {
-      // offerSkuType: '',
-      // discType: '',
-      // discVal: '',
-      // applicable: '',
       isVoucher: formType === 'voucher',
       description: data?.couponDescription,
       primaryConstraints: buildConstraintMap(data),
       mobile:
         getPrimaryConstraintsMobile(data?.ruleConfig.replace(/,/g, '')) || '',
       schemeConstraints:
-        Object.keys(schemeConstDatesObj)?.length > 0
-          ? schemeConstDatesObj
+        Object.keys(mergedSchemeConstrints)?.length > 0
+          ? mergedSchemeConstrints
           : null,
 
       cartConstraints: {
@@ -902,7 +917,7 @@ const Promocode = () => {
         ),
       },
 
-      discount: data?.discVal && Number(data?.discVal),
+      discount: data?.discVal ? Number(data?.discVal) : null,
       autoApply: data?.autoApply === 'true',
       freeSkus: inputValues,
       discountType: data?.discType && data?.discVal ? data?.discType : null,
@@ -2117,7 +2132,7 @@ const Promocode = () => {
                                   setSelectedCities={setSelectedCities}
                                 />
                                 <div className="col-span-1 flex items-center gap-2">
-                                  {primaryConstraintsForm.length - 1 === i && (
+                                  {/* {primaryConstraintsForm.length - 1 === i && (
                                     <Button
                                       btnName={'+'}
                                       btnType={'primary'}
@@ -2169,7 +2184,7 @@ const Promocode = () => {
                                         setPrimaryCount(primaryCount + 1);
                                       }}
                                     />
-                                  )}
+                                  )} */}
 
                                   {primaryConstraintsForm.length - 1 === i &&
                                     primaryConstraintsForm.length !== 1 && (
