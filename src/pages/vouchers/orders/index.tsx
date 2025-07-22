@@ -11,7 +11,6 @@ import Table from '@/components/Table';
 import NewRequest from '@/components/voucher-new-req';
 import { useFetch } from '@/hooks/useFetch';
 import DownloadIcon from '@/public/download.svg';
-import SyncSvg from '@/public/sync.svg';
 import { OrderStatus } from '@/types/enums';
 import {
   DOWNLOAD_VOUCHER_BY_ID,
@@ -41,7 +40,7 @@ const Orders: FC<RequestTable> = () => {
       });
       const resData = await FetchApi(anchorUrl?.href, 'GET', {
         Authorization: `Bearer ${cookies?.token}`,
-         orgId: cookies?.orgId || ""
+        orgId: cookies?.orgId || '',
       });
       return resData;
     },
@@ -59,9 +58,12 @@ const Orders: FC<RequestTable> = () => {
     fn: () => fetchData(enteries, pageIndex, searchQuery),
   });
 
-  const downloadData = async (id: string) => {
+  const downloadData = async (txnId: string) => {
     setLoader(true);
-    const apiUrl = attachParams(DOWNLOAD_VOUCHER_BY_ID, { id });
+    const apiUrl = attachParams(DOWNLOAD_VOUCHER_BY_ID, {
+      txnId,
+      format: 'csv',
+    });
 
     try {
       const response = await FetchApi(
@@ -69,7 +71,7 @@ const Orders: FC<RequestTable> = () => {
         'GET',
         {
           Authorization: `Bearer ${cookies?.token}`,
-           orgId: cookies?.orgId || ""
+          orgId: cookies?.orgId || '',
         },
         '',
         'csvFile'
@@ -78,7 +80,7 @@ const Orders: FC<RequestTable> = () => {
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `voucher${id}.csv`;
+      a.download = `voucher${txnId}.csv`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -170,15 +172,12 @@ const Orders: FC<RequestTable> = () => {
         Cell: ({ row }: any) => (
           <Image
             src={
-              row?.original?.status === OrderStatus.complete
-                ? DownloadIcon: ''
-                // : SyncSvg
+              row?.original?.status === OrderStatus.complete ? DownloadIcon : ''
+              // : SyncSvg
             }
             title={
-              row?.original?.status === OrderStatus.complete
-                ? 'Download'
-                : ''
-                // : 'sync'
+              row?.original?.status === OrderStatus.complete ? 'Download' : ''
+              // : 'sync'
             }
             alt="DownloadIcon"
             className={`size-10 cursor-pointer rounded-md border border-gray-300 p-2 hover:border-gray-0 ${
@@ -186,8 +185,8 @@ const Orders: FC<RequestTable> = () => {
             }`}
             onClick={() => {
               if (row.original.status === OrderStatus.complete) {
-                downloadData(row?.original?.id);
-              } 
+                downloadData(row?.original?.txnId);
+              }
               // else {
               //   syncOrder(row?.original?.id);
               // }
