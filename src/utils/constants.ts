@@ -6,7 +6,7 @@ import SecureSvg from '@/public/secure2.svg';
 import TotalVouchersSvg from '@/public/total-vouchers.svg';
 import RedeemerVoucherSvg from '@/public/vocher-redeemers.svg';
 
-import { PROMOCODE } from './APIConstant';
+import { GET_CART_CONSTRAINTS_ATTRIBUTES, PROMOCODE } from './APIConstant';
 
 export const CookieNames = [
   'pageId',
@@ -1871,4 +1871,409 @@ export const indianCities = [
   { label: 'Ludhiana', value: 'Ludhiana' },
   { label: 'Agra', value: 'Agra' },
   { label: 'Nashik', value: 'Nashik' },
+];
+
+// promocodes consts
+export const constraintsValidityForm = [
+  {
+    label: 'From Date',
+    type: 'date',
+    min: 'true',
+    id: 'constraintsForm',
+    placeholder: '',
+  },
+  {
+    label: 'To Date',
+    type: 'date',
+    id: 'constraintsTill',
+    placeholder: '',
+  },
+];
+export const createPromoCode = [
+  // {
+  //   label: 'Type',
+  //   inputType: 'select',
+  //   id: 'promocodeTypeCopy',
+  //   placeholder: 'Select type...',
+  //   disabled: true,
+  //   selectProps: [
+  //     { label: 'COUPON', value: 'COUPON' },
+  //     { label: 'VOUCHER', value: 'VOUCHER' },
+  //   ],
+  //   form: {
+  //     required: 'Type is required',
+  //   },
+  // },
+  {
+    label: 'Valid from',
+    type: 'date',
+    id: 'validFrom',
+    min: true,
+    form: {
+      required: 'Valid from is required',
+    },
+  },
+  {
+    label: 'Valid till',
+    type: 'date',
+    id: 'validTill',
+    form: {
+      required: 'Valid till is required',
+    },
+  },
+  {
+    label: 'Maximum uses',
+    type: 'number',
+    id: 'maxUses',
+    placeholder: 'Enter...',
+    form: {
+      required: 'Maximum uses are required',
+    },
+  },
+
+  {
+    label: 'Auto apply',
+    inputType: 'select',
+    id: 'autoApply',
+    placeholder: 'Select Yes or No...',
+    selectProps: [
+      { label: 'Yes', value: true },
+      { label: 'No', value: false },
+    ],
+    form: {
+      required: "Please select 'Yes' or 'No'",
+    },
+  },
+  {
+    label: 'Description',
+    type: 'textarea',
+    id: 'couponDescription',
+    span: 'three',
+    className: '!max-h-fit !min-h-fit',
+    placeholder: 'Enter description...',
+    form: {
+      required: 'Description is required',
+    },
+  },
+];
+export const CopyPromoCodeForm = [
+  {
+    label: 'Promocode Type',
+    inputType: 'select',
+    id: 'promocodeTypeCopy',
+    placeholder: 'select promocode type...',
+    disabled: true,
+    selectProps: [
+      { label: 'COUPON', value: 'COUPON' },
+      { label: 'SCHEME', value: 'SCHEME' },
+    ],
+    form: {
+      required: 'Promocode type is required',
+    },
+  },
+  {
+    label: 'Valid from',
+    type: 'date',
+    id: 'validFromCopy',
+    min: true,
+    form: {
+      required: 'Valid from is required',
+    },
+  },
+  {
+    label: 'Valid till',
+    type: 'date',
+    id: 'validTillCopy',
+    form: {
+      required: 'Valid till is required',
+    },
+  },
+  {
+    label: 'Maximum uses',
+    type: 'number',
+    id: 'maxUsesCopy',
+    placeholder: 'Enter...',
+    form: {
+      required: 'Maximum uses are required',
+    },
+  },
+
+  {
+    label: 'Auto apply',
+    inputType: 'select',
+    id: 'autoApplyCopy',
+    placeholder: 'Select Yes or No...',
+    selectProps: [
+      { label: 'Yes', value: true },
+      { label: 'No', value: false },
+    ],
+    form: {
+      required: "Please select 'Yes' or 'No'",
+    },
+  },
+  {
+    label: 'Description',
+    type: 'text',
+    id: 'couponDescriptionCopy',
+    placeholder: 'Enter description...',
+    form: {
+      required: 'Description is required',
+    },
+  },
+];
+export const CopyRuleConfig = [
+  {
+    label: 'Condition',
+    type: 'textarea',
+    disabled: true,
+    span: 'two',
+    id: 'conditionCopy',
+    placeholder: 'Condition...',
+  },
+  {
+    label: 'Action',
+    type: 'textarea',
+    disabled: true,
+    span: 'two',
+    id: 'actionCopy',
+    placeholder: 'Action...',
+  },
+];
+export const StateDataForCopyPromocode = {
+  couponDescriptionCopy: '',
+  promocodeTypeCopy: '',
+  validFromCopy: '',
+  validTillCopy: '',
+  maxUsesCopy: '',
+  autoApplyCopy: '',
+  constraintsFormCopy: '',
+  constraintsTillCopy: '',
+  conditionCopy: '',
+  actionCopy: '',
+};
+
+export const StateDataForAddPromocode = {
+  couponDescription: '',
+  context: '',
+  attribute: '',
+  operator: '',
+  value: '',
+  validFrom: '',
+  validTill: '',
+  maxUses: '',
+  autoApply: '',
+  constraintsForm: '',
+  constraintsTill: '',
+  isVoucher: '',
+};
+
+export const createAndPromocode = [
+  {
+    label: 'Context',
+    inputType: 'select',
+    id: 'andContext',
+    placeholder: 'Select...',
+    selectProps: [],
+  },
+  {
+    label: 'Attribute',
+    inputType: 'select',
+    id: 'andAttribute',
+    disabelFields: ['andContext'],
+    validateFeild: ['andContext'],
+    placeholder: 'select...',
+    selectProps: [],
+  },
+  {
+    label: 'Operator',
+    inputType: 'select',
+    id: 'andOperator',
+    validateFeild: ['andAttribute'],
+    disabelFields: ['andAttribute'],
+    placeholder: 'select...',
+    selectProps: [
+      { label: 'Equal to', value: '==' },
+      { label: 'Greater than', value: '>' },
+      { label: 'Greater than equal', value: '>=' },
+    ],
+  },
+  {
+    label: 'Value',
+    type: 'text',
+    id: 'andValue',
+    disabelFields: ['andOperator'],
+    validateValueFeild: ['andOperator'],
+    placeholder: 'Enter Value',
+  },
+];
+
+export const StateDataForAnd = {
+  andContext: '',
+  andAttribute: '',
+  andOperator: '',
+  andValue: '',
+};
+export const simpleRuleState = {
+  ruleConfig: '',
+};
+export const newActionConst = [
+  {
+    label: 'Offer type',
+    id: 'offerSkuType',
+    form: [{ required: 'Required!' }],
+    inputType: 'select',
+    placeholder: 'Select Type...',
+    selectProps: [
+      {
+        label: 'Cart',
+        value: 'cart',
+      },
+      // {
+      //   label: 'Item',
+      //   value: 'item',
+      // },
+      {
+        label: 'Free SKU',
+        value: 'freeSku',
+      },
+    ],
+  },
+  {
+    // item case
+    label: 'Applicable to',
+    id: 'applicable',
+    inputType: 'select',
+    placeholder: 'select...',
+    selectProps: [
+      {
+        label: 'All',
+        value: 'all',
+      },
+      {
+        label: 'SKU',
+        value: 'sku',
+      },
+    ],
+  },
+  {
+    // item case
+    label: 'Select SKU',
+    id: 'actionSku',
+    url: GET_CART_CONSTRAINTS_ATTRIBUTES,
+    inputType: 'asyncSelect',
+    apiFor: 'cartConstraints',
+    placeholder: 'select...',
+  },
+  {
+    label: 'Discount type',
+    id: 'discType',
+    inputType: 'select',
+    form: [{ required: 'Required!' }],
+    placeholder: 'Select...',
+    selectProps: [
+      {
+        label: 'Percent',
+        value: 'PERCENT',
+      },
+      {
+        label: 'Value',
+        value: 'VALUE',
+      },
+    ],
+  },
+  {
+    label: 'Value',
+    id: 'discVal',
+    inputType: 'number',
+    form: [{ required: 'Required!' }],
+    placeholder: 'Enter...',
+  },
+];
+export const stateSkuAction = {
+  offerSkuType: '',
+  discType: '',
+  discVal: '',
+  applicable: '',
+  skuHashMap: {},
+};
+
+export const CreatePrimaryConstraints = [
+  {
+    label: 'Primary Constraints',
+    id: 'primaryConstraints',
+    inputType: 'select',
+    placeholder: 'Select...',
+    selectProps: [],
+  },
+  {
+    label: 'Primary Constraints Attributes',
+    id: 'primaryConstAttr',
+    // inputType: 'multiSelectWithSearch',
+    topLabel: true,
+    inputType: 'stateAutoComplete',
+    borderColor: '#70747b',
+    borderRadius: 5,
+    // className: '!w-full !mb-2',
+    span: 'col-span-4',
+    disabled: true,
+    // minHeight: 28,
+    selectProps: [],
+    placeholder: 'Search...',
+  },
+];
+export const CreateCartConstraints = [
+  {
+    label: 'Cart Constraints',
+    id: 'cartConstraints',
+    inputType: 'select',
+    placeholder: 'Select...',
+    selectProps: [],
+  },
+  {
+    label: 'Cart Constraints Attributes',
+    id: 'cartConstAttr',
+    inputType: 'multiSelectWithSearch',
+    span: 'col-span-3',
+    topLabel: true,
+    borderColor: '#70747b',
+    borderRadius: 5,
+    // className: '!w-full !mb-2',
+    // minHeight: 28,
+    selectProps: [],
+    placeholder: 'Select...',
+  },
+  // {
+  //   label: 'All included',
+  //   type: 'checkbox',
+  //   className: 'flex items-center',
+  //   id: 'isCartConstAttr',
+  // },
+];
+export const PrimaryConstStateData = {
+  primaryConstraints: '',
+  primaryConstAttr: '',
+};
+export const CartConstStateData = {
+  cartConstraints: '',
+  isCartConstAttr: false,
+  cartConstAttr: '',
+};
+
+export const filterOptions = [
+  {
+    label: 'Promocode Type',
+    value: '',
+  },
+  {
+    label: 'All',
+    value: ' ',
+  },
+  {
+    label: 'Scheme',
+    value: true,
+  },
+  {
+    label: 'Coupon',
+    value: false,
+  },
 ];
