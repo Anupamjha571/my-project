@@ -7,7 +7,6 @@ import { useCookies } from 'react-cookie';
 // import { useCookies } from 'react-cookie';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-hot-toast';
-import { useQueryClient } from 'react-query';
 
 import Button from '@/components/Button';
 import CancelPaymentModal from '@/components/cancelModal';
@@ -32,413 +31,29 @@ import {
   PROMOCODE,
   UPDATE_PROMOCODE,
 } from '@/utils/APIConstant';
-import { CookieNames, indianCities, indianStates } from '@/utils/constants';
+import {
+  CartConstStateData,
+  constraintsValidityForm,
+  CookieNames,
+  CopyPromoCodeForm,
+  CopyRuleConfig,
+  createAndPromocode,
+  CreateCartConstraints,
+  CreatePrimaryConstraints,
+  createPromoCode,
+  filterOptions,
+  newActionConst,
+  PrimaryConstStateData,
+  simpleRuleState,
+  StateDataForAddPromocode,
+  StateDataForAnd,
+  StateDataForCopyPromocode,
+  stateSkuAction,
+} from '@/utils/constants';
 import FetchApi from '@/utils/FetchApi';
 import { formatCurrency } from '@/utils/helper';
 import { attachParams } from '@/utils/urlHelper';
 
-const constraintsValidityForm = [
-  {
-    label: 'From Date',
-    type: 'date',
-    min: 'true',
-    id: 'constraintsForm',
-    placeholder: '',
-  },
-  {
-    label: 'To Date',
-    type: 'date',
-    id: 'constraintsTill',
-    placeholder: '',
-  },
-];
-const createPromoCode = [
-  // {
-  //   label: 'Type',
-  //   inputType: 'select',
-  //   id: 'promocodeTypeCopy',
-  //   placeholder: 'Select type...',
-  //   disabled: true,
-  //   selectProps: [
-  //     { label: 'COUPON', value: 'COUPON' },
-  //     { label: 'VOUCHER', value: 'VOUCHER' },
-  //   ],
-  //   form: {
-  //     required: 'Type is required',
-  //   },
-  // },
-  {
-    label: 'Valid from',
-    type: 'date',
-    id: 'validFrom',
-    min: true,
-    form: {
-      required: 'Valid from is required',
-    },
-  },
-  {
-    label: 'Valid till',
-    type: 'date',
-    id: 'validTill',
-    form: {
-      required: 'Valid till is required',
-    },
-  },
-  {
-    label: 'Maximum uses',
-    type: 'number',
-    id: 'maxUses',
-    placeholder: 'Enter...',
-    form: {
-      required: 'Maximum uses are required',
-    },
-  },
-
-  {
-    label: 'Auto apply',
-    inputType: 'select',
-    id: 'autoApply',
-    placeholder: 'Select Yes or No...',
-    selectProps: [
-      { label: 'Yes', value: true },
-      { label: 'No', value: false },
-    ],
-    form: {
-      required: "Please select 'Yes' or 'No'",
-    },
-  },
-  {
-    label: 'Description',
-    type: 'textarea',
-    id: 'couponDescription',
-    span: 'three',
-    className: '!max-h-fit !min-h-fit',
-    placeholder: 'Enter description...',
-    form: {
-      required: 'Description is required',
-    },
-  },
-];
-const CopyPromoCodeForm = [
-  {
-    label: 'Promocode Type',
-    inputType: 'select',
-    id: 'promocodeTypeCopy',
-    placeholder: 'select promocode type...',
-    disabled: true,
-    selectProps: [
-      { label: 'COUPON', value: 'COUPON' },
-      { label: 'SCHEME', value: 'SCHEME' },
-    ],
-    form: {
-      required: 'Promocode type is required',
-    },
-  },
-  {
-    label: 'Valid from',
-    type: 'date',
-    id: 'validFromCopy',
-    min: true,
-    form: {
-      required: 'Valid from is required',
-    },
-  },
-  {
-    label: 'Valid till',
-    type: 'date',
-    id: 'validTillCopy',
-    form: {
-      required: 'Valid till is required',
-    },
-  },
-  {
-    label: 'Maximum uses',
-    type: 'number',
-    id: 'maxUsesCopy',
-    placeholder: 'Enter...',
-    form: {
-      required: 'Maximum uses are required',
-    },
-  },
-
-  {
-    label: 'Auto apply',
-    inputType: 'select',
-    id: 'autoApplyCopy',
-    placeholder: 'Select Yes or No...',
-    selectProps: [
-      { label: 'Yes', value: true },
-      { label: 'No', value: false },
-    ],
-    form: {
-      required: "Please select 'Yes' or 'No'",
-    },
-  },
-  {
-    label: 'Description',
-    type: 'text',
-    id: 'couponDescriptionCopy',
-    placeholder: 'Enter description...',
-    form: {
-      required: 'Description is required',
-    },
-  },
-];
-const CopyRuleConfig = [
-  {
-    label: 'Condition',
-    type: 'textarea',
-    disabled: true,
-    span: 'two',
-    id: 'conditionCopy',
-    placeholder: 'Condition...',
-  },
-  {
-    label: 'Action',
-    type: 'textarea',
-    disabled: true,
-    span: 'two',
-    id: 'actionCopy',
-    placeholder: 'Action...',
-  },
-];
-const StateDataForCopyPromocode = {
-  couponDescriptionCopy: '',
-  promocodeTypeCopy: '',
-  validFromCopy: '',
-  validTillCopy: '',
-  maxUsesCopy: '',
-  autoApplyCopy: '',
-  constraintsFormCopy: '',
-  constraintsTillCopy: '',
-  conditionCopy: '',
-  actionCopy: '',
-};
-
-const StateDataForAddPromocode = {
-  couponDescription: '',
-  context: '',
-  attribute: '',
-  operator: '',
-  value: '',
-  validFrom: '',
-  validTill: '',
-  maxUses: '',
-  autoApply: '',
-  constraintsForm: '',
-  constraintsTill: '',
-  isVoucher: '',
-};
-
-const createAndPromocode = [
-  {
-    label: 'Context',
-    inputType: 'select',
-    id: 'andContext',
-    placeholder: 'Select...',
-    selectProps: [],
-  },
-  {
-    label: 'Attribute',
-    inputType: 'select',
-    id: 'andAttribute',
-    disabelFields: ['andContext'],
-    validateFeild: ['andContext'],
-    placeholder: 'select...',
-    selectProps: [],
-  },
-  {
-    label: 'Operator',
-    inputType: 'select',
-    id: 'andOperator',
-    validateFeild: ['andAttribute'],
-    disabelFields: ['andAttribute'],
-    placeholder: 'select...',
-    selectProps: [
-      { label: 'Equal to', value: '==' },
-      { label: 'Greater than', value: '>' },
-      { label: 'Greater than equal', value: '>=' },
-    ],
-  },
-  {
-    label: 'Value',
-    type: 'text',
-    id: 'andValue',
-    disabelFields: ['andOperator'],
-    validateValueFeild: ['andOperator'],
-    placeholder: 'Enter Value',
-  },
-];
-
-const StateDataForAnd = {
-  andContext: '',
-  andAttribute: '',
-  andOperator: '',
-  andValue: '',
-};
-const simpleRuleState = {
-  ruleConfig: '',
-};
-const newActionConst = [
-  {
-    label: 'Offer type',
-    id: 'offerSkuType',
-    form: [{ required: 'Required!' }],
-    inputType: 'select',
-    placeholder: 'Select Type...',
-    selectProps: [
-      {
-        label: 'Cart',
-        value: 'cart',
-      },
-      // {
-      //   label: 'Item',
-      //   value: 'item',
-      // },
-      {
-        label: 'Free SKU',
-        value: 'freeSku',
-      },
-    ],
-  },
-  {
-    // item case
-    label: 'Applicable to',
-    id: 'applicable',
-    inputType: 'select',
-    placeholder: 'select...',
-    selectProps: [
-      {
-        label: 'All',
-        value: 'all',
-      },
-      {
-        label: 'SKU',
-        value: 'sku',
-      },
-    ],
-  },
-  {
-    // item case
-    label: 'Select SKU',
-    id: 'actionSku',
-    url: GET_CART_CONSTRAINTS_ATTRIBUTES,
-    inputType: 'asyncSelect',
-    apiFor: 'cartConstraints',
-    placeholder: 'select...',
-  },
-  {
-    label: 'Discount type',
-    id: 'discType',
-    inputType: 'select',
-    form: [{ required: 'Required!' }],
-    placeholder: 'Select...',
-    selectProps: [
-      {
-        label: 'Percent',
-        value: 'PERCENT',
-      },
-      {
-        label: 'Value',
-        value: 'VALUE',
-      },
-    ],
-  },
-  {
-    label: 'Value',
-    id: 'discVal',
-    inputType: 'number',
-    form: [{ required: 'Required!' }],
-    placeholder: 'Enter...',
-  },
-];
-const stateSkuAction = {
-  offerSkuType: '',
-  discType: '',
-  discVal: '',
-  applicable: '',
-  skuHashMap: {},
-};
-
-const CreatePrimaryConstraints = [
-  {
-    label: 'Primary Constraints',
-    id: 'primaryConstraints',
-    inputType: 'select',
-    placeholder: 'Select...',
-    selectProps: [],
-  },
-  {
-    label: 'Primary Constraints Attributes',
-    id: 'primaryConstAttr',
-    inputType: 'multiSelectWithSearch',
-    topLabel: true,
-    borderColor: '#70747b',
-    borderRadius: 5,
-    // className: '!w-full !mb-2',
-    span: 'col-span-4',
-    disabled: true,
-    // minHeight: 28,
-    selectProps: [],
-    placeholder: 'Search...',
-  },
-];
-const CreateCartConstraints = [
-  {
-    label: 'Cart Constraints',
-    id: 'cartConstraints',
-    inputType: 'select',
-    placeholder: 'Select...',
-    selectProps: [],
-  },
-  {
-    label: 'Cart Constraints Attributes',
-    id: 'cartConstAttr',
-    inputType: 'multiSelectWithSearch',
-    span: 'col-span-3',
-    topLabel: true,
-    borderColor: '#70747b',
-    borderRadius: 5,
-    // className: '!w-full !mb-2',
-    // minHeight: 28,
-    selectProps: [],
-    placeholder: 'Select...',
-  },
-  // {
-  //   label: 'All included',
-  //   type: 'checkbox',
-  //   className: 'flex items-center',
-  //   id: 'isCartConstAttr',
-  // },
-];
-const PrimaryConstStateData = {
-  primaryConstraints: '',
-  primaryConstAttr: '',
-};
-const CartConstStateData = {
-  cartConstraints: '',
-  isCartConstAttr: false,
-  cartConstAttr: '',
-};
-
-const filterOptions = [
-  {
-    label: 'Promocode Type',
-    value: '',
-  },
-  {
-    label: 'All',
-    value: ' ',
-  },
-  {
-    label: 'Scheme',
-    value: true,
-  },
-  {
-    label: 'Coupon',
-    value: false,
-  },
-];
 const Promocode = () => {
   const [cookies] = useCookies(CookieNames);
   const router = useRouter();
@@ -487,7 +102,7 @@ const Promocode = () => {
 
   const [andForm, setAndForm] = useState([createAndPromocode]);
   const [ruleConfigState, setRuleConfigState] = useState(simpleRuleState);
-  const couponQueryClient = useQueryClient();
+
   const [actionSkuSelction, setActionSkuSelection] = useState(false);
   const [newActionForm, setNewActionForm] = useState([
     { level: 0, form: [newActionConst[0]] },
@@ -853,21 +468,6 @@ const Promocode = () => {
     const firstValue = match ? Number(match[1]) : null;
     return firstValue;
   };
-  const buildConstraintMap = (constraints) => {
-    return Object.entries(constraints).reduce((acc, [key, constraintName]) => {
-      if (!key.startsWith('primaryConstraints')) return acc;
-
-      const indexMatch = key.match(/\d+$/);
-      const attrKey = `primaryConstAttr${indexMatch ? indexMatch[0] : ''}`;
-      const attrArray = constraints[attrKey];
-
-      if (Array.isArray(attrArray)) {
-        acc[constraintName] = attrArray.map(({ value }) => value);
-      }
-
-      return acc;
-    }, {});
-  };
   function extractSchemeConstraints(data) {
     const schemeConstraintsObj = {};
     Object.keys(data).forEach((key) => {
@@ -882,6 +482,23 @@ const Promocode = () => {
 
     return schemeConstraintsObj;
   }
+  const mapConstraintsToAttributes = (
+    data: Record<string, string | string[]>,
+    constraintKeyPrefix: string,
+    attrKeyPrefix: string
+  ): Record<string, string | string[]> => {
+    return Object.keys(data)
+      ?.filter((key) => key?.startsWith(constraintKeyPrefix))
+      .reduce((acc: Record<string, string[]>, key) => {
+        const suffix = key.replace(constraintKeyPrefix, '');
+        const constraint = data[key];
+        const value = data[`${attrKeyPrefix}${suffix}`];
+        if (constraint && value) {
+          acc[constraint] = value;
+        }
+        return acc;
+      }, {});
+  };
   const onFormSubmit = async (data) => {
     const schemeConstObj1 = extractSchemeConstraints(data);
     const schemeConstDatesObj = {
@@ -893,10 +510,14 @@ const Promocode = () => {
       ...schemeConstDatesObj,
     };
     const body = {
-      isVoucher: formType === 'voucher',
+      voucher: formType === 'voucher',
       description: data?.couponDescription,
       primaryConstraints: {
-        ...buildConstraintMap(data),
+        ...mapConstraintsToAttributes(
+          data,
+          'primaryConstraints',
+          'primaryConstAttr'
+        ),
         mobile:
           getPrimaryConstraintsMobile(data?.ruleConfig.replace(/,/g, '')) || '',
       },
@@ -938,7 +559,7 @@ const Promocode = () => {
         body
       );
       if (res?.payload) {
-        couponQueryClient.invalidateQueries();
+        refetchPromocodes();
         toggleModal();
         reset();
         toast.success(
@@ -1015,7 +636,7 @@ const Promocode = () => {
         body
       );
       if (res?.payload) {
-        couponQueryClient.invalidateQueries();
+        refetchPromocodes();
         toggleEditModal();
         toast.success(
           `A copy of (${editPromoDetails?.id} is created with new code ${res?.payload?.code}`
@@ -1146,7 +767,6 @@ const Promocode = () => {
     data: primaryConstraintsAttribute,
     isLoading: isLoadingPrimaryConstraintsAttribute,
     isFetching: isFetchingPrimaryConstraintsAttribute,
-    isError: isErrorPrimaryConstraintsAttribute,
   } = useFetch({
     name: ['getPrimaryConstraintsAttribute'],
     fn: () => getPrimaryConstraintsAttribute(),
@@ -1212,7 +832,6 @@ const Promocode = () => {
     data: cartConstraintsAttribute,
     isLoading: isLoadingCartConstraintsAttribute,
     isFetching: isFetchingCartConstraintsAttribute,
-    isError: isErrorCartConstraintsAttribute,
   } = useFetch({
     name: ['getCartConstraintsAttribute', primaryHubList],
     fn: () => getCartConstraintsAttribute(primaryHubList),
@@ -1291,8 +910,8 @@ const Promocode = () => {
   }, [ruleConfigState, getValues]);
 
   const findCorrespondingKey = (key) => {
-    const index = key.match(/\d+/); // Extract the number from the key
-    if (!index) return 'primaryConstAttr'; // Return null if no index found
+    const index = key.match(/\d+/);
+    if (!index) return 'primaryConstAttr';
     const correspondingKey = `${key.replace(/\d+$/, '')}Attr${index}`;
     const correspondingKeyWithoutConstraints = correspondingKey.replace(
       'Constraints',
@@ -1325,10 +944,12 @@ const Promocode = () => {
     )?.id;
     if (e!.target!.id === primaryConstraintsObject) {
       if (e!.target!.value === 'state') {
-        primaryConstattr.selectProps = indianStates;
+        // primaryConstattr.selectProps = indianStates;
+        primaryConstattr.inputType = 'stateAutoComplete';
       }
       if (e!.target!.value === 'city') {
-        primaryConstattr.selectProps = indianCities;
+        // primaryConstattr.selectProps = indianCities;
+        primaryConstattr.inputType = 'cityAutoComplete';
       }
       if (e!.target!.value === '') {
         primaryConstattr.inputType = 'text';
@@ -1353,7 +974,7 @@ const Promocode = () => {
       });
     }
   };
-  console.log(stateDataForCartConst);
+
   const handleCartConstChange = (
     e: React.ChangeEvent<HTMLInputElement>,
     formEle
@@ -1817,7 +1438,7 @@ const Promocode = () => {
       });
       if (res?.payload) {
         setDeleteModal(false);
-        couponQueryClient.invalidateQueries();
+        refetchPromocodes();
         toast.success(`Coupon ${res?.payload?.id} deleted successfully`);
       }
     } catch (error) {
@@ -1924,7 +1545,6 @@ const Promocode = () => {
     setSelectedOptions([]);
     setInputValues({});
   }, [watch('offerSkuType')]);
-
   const onActionAdd = (level) => {
     setActionAddButton((prev) => prev + 1);
     setNewActionForm((prevForm) => {
@@ -2000,7 +1620,11 @@ const Promocode = () => {
     couponContextLoading ||
     isCouponContextFetching ||
     couponContextAttributeLoading ||
-    isCouponContextAttributeFetching;
+    isCouponContextAttributeFetching ||
+    isLoadingPrimaryConstraintsAttribute ||
+    isFetchingPrimaryConstraintsAttribute ||
+    isLoadingCartConstraintsAttribute ||
+    isFetchingCartConstraintsAttribute;
   return (
     <>
       <div className={`flex flex-wrap justify-end gap-4 pr-6`}>
@@ -2085,6 +1709,11 @@ const Promocode = () => {
                 }
               }}
             >
+              {promocodeLoading && (
+                <div className="loading-container">
+                  <Loader />
+                </div>
+              )}
               <div className="flex gap-4">
                 <div className="w-full basis-3/4">
                   <div className="my-2">
@@ -2128,10 +1757,10 @@ const Promocode = () => {
                                   trigger={trigger}
                                   watch={watch}
                                   control={control}
-                                  selectedStates={selectedStates}
-                                  setSelectedStates={setSelectedStates}
-                                  selectedCities={selectedCities}
-                                  setSelectedCities={setSelectedCities}
+                                  // selectedStates={selectedStates}
+                                  // setSelectedStates={setSelectedStates}
+                                  // selectedCities={selectedCities}
+                                  // setSelectedCities={setSelectedCities}
                                 />
                                 <div className="col-span-1 flex items-center gap-2">
                                   {/* {primaryConstraintsForm.length - 1 === i && (
@@ -2156,8 +1785,6 @@ const Promocode = () => {
                                           primaryConstraintsForm?.map(
                                             (item) => {
                                               if (item?.count === ele?.count) {
-                                                console.log(item);
-                                                console.log(ele);
                                                 const disabledCheck =
                                                   item.form.map(
                                                     (data, index) => {

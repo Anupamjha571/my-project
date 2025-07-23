@@ -4,12 +4,12 @@ import React from 'react';
 import { FormInput } from '@/components/formInput';
 
 import ReactAsyncSelect from '../asyncSelect';
+import CityAutocompleteInput from '../cityAutocompleteInput';
 import FormMultiSelect from '../formMultiSelect';
 import { FormTextArea } from '../inputTextarea';
-import Select, { SelectUncontrolled } from '../select';
 import MultiSelectWithSearch from '../multiSelectWithSearch';
+import Select, { SelectUncontrolled } from '../select';
 import StateAutocompleteInput from '../stateAutocomplete';
-import CityAutocompleteInput from '../cityAutocompleteInput';
 
 const MultiFormWrapper = (props) => {
   const {
@@ -31,10 +31,6 @@ const MultiFormWrapper = (props) => {
     watch,
     isChecked,
     control,
-    selectedStates,
-    setSelectedStates,
-    selectedCities,
-    setSelectedCities,
   } = props;
   return (
     <>
@@ -116,9 +112,8 @@ const MultiFormWrapper = (props) => {
           control
         ) {
           return (
-            <div className={item?.span || 'col-span-2'}>
+            <div key={index} className={item?.span || 'col-span-2'}>
               <MultiSelectWithSearch
-                key={index}
                 url={item?.url}
                 {...item}
                 register={register}
@@ -186,18 +181,12 @@ const MultiFormWrapper = (props) => {
             <div
               key={index}
               className="col-span-4"
-              // className={`${item?.className} ${
-              //   item.span === 'one'
-              //     ? 'col-span-6'
-              //     : item.span === 'two'
-              //     ? 'col-span-3'
-              //     : 'col-span-2'
-              // }`}
+
             >
               <div>
                 <label
                   htmlFor="states"
-                  className="block text-sm font-semibold text-black"
+                  className="block text-sm font-semibold text-black-10"
                 >
                   {item?.label}
                 </label>
@@ -205,28 +194,29 @@ const MultiFormWrapper = (props) => {
                   name="states"
                   control={control}
                   setValue={setValue}
-                  selectedStates={selectedStates}
-                  setSelectedStates={setSelectedStates}
+                  disable={disable}
+                  {...item}
                 />
               </div>
             </div>
           );
         }
-        if (item?.inputType === 'cityAutocomplete') {
+        if (item?.inputType === 'cityAutoComplete') {
           return (
-            <div className="col-span-4">
+            <div className="col-span-4" key={index}>
               <label
                 htmlFor="cities"
-                className="block text-sm font-semibold text-black"
+                className="block text-sm font-semibold text-black-10"
               >
                 {item?.label}
               </label>
               <CityAutocompleteInput
                 name="cities"
+                {...item}
                 control={control}
                 setValue={setValue}
-                selectedCities={selectedCities}
-                setSelectedCities={setSelectedCities}
+                disable={disable}
+
               />
             </div>
           );

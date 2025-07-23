@@ -7,10 +7,11 @@ const libraries = ['places'];
 const StateAutocompleteInput = ({
   control,
   setValue,
-  name,
-  selectedStates = [],
-  setSelectedStates,
+  id,
+  disable,
+
 }) => {
+  const [selectedStates, setSelectedStates] = useState([]);
   const { isLoaded } = useLoadScript({
     googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_API_KEY,
     libraries,
@@ -27,15 +28,11 @@ const StateAutocompleteInput = ({
       );
       if (stateComponent) {
         const newState = stateComponent.long_name;
-
-        // Prevent duplicate state selection
         if (!selectedStates.includes(newState)) {
           const updatedStates = [...selectedStates, newState];
           setSelectedStates(updatedStates);
-          setValue(name, updatedStates);
+          setValue(id, updatedStates);
         }
-
-        // Clear input field after selection
         setInputValue('');
       }
     }
@@ -44,13 +41,17 @@ const StateAutocompleteInput = ({
   const handleRemoveState = (state) => {
     const updatedStates = selectedStates.filter((s) => s !== state);
     setSelectedStates(updatedStates);
-    setValue(name, updatedStates);
+    setValue(id, updatedStates);
   };
 
   return (
     <div>
       {isLoaded ? (
-        <div className="flex w-full items-center gap-2 overflow-scroll  rounded-md border border-gray-0 h-[37px] pl-2">
+        <div
+          className={`flex h-[37px] w-full items-center gap-2  overflow-scroll rounded-md border border-gray-0 pl-2 ${
+            disable && 'bg-gray-c4'
+          }`}
+        >
           {selectedStates.map((state, index) => (
             <span
               key={index}
@@ -60,6 +61,7 @@ const StateAutocompleteInput = ({
               <button
                 type="button"
                 className="ml-2 text-xs focus:outline-none"
+                disabled={disable}
                 onClick={() => handleRemoveState(state)}
               >
                 ×
@@ -68,7 +70,7 @@ const StateAutocompleteInput = ({
           ))}
 
           <Autocomplete
-          className="w-full"
+            className="w-full"
             onLoad={(autocomplete) => (autocompleteRef.current = autocomplete)}
             onPlaceChanged={handlePlaceSelect}
             options={{
@@ -78,20 +80,21 @@ const StateAutocompleteInput = ({
           >
             <input
               type="text"
-              placeholder="Search..."
-             className=" min-w-80 w-full border-none px-2 py-1 outline-none"
+              placeholder={selectedStates?.length > 0 && ''}
+              className="min-w-full border-none px-2 py-1 outline-none"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
+              disabled={disable}
             />
           </Autocomplete>
         </div>
       ) : (
-        <p>Loading Google Maps...</p>
+        <p className="text-xxs text-blue-400">Loading...</p>
       )}
 
       {/* Hidden input to manage selected values in form */}
       <Controller
-        name={name}
+        name={id}
         control={control}
         render={({ field }) => <input type="hidden" {...field} />}
       />
