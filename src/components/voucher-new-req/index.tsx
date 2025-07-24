@@ -155,7 +155,7 @@ const NewRequest = ({
       //   ),
       // },
       {
-        Header: 'SKU',
+        Header: 'Voucher',
         accessor: 'sku',
         Cell: ({ value }: any) => (
           <div className="group relative whitespace-nowrap">

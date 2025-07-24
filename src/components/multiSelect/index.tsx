@@ -72,6 +72,8 @@ const MultiSelect = (props: {
   return (
     <Select
       menuPortalTarget={document.body}
+      menuPosition="fixed"
+      menuPlacement="auto"
       placeholder={placeholder || <div>Select columns</div>}
       options={options}
       isDisabled={isDisabled}
