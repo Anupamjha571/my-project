@@ -46,7 +46,7 @@ const PendingPayments = () => {
           btnType="Primary"
         />
       </div>
-      <hr className="mb-4" />
+      <hr />
     </div>
   );
 };
