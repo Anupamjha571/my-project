@@ -13,6 +13,7 @@ import { CookieNames } from '@/utils/constants';
 import { convertToTitleCase } from '@/utils/helper';
 
 import Card from '../loans-review-components/card';
+import BouncePaymentsCards from './bounce-payments';
 
 interface UiProps {
   productType?: string;
@@ -40,6 +41,13 @@ interface LimitDataType {
   wallet?: Wallet;
 }
 
+const SectionLayout = ({ heading, children }) => (
+  <section className="flex flex-col gap-3 bg-white-0 p-4">
+    <header className="text-sm font-medium">{heading}</header>
+    <div className="flex flex-col gap-2">{children}</div>{' '}
+  </section>
+);
+
 const ProfilesUi: React.FC<UiProps> = ({ productType, hideHeader }) => {
   const { isDesktopView } = useWindowDimensions();
   const [cookies, setCookie] = useCookies(CookieNames);
@@ -47,6 +55,7 @@ const ProfilesUi: React.FC<UiProps> = ({ productType, hideHeader }) => {
   const pathName = usePathname();
   const [productName, setProductName] = useState('');
   const [limitData, setLimitData] = useState<LimitDataType | null>(null);
+  const [bounceRepayments, setBounceRepayments] = useState([1]);
 
   async function getProfileRes(profileData: any) {
     setLimitData(profileData?.payload);
@@ -99,16 +108,22 @@ const ProfilesUi: React.FC<UiProps> = ({ productType, hideHeader }) => {
               />
             </div>
           )}
+
+          {bounceRepayments?.length ? (
+            <SectionLayout
+              heading={`Overdue loan repayments (${bounceRepayments?.length})`}
+            >
+              <BouncePaymentsCards data={bounceRepayments} />
+            </SectionLayout>
+          ) : null}
+
           {activeProfiles && activeProfiles?.length > 0 ? (
             <div>
               {/* <OverAllLimit data={walletData} /> */}
 
-              <div className="flex flex-col gap-3 bg-white-0 p-4">
-                <header className="text-sm font-medium">Ongoing limits</header>
-                <div className="flex flex-col gap-2">
-                  <Card data={activeProfiles} />
-                </div>
-              </div>
+              <SectionLayout heading={'Ongoing limits'}>
+                <Card data={activeProfiles} />
+              </SectionLayout>
             </div>
           ) : (
             <LoanMsgBanner />

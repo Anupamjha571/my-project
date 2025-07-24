@@ -99,6 +99,7 @@ module.exports = {
           c19: '#EDF4FF',
           c20: '#4164B1',
           c21: '#3394FE',
+          c22: '#1F3262',
         },
         white: {
           0: '#FFFFFF',
@@ -110,8 +111,10 @@ module.exports = {
           c1: '#F1F1F1',
         },
         red: {
+          10: '#A61818',
           100: '#E21616',
           c1: '#980C0C',
+          c2: '#FFF2F2',
         },
         green: {
           0: '#58BF68',
