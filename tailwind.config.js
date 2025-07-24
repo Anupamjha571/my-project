@@ -100,6 +100,7 @@ module.exports = {
           c20: '#4164B1',
           c21: '#3394FE',
           c22: '#1F3262',
+          c23: '#3A6AE8',
         },
         white: {
           0: '#FFFFFF',

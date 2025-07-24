@@ -137,6 +137,7 @@ const Offers: React.FC<OffersProps> = ({ data }) => {
       pageTitle={'Offers'}
       showHeader={true}
       bodyClassName="!bg-white-300"
+      limit={false}
     >
       <div className="pb-20">
         <SearchInput

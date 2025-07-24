@@ -28,6 +28,8 @@ export const CookieNames = [
   'orgId',
 ];
 
+export const totalLimitleft = 'Total limit left';
+
 export const GST_ERROR_MSG = 'Enter Valid GST number';
 
 export const LoginScreenText = {

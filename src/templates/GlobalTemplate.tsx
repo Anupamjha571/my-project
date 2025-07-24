@@ -44,6 +44,7 @@ type IMainProps = {
   headerBgColor?: string;
   bodyClassName?: string;
   isShowTabHidden?: boolean;
+  limit: boolean;
 };
 
 const GlobalTemplate = (props: IMainProps) => {
@@ -198,6 +199,7 @@ const GlobalTemplate = (props: IMainProps) => {
                 img={props.img}
                 setShowSideBar={setShowSideBar}
                 headerBgColor={props?.headerBgColor}
+                limit={props?.limit}
               />
               {!props?.isShowTabHidden && (
                 <div className="flex gap-4 px-4 pt-4">

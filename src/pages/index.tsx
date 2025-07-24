@@ -73,6 +73,7 @@ const Home = () => {
         bodyClassName="!bg-white-300 flex flex-col"
         tColor="text-white-0"
         isShowTabHidden={true}
+        limit={true}
       >
         <DynamicHomePage
           isLoading={isLoading}

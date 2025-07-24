@@ -11,6 +11,7 @@ const Loans = () => {
       pageTitle={'Loans'}
       showHeader={true}
       bodyClassName="!bg-white-0"
+      limit={true}
     >
       <ProfilesUi hideHeader={true} />
     </GlobalTemplate>
