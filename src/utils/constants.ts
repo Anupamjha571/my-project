@@ -1482,12 +1482,12 @@ export const CreateNewVoucherReq = [
     id: 'sku',
     // apiFor: 'cartConstraints',
     labelKey: ['name', 'id', 'sku'],
-    placeholder: 'Select SKU...',
+    placeholder: 'Select Voucher...',
     margin: 'mb-6',
     // disabled: true,
     filterSelected: true,
     form: {
-      required: 'SKU is required',
+      required: 'Required!',
     },
   },
   {
@@ -2120,8 +2120,9 @@ export const newActionConst = [
   {
     label: 'Offer type',
     id: 'offerSkuType',
-    form: [{ required: 'Required!' }],
+    form: { required: 'Required!' },
     inputType: 'select',
+    type: 'select',
     placeholder: 'Select Type...',
     selectProps: [
       {
@@ -2154,6 +2155,7 @@ export const newActionConst = [
         value: 'sku',
       },
     ],
+    form: { required: 'Required!' },
   },
   {
     // item case
@@ -2163,12 +2165,13 @@ export const newActionConst = [
     inputType: 'asyncSelect',
     apiFor: 'cartConstraints',
     placeholder: 'select...',
+    form: { required: 'Required!' },
   },
   {
     label: 'Discount type',
     id: 'discType',
     inputType: 'select',
-    form: [{ required: 'Required!' }],
+    form: { required: 'Required!' },
     placeholder: 'Select...',
     selectProps: [
       {
@@ -2185,7 +2188,7 @@ export const newActionConst = [
     label: 'Value',
     id: 'discVal',
     inputType: 'number',
-    form: [{ required: 'Required!' }],
+    form: { required: 'Required!' },
     placeholder: 'Enter...',
   },
 ];

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState } from 'react';
 
 /* eslint-disable no-nested-ternary */
 export const FormInput = ({
@@ -186,8 +186,9 @@ export const FormInput = ({
               : span === 'two'
               ? 'col-span-3'
               : 'col-span-1'
-          } ${className}`}>
-          <label htmlFor={id} className="mb-1.5 block text-base text-black">
+          } ${className}`}
+        >
+          <label htmlFor={id} className="text-black mb-1.5 block text-base">
             {`${label}`}
           </label>
           <input
@@ -216,138 +217,153 @@ export const FormInput = ({
         </div>
       ) : (
         <div
-          className={`relative self-start ${
+          className={`relative self-start  ${
             span === 'one'
               ? 'col-span-2'
               : span === 'two'
               ? 'col-span-3'
               : 'col-span-1'
           } ${className}`}
-          style={{ marginBottom: '10px' }}>
+          style={{ marginBottom: '10px' }}
+        >
           <label
             htmlFor={id}
-            className="mb-1 block text-xs font-semibold text-black">
+            className="mb-1 block text-xs font-semibold text-black-10"
+          >
             {label} {form?.required && <span className="text-rose-800">*</span>}
           </label>
-          <input
-            className={`h-9  w-full rounded border border-solid p-2 text-base leading-5 text-black outline-none placeholder:text-gray-0 ${
+          <div
+            className={`flex h-9 items-center rounded border border-solid p-2 ${
               errorFields ? 'border-[#FF0000]' : 'border-gray-0'
-            }
+            }  ${
+              disable || disabled || (disabelFields && disbaleFunc())
+                ? 'bg-white-200'
+                : 'bg-white-0'
+            }`}
+          >
+            <input
+              className={`w-full  text-sm leading-5 text-black-10 outline-none placeholder:text-gray-0  
             ${
               disable || disabled || (disabelFields && disbaleFunc())
                 ? 'bg-white-200'
                 : 'bg-white-0'
             }
             `}
-            type={inputType || type}
-            placeholder={placeholder}
-            id={id}
-            name={id}
-            autoComplete={`${
-              type === 'password' && id !== 'login_Password'
-                ? 'new-password'
-                : 'off'
-            }`}
-            min={min && new Date().toISOString().split('T')[0]}
-            max={
-              max
-                ? new Date().toISOString().split('T')[0]
-                : maxDate
-                ? getMaxDate(maxDate)
-                : ''
-            }
-            value={stateData ? stateData[id] : ''}
-            disabled={disable || disabled || (disabelFields && disbaleFunc())}
-            onKeyDown={(e) => {
-              if (e.key === '-') {
-                if (allowedKeys?.includes('-')) return;
-                e.preventDefault();
+              type={inputType || type}
+              placeholder={placeholder}
+              id={id}
+              name={id}
+              autoComplete={`${
+                type === 'password' && id !== 'login_Password'
+                  ? 'new-password'
+                  : 'off'
+              }`}
+              min={min && new Date().toISOString().split('T')[0]}
+              max={
+                max
+                  ? new Date().toISOString().split('T')[0]
+                  : maxDate
+                  ? getMaxDate(maxDate)
+                  : ''
               }
-              handleKeyDown(e);
-            }}
-            onWheel={(e: React.ChangeEvent<HTMLInputElement>) =>
-              e.target.blur()
-            }
-            {...register(id, {
-              ...form,
-              onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
-                onChange(e);
-              },
-              validate: (value: any) => {
-                const val = getValues();
+              value={stateData ? stateData[id] : ''}
+              disabled={disable || disabled || (disabelFields && disbaleFunc())}
+              onKeyDown={(e) => {
+                if (e.key === '-') {
+                  if (allowedKeys?.includes('-')) return;
+                  e.preventDefault();
+                }
+                handleKeyDown(e);
+              }}
+              onWheel={(e: React.ChangeEvent<HTMLInputElement>) =>
+                e.target.blur()
+              }
+              {...register(id, {
+                ...form,
+                onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
+                  onChange(e);
+                },
+                validate: (value: any) => {
+                  const val = getValues();
 
-                if (value?.length > 1 && min && value[0] === '0') {
-                  return `Can't be 0 for this field`;
-                }
-                if (id === 'validTill' && val.validFrom !== '') {
-                  return new Date(val[id]).getTime() >=
-                    new Date(val.validFrom).getTime()
-                    ? true
-                    : 'Must be later than the valid from date.';
-                }
-                if (id === 'validFrom' && val.validTill !== '') {
-                  return new Date(val[id]).getTime() <=
-                    new Date(val.validTill).getTime()
-                    ? true
-                    : 'Must be earlier than the valid till date.';
-                }
-                if (id === 'validTillCopy' && val.validFromCopy !== '') {
-                  return new Date(val[id]).getTime() >=
-                    new Date(val.validFromCopy).getTime()
-                    ? true
-                    : 'Must be later than the valid from date.';
-                }
-                if (id === 'validFromCopy' && val.validTillCopy !== '') {
-                  return new Date(val[id]).getTime() <=
-                    new Date(val.validTillCopy).getTime()
-                    ? true
-                    : 'Must be earlier than the valid till date.';
-                }
-                if (id === 'constraintsTill' && val.constraintsForm !== '') {
-                  return new Date(val[id]).getTime() >=
-                    new Date(val.constraintsForm).getTime()
-                    ? true
-                    : 'Must be later than from date';
-                }
-                if (id === 'constraintsForm' && val.constraintsTill !== '') {
-                  return new Date(val[id]).getTime() <=
-                    new Date(val.constraintsTill).getTime()
-                    ? true
-                    : 'Must be earlier than till date.';
-                }
-                if (val.discountType === 'PERCENT' && id === 'discount') {
-                  return val.discount <= 100 ? true : "Value can't exceed 100%";
-                }
+                  if (value?.length > 1 && min && value[0] === '0') {
+                    return `Can't be 0 for this field`;
+                  }
+                  if (id === 'validTill' && val.validFrom !== '') {
+                    return new Date(val[id]).getTime() >=
+                      new Date(val.validFrom).getTime()
+                      ? true
+                      : 'Must be later than the valid from date.';
+                  }
+                  if (id === 'validFrom' && val.validTill !== '') {
+                    return new Date(val[id]).getTime() <=
+                      new Date(val.validTill).getTime()
+                      ? true
+                      : 'Must be earlier than the valid till date.';
+                  }
+                  if (id === 'validTillCopy' && val.validFromCopy !== '') {
+                    return new Date(val[id]).getTime() >=
+                      new Date(val.validFromCopy).getTime()
+                      ? true
+                      : 'Must be later than the valid from date.';
+                  }
+                  if (id === 'validFromCopy' && val.validTillCopy !== '') {
+                    return new Date(val[id]).getTime() <=
+                      new Date(val.validTillCopy).getTime()
+                      ? true
+                      : 'Must be earlier than the valid till date.';
+                  }
+                  if (id === 'constraintsTill' && val.constraintsForm !== '') {
+                    return new Date(val[id]).getTime() >=
+                      new Date(val.constraintsForm).getTime()
+                      ? true
+                      : 'Must be later than from date';
+                  }
+                  if (id === 'constraintsForm' && val.constraintsTill !== '') {
+                    return new Date(val[id]).getTime() <=
+                      new Date(val.constraintsTill).getTime()
+                      ? true
+                      : 'Must be earlier than till date.';
+                  }
+                  if (val.discountType === 'PERCENT' && id === 'discount') {
+                    return val.discount <= 100
+                      ? true
+                      : "Value can't exceed 100%";
+                  }
 
-                if (getValues && id === 'confirmPassword') {
-                  const { password } = getValues();
-                  return password === value || 'Passwords should match!';
-                }
-                if (
-                  validateValueFeild &&
-                  validateValue &&
-                  validateValue?.some((ele) => ele === val[validateValueFeild])
-                ) {
-                  return value ? true : `Field is required`;
-                }
-                if (
-                  Array.isArray(validateValueFeild) &&
-                  validateValueFeild?.some((ele) => stateData[ele])
-                ) {
-                  return value ? true : 'This field is required';
-                }
-                if (objCompareValues) {
-                  return compareValues(objCompareValues, value)?.message
-                    ? compareValues(objCompareValues, value)?.message
-                    : compareValues(objCompareValues, value)
-                    ? compareValues(objCompareValues, value)
-                    : objCompareValues?.message;
-                }
+                  if (getValues && id === 'confirmPassword') {
+                    const { password } = getValues();
+                    return password === value || 'Passwords should match!';
+                  }
+                  if (
+                    validateValueFeild &&
+                    validateValue &&
+                    validateValue?.some(
+                      (ele) => ele === val[validateValueFeild]
+                    )
+                  ) {
+                    return value ? true : `Field is required`;
+                  }
+                  if (
+                    Array.isArray(validateValueFeild) &&
+                    validateValueFeild?.some((ele) => stateData[ele])
+                  ) {
+                    return value ? true : 'This field is required';
+                  }
+                  if (objCompareValues) {
+                    return compareValues(objCompareValues, value)?.message
+                      ? compareValues(objCompareValues, value)?.message
+                      : compareValues(objCompareValues, value)
+                      ? compareValues(objCompareValues, value)
+                      : objCompareValues?.message;
+                  }
 
-                return true;
-              },
-            })}
-          />
+                  return true;
+                },
+              })}
+            />
+          </div>
+
           <div className="mb-1 text-xs text-red-100">
             {errors?.[id]?.message}
           </div>
