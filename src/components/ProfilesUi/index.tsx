@@ -14,6 +14,7 @@ import { convertToTitleCase } from '@/utils/helper';
 
 import Card from '../loans-review-components/card';
 import BouncePaymentsCards from './bounce-payments';
+import PendingPayments from './pending-payments';
 
 interface UiProps {
   productType?: string;
@@ -56,6 +57,7 @@ const ProfilesUi: React.FC<UiProps> = ({ productType, hideHeader }) => {
   const [productName, setProductName] = useState('');
   const [limitData, setLimitData] = useState<LimitDataType | null>(null);
   const [bounceRepayments, setBounceRepayments] = useState([1]);
+  const [pendingPayments, setPendingPayments] = useState([1]);
 
   async function getProfileRes(profileData: any) {
     setLimitData(profileData?.payload);
@@ -118,16 +120,24 @@ const ProfilesUi: React.FC<UiProps> = ({ productType, hideHeader }) => {
           ) : null}
 
           {activeProfiles && activeProfiles?.length > 0 ? (
-            <div>
+            <>
               {/* <OverAllLimit data={walletData} /> */}
 
               <SectionLayout heading={'Ongoing limits'}>
                 <Card data={activeProfiles} />
               </SectionLayout>
-            </div>
+            </>
           ) : (
             <LoanMsgBanner />
           )}
+
+          {pendingPayments?.length ? (
+            <SectionLayout
+              heading={`Due for repayment (${pendingPayments?.length})`}
+            >
+              <PendingPayments data={pendingPayments} />
+            </SectionLayout>
+          ) : null}
         </div>
       )}
     </>
