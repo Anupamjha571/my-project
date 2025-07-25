@@ -14,6 +14,9 @@ const TemplateHeader = ({
   img,
   headerBgColor,
   limit,
+  avaliableLimit,
+  loadAvaliableCredit,
+  updateAvaliableCredit,
 }: any) => {
   return (
     <div
@@ -36,7 +39,13 @@ const TemplateHeader = ({
       </div>
       {img ? <Image alt={img} src={img} /> : null}
 
-      {limit ? <Limit loader={false} /> : null}
+      {limit ? (
+        <Limit
+          loader={loadAvaliableCredit}
+          avaliableLimit={avaliableLimit}
+          updateAvaliableCredit={updateAvaliableCredit}
+        />
+      ) : null}
     </div>
   );
 };

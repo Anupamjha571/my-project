@@ -131,3 +131,5 @@ export const CREATE_VOUCHER_PRODUCT = `${OFFERS_URL}product`;
 
 export const GET_DASHBOARD_ANALYTICS = `${OFFERS_URL}dashboard/summary`;
 export const GET_DASHBOARD_TABLE = `${OFFERS_URL}dashboard/transaction?query=&page=0&size=5`;
+
+export const TOTAL_WALLET = `${LEAD_SERVICE}/dashboard/all/wallet?accountId=`;

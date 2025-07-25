@@ -3,6 +3,7 @@ import React from 'react';
 
 import RefreshSvg from '@/public/refresh.svg';
 import { totalLimitleft } from '@/utils/constants';
+import { formatCurrency } from '@/utils/helper';
 
 const LimitShimmer = () => (
   <div className="flex h-[42px] animate-pulse items-center justify-between gap-2 rounded-[111px] bg-blue-c23 px-3 py-[6px] text-xxs text-white-0">
@@ -16,9 +17,15 @@ const LimitShimmer = () => (
 
 interface LimitProps {
   loader: boolean;
+  avaliableLimit: number;
+  updateAvaliableCredit: () => void;
 }
 
-const Limit: React.FC<LimitProps> = ({ loader }) => {
+const Limit: React.FC<LimitProps> = ({
+  loader,
+  avaliableLimit,
+  updateAvaliableCredit,
+}) => {
   return (
     <>
       {loader ? (
@@ -27,9 +34,16 @@ const Limit: React.FC<LimitProps> = ({ loader }) => {
         <div className="flex items-center justify-between gap-2 rounded-[111px] bg-blue-c23 px-3 py-[6px] text-xxs text-white-0">
           <div>
             <h1 className="font-normal">{totalLimitleft}</h1>
-            <p className="font-semibold">₹ 10000</p>
+            <p className="font-semibold">
+              ₹ {avaliableLimit ? formatCurrency(avaliableLimit) : 0}
+            </p>
           </div>
-          <Image src={RefreshSvg} alt="RefreshSvg" className="cursor-pointer" />
+          <Image
+            src={RefreshSvg}
+            alt="RefreshSvg"
+            className="cursor-pointer"
+            onClick={updateAvaliableCredit}
+          />
         </div>
       )}
     </>
