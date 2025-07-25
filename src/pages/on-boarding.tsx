@@ -521,7 +521,10 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 } else if (k?.toLowerCase().includes('name'?.toLowerCase())) {
                   newFields = disableField(newFields, true, k);
                   updatedValues[k] =
-                    apiData?.payload?.tradeName || apiData?.payload?.trade_name;
+                    apiData?.payload?.tradeName ||
+                    apiData?.payload?.trade_name ||
+                    apiData?.payload?.legalName ||
+                    apiData?.payload?.legal_name;
                 } else if (
                   k?.toLowerCase().includes('businesstype') ||
                   k?.toLowerCase().includes('companytype') ||
