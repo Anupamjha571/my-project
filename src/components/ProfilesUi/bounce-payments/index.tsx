@@ -8,22 +8,26 @@ import LeftVectorSvg from '@/public/left-vector.svg';
 import MotherDairySvg from '@/public/mother-dairy.svg';
 import { CookieNames } from '@/utils/constants';
 
-const BouncePaymentsCards = ({ data }) => {
+interface BouncePaymentsCardsProps {
+  data: any;
+}
+
+const BouncePaymentsCards: React.FC<BouncePaymentsCardsProps> = () => {
   const router = useRouter();
   const [cookies] = useCookies(CookieNames);
 
-  const redirectToPayment = (userId: string, repayId: string) => {
+  const redirectToPayment = (profileId: string, repayId: string) => {
     router.push(
-      `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${userId}&token=${
+      `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${profileId}&token=${
         cookies?.token
-      }&route=repayment/${repayId || 'KM-9090'}&version=v2&refreshToken=${
+      }&route=${`repayment/${repayId}`}&version=v2&refreshToken=${
         cookies?.refreshToken
       }&source=${cookies?.source || ''}&mobile=${cookies?.mobile || ''}`
     );
   };
 
   return (
-    <div className="rounded-xl border border-solid border-gray-c13">
+    <div className="mb-4 rounded-xl border border-solid border-gray-c13">
       <div
         className="flex items-center justify-between p-4"
         onClick={() => redirectToPayment('', '')}

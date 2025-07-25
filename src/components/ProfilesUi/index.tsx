@@ -8,9 +8,10 @@ import LoanDocumentationPending from '@/components/loans-review-components/loanD
 import LoanMsgBanner from '@/components/loans-review-components/loanMsgBanner';
 import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
-import { GET_PROFILE_DATA } from '@/utils/APIConstant';
+import { GET_PROFILE_DATA, NOTIFICATION_LEADS } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
 import { convertToTitleCase } from '@/utils/helper';
+import { attachParams } from '@/utils/urlHelper';
 
 import Card from '../loans-review-components/card';
 import BouncePaymentsCards from './bounce-payments';
@@ -53,6 +54,8 @@ const ProfilesUi: React.FC<UiProps> = ({ productType, hideHeader }) => {
   const { isDesktopView } = useWindowDimensions();
   const [cookies, setCookie] = useCookies(CookieNames);
   const [errorGetProfiles, loaderGetProfiles, sendGetProfileReq] = useNewHttp();
+  const [errorGetBouncePay, loaderGetBouncePay, sendGetBouncePay] =
+    useNewHttp();
   const pathName = usePathname();
   const [productName, setProductName] = useState('');
   const [limitData, setLimitData] = useState<LimitDataType | null>(null);
@@ -75,11 +78,23 @@ const ProfilesUi: React.FC<UiProps> = ({ productType, hideHeader }) => {
       );
     }
   }
+
+  const getNotificationData = async () => {
+    const url = attachParams(NOTIFICATION_LEADS, {
+      accId: cookies?.userId || cookies?.accountId,
+      type: 'REPAYMENT_BOUNCED',
+    });
+    sendGetBouncePay(url.href, 'GET', null, async (data: any) =>
+      setBounceRepayments(data?.payload)
+    );
+  };
+
   useEffect(() => {
-    if (pathName && cookies.userId) {
+    if (pathName && (cookies.userId || cookies.accountId)) {
       const name = pathName?.split('/')?.[2];
       setProductName(name || '');
       getProfilesData(name || '');
+      getNotificationData();
     }
   }, [pathName, cookies.accountId, cookies.userId]);
 
@@ -87,9 +102,11 @@ const ProfilesUi: React.FC<UiProps> = ({ productType, hideHeader }) => {
   const activeProfiles = limitData?.activeProfiles;
   const walletData = limitData?.wallet;
 
+  const loader = loaderGetProfiles || loaderGetBouncePay;
+
   return (
     <>
-      {loaderGetProfiles ? (
+      {loader ? (
         <div className="flex h-screen items-center justify-center">
           <Loader />
         </div>
@@ -115,7 +132,9 @@ const ProfilesUi: React.FC<UiProps> = ({ productType, hideHeader }) => {
             <SectionLayout
               heading={`Overdue loan repayments (${bounceRepayments?.length})`}
             >
-              <BouncePaymentsCards data={bounceRepayments} />
+              {bounceRepayments?.map((ele, i) => (
+                <BouncePaymentsCards data={bounceRepayments} key={i} />
+              ))}
             </SectionLayout>
           ) : null}
 
