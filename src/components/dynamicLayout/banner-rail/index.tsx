@@ -109,7 +109,9 @@ const handlePageRef = (
     case 'GOLD_LOAN':
       router.push('/loans/gold-loan');
       break;
-
+    case 'CREDIT_SCORE':
+      router.push('/cibil');
+      break;
     default:
       break;
   }
