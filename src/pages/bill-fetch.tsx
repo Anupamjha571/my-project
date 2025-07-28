@@ -209,7 +209,7 @@ const BillFetch = () => {
                 )}
               </div>
             )} */}
-            <div className="border-purple-c1 bg-purple-c1 mt-4 flex flex-col items-center justify-center gap-2 rounded-t-lg border border-b-0 border-solid p-3">
+            <div className="mt-4 flex flex-col items-center justify-center gap-2 rounded-t-lg border border-b-0 border-solid border-purple-c1 bg-purple-c1 p-3">
               <p className="text-xs font-normal text-black-c1">
                 {billDetails.heading}
               </p>
@@ -220,7 +220,7 @@ const BillFetch = () => {
                   : 0}
               </h1>
             </div>
-            <div className="border-purple-c2 bg-purple-c2 flex flex-col items-center justify-center gap-2  rounded-b-lg border border-solid py-[6px]">
+            <div className="flex flex-col items-center justify-center gap-2 rounded-b-lg border  border-solid border-purple-c2 bg-purple-c2 py-[6px]">
               <label className="text-xs font-medium text-black-c1">
                 Bill due on {renderData?.billData?.dueDate}
               </label>

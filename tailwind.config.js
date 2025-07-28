@@ -147,6 +147,10 @@ module.exports = {
           c6: '#10223D',
           c7: '#696969',
         },
+        purple: {
+          c1: '#E2EAFE',
+          c2: '#C3D4FF',
+        },
         shadow: {
           0: '0px 0px 14px rgba(0, 0, 0, 0.25)',
           10: '0px 0px 12px rgba(0, 0, 0, 0.09)',
