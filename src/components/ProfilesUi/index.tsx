@@ -97,8 +97,8 @@ const ProfilesUi: React.FC<UiProps> = ({ productType, hideHeader }) => {
 
   const getSchedulePayments = async () => {
     const url = attachParams(SCHEDULE_PAYMENTS, {
-      accId: cookies.accountId || cookies.userId,
-      userId: cookies.accountId || cookies.userId,
+      accId: cookies.accountId || cookies.userId || '',
+      userId: cookies.accountId || cookies.userId || '',
       page: 0,
       size: 5,
     });
