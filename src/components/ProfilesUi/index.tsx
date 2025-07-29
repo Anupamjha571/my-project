@@ -8,7 +8,11 @@ import LoanDocumentationPending from '@/components/loans-review-components/loanD
 import LoanMsgBanner from '@/components/loans-review-components/loanMsgBanner';
 import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
-import { GET_PROFILE_DATA, NOTIFICATION_LEADS } from '@/utils/APIConstant';
+import {
+  GET_PROFILE_DATA,
+  NOTIFICATION_LEADS,
+  SCHEDULE_PAYMENTS,
+} from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
 import { convertToTitleCase } from '@/utils/helper';
 import { attachParams } from '@/utils/urlHelper';
@@ -56,6 +60,8 @@ const ProfilesUi: React.FC<UiProps> = ({ productType, hideHeader }) => {
   const [errorGetProfiles, loaderGetProfiles, sendGetProfileReq] = useNewHttp();
   const [errorGetBouncePay, loaderGetBouncePay, sendGetBouncePay] =
     useNewHttp();
+  const [errorGetSchedulePay, loaderGetSchedulePay, sendGetSchedulePay] =
+    useNewHttp();
   const pathName = usePathname();
   const [productName, setProductName] = useState('');
   const [limitData, setLimitData] = useState<LimitDataType | null>(null);
@@ -89,12 +95,25 @@ const ProfilesUi: React.FC<UiProps> = ({ productType, hideHeader }) => {
     );
   };
 
+  const getSchedulePayments = async () => {
+    const url = attachParams(SCHEDULE_PAYMENTS, {
+      accId: cookies.accountId || cookies.userId,
+      userId: cookies.accountId || cookies.userId,
+      page: 0,
+      size: 5,
+    });
+    sendGetSchedulePay(url.href, 'GET', null, async (data: any) =>
+      setPendingPayments(data?.payload?.content)
+    );
+  };
+
   useEffect(() => {
     if (pathName && (cookies.userId || cookies.accountId)) {
       const name = pathName?.split('/')?.[2];
       setProductName(name || '');
       getProfilesData(name || '');
       getNotificationData();
+      getSchedulePayments();
     }
   }, [pathName, cookies.accountId, cookies.userId]);
 
