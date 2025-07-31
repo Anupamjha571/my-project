@@ -91,7 +91,8 @@ const CouponSuccessScreen = ({
               "{appliedCoupon?.code}" applied
             </header>
             <header className="text-center text-base font-medium">
-              You saved Rs {(price * appliedCoupon?.discountToCustomer) / 100}{' '}
+              You saved Rs{' '}
+              {Math.round((price * appliedCoupon?.discountToCustomer) / 100)}{' '}
               with this promocode
             </header>
           </div>
@@ -461,6 +462,7 @@ const VoucherCounter = ({
   );
 };
 const Offer = ({ data }) => {
+  const { payload } = data || {};
   const [cookies] = useCookies(CookieNames);
   const [selectedCoupon, setSelectedCoupon] = useState(null);
   const [appliedCoupon, setAppliedCoupon] = useState<CouponSelection | nullF>(
@@ -571,14 +573,22 @@ const Offer = ({ data }) => {
   }, [router.isReady]);
 
   const onCounterIncrement = useCallback(() => {
-    if (state.counter < 10) {
-      setState((prev) => ({
-        ...prev,
-        counter: prev.counter + 1,
-        totalPrice: prev.price * (prev.counter + 1),
-      }));
-    }
-  }, [state, appliedCoupon]);
+    setState((prev) => {
+      const maxLimit =
+        payload?.maxRedemption !== 0 ? payload?.maxRedemption : 10;
+
+      if (prev.counter < maxLimit) {
+        const newCounter = prev.counter + 1;
+        return {
+          ...prev,
+          counter: newCounter,
+          totalPrice: prev.price * newCounter,
+        };
+      }
+
+      return prev;
+    });
+  }, [payload?.maxRedemption]);
 
   const onCounterDecrement = useCallback(() => {
     if (state.counter > 1) {
@@ -653,13 +663,13 @@ const Offer = ({ data }) => {
           myCouponId: resData?.payload?.id,
           couponId: resData?.payload?.couponId,
         };
+        setState({
+          counter: 1,
+          price: 0,
+          totalPrice: 0,
+          loader: true,
+        });
       }
-      setState({
-        counter: 1,
-        price: 0,
-        totalPrice: 0,
-        loader: true,
-      });
     };
 
     await sendBuyCouponReq?.(BUY_COUPON, 'POST', body, getRes);
@@ -727,7 +737,7 @@ const Offer = ({ data }) => {
       easebuzzCheckout.initiatePayment(options);
     }
 
-    await sendPgCouponReq?.(EASE_BUZZ_PG, 'POST', body2, getRes2);
+    if (body2) await sendPgCouponReq?.(EASE_BUZZ_PG, 'POST', body2, getRes2);
   }, [state, data, sendBuyCouponReq, sendPgCouponReq]);
 
   useEffect(() => {
@@ -738,7 +748,6 @@ const Offer = ({ data }) => {
   }, [errorBuyCouponReq, errorPgCouponReq]);
 
   const { counter, price, totalPrice, loader } = state;
-  const { payload } = data || {};
 
   useEffect(() => {
     if (payload) {
