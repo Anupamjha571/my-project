@@ -170,7 +170,7 @@ const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
     setCibilDataLoading(true);
     try {
       const res = await FetchApi(
-        `${GET_CIBIL}?fullName=${fullName || ''}&dob=${dob || ''}&pan=${
+        `${GET_CIBIL}?fullName=${fullName || ''}&dob=${dob || '0'}&pan=${
           pan ? pan.toUpperCase() : ''
         }&userId=${cookies?.userId || cookies?.accountId}`,
         'GET',
