@@ -6,13 +6,13 @@ import useWindowDimesions from '@/hooks/useWindowDimensions';
 import { KycConstantTest, LoginScreenText } from '@/utils/constants';
 import { getColSpanValue } from '@/utils/helper';
 
+import ReactAsyncSelect from '../asyncSelect';
 import Button from '../Button';
+import FormMultiSelect from '../formMultiSelect';
 import { Checkbox, FileInput, Input, LoginInput } from '../Input';
 import KYCFileUploader from '../kyc-file-upload';
-import ToggleButton from '../ToggleBtn';
-import FormMultiSelect from '../formMultiSelect';
 import MultiSelectWithSearch from '../multiSelectWithSearch';
-import ReactAsyncSelect from '../asyncSelect';
+import ToggleButton from '../ToggleBtn';
 
 const FormWrapper = (props) => {
   const { isDesktopView } = useWindowDimesions();
@@ -74,7 +74,7 @@ const FormWrapper = (props) => {
     >
       <div
         className={`grid w-full grid-cols-1 gap-x-4  ${
-          wrapperCols ? wrapperCols : 'sm:grid-cols-6'
+          wrapperCols || 'sm:grid-cols-6'
         }`}
       >
         {form?.map((item, index: number) => {
@@ -366,7 +366,7 @@ const FormWrapper = (props) => {
             control
           ) {
             return (
-              <div className={item?.span || 'col-span-2'}>
+              <div className={item?.span || 'col-span-2'} key={item.id}>
                 <MultiSelectWithSearch
                   key={index}
                   url={item?.url}
