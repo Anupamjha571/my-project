@@ -124,9 +124,9 @@ const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
   const [errorGetProducts, loaderGetProducts, sendGetProducts] = useNewHttp();
   const [allProducts, setAllProducts] = useState({});
   // cibil
-  const fetchCibilData = async (pan) => {
+  const fetchCibilData = async (userId: string) => {
     try {
-      const res = await FetchApi(`${GET_CIBIL_SCORE}?pan=${pan}`, 'GET', {
+      const res = await FetchApi(`${GET_CIBIL_SCORE}?userId=${userId}`, 'GET', {
         Authorization: `Bearer ${cookies?.token}`,
       });
 
@@ -141,10 +141,10 @@ const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
   };
   useEffect(() => {
     if (
-      userData?.userData?.panNumber &&
+      userData?.userData?.id &&
       layoutData?.map((ele) => ele?.ty).includes('CIBIL_SUMMARY')
     ) {
-      fetchCibilData(userData?.userData?.panNumber);
+      fetchCibilData(userData?.userData?.id);
     }
   }, [userData, layoutData]);
   async function getAllProducts() {
