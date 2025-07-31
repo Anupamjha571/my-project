@@ -141,7 +141,7 @@ const PaymentSummary = ({
             <div className="flex justify-between pb-2.5">
               <header className="">Discount({appliedCoupon?.code})</header>
               <header className="text-[#2CA33E]">
-                -₹{(currentCountPrice - calculateDiscount).toFixed(2)}
+                -₹{(currentCountPrice - calculateDiscount).toFixed(0)}
               </header>
             </div>
           )}
@@ -149,7 +149,7 @@ const PaymentSummary = ({
         <div className="flex justify-between py-2.5 font-medium text-black-10">
           <header className="">Total payable</header>
           <header className="text-black-10">
-            ₹{calculateDiscount.toFixed(2)}
+            ₹{calculateDiscount.toFixed(0)}
           </header>
         </div>
       </div>
@@ -611,7 +611,7 @@ const Offer = ({ data }) => {
     if (!state.price || state.loader) return;
 
     setState((prev) => ({ ...prev, loader: true }));
-    const totalPrice = Number(calculateDiscount.toFixed(2));
+    const totalPrice = Number(calculateDiscount.toFixed(0));
     const currentDateInMilliseconds = new Date().getTime();
     const {
       expirationDate: expiryDate,
@@ -823,7 +823,7 @@ const Offer = ({ data }) => {
             <div>
               <header className="text-gray-g4 text-xs">To Pay</header>
               <header className="text-xl">
-                ₹ {calculateDiscount.toFixed(2)}
+                ₹ {calculateDiscount.toFixed(0)}
               </header>
             </div>
             <CouponButton

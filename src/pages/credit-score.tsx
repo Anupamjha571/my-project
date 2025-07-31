@@ -1,10 +1,13 @@
 /* eslint-disable no-nested-ternary */
 import { useRouter } from 'next/navigation';
-import React from 'react';
+import React, { useEffect } from 'react';
+import { useCookies } from 'react-cookie';
+import toast from 'react-hot-toast';
 
 import CreditScoreCard from '@/components/credit-score/CreditScoreCard';
 import KeyFactor from '@/components/credit-score/key-factor';
 import { useCibil } from '@/context/CibilContext';
+import { useUserData } from '@/context/UserDataContext';
 import CalenderSvg from '@/public/calender-icon.svg';
 import CheckMark from '@/public/checkMark-bg-breen.svg';
 import EnquireSvg from '@/public/doc.svg';
@@ -12,10 +15,15 @@ import UsageSvg from '@/public/pi-svg.svg';
 import WarnSvg from '@/public/warn.svg';
 import AgeSvg from '@/public/watch.svg';
 import DetailsTemplate from '@/templates/DetailsTemplate';
+import { GET_CIBIL } from '@/utils/APIConstant';
+import { CookieNames } from '@/utils/constants';
+import FetchApi from '@/utils/FetchApi';
 import { calculateWaitTime } from '@/utils/helper';
 
 function CreditScore() {
-  const { cibilData } = useCibil();
+  const { cibilData, setCibilDataLoading, setCibilData } = useCibil();
+  const { userData } = useUserData();
+  const [cookies] = useCookies(CookieNames);
 
   const router = useRouter();
   // useEffect(() => {
@@ -23,6 +31,61 @@ function CreditScore() {
   //     router.replace('/cibil');
   //   }
   // }, [cibilData]);
+
+  const getCibilReport = async (
+    fullName: string,
+    dob: number,
+    pan: string,
+    id: string
+  ) => {
+    setCibilDataLoading(true);
+    try {
+      const res = await FetchApi(
+        `${GET_CIBIL}?fullName=${fullName || ''}&dob=${dob || '0'}&pan=${
+          pan ? pan.toUpperCase() : ''
+        }&userId=${cookies?.userId || cookies?.accountId || id || ''}`,
+        'GET',
+        {
+          Authorization: `Bearer ${cookies?.token}`,
+        }
+      );
+
+      if (res?.payload?.success) {
+        setCibilData({
+          ...res?.payload,
+          timestamp: res?.timestamp,
+        });
+      } else if (
+        res?.payload?.message ===
+        'Authenticate Questionaire comes for this user.'
+      ) {
+        toast.error(
+          'Service is temporarily down for maintenance. Try again after sometime.'
+        );
+      } else {
+        toast.error(res?.payload?.message || 'Something went wrong!');
+      }
+    } catch (error) {
+      setCibilDataLoading(false);
+    } finally {
+      setCibilDataLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (
+      (userData?.fullName && userData?.dob && userData?.pan) ||
+      userData?.id
+    ) {
+      getCibilReport(
+        userData?.fullName,
+        userData?.dob,
+        userData?.pan,
+        userData?.id
+      );
+    }
+  }, [cookies, userData]);
+
   if (!cibilData) {
     return (
       <div className="flex h-screen w-full items-center justify-center">

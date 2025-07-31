@@ -123,9 +123,9 @@ const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
   const [errorGetProducts, loaderGetProducts, sendGetProducts] = useNewHttp();
   const [allProducts, setAllProducts] = useState({});
   // cibil
-  const fetchCibilData = async (pan) => {
+  const fetchCibilData = async (userId: string) => {
     try {
-      const res = await FetchApi(`${GET_CIBIL_SCORE}?pan=${pan}`, 'GET', {
+      const res = await FetchApi(`${GET_CIBIL_SCORE}?userId=${userId}`, 'GET', {
         Authorization: `Bearer ${cookies?.token}`,
       });
 
@@ -140,10 +140,10 @@ const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
   };
   useEffect(() => {
     if (
-      userData?.userData?.panNumber &&
+      userData?.userData?.id &&
       layoutData?.map((ele) => ele?.ty).includes('CIBIL_SUMMARY')
     ) {
-      fetchCibilData(userData?.userData?.panNumber);
+      fetchCibilData(userData?.userData?.id);
     }
   }, [userData, layoutData]);
   async function getAllProducts() {
@@ -169,9 +169,9 @@ const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
     setCibilDataLoading(true);
     try {
       const res = await FetchApi(
-        `${GET_CIBIL}?fullName=${fullName}&dob=${dob}&pan=${pan.toUpperCase()}&userId=${
-          cookies?.userId || cookies?.accountId
-        }`,
+        `${GET_CIBIL}?fullName=${fullName || ''}&dob=${dob || '0'}&pan=${
+          pan ? pan.toUpperCase() : ''
+        }&userId=${cookies?.userId || cookies?.accountId}`,
         'GET',
         {
           Authorization: `Bearer ${cookies?.token}`,
@@ -280,9 +280,12 @@ const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
                   onBtnClick={() => {
                     if (
                       cibilScore &&
-                      userData?.userData?.fullName &&
-                      userData?.userData?.dob &&
-                      userData?.userData?.panNumber
+                      (cookies?.userId ||
+                        cookies?.accountId ||
+                        userData?.userData?.id ||
+                        (userData?.userData?.fullName &&
+                          userData?.userData?.dob &&
+                          userData?.userData?.panNumber))
                     ) {
                       getCibilReport(
                         userData?.userData?.fullName,

@@ -126,6 +126,11 @@ const handleClickCarousel = (
   callApi,
   setCookie
 ) => {
+  if (cta?.acTy === 'ID') {
+    router.push(`/offers/${cta?.action}`);
+    return;
+  }
+
   if (!cta) return;
   switch (cta?.acTy) {
     case 'PAGE_REF':

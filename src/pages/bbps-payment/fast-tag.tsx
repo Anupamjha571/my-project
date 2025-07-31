@@ -156,7 +156,7 @@ const FastTagPayment = () => {
       img={BillFetchSvg}
       heading={'FASTag Recharge'}
       headingClass="!text-xs"
-      childrenClass="overflow-hidden"
+      childrenClass="overflow-hidden !h-screen !max-h-screen"
       className="flex h-screen max-h-screen flex-col"
       onClick={() => {
         router.push(`/pre-bill/${router?.query?.type}`);
