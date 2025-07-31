@@ -230,7 +230,8 @@ export type TyType =
   | 'PENDING_PROFILES'
   | 'CIBIL'
   | 'ANCHOR'
-  | 'CIBIL_SUMMARY';
+  | 'CIBIL_SUMMARY'
+  | 'VOUCHER';
 
 export type SubType =
   | 'BROADBAND'
@@ -273,7 +274,7 @@ export type CtaActionType =
 export type CtaType = {
   t?: string;
   action?: CtaActionType;
-  acTy?: 'DEEPLINK' | 'URL' | 'PAGE_REF' | 'PAGE_API';
+  acTy?: 'DEEPLINK' | 'URL' | 'PAGE_REF' | 'PAGE_API' | 'ID';
 };
 
 export type NotificationDetails = {

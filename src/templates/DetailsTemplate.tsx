@@ -1,9 +1,11 @@
 import Image from 'next/image';
 import router from 'next/router';
 import type { ReactNode } from 'react';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { useCookies } from 'react-cookie';
 
 import CreditScoreFooter from '@/components/credit-score/CreditScoreFooter';
+import { CookieNames } from '@/utils/constants';
 
 interface DetailsTemplateProps {
   heading: string;
@@ -34,6 +36,15 @@ const DetailsTemplate = ({
   paddingY,
   headerBottomMargin,
 }: DetailsTemplateProps) => {
+  const [cookies] = useCookies(CookieNames);
+  const [isFlutterWebView, setIsFlutterWebView] = useState(false);
+
+  useEffect(() => {
+    if (!window.flutter_inappwebview) return;
+    if (cookies?.source === 'mobile_app') setIsFlutterWebView(true);
+    else setIsFlutterWebView(false);
+  }, [cookies?.source]);
+
   if (notShowGlobalTemp) {
     return (
       <div className={`h-full px-4 py-3 ${childrenClass || ''}`}>
@@ -43,29 +54,35 @@ const DetailsTemplate = ({
   }
   return (
     <div className={` ${className || 'overflow-auto'} h-dvh`}>
-      <div
-        className={`sticky top-0 z-50 ${headerBottomMargin || 'mb-5'} 
+      {!isFlutterWebView ? (
+        <div
+          className={`sticky top-0 z-50 ${headerBottomMargin || 'mb-5'} 
          flex items-start gap-5 bg-white-0 px-4 py-3 shadow-md ${
            img ? 'justify-between' : null
          }`}
-      >
-        <div className="flex items-center gap-3">
-          <div className="w-6">
-            <img
-              onClick={() => (onClick ? onClick() : router.back())}
-              className="cursor-pointer"
-              src="/arrowLeft.svg"
-              alt="go back"
-            />
+        >
+          <div className="flex items-center gap-3">
+            <div className="w-6">
+              <img
+                onClick={() => (onClick ? onClick() : router.back())}
+                className="cursor-pointer"
+                src="/arrowLeft.svg"
+                alt="go back"
+              />
+            </div>
+            <h3 className={`text-base font-semibold ${headingClass || ''}`}>
+              {heading}
+            </h3>
           </div>
-          <h3 className={`text-base font-semibold ${headingClass || ''}`}>
-            {heading}
-          </h3>
+          {img ? (
+            <Image
+              src={img}
+              alt="img"
+              className="h-[25.8px] w-16 object-cover"
+            />
+          ) : null}
         </div>
-        {img ? (
-          <Image src={img} alt="img" className="h-[25.8px] w-16 object-cover" />
-        ) : null}
-      </div>
+      ) : null}
       <div
         className={`h-fit  ${paddingX || 'px-4'} ${paddingY || 'py-3'} ${
           childrenClass || ''
