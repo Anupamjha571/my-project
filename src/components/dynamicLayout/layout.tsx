@@ -170,9 +170,9 @@ const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
     setCibilDataLoading(true);
     try {
       const res = await FetchApi(
-        `${GET_CIBIL}?fullName=${fullName}&dob=${dob}&pan=${pan.toUpperCase()}&userId=${
-          cookies?.userId || cookies?.accountId
-        }`,
+        `${GET_CIBIL}?fullName=${fullName || ''}&dob=${dob || ''}&pan=${
+          pan ? pan.toUpperCase() : ''
+        }&userId=${cookies?.userId || cookies?.accountId}`,
         'GET',
         {
           Authorization: `Bearer ${cookies?.token}`,
@@ -281,9 +281,12 @@ const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
                   onBtnClick={() => {
                     if (
                       cibilScore &&
-                      userData?.userData?.fullName &&
-                      userData?.userData?.dob &&
-                      userData?.userData?.panNumber
+                      (cookies?.userId ||
+                        cookies?.accountId ||
+                        userData?.userData?.id ||
+                        (userData?.userData?.fullName &&
+                          userData?.userData?.dob &&
+                          userData?.userData?.panNumber))
                     ) {
                       getCibilReport(
                         userData?.userData?.fullName,

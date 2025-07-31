@@ -22,6 +22,7 @@ interface CreditScoreFormProps {
   fullName: string;
   dob: Date;
   pan: string;
+  id: string;
 }
 
 const CreditScoreForm: React.FC<CreditScoreFormProps> = ({
@@ -55,11 +56,10 @@ const CreditScoreForm: React.FC<CreditScoreFormProps> = ({
     setCibilDataLoading(true);
     try {
       const res = await FetchApi(
-        `${GET_CIBIL}?fullName=${data.fullName}&dob=${moment(
-          data.dob,
-          'YYYY-MM-DD'
-        ).valueOf()}&pan=${data.pan.toUpperCase()}&userId=${
-          cookies?.userId || cookies?.accountId
+        `${GET_CIBIL}?fullName=${data?.fullName ? data.fullName : ''}&dob=${
+          data?.dob ? moment(data.dob, 'YYYY-MM-DD').valueOf() : ''
+        }&pan=${data?.pan ? data.pan.toUpperCase() : ''}&userId=${
+          cookies?.userId || cookies?.accountId || data?.id || ''
         }`,
         'GET',
         {
