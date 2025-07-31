@@ -427,6 +427,11 @@ export const StepperData = [
     route: '/cibil',
     headings: ItrDetailsScreenText,
   },
+  {
+    pageName: 'Cibil',
+    route: '/credit-score',
+    headings: ItrDetailsScreenText,
+  },
 ];
 
 export const SeecureText = `Your data is 100% safe and secure.`;
