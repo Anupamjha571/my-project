@@ -1,4 +1,8 @@
 import ExpiredVocuherSvg from '@/public/expired-voucher.svg';
+import PaymentPendingSvg from '@/public/payment-pending-tick.svg';
+import PaymentRefundedSvg from '@/public/payment-refunded-tick.svg';
+import PaymentRejectedSvg from '@/public/payment-rejected-tick.svg';
+import PaymentSuccessSvg from '@/public/payment-success-tick.svg';
 import PrivacySvg from '@/public/privacy.svg';
 import RbiSvg from '@/public/RBI.svg';
 import RedeemedVoucher from '@/public/redeemed-voucher.svg';
@@ -26,6 +30,16 @@ export const CookieNames = [
   'profileId',
   'source',
   'orgId',
+];
+
+export const ImageConstants = [
+  { label: 'REFUND', value: PaymentRefundedSvg },
+  { label: 'PENDING', value: PaymentPendingSvg },
+  { label: 'REJECTED', value: PaymentRejectedSvg },
+  { label: 'INITIATED', value: PaymentSuccessSvg },
+  { label: 'SUCCESS', value: PaymentSuccessSvg },
+  { label: 'REFUND', value: PaymentRefundedSvg },
+  { label: 'FAILED', value: PaymentRejectedSvg },
 ];
 
 export const GST_ERROR_MSG = 'Enter Valid GST number';

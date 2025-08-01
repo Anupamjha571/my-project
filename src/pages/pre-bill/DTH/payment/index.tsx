@@ -120,7 +120,7 @@ const DthProvide = () => {
   const [redirectSuccess, setRedirectSuccess] = useState(false);
   useEffect(() => {
     if (redirectSuccess) {
-      router.push('/payment-success');
+      router.push('/bbps-payment-suceess');
     }
   }, [redirectSuccess]);
 
@@ -176,7 +176,7 @@ const DthProvide = () => {
             const newBody = {
               transactionId: response?.txnid,
               userId: cookies?.accountId || cookie.userId,
-              sdl: `${process.env.NEXT_PUBLIC_MERCHANT}/payment-success`,
+              sdl: `${process.env.NEXT_PUBLIC_MERCHANT}/bbps-payment-suceess`,
               fdl: 'https://www.google.com/',
             };
             async function getPatchRes(patchData: any) {
@@ -212,48 +212,48 @@ const DthProvide = () => {
     <>
       <DetailsTemplate
         heading={'DTH Recharge'}
-        childrenClass="overflow-hidden"
-        className="flex max-h-dvh flex-col"
+        childrenClass='overflow-hidden'
+        className='flex max-h-dvh flex-col'
         onClick={() => router.push('/pre-bill/?subType=DTH&st=dth')}
         img={BillFetchSvg}
       >
         {isLoading ? (
-          <div className="flex h-full items-center justify-center">
+          <div className='flex h-full items-center justify-center'>
             <Loader />
           </div>
         ) : (
           <form
             onSubmit={handleSubmit(submitForm)}
-            className="flex h-full flex-col justify-between gap-6"
+            className='flex h-full flex-col justify-between gap-6'
           >
-            <div className="flex flex-col gap-4">
-              <div className="mb-4 flex w-full items-center gap-4">
+            <div className='flex flex-col gap-4'>
+              <div className='mb-4 flex w-full items-center gap-4'>
                 <img
                   src={`https://static.mobikwik.com/appdata/operator_icons/op${data?.opId}.png`}
-                  alt="icon"
-                  className="flex size-12 items-center justify-center overflow-hidden rounded-lg bg-white-0"
+                  alt='icon'
+                  className='flex size-12 items-center justify-center overflow-hidden rounded-lg bg-white-0'
                 />
-                <div className="flex flex-col">
-                  <header className="text-sm font-medium text-custom-b1">
+                <div className='flex flex-col'>
+                  <header className='text-sm font-medium text-custom-b1'>
                     {data?.name || data?.opName}(
                     {data?.category || data?.subType})
                   </header>
-                  <header className="text-xs text-custom-b1">
+                  <header className='text-xs text-custom-b1'>
                     {data?.fields?.find((field) => field?.id === 'cn')?.value ||
                       data?.number}
                   </header>
                 </div>
               </div>
-              <div className="flex flex-col">
+              <div className='flex flex-col'>
                 <div
                   className={`mx-0 flex h-10 items-center gap-2 truncate rounded border border-solid p-2 px-3 ${
                     errors?.amount ? 'border-red-100' : 'border-gray-400'
                   } w-full bg-white-0 text-sm font-normal text-custom-blue1 outline-none`}
                 >
-                  <span className="text-lg font-semibold text-black-10">₹</span>
+                  <span className='text-lg font-semibold text-black-10'>₹</span>
                   <input
-                    className="text-base outline-none"
-                    type="number"
+                    className='text-base outline-none'
+                    type='number'
                     placeholder={'Enter Amount'}
                     onWheel={(e: any) => e.target.blur()}
                     {...register('amount', {
@@ -271,17 +271,17 @@ const DthProvide = () => {
                 </div>
 
                 {errors?.amount?.message && (
-                  <span className="text-xxs text-red-100">
+                  <span className='text-xxs text-red-100'>
                     {errors?.amount?.message}
                   </span>
                 )}
               </div>
               {data?.viewBill && (
-                <div className="flex justify-end">
+                <div className='flex justify-end'>
                   <Button
-                    btnType="default"
-                    btnName="View Plans"
-                    className="w-fit"
+                    btnType='default'
+                    btnName='View Plans'
+                    className='w-fit'
                     onClick={() => setViewPlans(true)}
                   />
                 </div>
@@ -289,51 +289,51 @@ const DthProvide = () => {
             </div>
 
             <Button
-              type="submit"
-              btnType="primary"
-              btnName="PROCEED TO PAY"
-              className="!w-full !rounded-md !bg-custom-blue1 !px-4 !py-2.5 !text-sm !font-medium !text-white-0"
+              type='submit'
+              btnType='primary'
+              btnName='PROCEED TO PAY'
+              className='!w-full !rounded-md !bg-custom-blue1 !px-4 !py-2.5 !text-sm !font-medium !text-white-0'
             />
           </form>
         )}
       </DetailsTemplate>
       {viewPlans && (
-        <div className="absolute left-0 top-0 h-screen w-full bg-black-10 bg-opacity-50">
-          <div className="fixed bottom-0 left-0 w-full">
+        <div className='absolute left-0 top-0 h-screen w-full bg-black-10 bg-opacity-50'>
+          <div className='fixed bottom-0 left-0 w-full'>
             <BottomSheet
               heading={'All Plans'}
               toggleSupplierModal={() => setViewPlans(false)}
             >
-              <div className="h-[70vh] bg-custom-g1">
+              <div className='h-[70vh] bg-custom-g1'>
                 {isRechargePlansLoading || isRechargePlansFetching ? (
-                  <div className="flex h-full items-center justify-center">
+                  <div className='flex h-full items-center justify-center'>
                     <Loader />
                   </div>
                 ) : (
-                  <div className="flex h-full flex-col gap-2 overflow-auto p-4">
+                  <div className='flex h-full flex-col gap-2 overflow-auto p-4'>
                     {rechargePlans?.payload?.plans?.map((plans: any) => (
                       <div
                         key={plans?.id}
-                        className="flex flex-col divide-y divide-custom-g4 rounded-lg border border-custom-g1 bg-white-0 p-2 text-xs"
+                        className='flex flex-col divide-y divide-custom-g4 rounded-lg border border-custom-g1 bg-white-0 p-2 text-xs'
                       >
-                        <div className="flex items-center justify-between py-2">
-                          <div className="flex items-center gap-3">
+                        <div className='flex items-center justify-between py-2'>
+                          <div className='flex items-center gap-3'>
                             <header>Validity:</header>
-                            <header className="font-medium text-custom-blue1">
+                            <header className='font-medium text-custom-blue1'>
                               {plans?.validity}
                             </header>
                           </div>
                           <Button
                             btnName={`₹${plans?.amount}`}
-                            btnType="secondary"
+                            btnType='secondary'
                             onClick={() => {
                               setValue('amount', plans?.amount);
                               setViewPlans(false);
                             }}
-                            className="!border border-custom-b1"
+                            className='!border border-custom-b1'
                           />
                         </div>
-                        <header className="pt-1 text-xxs text-custom-g1">
+                        <header className='pt-1 text-xxs text-custom-g1'>
                           {plans?.planDescription}
                         </header>
                       </div>
