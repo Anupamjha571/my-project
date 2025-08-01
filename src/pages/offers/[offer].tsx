@@ -836,7 +836,7 @@ const Offer = ({ data }) => {
             title={'How to redeem online'}
           />
           {price ? <TermsNCondition data={payload?.termCondition} /> : ''}
-          <div className="fixed bottom-0 left-0 flex w-full items-center justify-between bg-white-0 p-4">
+          <div className="fixed bottom-0 left-0 flex w-full items-center justify-between bg-white-0 p-4 shadow-[3px_-7px_5px_0px_rgba(238,230,230,0.75)]">
             <div>
               <header className="text-gray-g4 text-xs">To Pay</header>
               <header className="text-xl">
