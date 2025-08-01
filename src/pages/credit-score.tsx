@@ -73,6 +73,7 @@ function CreditScore() {
   };
 
   useEffect(() => {
+    if (!window.flutter_inappwebview) return;
     if (
       (userData?.fullName && userData?.dob && userData?.pan) ||
       userData?.id

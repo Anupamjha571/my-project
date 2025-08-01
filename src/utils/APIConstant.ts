@@ -131,3 +131,4 @@ export const CREATE_VOUCHER_PRODUCT = `${OFFERS_URL}product`;
 
 export const GET_DASHBOARD_ANALYTICS = `${OFFERS_URL}dashboard/summary`;
 export const GET_DASHBOARD_TABLE = `${OFFERS_URL}dashboard/transaction?query=&page=0&size=5`;
+export const BILL_CHECK_STATUS = `${MASTER_CONFIG_V1}/mobikwik/transaction/status/`;
