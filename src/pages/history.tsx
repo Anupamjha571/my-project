@@ -39,7 +39,7 @@ const getStatusAndIcon: any = {
   PAID: {
     label: 'Paid',
     icon: TickLogo,
-    bgColor: 'border-green-c2 bg-green-c1',
+    bgColor: 'border-green-c2 !bg-custom-green1',
     textColor: 'text-green-c2',
     iconBg: 'bg-green-10',
   },
