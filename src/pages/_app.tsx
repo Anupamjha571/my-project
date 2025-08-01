@@ -85,7 +85,7 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
           <Toaster
             position="top-right"
             toastOptions={{
-              duration: 400,
+              duration: 1000,
               success: {
                 style: {
                   background: 'green',
