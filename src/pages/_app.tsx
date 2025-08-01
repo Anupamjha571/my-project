@@ -27,7 +27,9 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
   const pathname = usePathname();
 
   const isStepperRoute = useMemo(() => {
-    return StepperData.find((step) => step.route === pathname || `${step.route}/`=== pathname);
+    return StepperData.find(
+      (step) => step.route === pathname || `${step.route}/` === pathname
+    );
   }, [StepperData, pathname]);
   useDisableRightClick();
   const queryClient = new QueryClient();
@@ -83,6 +85,7 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
           <Toaster
             position="top-right"
             toastOptions={{
+              duration: 400,
               success: {
                 style: {
                   background: 'green',
