@@ -585,6 +585,7 @@ const Offer = ({ data }) => {
           totalPrice: prev.price * newCounter,
         };
       }
+      toast.error('You can not add more coupons');
 
       return prev;
     });
