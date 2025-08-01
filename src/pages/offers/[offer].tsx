@@ -88,7 +88,7 @@ const CouponSuccessScreen = ({
           <Image src={SuccessCheck} alt="success" className="size-16" />
           <div className="flex flex-col items-center gap-5">
             <header className="text-gray-g4 text-sm opacity-60">
-              "{appliedCoupon?.code}" applied
+              {` "${appliedCoupon?.code}" applied`}
             </header>
             <header className="text-center text-base font-medium">
               You saved Rs{' '}
@@ -465,7 +465,7 @@ const Offer = ({ data }) => {
   const { payload } = data || {};
   const [cookies] = useCookies(CookieNames);
   const [selectedCoupon, setSelectedCoupon] = useState(null);
-  const [appliedCoupon, setAppliedCoupon] = useState<CouponSelection | nullF>(
+  const [appliedCoupon, setAppliedCoupon] = useState<CouponSelection | null>(
     null
   );
   const [isCouponApplied, setIsCouponApplied] = useState(false);
@@ -536,10 +536,11 @@ const Offer = ({ data }) => {
     const res = await FetchApi(url?.href, 'GET', {
       Authorization: `Bearer ${cookies?.token}`,
     });
+    setAppliedCoupon(res?.payload);
     return res;
   };
 
-  const { data: discountCoupon } = useFetch({
+  const { data: discountCoupon, refetch } = useFetch({
     name: ['discountCoupon', appliedCoupon],
     fn: () => getCouponDiscount(appliedCoupon, data),
   });
@@ -763,6 +764,12 @@ const Offer = ({ data }) => {
       });
     }
   }, [payload]);
+
+  useEffect(() => {
+    if (price) {
+      refetch();
+    }
+  }, [price]);
 
   return (
     <div className="relative">
