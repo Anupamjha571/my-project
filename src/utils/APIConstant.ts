@@ -100,3 +100,4 @@ export const GET_ANCHOR_STATUS = `${process.env.NEXT_PUBLIC_USER_V1}/user/anchor
 export const GET_ANCHOR_STATICS = `${process.env.NEXT_PUBLIC_USER_V1}/user/anchor/dashboard/retailer/statistics`;
 
 export const REGISTER_COMPLAINT = `${MASTER_CONFIG_V1}/user`;
+export const BILL_CHECK_STATUS = `${MASTER_CONFIG_V1}/mobikwik/transaction/status/`;

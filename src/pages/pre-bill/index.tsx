@@ -55,8 +55,8 @@ const Index = (props: { queries: { subType: string; st?: string } }) => {
       heading={
         props?.queries?.subType === 'DTH' ? 'DTH Recharge' : 'Mobile Recharge'
       }
-      childrenClass="overflow-hidden"
-      className="flex flex-col "
+      childrenClass='overflow-hidden  !h-full'
+      className='flex flex-col '
       onClick={() => {
         currentPage
           ? setCurrentPage((prev: any) => prev - 1)

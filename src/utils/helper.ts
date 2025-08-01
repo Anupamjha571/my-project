@@ -4,8 +4,10 @@ import moment from 'moment';
 import type { GetServerSidePropsContext } from 'next';
 import Router from 'next/router';
 
+import PaymentPendingSvg from '@/public/payment-pending.svg';
+
 import { BASIC_TOKEN_V1, REFRESH_TOKEN_V1 } from './APIConstant';
-import { SpanValues } from './constants';
+import { ImageConstants, SpanValues } from './constants';
 import type { SubType, TyType } from './interfaceConstants';
 
 export const capitalize = (str: string) => {
@@ -687,7 +689,7 @@ export const getDynamicRoutes = (type: TyType, subTy?: SubType) => {
 };
 
 export const handleRedirectToSuccessFormFlutter = (
-  page = '/payment-success'
+  page = '/bbps-payment-suceess'
 ) => {
   const intentUrl = `intent://kredmint.web.app?data=${page}#Intent;scheme=kredmint-scheme;package=com.schn9891.onecodewebnew;end`;
   // const intentUrl = `${process.env.NEXT_PUBLIC_MERCHANT}/paymentPage?data=${page}`;
@@ -838,3 +840,12 @@ export async function flutterPaymentHandlers(paymentInitRes: {
   });
   return response;
 }
+
+export const getImageByKey = (key: string) => {
+  if (!key) return;
+  const found = ImageConstants.find((item) => {
+    return key?.includes(item.label);
+  });
+
+  return found ? found.value : PaymentPendingSvg; // Return the corresponding value or null if not found
+};
