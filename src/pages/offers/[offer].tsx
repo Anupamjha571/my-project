@@ -553,6 +553,7 @@ const Offer = ({ data }) => {
     totalPrice: 0,
     loader: false,
   });
+  const [errorMsg, setErrorMsg] = useState('');
   const [errorBuyCouponReq, errorBuyCouponLoading, sendBuyCouponReq] =
     useNewHttp();
   const [errorPgCouponReq, errorPgCouponLoading, sendPgCouponReq] =
@@ -752,6 +753,13 @@ const Offer = ({ data }) => {
   const { counter, price, totalPrice, loader } = state;
 
   useEffect(() => {
+    if (
+      payload?.status === 'MAX_REDEEMED' ||
+      payload?.status === 'OUT_OF_STOCK'
+    ) {
+      setErrorMsg(payload?.error);
+    } else setErrorMsg('');
+
     if (payload) {
       const selectedPrice = payload?.multiCoupon?.filter(
         (ele) => ele?.price === payload?.price
@@ -836,22 +844,32 @@ const Offer = ({ data }) => {
             title={'How to redeem online'}
           />
           {price ? <TermsNCondition data={payload?.termCondition} /> : ''}
-          <div className="fixed bottom-0 left-0 flex w-full items-center justify-between bg-white-0 p-4 shadow-[3px_-7px_5px_0px_rgba(238,230,230,0.75)]">
-            <div>
-              <header className="text-gray-g4 text-xs">To Pay</header>
-              <header className="text-xl">
-                ₹ {calculateDiscount.toFixed(0)}
-              </header>
+
+          <div className="fixed bottom-0 left-0 w-full bg-white-0 p-4 shadow-[3px_-7px_5px_0px_rgba(238,230,230,0.75)]">
+            <p className="mb-2 text-xs text-red-600" role="alert">
+              {errorMsg}
+            </p>
+            <div className="flex items-center justify-between">
+              <div>
+                <header className="text-gray-g4 text-xs">To Pay</header>
+                <header className="text-xl">
+                  ₹ {calculateDiscount.toFixed(0)}
+                </header>
+              </div>
+              <CouponButton
+                btnType="primary"
+                btnName="Proceed to pay"
+                type="submit"
+                disabled={!price}
+                id="ebz-checkout-btn"
+                onClick={() => {
+                  if (!errorMsg) onBuyNowHandler();
+                }}
+                className={`!h-fit !px-6 !py-2 !text-base ${
+                  errorMsg ? 'bg-gray-0' : ''
+                }`}
+              />
             </div>
-            <CouponButton
-              btnType="primary"
-              btnName="Proceed to pay"
-              type="submit"
-              disabled={!price}
-              id="ebz-checkout-btn"
-              onClick={onBuyNowHandler}
-              className="!h-fit !px-6 !py-2 !text-base"
-            />
             {/* <Button
               disabled={!price}
               type='submit'
