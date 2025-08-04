@@ -92,11 +92,23 @@ const Select = ({
         <>
           <label
             htmlFor={id}
-            className="text-black mb-1 block text-xs font-semibold"
+            className="mb-1 block text-xs font-semibold text-black-10"
           >
             {label} {form?.required && <span className="text-rose-800">*</span>}
           </label>
-          <div className="flex">
+          <div
+            className={`mx-0 flex h-9 truncate rounded border border-solid p-2 pr-4 ${
+              errors?.[id]?.message ? 'border-red-100' : 'border-gray-0'
+            } bg-white-0  ${label && 'w-full'} ${
+              id === 'Supplier_Name' && 'w-80'
+            }
+              ${
+                disable || disabled || (disabelFields && disbaleFunc())
+                  ? 'bg-white-200'
+                  : 'bg-white-0'
+              }
+              `}
+          >
             <select
               onClick={onClick}
               disabled={
@@ -108,9 +120,7 @@ const Select = ({
               id={id}
               // getOptionLabel
               value={stateData && stateData?.[id]}
-              className={`mx-0 h-9 truncate rounded border border-solid p-2 pr-6 ${
-                errors?.[id]?.message ? 'border-red-100' : 'border-gray-0'
-              } text-black bg-white-0 text-sm font-medium outline-none ${
+              className={`mx-0 truncate  bg-white-0 text-sm font-medium text-black-10 outline-none ${
                 label && 'w-full'
               } ${id === 'Supplier_Name' && 'w-80'}
               ${

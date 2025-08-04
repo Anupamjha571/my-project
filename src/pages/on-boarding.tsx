@@ -245,7 +245,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 files: rest?.value,
                 docType: rest?.docType,
                 docCount: rest?.docCount,
-                minCount: rest?.minCount,
+                minCount: rest?.minDocCount,
                 regex: rest?.regex ? new RegExp(rest?.regex) : '',
                 regexMessage: rest?.regexMessage || '',
                 accept: rest?.accept || '',
@@ -474,7 +474,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
         gstRef.current = gstValue;
 
         sendGetPincodeReq?.(
-          `${VALIDATE_GST}${gstValue}&name=${name || ''}`,
+          `${VALIDATE_GST}${gstValue?.toUpperCase()}&name=${name || ''}`,
           'GET',
           null,
           (apiData) => {
@@ -521,7 +521,10 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 } else if (k?.toLowerCase().includes('name'?.toLowerCase())) {
                   newFields = disableField(newFields, true, k);
                   updatedValues[k] =
-                    apiData?.payload?.tradeName || apiData?.payload?.trade_name;
+                    apiData?.payload?.tradeName ||
+                    apiData?.payload?.trade_name ||
+                    apiData?.payload?.legalName ||
+                    apiData?.payload?.legal_name;
                 } else if (
                   k?.toLowerCase().includes('businesstype') ||
                   k?.toLowerCase().includes('companytype') ||
@@ -539,7 +542,6 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                   const input = apiData?.payload?.dateOfRegistration;
                   const [day, month, year] = input.split(/[/-]/);
                   const formatted = `${year}-${month}-${day}`;
-                  newFields = disableField(newFields, true, k);
                   updatedValues[k] = formatted;
                 }
               });

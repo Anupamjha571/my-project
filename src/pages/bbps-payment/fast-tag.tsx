@@ -23,10 +23,10 @@ const BillDetails = ({
   label: string;
   value: string | undefined;
 }) => (
-  <div className="text-gray-g5 flex justify-between text-xs font-medium">
-    <header className="flex-1">{label}</header>
+  <div className='text-gray-g5 flex justify-between text-xs font-medium'>
+    <header className='flex-1'>{label}</header>
     <span>:</span>
-    <header className="flex flex-1 justify-end">{value}</header>
+    <header className='flex flex-1 justify-end'>{value}</header>
   </div>
 );
 const FastTagPayment = () => {
@@ -65,7 +65,7 @@ const FastTagPayment = () => {
   const [redirectSuccess, setRedirectSuccess] = useState(false);
   useEffect(() => {
     if (redirectSuccess) {
-      router.push('/payment-success');
+      router.push('/bbps-payment-suceess');
     }
   }, [redirectSuccess]);
 
@@ -118,7 +118,7 @@ const FastTagPayment = () => {
             const newBody = {
               transactionId: response?.txnid,
               userId: cookies?.accountId || cookies?.userId,
-              sdl: `${process.env.NEXT_PUBLIC_MERCHANT}/payment-success`,
+              sdl: `${process.env.NEXT_PUBLIC_MERCHANT}/bbps-payment-suceess`,
               fdl: 'https://www.google.com/',
             };
             async function getPatchRes(patchData: any) {
@@ -155,56 +155,56 @@ const FastTagPayment = () => {
     <DetailsTemplate
       img={BillFetchSvg}
       heading={'FASTag Recharge'}
-      headingClass="!text-xs"
-      childrenClass="overflow-hidden"
-      className="flex h-screen max-h-screen flex-col"
+      headingClass='!text-xs'
+      childrenClass='overflow-hidden !h-screen !max-h-screen'
+      className='flex h-screen max-h-screen flex-col'
       onClick={() => {
         router.push(`/pre-bill/${router?.query?.type}`);
       }}
     >
       {loader ? (
-        <div className="flex h-full items-center justify-center">
+        <div className='flex h-full items-center justify-center'>
           <Loader />
         </div>
       ) : (
-        <div className="flex h-full flex-col gap-8">
-          <div className="divide-gray-g3 flex flex-col divide-y">
-            <div className="mb-3 flex items-center gap-4">
-              <div className="aspect-square h-12 rounded-full border border-gray-400">
+        <div className='flex h-full flex-col gap-8'>
+          <div className='divide-gray-g3 flex flex-col divide-y'>
+            <div className='mb-3 flex items-center gap-4'>
+              <div className='aspect-square h-12 rounded-full border border-gray-400'>
                 <img
                   src={`https://static.mobikwik.com/appdata/operator_icons/op${data?.opId}.png`}
-                  alt="icon"
-                  className="flex size-full items-center justify-center overflow-hidden rounded-full bg-white-0 object-cover p-2"
+                  alt='icon'
+                  className='flex size-full items-center justify-center overflow-hidden rounded-full bg-white-0 object-cover p-2'
                 />
               </div>
-              <div className="flex flex-col">
-                <header className="w-full text-sm font-medium">
+              <div className='flex flex-col'>
+                <header className='w-full text-sm font-medium'>
                   {data?.opName || ''}
                 </header>
-                <header className="text-xs text-black-c1 opacity-60">
+                <header className='text-xs text-black-c1 opacity-60'>
                   {data?.number || ''}
                 </header>
               </div>
             </div>
-            <div className="flex flex-col gap-2 pt-3">
-              <header className="text-sm font-semibold">Bill Details:</header>
+            <div className='flex flex-col gap-2 pt-3'>
+              <header className='text-sm font-semibold'>Bill Details:</header>
               <BillDetails
-                label="Customer Name"
+                label='Customer Name'
                 value={data?.billData?.userName || 'NA'}
               />
               <BillDetails
-                label="FASTag Balance"
+                label='FASTag Balance'
                 value={data?.billData?.balance || 'NA'}
               />
               <BillDetails
-                label="Vehicle Modal"
+                label='Vehicle Modal'
                 value={data?.billData?.vehicleModal || 'NA'}
               />
             </div>
           </div>
-          <div className="h-full">
+          <div className='h-full'>
             <form
-              className="flex h-full flex-col justify-between"
+              className='flex h-full flex-col justify-between'
               onSubmit={(e) => {
                 e.preventDefault();
                 if (Object.keys(errors).length === 0) {
@@ -212,16 +212,16 @@ const FastTagPayment = () => {
                 }
               }}
             >
-              <div className="flex flex-col">
+              <div className='flex flex-col'>
                 <div
                   className={`mx-0 flex h-14 items-center gap-2 truncate rounded-lg border border-solid p-2 px-3 ${
                     errors?.amount ? 'border-red-100' : 'border-gray-400'
                   } w-full bg-white-0 text-sm font-normal text-custom-blue1 outline-none`}
                 >
-                  <span className="text-2xl font-medium text-black-10">₹</span>
+                  <span className='text-2xl font-medium text-black-10'>₹</span>
                   <input
-                    className="text-2xl font-medium outline-none placeholder:text-2xl placeholder:font-medium"
-                    type="number"
+                    className='text-2xl font-medium outline-none placeholder:text-2xl placeholder:font-medium'
+                    type='number'
                     placeholder={'Enter Amount'}
                     onWheel={(e: any) => e.target.blur()}
                     {...register('amount', {
@@ -237,28 +237,28 @@ const FastTagPayment = () => {
                 </div>
 
                 {errors?.amount?.message && (
-                  <span className="text-xxs text-red-100">
+                  <span className='text-xxs text-red-100'>
                     {errors?.amount?.message}
                   </span>
                 )}
-                <div className="mt-3 flex flex-wrap gap-3">
+                <div className='mt-3 flex flex-wrap gap-3'>
                   {defaultRechargeList?.map((amt) => (
                     <Button
                       key={amt}
-                      type="button"
+                      type='button'
                       btnName={`₹${amt}`}
-                      btnType="secondary"
-                      className="flex-1  border border-custom-blue1"
+                      btnType='secondary'
+                      className='flex-1  border border-custom-blue1'
                       onClick={() => setValue('amount', amt)}
                     />
                   ))}
                 </div>
               </div>
               <Button
-                type="submit"
-                btnType="primary"
-                btnName="PROCEED TO PAY"
-                className="!w-full !rounded-md !bg-custom-blue1 !px-4 !py-2.5 !text-sm !font-medium !text-white-0"
+                type='submit'
+                btnType='primary'
+                btnName='PROCEED TO PAY'
+                className='!w-full !rounded-md !bg-custom-blue1 !px-4 !py-2.5 !text-sm !font-medium !text-white-0'
               />
             </form>
           </div>

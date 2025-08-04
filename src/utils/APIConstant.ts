@@ -141,3 +141,4 @@ export const SCHEDULE_PAYMENTS = `${ACCOUNT_V1}/account/payment/loans`;
 export const BILL_NOTIFICATION = `${MASTER_CONFIG_V1}/notifications`;
 export const MARK_READ_NOTIFICATION = `${MASTER_CONFIG_V1}/notifications/markAsRead`;
 export const GET_BILL_DETAILS = `${MASTER_CONFIG_V1}/user`;
+export const BILL_CHECK_STATUS = `${MASTER_CONFIG_V1}/mobikwik/transaction/status/`;

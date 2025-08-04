@@ -289,6 +289,7 @@ export const FileInput = ({
   password,
   setFilePassword,
   fileUploadHandeler,
+  minCount,
 }: any) => {
   const fileNameClass = `text-base truncate ${name && 'px-1'}`;
   return (
@@ -338,6 +339,7 @@ export const FileInput = ({
                 className="size-3"
               />
               <div className={fileNameClass}>{name || placeholder}</div>
+              <span>*</span>
             </div>
           </label>
 
@@ -345,6 +347,7 @@ export const FileInput = ({
           <input
             type="file"
             id={id}
+            min={minCount}
             name="file"
             accept={accept || 'application/pdf'}
             placeholder={placeholder}

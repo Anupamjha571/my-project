@@ -51,7 +51,7 @@ const BillFetch = () => {
   const [redirectSuccess, setRedirectSuccess] = useState(false);
   useEffect(() => {
     if (redirectSuccess) {
-      router.push('/payment-success');
+      router.push('/bbps-payment-suceess');
     }
   }, [redirectSuccess]);
 
@@ -113,7 +113,7 @@ const BillFetch = () => {
         const newBody = {
           transactionId: data?.payload?.pgTxnId,
           userId: cookies?.accountId || cookies?.userId,
-          sdl: `${process.env.NEXT_PUBLIC_MERCHANT}/payment-success`,
+          sdl: `${process.env.NEXT_PUBLIC_MERCHANT}/bbps-payment-suceess`,
           fdl: 'https://www.google.com/',
         };
         async function getPatchRes(patchData: any) {

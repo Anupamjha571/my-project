@@ -36,7 +36,7 @@ const TablePagination: FC<TablePaginationType> = ({
   };
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-y-2">
+    <div className="flex flex-wrap items-center justify-between gap-y-2 ">
       <div
         className={`text-base font-medium text-gray-0 ${paginationClassName}`}
       >
@@ -48,7 +48,7 @@ const TablePagination: FC<TablePaginationType> = ({
           current={activePage + 1}
           onPageChange={(page) => handlePageClick(page)}
           className="m-0 flex w-fit list-none justify-between pl-0"
-          activeItemClassName={`!text-white-0 h-6 min-w-[1.5rem] !w-fit rounded-full flex justify-center item-center bg-blue-900 text-white-0 mx-1`}
+          activeItemClassName={`h-6 min-w-[1.5rem] !w-fit rounded-full flex justify-center item-center  mx-1   border border-blue-900 !text-white-0`}
           pageItemClassName="mx-1"
           navClassName={`font-bold`}
           previousLabel={activePage === 0 ? ' ' : 'Previous'}

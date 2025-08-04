@@ -119,13 +119,13 @@ const Orders: FC<RequestTable> = () => {
           <div className="w-16 truncate whitespace-nowrap">{value || '-'}</div>
         ),
       },
-      {
-        Header: 'Order Id',
-        accessor: 'orderId',
-        Cell: ({ value }: any) => (
-          <div className="w-44 truncate whitespace-nowrap">{value || '-'}</div>
-        ),
-      },
+      // {
+      //   Header: 'Order Id',
+      //   accessor: 'orderId',
+      //   Cell: ({ value }: any) => (
+      //     <div className="w-44 truncate whitespace-nowrap">{value || '-'}</div>
+      //   ),
+      // },
       {
         Header: 'Total Vouchers',
         accessor: 'totalQty',
@@ -133,13 +133,13 @@ const Orders: FC<RequestTable> = () => {
           <div className="w-44 truncate whitespace-nowrap">{value ?? '-'}</div>
         ),
       },
-      {
-        Header: 'Grand Total',
-        accessor: 'grandTotal',
-        Cell: ({ value }: any) => (
-          <div className="w-44 truncate whitespace-nowrap">{value ?? '-'}</div>
-        ),
-      },
+      // {
+      //   Header: 'Grand Total',
+      //   accessor: 'grandTotal',
+      //   Cell: ({ value }: any) => (
+      //     <div className="w-44 truncate whitespace-nowrap">{value ?? '-'}</div>
+      //   ),
+      // },
       {
         Header: 'Creation Date',
         accessor: 'creationDate',
@@ -262,6 +262,9 @@ const Orders: FC<RequestTable> = () => {
           selectedData={enteries}
           setSelectedData={setEnteries}
           totalData={orderData?.payload?.content}
+          searchPlaceholder={'Search by Code,	Description....'}
+          manualPage={pageIndex}
+          numberOfElements={orderData?.payload?.numberOfElements}
         />
       </div>
     </>

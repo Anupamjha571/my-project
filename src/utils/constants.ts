@@ -1,4 +1,8 @@
 import ExpiredVocuherSvg from '@/public/expired-voucher.svg';
+import PaymentPendingSvg from '@/public/payment-pending-tick.svg';
+import PaymentRefundedSvg from '@/public/payment-refunded-tick.svg';
+import PaymentRejectedSvg from '@/public/payment-rejected-tick.svg';
+import PaymentSuccessSvg from '@/public/payment-success-tick.svg';
 import PrivacySvg from '@/public/privacy.svg';
 import RbiSvg from '@/public/RBI.svg';
 import RedeemedVoucher from '@/public/redeemed-voucher.svg';
@@ -29,6 +33,16 @@ export const CookieNames = [
 ];
 
 export const totalLimitleft = 'Total limit left';
+
+export const ImageConstants = [
+  { label: 'REFUND', value: PaymentRefundedSvg },
+  { label: 'PENDING', value: PaymentPendingSvg },
+  { label: 'REJECTED', value: PaymentRejectedSvg },
+  { label: 'INITIATED', value: PaymentSuccessSvg },
+  { label: 'SUCCESS', value: PaymentSuccessSvg },
+  { label: 'REFUND', value: PaymentRefundedSvg },
+  { label: 'FAILED', value: PaymentRejectedSvg },
+];
 
 export const GST_ERROR_MSG = 'Enter Valid GST number';
 
@@ -434,6 +448,11 @@ export const StepperData = [
   {
     pageName: 'Cibil',
     route: '/cibil',
+    headings: ItrDetailsScreenText,
+  },
+  {
+    pageName: 'Cibil',
+    route: '/credit-score',
     headings: ItrDetailsScreenText,
   },
 ];
@@ -1484,12 +1503,12 @@ export const CreateNewVoucherReq = [
     id: 'sku',
     // apiFor: 'cartConstraints',
     labelKey: ['name', 'id', 'sku'],
-    placeholder: 'Select SKU...',
+    placeholder: 'Select Voucher...',
     margin: 'mb-6',
     // disabled: true,
     filterSelected: true,
     form: {
-      required: 'SKU is required',
+      required: 'Required!',
     },
   },
   {
@@ -2122,8 +2141,9 @@ export const newActionConst = [
   {
     label: 'Offer type',
     id: 'offerSkuType',
-    form: [{ required: 'Required!' }],
+    form: { required: 'Required!' },
     inputType: 'select',
+    type: 'select',
     placeholder: 'Select Type...',
     selectProps: [
       {
@@ -2156,6 +2176,7 @@ export const newActionConst = [
         value: 'sku',
       },
     ],
+    form: { required: 'Required!' },
   },
   {
     // item case
@@ -2165,12 +2186,13 @@ export const newActionConst = [
     inputType: 'asyncSelect',
     apiFor: 'cartConstraints',
     placeholder: 'select...',
+    form: { required: 'Required!' },
   },
   {
     label: 'Discount type',
     id: 'discType',
     inputType: 'select',
-    form: [{ required: 'Required!' }],
+    form: { required: 'Required!' },
     placeholder: 'Select...',
     selectProps: [
       {
@@ -2187,7 +2209,7 @@ export const newActionConst = [
     label: 'Value',
     id: 'discVal',
     inputType: 'number',
-    form: [{ required: 'Required!' }],
+    form: { required: 'Required!' },
     placeholder: 'Enter...',
   },
 ];

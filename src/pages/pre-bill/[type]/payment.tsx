@@ -44,7 +44,7 @@ const Payment = () => {
   const [redirectSuccess, setRedirectSuccess] = useState(false);
   useEffect(() => {
     if (redirectSuccess) {
-      router.push('/payment-success');
+      router.push('/bbps-payment-suceess');
     }
   }, [redirectSuccess]);
 
@@ -96,7 +96,7 @@ const Payment = () => {
             const newBody = {
               transactionId: response?.txnid,
               userId: localStorage.getItem('id'),
-              sdl: `${process.env.NEXT_PUBLIC_MERCHANT}/payment-success`,
+              sdl: `${process.env.NEXT_PUBLIC_MERCHANT}/bbps-payment-suceess`,
               fdl: 'https://www.google.com/',
             };
             async function getPatchRes(patchData: any) {
@@ -133,51 +133,51 @@ const Payment = () => {
     <DetailsTemplate
       img={BillFetchSvg}
       heading={data?.name}
-      headingClass="!text-xs"
-      childrenClass="overflow-hidden"
-      className="flex h-screen max-h-screen flex-col"
+      headingClass='!text-xs'
+      childrenClass='overflow-hidden'
+      className='flex h-screen max-h-screen flex-col'
       onClick={() => {
         router.push(`/pre-bill/${router?.query?.type}`);
       }}
     >
       {loader ? (
-        <div className="flex h-full items-center justify-center">
+        <div className='flex h-full items-center justify-center'>
           <Loader />
         </div>
       ) : (
-        <div className="flex h-full flex-col gap-8">
-          <div className="divide-gray-g3 flex flex-col divide-y">
-            <div className="mb-3 flex items-center gap-2">
-              <div className="aspect-square h-12">
+        <div className='flex h-full flex-col gap-8'>
+          <div className='divide-gray-g3 flex flex-col divide-y'>
+            <div className='mb-3 flex items-center gap-2'>
+              <div className='aspect-square h-12'>
                 <img
                   src={`https://static.mobikwik.com/appdata/operator_icons/op${data?.opId}.png`}
-                  alt="icon"
-                  className="flex size-full items-center justify-center overflow-hidden rounded-full bg-white-0 object-cover"
+                  alt='icon'
+                  className='flex size-full items-center justify-center overflow-hidden rounded-full bg-white-0 object-cover'
                 />
               </div>
-              <header className="w-full text-sm font-medium">
+              <header className='w-full text-sm font-medium'>
                 {data?.name || ''}
               </header>
             </div>
-            <div className="flex flex-col gap-2 pt-3">
-              <header className="text-sm font-semibold">Bill Details:</header>
+            <div className='flex flex-col gap-2 pt-3'>
+              <header className='text-sm font-semibold'>Bill Details:</header>
               {data?.fields?.map((field: any) => (
                 <div
                   key={field?.id}
-                  className="text-gray-g5 flex justify-between text-xs font-medium"
+                  className='text-gray-g5 flex justify-between text-xs font-medium'
                 >
-                  <header className="flex-1">{field?.name}</header>
+                  <header className='flex-1'>{field?.name}</header>
                   <span>:</span>
-                  <header className="flex flex-1 justify-end">
+                  <header className='flex flex-1 justify-end'>
                     {field?.value}
                   </header>
                 </div>
               ))}
             </div>
           </div>
-          <div className="h-full">
+          <div className='h-full'>
             <form
-              className="flex h-full flex-col justify-between"
+              className='flex h-full flex-col justify-between'
               onSubmit={(e) => {
                 e.preventDefault();
                 if (Object.keys(errors).length === 0) {
@@ -185,16 +185,16 @@ const Payment = () => {
                 }
               }}
             >
-              <div className="flex flex-col">
+              <div className='flex flex-col'>
                 <div
                   className={`mx-0 flex h-10 items-center gap-2 truncate rounded border border-solid p-2 px-3 ${
                     errors?.amount ? 'border-red-100' : 'border-gray-400'
                   } w-full bg-white-0 text-sm font-normal text-custom-blue1 outline-none`}
                 >
-                  <span className="text-lg font-semibold text-black-10">₹</span>
+                  <span className='text-lg font-semibold text-black-10'>₹</span>
                   <input
-                    className="text-base outline-none"
-                    type="number"
+                    className='text-base outline-none'
+                    type='number'
                     placeholder={'Enter Amount'}
                     onWheel={(e: any) => e.target.blur()}
                     {...register('amount', {
@@ -210,16 +210,16 @@ const Payment = () => {
                 </div>
 
                 {errors?.amount?.message && (
-                  <span className="text-xxs text-red-100">
+                  <span className='text-xxs text-red-100'>
                     {errors?.amount?.message}
                   </span>
                 )}
               </div>
               <Button
-                type="submit"
-                btnType="primary"
-                btnName="PROCEED TO PAY"
-                className="!w-full !rounded-md !bg-custom-blue1 !px-4 !py-2.5 !text-sm !font-medium !text-white-0"
+                type='submit'
+                btnType='primary'
+                btnName='PROCEED TO PAY'
+                className='!w-full !rounded-md !bg-custom-blue1 !px-4 !py-2.5 !text-sm !font-medium !text-white-0'
               />
             </form>
           </div>

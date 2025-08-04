@@ -682,7 +682,9 @@ const Promocode = () => {
       const userAttribute = res?.payload?.User?.map((ele) => {
         return { label: ele, value: ele };
       });
-      const schemeAttribute = res?.payload?.Scheme?.map((ele) => {
+      const schemeAttribute = res?.payload?.Scheme?.filter(
+        (op) => op !== 'itemMap'
+      )?.map((ele) => {
         return { label: ele, value: ele };
       });
       const userSummaryAttribute = res?.payload?.['User Summary']?.map(
@@ -1479,6 +1481,7 @@ const Promocode = () => {
     setSelectedFilter(e.target.value);
   };
   useEffect(() => {
+    clearErrors();
     if (actionAddButton) return;
     if (stateSkuActionData?.offerSkuType === 'cart') {
       setNewActionForm([
@@ -2010,7 +2013,20 @@ const Promocode = () => {
                           key={i}
                         >
                           <MultiFormWrapper
-                            formObject={ele?.form}
+                            formObject={
+                              router?.pathname === '/vouchers'
+                                ? ele?.form?.map((f) =>
+                                    f?.id === 'offerSkuType'
+                                      ? {
+                                          ...f,
+                                          selectProps: f?.selectProps?.filter(
+                                            (p) => p?.value !== 'freeSku'
+                                          ),
+                                        }
+                                      : f
+                                  )
+                                : ele?.form
+                            }
                             onChange={(e) => handleActionOnChange(e)}
                             stateData={stateSkuActionData}
                             errors={errors}
@@ -2044,7 +2060,7 @@ const Promocode = () => {
                       ))}
 
                       {actionSkuSelction && (
-                        <div className="w-full">
+                        <div className="min-h-fit w-full">
                           <MultiSelect
                             placeholder={'Select Free SKUs...'}
                             setSelectedColumns={setSelectedOptions}

@@ -88,10 +88,11 @@ const CouponSuccessScreen = ({
           <Image src={SuccessCheck} alt="success" className="size-16" />
           <div className="flex flex-col items-center gap-5">
             <header className="text-gray-g4 text-sm opacity-60">
-              "{appliedCoupon?.code}" applied
+              {` "${appliedCoupon?.code}" applied`}
             </header>
             <header className="text-center text-base font-medium">
-              You saved Rs {(price * appliedCoupon?.discountToCustomer) / 100}{' '}
+              You saved Rs{' '}
+              {Math.round((price * appliedCoupon?.discountToCustomer) / 100)}{' '}
               with this promocode
             </header>
           </div>
@@ -141,7 +142,7 @@ const PaymentSummary = ({
             <div className="flex justify-between pb-2.5">
               <header className="">Discount({appliedCoupon?.code})</header>
               <header className="text-[#2CA33E]">
-                -₹{(currentCountPrice - calculateDiscount).toFixed(2)}
+                -₹{(currentCountPrice - calculateDiscount).toFixed(0)}
               </header>
             </div>
           )}
@@ -149,7 +150,7 @@ const PaymentSummary = ({
         <div className="flex justify-between py-2.5 font-medium text-black-10">
           <header className="">Total payable</header>
           <header className="text-black-10">
-            ₹{calculateDiscount.toFixed(2)}
+            ₹{calculateDiscount.toFixed(0)}
           </header>
         </div>
       </div>
@@ -461,9 +462,10 @@ const VoucherCounter = ({
   );
 };
 const Offer = ({ data }) => {
+  const { payload } = data || {};
   const [cookies] = useCookies(CookieNames);
   const [selectedCoupon, setSelectedCoupon] = useState(null);
-  const [appliedCoupon, setAppliedCoupon] = useState<CouponSelection | nullF>(
+  const [appliedCoupon, setAppliedCoupon] = useState<CouponSelection | null>(
     null
   );
   const [isCouponApplied, setIsCouponApplied] = useState(false);
@@ -534,10 +536,11 @@ const Offer = ({ data }) => {
     const res = await FetchApi(url?.href, 'GET', {
       Authorization: `Bearer ${cookies?.token}`,
     });
+    setAppliedCoupon(res?.payload);
     return res;
   };
 
-  const { data: discountCoupon } = useFetch({
+  const { data: discountCoupon, refetch } = useFetch({
     name: ['discountCoupon', appliedCoupon],
     fn: () => getCouponDiscount(appliedCoupon, data),
   });
@@ -550,6 +553,7 @@ const Offer = ({ data }) => {
     totalPrice: 0,
     loader: false,
   });
+  const [errorMsg, setErrorMsg] = useState('');
   const [errorBuyCouponReq, errorBuyCouponLoading, sendBuyCouponReq] =
     useNewHttp();
   const [errorPgCouponReq, errorPgCouponLoading, sendPgCouponReq] =
@@ -571,14 +575,23 @@ const Offer = ({ data }) => {
   }, [router.isReady]);
 
   const onCounterIncrement = useCallback(() => {
-    if (state.counter < 10) {
-      setState((prev) => ({
-        ...prev,
-        counter: prev.counter + 1,
-        totalPrice: prev.price * (prev.counter + 1),
-      }));
-    }
-  }, [state, appliedCoupon]);
+    setState((prev) => {
+      const maxLimit =
+        payload?.maxRedemption !== 0 ? payload?.maxRedemption : 10;
+
+      if (prev.counter < maxLimit) {
+        const newCounter = prev.counter + 1;
+        return {
+          ...prev,
+          counter: newCounter,
+          totalPrice: prev.price * newCounter,
+        };
+      }
+      toast.error('You can not add more coupons');
+
+      return prev;
+    });
+  }, [payload?.maxRedemption]);
 
   const onCounterDecrement = useCallback(() => {
     if (state.counter > 1) {
@@ -611,7 +624,7 @@ const Offer = ({ data }) => {
     if (!state.price || state.loader) return;
 
     setState((prev) => ({ ...prev, loader: true }));
-    const totalPrice = Number(calculateDiscount.toFixed(2));
+    const totalPrice = Number(calculateDiscount.toFixed(0));
     const currentDateInMilliseconds = new Date().getTime();
     const {
       expirationDate: expiryDate,
@@ -653,13 +666,13 @@ const Offer = ({ data }) => {
           myCouponId: resData?.payload?.id,
           couponId: resData?.payload?.couponId,
         };
+        setState({
+          counter: 1,
+          price: 0,
+          totalPrice: 0,
+          loader: true,
+        });
       }
-      setState({
-        counter: 1,
-        price: 0,
-        totalPrice: 0,
-        loader: true,
-      });
     };
 
     await sendBuyCouponReq?.(BUY_COUPON, 'POST', body, getRes);
@@ -727,7 +740,7 @@ const Offer = ({ data }) => {
       easebuzzCheckout.initiatePayment(options);
     }
 
-    await sendPgCouponReq?.(EASE_BUZZ_PG, 'POST', body2, getRes2);
+    if (body2) await sendPgCouponReq?.(EASE_BUZZ_PG, 'POST', body2, getRes2);
   }, [state, data, sendBuyCouponReq, sendPgCouponReq]);
 
   useEffect(() => {
@@ -738,9 +751,15 @@ const Offer = ({ data }) => {
   }, [errorBuyCouponReq, errorPgCouponReq]);
 
   const { counter, price, totalPrice, loader } = state;
-  const { payload } = data || {};
 
   useEffect(() => {
+    if (
+      payload?.status === 'MAX_REDEEMED' ||
+      payload?.status === 'OUT_OF_STOCK'
+    ) {
+      setErrorMsg(payload?.error);
+    } else setErrorMsg('');
+
     if (payload) {
       const selectedPrice = payload?.multiCoupon?.filter(
         (ele) => ele?.price === payload?.price
@@ -753,6 +772,12 @@ const Offer = ({ data }) => {
       });
     }
   }, [payload]);
+
+  useEffect(() => {
+    if (price) {
+      refetch();
+    }
+  }, [price]);
 
   return (
     <div className="relative">
@@ -819,22 +844,32 @@ const Offer = ({ data }) => {
             title={'How to redeem online'}
           />
           {price ? <TermsNCondition data={payload?.termCondition} /> : ''}
-          <div className="fixed bottom-0 left-0 flex w-full items-center justify-between bg-white-0 p-4">
-            <div>
-              <header className="text-gray-g4 text-xs">To Pay</header>
-              <header className="text-xl">
-                ₹ {calculateDiscount.toFixed(2)}
-              </header>
+
+          <div className="fixed bottom-0 left-0 w-full bg-white-0 p-4 shadow-[3px_-7px_5px_0px_rgba(238,230,230,0.75)]">
+            <p className="mb-2 text-xs text-red-600" role="alert">
+              {errorMsg}
+            </p>
+            <div className="flex items-center justify-between">
+              <div>
+                <header className="text-gray-g4 text-xs">To Pay</header>
+                <header className="text-xl">
+                  ₹ {calculateDiscount.toFixed(0)}
+                </header>
+              </div>
+              <CouponButton
+                btnType="primary"
+                btnName="Proceed to pay"
+                type="submit"
+                disabled={!price}
+                id="ebz-checkout-btn"
+                onClick={() => {
+                  if (!errorMsg) onBuyNowHandler();
+                }}
+                className={`!h-fit !px-6 !py-2 !text-base ${
+                  errorMsg ? 'bg-gray-0' : ''
+                }`}
+              />
             </div>
-            <CouponButton
-              btnType="primary"
-              btnName="Proceed to pay"
-              type="submit"
-              disabled={!price}
-              id="ebz-checkout-btn"
-              onClick={onBuyNowHandler}
-              className="!h-fit !px-6 !py-2 !text-base"
-            />
             {/* <Button
               disabled={!price}
               type='submit'
