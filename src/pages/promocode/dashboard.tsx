@@ -1,4 +1,3 @@
-import moment from 'moment';
 import Image from 'next/image';
 import React, { useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
@@ -13,7 +12,7 @@ import {
   GET_DASHBOARD_TABLE,
 } from '@/utils/APIConstant';
 import { AnalyticsCardImage, CookieNames } from '@/utils/constants';
-import { formatCurrency } from '@/utils/helper';
+import { formatCurrency, formatTimeAgo } from '@/utils/helper';
 
 const ListImages = [
   ListVocherRedeemedSvg,
@@ -75,11 +74,6 @@ const Dashboard = () => {
   const [errorTable, loaderTableData, sendTableGetReq] = useNewHttp();
   const [voucherData, setVoucherData] = useState({});
   const [tableData, setTableData] = useState([]);
-
-  function formatTimeAgo(timestamp: number) {
-    const minutesAgo = moment().diff(moment(timestamp), 'minutes');
-    return `${String(minutesAgo).padStart(2, '0')} mins ago`;
-  }
 
   useEffect(() => {
     sendGetAnalyticsReq(
