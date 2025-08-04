@@ -100,6 +100,9 @@ module.exports = {
           c19: '#EDF4FF',
           c20: '#4164B1',
           c21: '#3394FE',
+          c22: '#1F3262',
+          c23: '#3A6AE8',
+          c24: '#EBF5FF',
         },
         white: {
           0: '#FFFFFF',
@@ -111,8 +114,11 @@ module.exports = {
           c1: '#F1F1F1',
         },
         red: {
+          10: '#A61818',
           100: '#E21616',
           c1: '#980C0C',
+          c2: '#FFF2F2',
+          c3: '#CC0C0C',
         },
         green: {
           0: '#58BF68',
@@ -144,6 +150,10 @@ module.exports = {
           c5: '#3B3B3B',
           c6: '#10223D',
           c7: '#696969',
+        },
+        purple: {
+          c1: '#E2EAFE',
+          c2: '#C3D4FF',
         },
         shadow: {
           0: '0px 0px 14px rgba(0, 0, 0, 0.25)',

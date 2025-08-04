@@ -151,10 +151,10 @@ const NotificationRail = ({ layout }: { layout: LayoutDataInterface }) => {
                             className="!h-8 !w-8"
                           />
                           <div>
-                            <header className="text-[13px] font-medium text-[#1F3262]">
+                            <header className="text-[13px] font-medium text-blue-c22">
                               {notification?.title}
                             </header>
-                            <header className="text-[11px] font-normal leading-4 text-[#1F3262]">
+                            <header className="text-[11px] font-normal leading-4 text-blue-c22">
                               {notification?.subTitle}
                             </header>
                           </div>
@@ -182,10 +182,10 @@ const NotificationRail = ({ layout }: { layout: LayoutDataInterface }) => {
                           className="!h-8 !w-8"
                         />
                         <div>
-                          <header className="text-[13px] font-medium text-[#1F3262]">
+                          <header className="text-[13px] font-medium text-blue-c22">
                             {notification?.title}
                           </header>
-                          <header className="text-[11px] font-normal leading-4 text-[#1F3262]">
+                          <header className="text-[11px] font-normal leading-4 text-blue-c22">
                             {notification?.subTitle}
                           </header>
                         </div>

@@ -44,6 +44,7 @@ type IMainProps = {
   headerBgColor?: string;
   bodyClassName?: string;
   isShowTabHidden?: boolean;
+  limit: boolean;
 };
 
 const GlobalTemplate = (props: IMainProps) => {
@@ -130,8 +131,6 @@ const GlobalTemplate = (props: IMainProps) => {
         CookieNames.forEach((cookie) => {
           removeCookie(cookie, { path: '/' });
         });
-        console.log({ cookies });
-
         await router.replace('/login');
         return;
       }
@@ -198,6 +197,10 @@ const GlobalTemplate = (props: IMainProps) => {
                 img={props.img}
                 setShowSideBar={setShowSideBar}
                 headerBgColor={props?.headerBgColor}
+                limit={props?.limit}
+                avaliableLimit={userData?.walletData?.availableCredit || 0}
+                loadAvaliableCredit={userData?.loadingWalletDetails}
+                updateAvaliableCredit={userData?.fetchWalletDeatils}
               />
               {!props?.isShowTabHidden && (
                 <div className="flex gap-4 px-4 pt-4">

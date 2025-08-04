@@ -4,6 +4,8 @@ const AUTH_SERVICE = `${process.env.NEXT_PUBLIC_AUTH}/auth`;
 const MASTER_CONFIG_V1 = `${process.env.NEXT_PUBLIC_MASTER_CONFIG_V1}`;
 const UNDERWRITING = `${process.env.NEXT_PUBLIC_UNDERWRITING}`;
 const OFFERS_URL = `${process.env.NEXT_PUBLIC_OFFER}`;
+const ACCOUNT_V1 = `${process.env.NEXT_PUBLIC_ACCOUNT_V1}`;
+
 export const did = '05080095516537368704280141537360914412301670571511763';
 export const bn = '123';
 
@@ -131,4 +133,12 @@ export const CREATE_VOUCHER_PRODUCT = `${OFFERS_URL}product`;
 
 export const GET_DASHBOARD_ANALYTICS = `${OFFERS_URL}dashboard/summary`;
 export const GET_DASHBOARD_TABLE = `${OFFERS_URL}dashboard/transaction?query=&page=0&size=5`;
+
+export const TOTAL_WALLET = `${LEAD_SERVICE}/dashboard/all/wallet?accountId=`;
+
+export const SCHEDULE_PAYMENTS = `${ACCOUNT_V1}/account/payment/loans`;
+
+export const BILL_NOTIFICATION = `${MASTER_CONFIG_V1}/notifications`;
+export const MARK_READ_NOTIFICATION = `${MASTER_CONFIG_V1}/notifications/markAsRead`;
+export const GET_BILL_DETAILS = `${MASTER_CONFIG_V1}/user`;
 export const BILL_CHECK_STATUS = `${MASTER_CONFIG_V1}/mobikwik/transaction/status/`;

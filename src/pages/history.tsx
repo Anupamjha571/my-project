@@ -550,6 +550,7 @@ const History = () => {
         tColor="text-white-0"
         isShowTabHidden={true}
         img={BillFetchSvg}
+        limit={false}
       >
         <div className="flex h-full flex-col bg-white-300">
           {historyDetails?.payload ? (

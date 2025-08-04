@@ -32,6 +32,8 @@ export const CookieNames = [
   'orgId',
 ];
 
+export const totalLimitleft = 'Total limit left';
+
 export const ImageConstants = [
   { label: 'REFUND', value: PaymentRefundedSvg },
   { label: 'PENDING', value: PaymentPendingSvg },
