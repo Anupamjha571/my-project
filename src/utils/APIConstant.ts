@@ -137,3 +137,7 @@ export const GET_DASHBOARD_TABLE = `${OFFERS_URL}dashboard/transaction?query=&pa
 export const TOTAL_WALLET = `${LEAD_SERVICE}/dashboard/all/wallet?accountId=`;
 
 export const SCHEDULE_PAYMENTS = `${ACCOUNT_V1}/account/payment/loans`;
+
+export const BILL_NOTIFICATION = `${MASTER_CONFIG_V1}/notifications`;
+export const MARK_READ_NOTIFICATION = `${MASTER_CONFIG_V1}/notifications/markAsRead`;
+export const GET_BILL_DETAILS = `${MASTER_CONFIG_V1}/user`;
