@@ -237,7 +237,10 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                       : false,
                 },
                 span:
-                  type === 'radio' || type === 'heading' || type === 'file'
+                  type === 'radio' ||
+                  type === 'heading' ||
+                  type === 'file' ||
+                  type === 'checkbox'
                     ? 'one'
                     : 'two',
                 options: option,
