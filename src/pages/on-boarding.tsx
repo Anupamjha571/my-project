@@ -232,6 +232,8 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                   required:
                     type === 'file' && rest?.value?.length
                       ? false
+                      : rest?.mandatory && type === 'checkbox'
+                      ? 'Consent is required'
                       : rest?.mandatory
                       ? `${label} is required`
                       : false,
