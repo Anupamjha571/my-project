@@ -12,7 +12,7 @@ const TermsNCondition: FC<TermsNConditionProps> = ({
     <h1 className="!my-3 text-xxs font-medium text-blue-900">
       Terms and Condition applied <sup>*</sup>
     </h1>
-    <ul className="flex flex-col gap-3 rounded-lg bg-white-0 p-3 pb-24">
+    <ul className="flex flex-col gap-3 rounded-lg bg-white-0 p-3 mb-32">
       {data?.points?.map((ele: string, i: number) => (
         <li
           className="flex items-center  gap-2 text-xxs font-normal text-black-10"
