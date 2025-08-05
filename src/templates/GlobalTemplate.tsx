@@ -156,9 +156,13 @@ const GlobalTemplate = (props: IMainProps) => {
   }
 
   useEffect(() => {
-    if (userData?.userData?.businessName)
-      setName(capitalize(userData?.userData?.businessName));
-  }, [userData?.userData?.businessName]);
+    if (userData?.userData?.businessName || userData?.userData?.fullName)
+      setName(
+        capitalize(
+          userData?.userData?.fullName || userData?.userData?.businessName
+        )
+      );
+  }, [userData?.userData?.businessName, userData?.userData?.fullName]);
 
   const titleName = () => {
     let greeting: string = 'Hello';
