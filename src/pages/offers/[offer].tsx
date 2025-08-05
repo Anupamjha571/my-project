@@ -790,8 +790,8 @@ const Offer = ({ data }) => {
       <div className={`${loader && 'opacity-30'}`}>
         <DetailsTemplate
           heading="Buy Voucher"
-          className="!bg-[#F7F7F7] pb-36"
-          childrenClass="!overflow-auto"
+          className="!bg-custom-g1 !pb-72"
+          childrenClass="!overflow-auto bg-custom-g1"
         >
           {/* <div className="flex justify-between gap-11 rounded-xl bg-[#E2863D] py-3 px-7 text-white-0">
             <Image src={SwiggyIcon} alt="SwiggyIcon" className="h-24 w-28" />
