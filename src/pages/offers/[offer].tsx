@@ -732,7 +732,7 @@ const Offer = ({ data }) => {
           else {
             setState((prev) => ({ ...prev, loader: false }));
             toast.error('Payment process incomplete. Please try again.');
-            router.push('/offers');
+            router.push(`/offers/${router.query?.offer}`);
           }
         },
         theme: '#24091',
