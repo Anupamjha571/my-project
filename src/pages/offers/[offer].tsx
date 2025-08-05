@@ -732,7 +732,7 @@ const Offer = ({ data }) => {
           else {
             setState((prev) => ({ ...prev, loader: false }));
             toast.error('Payment process incomplete. Please try again.');
-            router.push('/offers');
+            router.push(`/offers/${router.query?.offer}`);
           }
         },
         theme: '#24091',
@@ -790,8 +790,8 @@ const Offer = ({ data }) => {
       <div className={`${loader && 'opacity-30'}`}>
         <DetailsTemplate
           heading="Buy Voucher"
-          className="!bg-[#F7F7F7] pb-36"
-          childrenClass="!overflow-auto"
+          className="!bg-custom-g1 !pb-72"
+          childrenClass="!overflow-auto bg-custom-g1"
         >
           {/* <div className="flex justify-between gap-11 rounded-xl bg-[#E2863D] py-3 px-7 text-white-0">
             <Image src={SwiggyIcon} alt="SwiggyIcon" className="h-24 w-28" />
@@ -845,7 +845,7 @@ const Offer = ({ data }) => {
           />
           {price ? <TermsNCondition data={payload?.termCondition} /> : ''}
 
-          <div className="fixed bottom-0 left-0 w-full bg-white-0 p-4 shadow-[3px_-7px_5px_0px_rgba(238,230,230,0.75)]">
+          <div className="fixed bottom-0 left-0 w-full bg-white-0 p-4 shadow-[3px_-7px_5px_0px_rgba(238,230,230,0.75)] z-50">
             <p className="mb-2 text-xs text-red-600" role="alert">
               {errorMsg}
             </p>
