@@ -115,7 +115,7 @@ const Card = ({ ele, onGetOtp, setPromoterData, ind, handleDigioSubmit }) => {
             btnType="primary"
             onClick={() => {
               setPromoterData(ele);
-              onGetOtp(ele);
+              onGetOtp(ele, false);
             }}
             className={btnClassName}
             loader={false}
