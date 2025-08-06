@@ -2,10 +2,10 @@ import type { GetServerSidePropsContext } from 'next';
 import { useRouter } from 'next/router';
 import React, { useEffect } from 'react';
 import { useCookies } from 'react-cookie';
+import Head from 'next/head';
 
 import Loader from '@/components/loader';
 import { CookieNames, META_TITLE } from '@/utils/constants';
-import { Head } from 'next/document';
 
 interface AuthProps {
   token: string;
