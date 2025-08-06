@@ -28,10 +28,12 @@ import {
   CookieNames,
   HomePageSectionNames,
   IntroductionScreenConstant,
+  META_TITLE,
 } from '@/utils/constants';
 import FetchApi from '@/utils/FetchApi';
 import { setLocalStorage, TitleCaseCapitalize } from '@/utils/helper';
 import { attachParams } from '@/utils/urlHelper';
+import Head from 'next/head';
 
 const Title = ({ title }: { title: string }) => (
   <header className="pb-4 pt-6 text-sm font-medium">{title}</header>
@@ -273,6 +275,9 @@ const ProductDetails = () => {
 
   return (
     <div className={`relative ${isLoading && 'h-screen'}`}>
+      <Head>
+        <title>{META_TITLE.PRODUCT}</title>
+      </Head>
       {isLoading && (
         <div className="absolute left-1/2 top-1/2">
           <Loader />

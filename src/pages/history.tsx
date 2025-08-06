@@ -1,6 +1,7 @@
 import jsPDF from 'jspdf';
 import moment from 'moment';
 import Image from 'next/image';
+import Head from 'next/head';
 import router, { useRouter } from 'next/router';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useCookies } from 'react-cookie';
@@ -25,7 +26,7 @@ import ShareIcon from '@/public/share-icon.svg';
 import TickLogo from '@/public/white-check.svg';
 import GlobalTemplate from '@/templates/GlobalTemplate';
 import { GET_HISTORY_DETAILS, GET_HISTORY_LIST } from '@/utils/APIConstant';
-import { CookieNames } from '@/utils/constants';
+import { CookieNames, META_TITLE } from '@/utils/constants';
 import FetchApi from '@/utils/FetchApi';
 import {
   capitalize,
@@ -540,6 +541,9 @@ const History = () => {
   }
   return (
     <>
+      <Head>
+        <title>{META_TITLE.HISTORY}</title>
+      </Head>
       <GlobalTemplate
         meta={null}
         showHeader={!sessionHistoryDetails}

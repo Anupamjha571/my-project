@@ -4,6 +4,8 @@ import CreditScoreForm from '@/components/credit-score/CreditScoreForm';
 import Loader from '@/components/loader';
 import { useUserData } from '@/context/UserDataContext';
 import DetailsTemplate from '@/templates/DetailsTemplate';
+import Head from 'next/head';
+import { META_TITLE } from '@/utils/constants';
 
 const Cibil = () => {
   const userData: any = useUserData();
@@ -20,18 +22,23 @@ const Cibil = () => {
     );
   }
   return (
-    <DetailsTemplate
-      heading={'Credit score'}
-      paddingX={'px-0'}
-      paddingY={'py-0'}
-      headerBottomMargin={'mb-0'}
-    >
-      <CreditScoreForm
-        fullName={userData?.userData?.fullName}
-        dob={userData?.userData?.dob}
-        pan={userData?.userData?.panNumber}
-      />
-    </DetailsTemplate>
+    <div>
+      <Head>
+        <title>{META_TITLE.CIBIL}</title>
+      </Head>
+      <DetailsTemplate
+        heading={'Credit score'}
+        paddingX={'px-0'}
+        paddingY={'py-0'}
+        headerBottomMargin={'mb-0'}
+      >
+        <CreditScoreForm
+          fullName={userData?.userData?.fullName}
+          dob={userData?.userData?.dob}
+          pan={userData?.userData?.panNumber}
+        />
+      </DetailsTemplate>
+    </div>
   );
 };
 

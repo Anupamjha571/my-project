@@ -4,7 +4,8 @@ import React, { useEffect } from 'react';
 import { useCookies } from 'react-cookie';
 
 import Loader from '@/components/loader';
-import { CookieNames } from '@/utils/constants';
+import { CookieNames, META_TITLE } from '@/utils/constants';
+import { Head } from 'next/document';
 
 interface AuthProps {
   token: string;
@@ -49,8 +50,13 @@ const Auth: React.FC<AuthProps> = (props) => {
   }, [props]);
 
   return (
-    <div className="flex h-screen items-center justify-center ">
-      <Loader />
+    <div>
+      <Head>
+        <title>{META_TITLE.AUTH}</title>
+      </Head>
+      <div className="flex h-screen items-center justify-center ">
+        <Loader />
+      </div>
     </div>
   );
 };

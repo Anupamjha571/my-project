@@ -10,6 +10,7 @@ import React, {
 import { useCookies } from 'react-cookie';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
+import Head from 'next/head';
 
 import FormWrapper from '@/components/formWrapper';
 import BankAccountDetails from '@/components/pages/bank-account-details';
@@ -44,6 +45,7 @@ import {
   BankAccountConstants,
   CookieNames,
   KycConstantTest,
+  META_TITLE,
   OnBoardingCardBtnClass,
   OnBoardingDetailsScreenText,
 } from '@/utils/constants';
@@ -705,6 +707,9 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 
   return (
     <>
+      <Head>
+        <title>{META_TITLE.ON_BOARDING}</title>
+      </Head>
       {isDesktopView ? (
         <MainForDesktop
           title={headings}

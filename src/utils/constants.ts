@@ -1463,3 +1463,18 @@ export const HelpFormConstants = [
     },
   },
 ];
+
+export const META_TITLE = {
+  HOME: 'Kredmint - Dashboard',
+  ON_BOARDING: 'Kredmint - Loan On-Boarding',
+  LOANS: 'Kredmint - Loans Overview',
+  OFFERS: 'Kredmint - Offers',
+  HISTORY: 'Kredmint - Bill Payments Summary',
+  PRODUCT: 'Kredmint - Loan Product Details',
+  CIBIL: 'Kredmint - Cibil',
+  LOGIN: 'Kredmint - Login',
+  OTP: 'Kredmint - Otp Verify',
+  AUTH: 'Kredmint - Partner Gateway',
+  GOLD_LOAN: 'Kredmint - Gold Loan',
+  LAP: 'Kredmint - Loan Against Property',
+};
