@@ -1477,4 +1477,7 @@ export const META_TITLE = {
   AUTH: 'Kredmint - Partner Gateway',
   GOLD_LOAN: 'Kredmint - Gold Loan',
   LAP: 'Kredmint - Loan Against Property',
+  BRAND: 'Kredmint - Brands Offering',
+  OFFER_DETAILS: 'Kredmint - Offer Details',
+  COUPON_DETAILS: 'Kredmint - Coupon Details',
 };

@@ -1,4 +1,5 @@
 import type { GetServerSidePropsContext } from 'next';
+import Head from 'next/head';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
 import React, {
@@ -32,7 +33,7 @@ import {
   GET_COUPONS_DISCOUNT,
   GET_COUPONS_OFFERS,
 } from '@/utils/APIConstant';
-import { CookieNames } from '@/utils/constants';
+import { CookieNames, META_TITLE } from '@/utils/constants';
 import FetchApi from '@/utils/FetchApi';
 import {
   callFlutterHandlers,
@@ -781,6 +782,9 @@ const Offer = ({ data }) => {
 
   return (
     <div className="relative">
+      <Head>
+        <title>{META_TITLE.OFFER_DETAILS}</title>
+      </Head>
       {loader && (
         <div className="absolute left-2/4 flex h-screen items-center">
           <Loader />
@@ -845,7 +849,7 @@ const Offer = ({ data }) => {
           />
           {price ? <TermsNCondition data={payload?.termCondition} /> : ''}
 
-          <div className="fixed bottom-0 left-0 w-full bg-white-0 p-4 shadow-[3px_-7px_5px_0px_rgba(238,230,230,0.75)] z-50">
+          <div className="fixed bottom-0 left-0 z-50 w-full bg-white-0 p-4 shadow-[3px_-7px_5px_0px_rgba(238,230,230,0.75)]">
             <p className="mb-2 text-xs text-red-600" role="alert">
               {errorMsg}
             </p>
