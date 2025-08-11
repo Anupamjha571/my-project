@@ -1,11 +1,11 @@
-import Image from 'next/image';
-import router from 'next/router';
-import type { ReactNode } from 'react';
-import React, { useEffect, useState } from 'react';
-import { useCookies } from 'react-cookie';
+import Image from "next/image";
+import router from "next/router";
+import type { ReactNode } from "react";
+import React, { useEffect, useState } from "react";
+import { useCookies } from "react-cookie";
 
-import CreditScoreFooter from '@/components/credit-score/CreditScoreFooter';
-import { CookieNames } from '@/utils/constants';
+import CreditScoreFooter from "@/components/credit-score/CreditScoreFooter";
+import { CookieNames } from "@/utils/constants";
 
 interface DetailsTemplateProps {
   heading: string;
@@ -20,6 +20,8 @@ interface DetailsTemplateProps {
   paddingX?: string;
   paddingY?: string;
   headerBottomMargin?: string;
+  customHeaderStyle?: string;
+  arrowClass?: string;
 }
 
 const DetailsTemplate = ({
@@ -35,42 +37,46 @@ const DetailsTemplate = ({
   paddingX,
   paddingY,
   headerBottomMargin,
+  customHeaderStyle,
+  arrowClass,
 }: DetailsTemplateProps) => {
   const [cookies] = useCookies(CookieNames);
   const [isFlutterWebView, setIsFlutterWebView] = useState(false);
 
   useEffect(() => {
     if (!window.flutter_inappwebview) return;
-    if (cookies?.source === 'mobile_app') setIsFlutterWebView(true);
+    if (cookies?.source === "mobile_app") setIsFlutterWebView(true);
     else setIsFlutterWebView(false);
   }, [cookies?.source]);
 
   if (notShowGlobalTemp) {
     return (
-      <div className={`h-full px-4 py-3 ${childrenClass || ''}`}>
+      <div className={`h-full px-4 py-3 ${childrenClass || ""}`}>
         {children}
       </div>
     );
   }
   return (
-    <div className={` ${className || 'overflow-auto'} h-dvh`}>
+    <div className={` ${className || "overflow-auto"} h-dvh`}>
       {!isFlutterWebView ? (
         <div
-          className={`sticky top-0 z-50 ${headerBottomMargin || 'mb-5'} 
-         flex items-start gap-5 bg-white-0 px-4 py-3 shadow-md ${
-           img ? 'justify-between' : null
-         }`}
+          className={`sticky top-0 z-50 ${headerBottomMargin || "mb-5"} 
+         ${
+           customHeaderStyle || "bg-white-0 shadow-md"
+         } flex items-start gap-5  px-4 py-3  ${
+            img ? "justify-between" : null
+          }`}
         >
           <div className="flex items-center gap-3">
             <div className="w-6">
               <img
                 onClick={() => (onClick ? onClick() : router.back())}
-                className="cursor-pointer"
+                className={`cursor-pointer  ${arrowClass}`}
                 src="/arrowLeft.svg"
                 alt="go back"
               />
             </div>
-            <h3 className={`text-base font-semibold ${headingClass || ''}`}>
+            <h3 className={`text-base font-semibold ${headingClass || ""}`}>
               {heading}
             </h3>
           </div>
@@ -84,8 +90,8 @@ const DetailsTemplate = ({
         </div>
       ) : null}
       <div
-        className={`h-fit  ${paddingX || 'px-4'} ${paddingY || 'py-3'} ${
-          childrenClass || ''
+        className={`h-fit  ${paddingX || "px-4"} ${paddingY || "py-3"} ${
+          childrenClass || ""
         }`}
       >
         {children}
