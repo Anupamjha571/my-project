@@ -1,4 +1,5 @@
 import type { GetServerSidePropsContext } from 'next';
+import Head from 'next/head';
 import { useRouter } from 'next/router';
 import React, {
   useCallback,
@@ -10,7 +11,6 @@ import React, {
 import { useCookies } from 'react-cookie';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
-import Head from 'next/head';
 
 import FormWrapper from '@/components/formWrapper';
 import BankAccountDetails from '@/components/pages/bank-account-details';
@@ -82,6 +82,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   const [kycErrors, setKycErrors] = useState<string[]>(
     KycConstantTest.Required_doc
   );
+  const [gstApiRes, setGstApiRes] = useState(null);
 
   const {
     register,
@@ -362,6 +363,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
         pageId: data?.payload?.pageId,
         pageCategory: data?.payload?.page?.category,
         prvPageId: data?.payload?.page?.prvPageId,
+        staticPageRes: gstApiRes,
       };
 
       // const kycFields = fields?.filter((ele) => {
@@ -551,6 +553,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 }
               });
             }
+            setGstApiRes(apiData?.payload);
             setFields([...newFields]);
 
             reset(updatedValues);
