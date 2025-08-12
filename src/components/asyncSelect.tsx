@@ -1,14 +1,14 @@
 import Image from 'next/image';
 import React from 'react';
+import { useCookies } from 'react-cookie';
 import { useWatch } from 'react-hook-form';
 import { components } from 'react-select';
 import AsyncSelect from 'react-select/async';
 
 import LensIcon from '@/public/Lens.svg';
+import { CookieNames } from '@/utils/constants';
 import FetchApi from '@/utils/FetchApi';
 import { attachParams } from '@/utils/urlHelper';
-import { useCookies } from 'react-cookie';
-import { CookieNames } from '@/utils/constants';
 
 const DropdownIndicator = (props: any) => {
   return (
@@ -84,7 +84,7 @@ const ReactAsyncSelect = ({
     const anchorUrl = attachParams(url, baseParam);
     const resData = await FetchApi(anchorUrl.href, 'GET', {
       Authorization: `Bearer ${cookies?.token}`,
-      orgId: cookies?.orgId || ""
+      orgId: cookies?.orgId || '',
     });
     if (filterSelected && selectedList?.length > 0) {
       const filteredData = resData.payload.content.filter(
@@ -101,7 +101,7 @@ const ReactAsyncSelect = ({
     if (apiFor === 'cartConstraints') {
       const newData = resData?.payload?.sku?.map((ele: any) => {
         // const newLabel = getLabels(labelKey, ele);
-        console.log(ele?.sku)
+        console.log(ele?.sku);
         return { label: `${ele?.name}|${ele?.sku}`, value: ele?.sku };
       });
       return newData;
@@ -110,7 +110,7 @@ const ReactAsyncSelect = ({
       const newData = resData?.payload?.productCategory?.map((ele: any) => {
         // const newLabel = getLabels(labelKey, ele);
 
-        return { label: ele, value: ele};
+        return { label: ele, value: ele };
       });
       return newData;
     }
@@ -182,7 +182,7 @@ const ReactAsyncSelect = ({
           }),
         }}
         className={` ${
-          errors?.[id]?.message ? 'border-red-100 border rounded-lg' : '#dadcdd'
+          errors?.[id]?.message ? 'rounded-lg border border-red-100' : '#dadcdd'
         } text-sm font-medium outline-none ${label && 'w-full'}`}
       />
       <div className="pt-1 text-xs text-red-100">{errors?.[id]?.message}</div>

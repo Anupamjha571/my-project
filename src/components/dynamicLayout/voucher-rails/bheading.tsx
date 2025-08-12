@@ -1,7 +1,7 @@
-import React from "react";
+import Image from 'next/image';
+import React from 'react';
 
-import Image from "next/image";
-import More from "../../../public/left-more.svg";
+import More from '../../../public/left-more.svg';
 
 const Bheading = () => {
   return (
@@ -11,20 +11,20 @@ const Bheading = () => {
         <Image
           src={More}
           alt="More"
-          className="w-6 h-4 pl-3  bg-white shrink-0"
+          className="bg-white h-4 w-6  shrink-0 pl-3"
         />
       </div>
 
-      <div className="flex justify-between text-sm text-black  mt-3 border-2 border-transparent shadow-sm rounded-full bg-white w-99 h-[65px] align-center pl-3 p-2">
+      <div className="text-black bg-white w-99 align-center  mt-3 flex h-[65px] justify-between rounded-full border-2 border-transparent p-2 pl-3 text-sm shadow-sm">
         <div className="text-center">
           ₹110 <br />
-          <span className="text-xs text-center text-gray-500">
+          <span className="text-center text-xs text-gray-500">
             Total money saved
           </span>
         </div>
         <div>
           10 <br />
-          <span className="text-xs text-center text-gray-500">
+          <span className="text-center text-xs text-gray-500">
             Vouchers bought
           </span>
         </div>

@@ -24,6 +24,10 @@ import BannerRail from './banner-rail';
 import Carousel from './carousel';
 import DefaultRail from './default-rail';
 import NotificationRail from './notification-rail';
+import BigCardCompoent from './voucher-rails/GridBasicComp';
+import GridCardComp from './voucher-rails/GridCardComp';
+import GridComp from './voucher-rails/GridComp';
+import GridPremiumCard from './voucher-rails/GridPremiumCard';
 
 export interface InnerLayoutData {
   t: string;
@@ -51,6 +55,7 @@ export interface LayoutDataInterface {
   dynamic: boolean;
   cts: InnerLayoutData[] | null;
   footer: string | null;
+  heading: string | null;
 }
 
 export const getSliderSetting = (
@@ -331,6 +336,24 @@ const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
                 allProducts={allProducts}
                 loaderGetProducts={loaderGetProducts}
               />
+            );
+          }
+          if (layout?.ty === 'GRID') {
+            return <GridComp key={ind} layout={layout} heading={layout?.t} />;
+          }
+          if (layout?.ty === 'GRID_CARD') {
+            return (
+              <GridCardComp key={ind} layout={layout} heading={layout?.t} />
+            );
+          }
+          if (layout?.ty === 'GRID_PREMIUM') {
+            return (
+              <GridPremiumCard key={ind} layout={layout} heading={layout?.t} />
+            );
+          }
+          if (layout?.ty === 'GRID_BASIC') {
+            return (
+              <BigCardCompoent key={ind} layout={layout} heading={layout?.t} />
             );
           }
           return null;

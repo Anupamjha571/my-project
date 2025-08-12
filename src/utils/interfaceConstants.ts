@@ -5,6 +5,8 @@ import type {
   UseFormWatch,
 } from 'react-hook-form';
 
+import type { LayoutDataInterface } from '@/components/dynamicLayout/layout';
+
 type FormValues = {
   [key: string]: string;
 };
@@ -233,7 +235,11 @@ export type TyType =
   | 'CIBIL'
   | 'ANCHOR'
   | 'CIBIL_SUMMARY'
-  | 'VOUCHER';
+  | 'VOUCHER'
+  | 'GRID'
+  | 'GRID_BASIC'
+  | 'GRID_PREMIUM'
+  | 'GRID_CARD';
 
 export type SubType =
   | 'BROADBAND'
@@ -334,3 +340,8 @@ export type RequestTable = {
   voucherAmount: number;
   voucherStatus: string;
 };
+
+export interface VoucherProps {
+  layout: LayoutDataInterface;
+  heading: string;
+}

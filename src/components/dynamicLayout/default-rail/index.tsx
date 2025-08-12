@@ -29,15 +29,21 @@ interface RailInterface {
 export const AppIcon = ({
   icon,
   className,
+  loaderClassName,
 }: {
   icon: any;
   className?: string;
+  loaderClassName?: string;
 }) => {
   const [isLoading, setIsLoading] = React.useState(true);
   return (
-    <>
+    <div className="relative">
       {isLoading && (
-        <div className="skeleton absolute inset-0 overflow-hidden rounded-full"></div>
+        <div
+          className={`skeleton absolute inset-0 overflow-hidden rounded-full ${
+            loaderClassName ?? ''
+          }`}
+        ></div>
       )}
       <Image
         sizes="100vw"
@@ -49,7 +55,7 @@ export const AppIcon = ({
         alt="icon"
         className={`size-12 object-contain ${className || ''}`}
       />
-    </>
+    </div>
   );
 };
 const DefaultRail = ({ layout, isDefaultRail }: RailInterface) => {

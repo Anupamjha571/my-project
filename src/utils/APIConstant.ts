@@ -142,3 +142,4 @@ export const BILL_NOTIFICATION = `${MASTER_CONFIG_V1}/notifications`;
 export const MARK_READ_NOTIFICATION = `${MASTER_CONFIG_V1}/notifications/markAsRead`;
 export const GET_BILL_DETAILS = `${MASTER_CONFIG_V1}/user`;
 export const BILL_CHECK_STATUS = `${MASTER_CONFIG_V1}/mobikwik/transaction/status/`;
+export const OUR_VOUCHER = `${process.env.NEXT_PUBLIC_MASTER}/layout/page`;
