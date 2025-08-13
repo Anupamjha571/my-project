@@ -18,9 +18,10 @@ import {
   GET_EXISTING_LEAD,
   VALIDATE_PAN_MASTER,
 } from '@/utils/APIConstant';
-import { goldLoanFormObject } from '@/utils/constants';
+import { goldLoanFormObject, META_TITLE } from '@/utils/constants';
 import FetchApi from '@/utils/FetchApi';
 import { attachParams } from '@/utils/urlHelper';
+import Head from 'next/head';
 
 const GoldLoan = () => {
   const router = useRouter();
@@ -145,6 +146,9 @@ const GoldLoan = () => {
   }, [existingLeadData]);
   return (
     <>
+      <Head>
+        <title>{META_TITLE.GOLD_LOAN}</title>
+      </Head>
       {!isDesktopView ? (
         <DetailsTemplate
           heading={'Gold loan'}

@@ -1,4 +1,5 @@
 import type { GetServerSidePropsContext } from 'next';
+import Head from 'next/head';
 import { useRouter } from 'next/router';
 import React, {
   useCallback,
@@ -44,6 +45,7 @@ import {
   BankAccountConstants,
   CookieNames,
   KycConstantTest,
+  META_TITLE,
   OnBoardingCardBtnClass,
   OnBoardingDetailsScreenText,
 } from '@/utils/constants';
@@ -63,6 +65,13 @@ import GstDetails from './gst-details';
 import ItrDetails from './itr-details';
 import ReviewScreen from './review-screen';
 
+function formatDate(inputDate: string) {
+  const input = inputDate;
+  const [day, month, year] = input.split(/[/-]/);
+  const formatted = `${year}-${month}-${day}`;
+  return formatted;
+}
+
 const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   const router = useRouter();
   const pinCodeRef = useRef('');
@@ -80,6 +89,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   const [kycErrors, setKycErrors] = useState<string[]>(
     KycConstantTest.Required_doc
   );
+  const [gstApiRes, setGstApiRes] = useState(null);
 
   const {
     register,
@@ -281,24 +291,33 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 
     const values = apiFields.reduce((acc, { fieldId, value }) => {
       acc[fieldId] = value;
+
+      if (fieldId?.includes('incorporationdate') && value) {
+        const formatedDate = formatDate(value);
+        acc[fieldId] = formatedDate;
+      }
+
       return acc;
     }, {});
 
     const AddressValues = Object.entries(values || {}).filter(([key]) =>
       key.toLowerCase().includes('address')
     );
-
-    reset({
-      ...values,
-      addressLine1: AddressValues?.[0]?.[1]?.addressLine1,
-      addressLine2: AddressValues?.[0]?.[1]?.addressLine2,
-      addessLine3: AddressValues?.[0]?.[1]?.addressLine3,
-      city: AddressValues?.[0]?.[1]?.city,
-      state: AddressValues?.[0]?.[1]?.state,
-      pincode: AddressValues?.[0]?.[1]?.pincode,
-    });
+    setTimeout(
+      () =>
+        reset({
+          ...values,
+          addressLine1: AddressValues?.[0]?.[1]?.addressLine1,
+          addressLine2: AddressValues?.[0]?.[1]?.addressLine2,
+          addessLine3: AddressValues?.[0]?.[1]?.addressLine3,
+          city: AddressValues?.[0]?.[1]?.city,
+          state: AddressValues?.[0]?.[1]?.state,
+          pincode: AddressValues?.[0]?.[1]?.pincode,
+        }),
+      0
+    );
     setFields(newArr);
-  }, [data?.payload?.page?.fields]);
+  }, [data?.payload?.page?.fields, reset]);
 
   useEffect(() => {
     if (data?.payload?.prvPageId && data?.payload?.prePageEnable)
@@ -362,6 +381,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
         pageId: data?.payload?.pageId,
         pageCategory: data?.payload?.page?.category,
         prvPageId: data?.payload?.page?.prvPageId,
+        staticPageRes: gstApiRes,
       };
 
       // const kycFields = fields?.filter((ele) => {
@@ -545,12 +565,12 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                   updatedValues[k] = businessType;
                 } else if (k?.toLowerCase().includes('incorporationdate')) {
                   const input = apiData?.payload?.dateOfRegistration;
-                  const [day, month, year] = input.split(/[/-]/);
-                  const formatted = `${year}-${month}-${day}`;
+                  const formatted = formatDate(input);
                   updatedValues[k] = formatted;
                 }
               });
             }
+            setGstApiRes(apiData?.payload);
             setFields([...newFields]);
 
             reset(updatedValues);
@@ -707,6 +727,9 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 
   return (
     <>
+      <Head>
+        <title>{META_TITLE.ON_BOARDING}</title>
+      </Head>
       {isDesktopView ? (
         <MainForDesktop
           title={headings}
