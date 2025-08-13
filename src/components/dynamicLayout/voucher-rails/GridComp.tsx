@@ -1,4 +1,3 @@
-import { useRouter } from 'next/router';
 import React from 'react';
 
 import type { VoucherProps } from '@/utils/interfaceConstants';
@@ -7,19 +6,13 @@ import { AppIcon } from '../default-rail';
 import Heading from './heading';
 
 const GridComp: React.FC<VoucherProps> = ({ layout, heading }) => {
-  const router = useRouter();
-
   return (
     <div className="p-4">
-      <Heading heading={heading} />
+      <Heading heading={heading} redirection={'/our-voucher/brands'} />
       <div className="mt-5 grid grid-cols-3 justify-between gap-5 sm:grid-cols-1 ">
         {layout &&
           layout?.cts?.map((ele, i) => (
-            <div
-              className="flex flex-col items-center gap-2 "
-              key={i}
-              onClick={() => router.push('/our-voucher/brand-voucher')}
-            >
+            <div className="flex flex-col items-center gap-2 " key={i}>
               <AppIcon
                 icon={ele?.icon}
                 className="!size-14"

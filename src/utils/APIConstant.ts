@@ -143,3 +143,5 @@ export const MARK_READ_NOTIFICATION = `${MASTER_CONFIG_V1}/notifications/markAsR
 export const GET_BILL_DETAILS = `${MASTER_CONFIG_V1}/user`;
 export const BILL_CHECK_STATUS = `${MASTER_CONFIG_V1}/mobikwik/transaction/status/`;
 export const OUR_VOUCHER = `${process.env.NEXT_PUBLIC_MASTER}/layout/page`;
+export const GET_BRAND_CATEGORY = `${process.env.NEXT_PUBLIC_MASTER}/coupon/category/active`;
+export const GET_BRAND_VOUCHER = `${process.env.NEXT_PUBLIC_MASTER}/coupon/brand/search`;

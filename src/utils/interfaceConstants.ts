@@ -344,4 +344,5 @@ export type RequestTable = {
 export interface VoucherProps {
   layout: LayoutDataInterface;
   heading: string;
+  redirection?: URL;
 }
