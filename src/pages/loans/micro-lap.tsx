@@ -17,9 +17,10 @@ import {
   PIN_CODE,
   VALIDATE_PAN_MASTER,
 } from '@/utils/APIConstant';
-import { microLapFormObject } from '@/utils/constants';
+import { META_TITLE, microLapFormObject } from '@/utils/constants';
 import FetchApi from '@/utils/FetchApi';
 import { attachParams } from '@/utils/urlHelper';
+import Head from 'next/head';
 
 const MicroLap = () => {
   const [cookies] = useCookies(['token', 'id', 'onboarding', 'mobile']);
@@ -273,43 +274,49 @@ const MicroLap = () => {
     }
   }, [existingLeadData?.payload]);
   return (
-    <DetailsTemplate
-      heading={'Micro Lap'}
-      // className='pb-24'
-      className={'flex flex-col'}
-      childrenClass={'!overflow-auto'}
-      onClick={() => router.push('/')}
-    >
-      {loader || isLeadDataLoading || isLeadDataFetching || loaderGetReq ? (
-        <div className="flex h-full items-center justify-center">
-          <Loader />
-        </div>
-      ) : (
-        <form
-          className="flex h-full flex-col"
-          onSubmit={(e: React.SyntheticEvent) => {
-            e.preventDefault();
-            if (Object.keys(errors).length === 0) {
-              handleSubmit(submitForm)(e);
-            }
-          }}
-        >
-          <div className="flex h-full flex-col gap-4 overflow-auto">
-            <MobileFormWrapper
-              errors={errors}
-              register={register}
-              formObject={formObj}
-            />
+    <div>
+      <Head>
+        <title>{META_TITLE.LAP}</title>
+      </Head>
+
+      <DetailsTemplate
+        heading={'Micro Lap'}
+        // className='pb-24'
+        className={'flex flex-col'}
+        childrenClass={'!overflow-auto'}
+        onClick={() => router.push('/')}
+      >
+        {loader || isLeadDataLoading || isLeadDataFetching || loaderGetReq ? (
+          <div className="flex h-full items-center justify-center">
+            <Loader />
           </div>
-          <Button
-            type="submit"
-            btnName="Submit"
-            btnType="primary"
-            className="mt-3 !w-full !text-base"
-          />
-        </form>
-      )}
-    </DetailsTemplate>
+        ) : (
+          <form
+            className="flex h-full flex-col"
+            onSubmit={(e: React.SyntheticEvent) => {
+              e.preventDefault();
+              if (Object.keys(errors).length === 0) {
+                handleSubmit(submitForm)(e);
+              }
+            }}
+          >
+            <div className="flex h-full flex-col gap-4 overflow-auto">
+              <MobileFormWrapper
+                errors={errors}
+                register={register}
+                formObject={formObj}
+              />
+            </div>
+            <Button
+              type="submit"
+              btnName="Submit"
+              btnType="primary"
+              className="mt-3 !w-full !text-base"
+            />
+          </form>
+        )}
+      </DetailsTemplate>
+    </div>
   );
 };
 

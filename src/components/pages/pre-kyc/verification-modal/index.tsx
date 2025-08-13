@@ -110,7 +110,8 @@ const VerificationModal = ({
                         mobile: promoterData?.mobile,
                         promoterPan: promoterData?.promoterPan,
                       };
-                      onGetOtp(data);
+                      onGetOtp(data, true);
+                      setTimeLeft(90);
                     }}
                   >
                     Resend OTP
