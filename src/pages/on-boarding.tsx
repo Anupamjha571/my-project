@@ -301,16 +301,19 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     const AddressValues = Object.entries(values || {}).filter(([key]) =>
       key.toLowerCase().includes('address')
     );
-
-    reset({
-      ...values,
-      addressLine1: AddressValues?.[0]?.[1]?.addressLine1,
-      addressLine2: AddressValues?.[0]?.[1]?.addressLine2,
-      addessLine3: AddressValues?.[0]?.[1]?.addressLine3,
-      city: AddressValues?.[0]?.[1]?.city,
-      state: AddressValues?.[0]?.[1]?.state,
-      pincode: AddressValues?.[0]?.[1]?.pincode,
-    });
+    setTimeout(
+      () =>
+        reset({
+          ...values,
+          addressLine1: AddressValues?.[0]?.[1]?.addressLine1,
+          addressLine2: AddressValues?.[0]?.[1]?.addressLine2,
+          addessLine3: AddressValues?.[0]?.[1]?.addressLine3,
+          city: AddressValues?.[0]?.[1]?.city,
+          state: AddressValues?.[0]?.[1]?.state,
+          pincode: AddressValues?.[0]?.[1]?.pincode,
+        }),
+      0
+    );
     setFields(newArr);
   }, [data?.payload?.page?.fields, reset]);
 
