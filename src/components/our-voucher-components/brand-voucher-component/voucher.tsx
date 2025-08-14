@@ -1,31 +1,36 @@
-import React from "react";
-import Image from "next/image";
-import Heading from "./heading-brandvoucher";
+import Image from 'next/image';
+import router from 'next/router';
+import React from 'react';
 
-const Voucher = () => {
+const Voucher = ({ data }) => {
+  console.log(data);
+
   return (
     <>
-      <div className="flex items-center justify-between mt-4 ">
-        <h5>125 vouchers</h5>
-        <div className="flex items-center gap-2 text-[#477DFF] text-[12px] h-[33px] px-3 border-2 border-transparent rounded-full bg-[#F0F4FF] ">
+      <div className="mt-4 flex items-center justify-between ">
+        <h5>{data?.payload?.length} vouchers</h5>
+        <div className="flex h-[33px] items-center gap-2 rounded-full border-2 border-transparent bg-[#F0F4FF] px-3 text-[12px] text-[#477DFF] ">
           <Image
             src="/set.svg"
             alt="sort icon"
             width={16}
             height={16}
-            className="w-4 h-4"
+            className="size-4"
           />
           <span>Sort</span>
         </div>
       </div>
 
-      <div className="mt-6 w-[500px] h-[600px] flex flex-col gap-4">
-        {[1, 2, 3, 4, 5].map((ele, i) => (
+      <div className="mt-6 flex h-screen w-[500px] flex-col gap-4 overflow-y-scroll">
+        {data?.payload?.map((ele, i) => (
           <div key={i}>
-            <div className="flex items-center p-2 gap-4">
-              <div className="size-14  rounded-2xl flex items-center justify-center">
+            <div
+              className="flex items-center gap-4 p-2"
+              onClick={() => router.push('/our-voucher/swiggy-voucher')}
+            >
+              <div className="flex  size-14 items-center justify-center rounded-2xl">
                 <Image
-                  src="/swiggy.svg"
+                  src={ele?.logo}
                   alt="Swiggy"
                   width={40}
                   height={40}
@@ -33,9 +38,11 @@ const Voucher = () => {
                 />
               </div>
               <div>
-                <p className="text-[#3B3E43] text-sm font-medium">Swiggy</p>
-                <p className="text-[#168819] text-base font-semibold">
-                  5.5% off
+                <p className="text-sm font-medium text-[#3B3E43]">
+                  {ele?.name}
+                </p>
+                <p className="text-base font-semibold text-[#168819]">
+                  {ele?.discount}
                 </p>
               </div>
             </div>

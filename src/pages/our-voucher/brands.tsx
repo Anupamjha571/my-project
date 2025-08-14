@@ -1,6 +1,6 @@
 import type { GetServerSidePropsContext } from 'next';
-import Link from 'next/link';
 
+import Search from '@/components/our-voucher-components/brand-voucher-component/searchbar';
 import Voucher from '@/components/our-voucher-components/brand-voucher-component/voucher';
 import DetailsTemplate from '@/templates/DetailsTemplate';
 import { GET_BRAND_CATEGORY, GET_BRAND_VOUCHER } from '@/utils/APIConstant';
@@ -20,13 +20,13 @@ function Brands({ data }: { data: { payload: any } | null }) {
         paddingY="py-0"
       >
         <div className=" whitespace-nowrap bg-[#EDF2FF] p-4">
-          {/* <Search data={data} /> */}
+          <Search data={data?.payload?.category} />
         </div>
-        <Link href="/our-voucher/swiggy-voucher">
-          <div className="p-4">
-            <Voucher />
-          </div>
-        </Link>
+        {/* <Link href="/our-voucher/swiggy-voucher"> */}
+        <div className="p-4">
+          <Voucher data={data?.payload?.voucher} />
+        </div>
+        {/* </Link>s */}
       </DetailsTemplate>
     </div>
   );
