@@ -21,7 +21,8 @@ import FetchApi from '@/utils/FetchApi';
 import { calculateWaitTime } from '@/utils/helper';
 
 function CreditScore() {
-  const { cibilData, setCibilDataLoading, setCibilData } = useCibil();
+  const { cibilData, cibilDataLoading, setCibilDataLoading, setCibilData } =
+    useCibil();
   const { userData } = useUserData();
   const [cookies] = useCookies(CookieNames);
 
@@ -87,10 +88,10 @@ function CreditScore() {
     }
   }, [cookies, userData]);
 
-  if (!cibilData) {
+  if (cibilDataLoading) {
     return (
       <div className="flex h-screen w-full items-center justify-center">
-        No data found!
+        Fetching your credit score...
       </div>
     );
   }
@@ -149,32 +150,35 @@ function CreditScore() {
       <div>
         <div className="mb-7">
           <CreditScoreCard
-            name={decodeURIComponent(cibilData.name?.replace(/\+/g, ' ') || '')}
-            scores={cibilData.scores}
+            name={decodeURIComponent(
+              cibilData?.name?.replace(/\+/g, ' ') || ''
+            )}
+            scores={cibilData?.scores}
             paymentStats={[
               {
                 label:
-                  cibilData.bouncedDpds > 0
+                  cibilData?.bouncedDpds > 0
                     ? 'Late payments'
                     : 'No late payments',
 
-                value: cibilData.bouncedDpds
-                  ? `${cibilData.bouncedDpds} late payments`
+                value: cibilData?.bouncedDpds
+                  ? `${cibilData?.bouncedDpds} late payments`
                   : '',
-                img: cibilData.bouncedDpds > 0 ? WarnSvg : CheckMark,
+                img: cibilData?.bouncedDpds > 0 ? WarnSvg : CheckMark,
               },
               {
                 label:
-                  cibilData.overdueAmount > 0
+                  cibilData?.overdueAmount > 0
                     ? 'Overdue accounts'
                     : 'No overdue',
-                value: cibilData.accountSummaries?.overdueAccounts
-                  ? `${cibilData.accountSummaries?.overdueAccounts} overdue`
-                  : '',
+                value:
+                  cibilData?.overdueAmount > 0
+                    ? `${cibilData?.accountSummaries?.overdueAccounts} overdue`
+                    : '',
                 img: cibilData?.overdueAmount > 0 ? WarnSvg : CheckMark,
               },
             ]}
-            waitTime={calculateWaitTime(cibilData.timestamp)}
+            waitTime={calculateWaitTime(cibilData?.timestamp)}
           />
         </div>
         <KeyFactor
