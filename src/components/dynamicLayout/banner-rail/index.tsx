@@ -1,22 +1,22 @@
-import Image from 'next/image';
-import { useRouter } from 'next/router';
-import React, { useState } from 'react';
-import { useCookies } from 'react-cookie';
-import Slider from 'react-slick';
+import Image from "next/image";
+import { useRouter } from "next/router";
+import React, { useState } from "react";
+import { useCookies } from "react-cookie";
+import Slider from "react-slick";
 
-import useNewHttp from '@/hooks/useNewHttp';
-import useWindowDimensions from '@/hooks/useWindowDimensions';
-import { GET_PROFILE_BY_PRODUCT } from '@/utils/APIConstant';
-import { CookieNames } from '@/utils/constants';
+import useNewHttp from "@/hooks/useNewHttp";
+import useWindowDimensions from "@/hooks/useWindowDimensions";
+import { GET_PROFILE_BY_PRODUCT } from "@/utils/APIConstant";
+import { CookieNames } from "@/utils/constants";
 import type {
   CtaActionType,
   CtaType,
   SubType,
   TyType,
-} from '@/utils/interfaceConstants';
-import { attachParams } from '@/utils/urlHelper';
+} from "@/utils/interfaceConstants";
+import { attachParams } from "@/utils/urlHelper";
 
-import Button from '../button';
+import Button from "../button";
 
 type ClientType = {
   bgClr: string;
@@ -53,35 +53,35 @@ const handlePageRef = (
   callApi,
   setCookie
 ) => {
-  const route = isDesktopView ? '/' : 'loans';
+  const route = isDesktopView ? "/" : "loans";
 
-  if (action === 'LOAN_DASHBOARD' && subTy) {
+  if (action === "LOAN_DASHBOARD" && subTy) {
     const url = attachParams(GET_PROFILE_BY_PRODUCT, {
       accId: cookies?.userId,
       productType: subTy,
     });
-    callApi(url.href, 'GET', null, (res: { payload: [] }) => {
+    callApi(url.href, "GET", null, (res: { payload: [] }) => {
       if (res?.payload?.length > 1) {
         router.push(`loans-review/${subTy}`);
       } else if (res?.payload?.length === 0) {
         router.push(`product-details/${subTy}`);
       } else if (
         res?.payload?.length === 1 &&
-        res?.payload?.[0]?.state?.toLowerCase() === 'active'
+        res?.payload?.[0]?.state?.toLowerCase() === "active"
       ) {
         router.push(
           `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${
             res?.payload?.[0]?.id
           }&token=${cookies?.token}&route=loans&version=v2&refreshToken=${
             cookies?.refreshToken
-          }&source=${cookies?.source || ''}&mobile=${cookies?.mobile || ''}`
+          }&source=${cookies?.source || ""}&mobile=${cookies?.mobile || ""}`
         );
       } else if (
         res?.payload?.length === 1 &&
-        res?.payload?.[0]?.state?.toLowerCase() !== 'active'
+        res?.payload?.[0]?.state?.toLowerCase() !== "active"
       ) {
-        setCookie('profileId', res?.payload?.[0]?.id, { path: '/' });
-        router.push('/on-boarding');
+        setCookie("profileId", res?.payload?.[0]?.id, { path: "/" });
+        router.push("/on-boarding");
       }
     });
 
@@ -92,22 +92,22 @@ const handlePageRef = (
     return;
   }
   switch (action) {
-    case 'LOAN_DASHBOARD':
+    case "LOAN_DASHBOARD":
       router.push(
         `${process.env.NEXT_PUBLIC_MERCHANT_V1}/auth?userId=${
           cookies?.userId
         }&token=${cookies?.token}&route=${route}&version=${
           cookies?.version
         }&refreshToken=${cookies?.refreshToken}&source=${
-          cookies?.source || ''
+          cookies?.source || ""
         }&mobile=${cookies?.mobile}`
       );
       break;
-    case 'OFFER_DASHBOARD':
-      router.push('/offers');
+    case "OFFER_DASHBOARD":
+      router.push("/offers");
       break;
-    case 'GOLD_LOAN':
-      router.push('/loans/gold-loan');
+    case "GOLD_LOAN":
+      router.push("/loans/gold-loan");
       break;
 
     default:
@@ -124,14 +124,14 @@ const handleClickCarousel = (
   callApi,
   setCookie
 ) => {
-  if (cta?.acTy === 'ID') {
+  if (cta?.acTy === "ID") {
     router.push(`/offers/${cta?.action}`);
     return;
   }
 
   if (!cta) return;
   switch (cta?.acTy) {
-    case 'PAGE_REF':
+    case "PAGE_REF":
       handlePageRef(
         cta?.action,
         router,
@@ -142,12 +142,12 @@ const handleClickCarousel = (
         setCookie
       );
       break;
-    case 'URL':
-      window.open(cta?.action, '_blank', 'noopener,noreferrer');
+    case "URL":
+      window.open(cta?.action, "_blank", "noopener,noreferrer");
       break;
-    case 'PAGE_API':
+    case "PAGE_API":
       break;
-    case 'DEEPLINK':
+    case "DEEPLINK":
       break;
     default:
       break;
@@ -167,7 +167,7 @@ const BannerWithBtn = ({
   return (
     <div
       className={`!flex size-full min-h-24 items-center justify-between overflow-hidden rounded-lg text-custom-b2`}
-      style={{ background: `#${client?.bgClr || 'FAFAFA'}` }}
+      style={{ background: `#${client?.bgClr || "FAFAFA"}` }}
     >
       <div className="flex flex-col gap-2.5 py-3 pl-3">
         <div className="flex flex-col text-sm ">
@@ -175,7 +175,7 @@ const BannerWithBtn = ({
           <header className="font-semibold">{client?.st}</header>
         </div>
         <Button
-          btnName={client?.cta?.t || 'Check Now'}
+          btnName={client?.cta?.t || "Check Now"}
           btnType="secondary"
           className="!rounded-full !p-1"
           onClick={() =>
@@ -222,7 +222,7 @@ const BannerWithoutBtn = ({
         )
       }
       className={`relative !flex size-full items-center justify-between overflow-hidden sm:h-[180px] sm:rounded-2xl sm:object-cover xl:h-[240px]`}
-      style={{ background: `#${client?.bgClr || ''}` }}
+      style={{ background: `#${client?.bgClr || ""}` }}
     >
       {isLoading && (
         <div className="skeleton absolute inset-0 overflow-hidden rounded" />
@@ -230,7 +230,7 @@ const BannerWithoutBtn = ({
       <Image
         src={client?.icon}
         alt="banner"
-        className="w-full"
+        className={`${isLoading ? "min-h-28" : ""} w-full`}
         sizes="100vw"
         fill={false}
         width={0}
@@ -255,7 +255,7 @@ const Carousel = ({
 
   if (isSingleData) {
     return content?.map((client, index) => {
-      if (client?.ty === 'BANNER_WITH_BTN') {
+      if (client?.ty === "BANNER_WITH_BTN") {
         return (
           <BannerWithBtn
             key={index}
@@ -285,7 +285,7 @@ const Carousel = ({
   return (
     <Slider {...settings}>
       {content?.map((client, index) => {
-        if (client?.ty === 'BANNER_WITH_BTN') {
+        if (client?.ty === "BANNER_WITH_BTN") {
           return (
             <div key={index}>
               <BannerWithBtn
