@@ -170,7 +170,7 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
     manualKycDocs
   ) => {
     if (customKyc) {
-      setAllFiles(manualKycDocs || []);
+      setAllFiles(manualKycDocs?.length ? manualKycDocs : []);
       setManualKyc(true);
       return;
     }
