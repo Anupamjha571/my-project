@@ -559,7 +559,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                     apiData?.payload?.constitution_of_business?.toLowerCase() ??
                     apiData?.payload?.businessType?.toLowerCase();
 
-                  newFields = disableField(newFields, true, k);
+                  // newFields = disableField(newFields, true, k);
                   updatedValues[k] = businessType;
                 } else if (k?.toLowerCase().includes('incorporationdate')) {
                   const input = apiData?.payload?.dateOfRegistration;
