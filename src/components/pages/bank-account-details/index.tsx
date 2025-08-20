@@ -147,6 +147,7 @@ const BankAccountDetails: React.FC<OnBoardingProps> = ({ data }) => {
       }
       const updateBankBody = {
         ...values,
+        invoicePartner: cookies?.productType === 'INVOICE_FACTORING',
         userId: cookies?.profileId || cookies?.userId,
       };
 
