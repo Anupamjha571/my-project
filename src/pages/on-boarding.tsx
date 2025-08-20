@@ -169,7 +169,9 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
       !data?.payload?.digioKycResponse &&
       !data?.payload?.staticPageRes?.length
     ) {
-      return <KycDetails data={data} />;
+      return (
+        <KycDetails data={data} allFiles={allFiles} setAllFiles={setAllFiles} />
+      );
     }
 
     if (category?.includes('promoter')) {
@@ -722,6 +724,8 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   if (data?.payload?.page?.category === 'Success') {
     return <SuccessCard data={data} />;
   }
+
+  console.log({ allFiles }, 'ONBOARDING');
 
   return (
     <>
