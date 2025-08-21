@@ -195,7 +195,7 @@ const LoiSummary: React.FC<OnBoardingProps> = ({ data }) => {
                     {el ? convertToTitleCase(el) : ''}
                   </div>
                   <div className="text-right text-xs font-semibold">
-                    {loanData[el] || '-'}
+                    {data?.payload?.loiSummary?.productAttribute[el] || '-'}
                   </div>
                 </div>
               );
