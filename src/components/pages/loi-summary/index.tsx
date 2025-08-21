@@ -8,6 +8,7 @@ import Loader from '@/components/loader';
 import useNewHttp from '@/hooks/useNewHttp';
 import { UPDATE_LOI_STATUS, USER_PROFILE_SAVE } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
+import { convertToTitleCase } from '@/utils/helper';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 import { attachParams } from '@/utils/urlHelper';
 
@@ -182,6 +183,24 @@ const LoiSummary: React.FC<OnBoardingProps> = ({ data }) => {
               </div>
             );
           })}
+
+          {Object.keys(data?.payload?.loiSummary?.productAttribute || {}).map(
+            (el, index) => {
+              return (
+                <div
+                  key={index}
+                  className="mb-2 flex justify-between pb-2 text-sm"
+                >
+                  <div className="text-xs font-normal">
+                    {el ? convertToTitleCase(el) : ''}
+                  </div>
+                  <div className="text-right text-xs font-semibold">
+                    {data?.payload?.loiSummary?.productAttribute[el] || '-'}
+                  </div>
+                </div>
+              );
+            }
+          )}
         </div>
         <div className="flex items-center">
           <input

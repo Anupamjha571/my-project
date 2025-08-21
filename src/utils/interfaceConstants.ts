@@ -149,6 +149,7 @@ export interface OnBoardingProps {
         businessType: string;
         businessCategory: string;
         liabilityInterestDays: number;
+        productAttribute: any;
       };
       staticPageRes: {
         promoterId: string;
