@@ -1,5 +1,5 @@
 import { useRouter } from 'next/router';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useCookies } from 'react-cookie';
 import toast from 'react-hot-toast';
 
@@ -8,29 +8,38 @@ import Loader from '@/components/loader';
 import useNewHttp from '@/hooks/useNewHttp';
 import { UPDATE_LOI_STATUS, USER_PROFILE_SAVE } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
+import { camelCaseToWords } from '@/utils/helper';
 import type { OnBoardingProps } from '@/utils/interfaceConstants';
 import { attachParams } from '@/utils/urlHelper';
 
-const summaryDetailsHeaders: any = {
-  lenderName: 'Financial Partner',
-  borrowerName: 'Borrower Name',
-  loanAmount: 'Loan Amount',
-  tenure: 'Tenure (Months)',
-  interestRate: 'Interest Rate',
-  processingFee: 'Processing Fee (One Time)',
-  apr: 'APR',
-  durationType: 'Debit Frequency',
-  penalInterest: 'Penalty Interest',
-  primarySecurity: 'Security',
-  securityCheques: 'Security Cheques',
-  businessCovenants: 'Business Covenants',
-  paymentDurationOptions: 'Repayment Frequency (In Days)',
-  // businessType: 'Business Type',
-  // businessCategory: 'Business Category',
-  // liabilityInterestDays: 'Liability Days',
-};
-
 const LoiSummary: React.FC<OnBoardingProps> = ({ data }) => {
+  const summaryDetailsHeaders = useMemo(() => {
+    return {
+      lenderName: 'Financial Partner',
+      borrowerName:
+        data?.payload?.product === 'INVOICE_FACTORING'
+          ? 'Vendor Name'
+          : 'Borrower Name',
+      loanAmount:
+        data?.payload?.product === 'INVOICE_FACTORING'
+          ? 'Limit Amount'
+          : 'Loan Amount',
+      tenure: 'Tenure (Months)',
+      interestRate: 'Interest Rate',
+      processingFee: 'Processing Fee (One Time)',
+      apr: 'APR',
+      durationType: 'Debit Frequency',
+      penalInterest: 'Penalty Interest',
+      primarySecurity: 'Security',
+      securityCheques: 'Security Cheques',
+      businessCovenants: 'Business Covenants',
+      paymentDurationOptions: 'Repayment Frequency (In Days)',
+      // businessType: 'Business Type',
+      // businessCategory: 'Business Category',
+      // liabilityInterestDays: 'Liability Days',
+    };
+  }, [data?.payload?.product]);
+
   const router = useRouter();
   const [cookies] = useCookies(CookieNames);
   const [loanData, setLoanData] = useState({});
@@ -41,70 +50,52 @@ const LoiSummary: React.FC<OnBoardingProps> = ({ data }) => {
 
   useEffect(() => {
     const response: any = data?.payload?.loiSummary;
-    const renderData = Object.keys(summaryDetailsHeaders || {}).reduce(
-      (acc: any, cur) => {
-        if (Array.isArray(response?.[cur])) {
-          acc[summaryDetailsHeaders?.[cur]] = response?.[cur].join(' ,') || '-';
-        } else if (
-          ['penalInterest', 'apr', 'processingFee', 'interestRate'].some(
-            (ele) => ele === cur
-          )
-        ) {
-          acc[summaryDetailsHeaders?.[cur]] = `${response?.[cur] || '0'}%`;
-        } else if (
-          ['liabilityInterestDays', 'loanAmount', 'tenure'].some(
-            (ele) => ele === cur
-          )
-        ) {
-          acc[summaryDetailsHeaders?.[cur]] = `${response?.[cur] || '0'}`;
-        } else if (response?.[cur]) {
-          acc[summaryDetailsHeaders?.[cur]] = response?.[cur];
-        }
-        return acc;
-      },
-      {}
-    );
-    // const renderData = {
-    //   'Financial Partner':
-    //     response?.lenderName !== null || response?.lenderName !== undefined
-    //       ? response?.lenderName
-    //       : '-',
-    //   'Borrower Name': response?.borrowerName || '-',
-    //   'Loan Amount':
-    //     response?.loanAmount !== null || response?.loanAmount !== undefined
-    //       ? `Rs. ${response?.loanAmount}`
-    //       : '0',
-    //   'Tenure (Months)': response?.tenure || '0',
-    //   'Interest Rate':
-    //     response?.interestRate !== null || response?.interestRate !== undefined
-    //       ? `${response?.interestRate}%`
-    //       : '0%',
-    //   'Processing Fee (One Time)':
-    //     response?.processingFee !== null ||
-    //     response?.processingFee !== undefined
-    //       ? `${response?.processingFee}%`
-    //       : '0%',
-    //   APR:
-    //     response?.apr !== null || response?.apr !== undefined
-    //       ? `${response?.apr}%`
-    //       : '0%',
-    //   'Debit Frequency': response?.durationType || '-',
-    //   'Penal Interest':
-    //     response?.penalInterest !== null ||
-    //     response?.penalInterest !== undefined
-    //       ? `${response?.penalInterest}%`
-    //       : '0%',
-    //   Security: response?.primarySecurity || '-',
-    //   'Guarantee Personal': response?.guaranteePersonal || '-',
-    //   'Security Cheques': response?.securityCheques || '-',
-    //   'Business Covenants': response?.businessCovenants || '-',
-    //   'Repayment Frequency': response?.paymentDurationOptions
-    //     ? response?.paymentDurationOptions.join(' ,')
-    //     : '-',
-    //   'Business Type': response?.businessType || '-',
-    //   'Business Category': response?.businessCategory || '-',
-    //   'Liability Days': response?.liabilityInterestDays || '0',
-    // };
+    let renderData;
+    if (data?.payload?.product !== 'INVOICE_FACTORING') {
+      renderData = Object.keys(summaryDetailsHeaders || {}).reduce(
+        (acc: any, cur) => {
+          if (Array.isArray(response?.[cur])) {
+            acc[summaryDetailsHeaders?.[cur]] =
+              response?.[cur].join(' ,') || '-';
+          } else if (
+            ['penalInterest', 'apr', 'processingFee', 'interestRate'].some(
+              (ele) => ele === cur
+            )
+          ) {
+            acc[summaryDetailsHeaders?.[cur]] = `${response?.[cur] || '0'}%`;
+          } else if (
+            ['liabilityInterestDays', 'loanAmount', 'tenure'].some(
+              (ele) => ele === cur
+            )
+          ) {
+            acc[summaryDetailsHeaders?.[cur]] = `${response?.[cur] || '0'}`;
+          } else if (response?.[cur]) {
+            acc[summaryDetailsHeaders?.[cur]] = response?.[cur];
+          }
+          return acc;
+        },
+        {}
+      );
+    } else {
+      renderData = Object.keys(summaryDetailsHeaders || {}).reduce(
+        (acc: any, cur) => {
+          if (Array.isArray(response?.[cur])) {
+            acc[summaryDetailsHeaders?.[cur]] =
+              response?.[cur].join(' ,') || '-';
+          } else if ([].some((ele) => ele === cur)) {
+            acc[summaryDetailsHeaders?.[cur]] = `${response?.[cur] || '0'}%`;
+          } else if (
+            ['liabilityInterestDays', 'loanAmount'].some((ele) => ele === cur)
+          ) {
+            acc[summaryDetailsHeaders?.[cur]] = `${response?.[cur] || '0'}`;
+          } else if (response?.[cur]) {
+            acc[summaryDetailsHeaders?.[cur]] = response?.[cur];
+          }
+          return acc;
+        },
+        {}
+      );
+    }
     setLoanData(renderData);
   }, [data?.payload?.loiSummary]);
 
@@ -169,7 +160,7 @@ const LoiSummary: React.FC<OnBoardingProps> = ({ data }) => {
       )}
       <div className={`mt-4 pb-10 ${loaders && 'opacity-25'}`}>
         <div className="text-black-10">
-          {Object.keys(loanData).map((el, index) => {
+          {Object.keys(loanData || {}).map((el, index) => {
             return (
               <div
                 key={index}
@@ -182,6 +173,30 @@ const LoiSummary: React.FC<OnBoardingProps> = ({ data }) => {
               </div>
             );
           })}
+
+          {Object.keys(data?.payload?.loiSummary?.productAttribute || {}).map(
+            (el, index) => {
+              if (
+                el !== 'anchorContributionRate' &&
+                el !== 'lenderContributionRate'
+              ) {
+                return (
+                  <div
+                    key={index}
+                    className="mb-2 flex justify-between pb-2 text-sm"
+                  >
+                    <div className="text-xs font-normal">
+                      {el ? camelCaseToWords(el) : ''}
+                    </div>
+                    <div className="text-right text-xs font-semibold">
+                      {data?.payload?.loiSummary?.productAttribute[el] || '-'}
+                    </div>
+                  </div>
+                );
+              }
+              return null; // ✅ better than empty string
+            }
+          )}
         </div>
         <div className="flex items-center">
           <input

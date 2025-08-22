@@ -320,10 +320,12 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   }, [data?.payload?.page?.fields, reset]);
 
   useEffect(() => {
+    if (data?.payload?.product)
+      setCookie('productType', data?.payload?.product, { path: '/' });
     if (data?.payload?.prvPageId && data?.payload?.prePageEnable)
       setCookie('prevPgId', data?.payload?.prvPageId, { path: '/' });
     else removeCookie('prevPgId', { path: '/' });
-  }, [data?.payload?.prvPageId]);
+  }, [data?.payload?.prvPageId, data?.payload?.product]);
 
   async function getPostRes(apiRes: any) {
     if (apiRes?.payload?.nextPageId) {

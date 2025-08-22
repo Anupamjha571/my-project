@@ -849,3 +849,11 @@ export const getImageByKey = (key: string) => {
 
   return found ? found.value : PaymentPendingSvg; // Return the corresponding value or null if not found
 };
+
+export function camelCaseToWords(str: string) {
+  if (str.length === 0) return;
+  // Insert space before each capital letter and capitalize the first letter
+  const spaced = str.replace(/([A-Z])/g, ' $1');
+  // Trim and capitalize first character
+  return spaced.charAt(0).toUpperCase() + spaced.slice(1);
+}
