@@ -8,7 +8,9 @@ export default async function handler(req, res) {
           req.query.productType || ''
         }&pcId=${req.query.programId || ''}&sourceBy=${
           req.query?.sourceBy || ''
-        }&sourceType=${req.query?.sourceType || ''}`,
+        }&sourceType=${req.query?.sourceType || ''}&medium=${
+          req.query?.medium || ''
+        }`,
         {
           method: 'POST',
           body: JSON.stringify(req.body),
