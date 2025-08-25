@@ -455,6 +455,15 @@ export function convertToTitleCase(str: string | undefined) {
   return titleCaseStr;
 }
 
+export function camelCaseToWords(str: string) {
+  if (!str) return;
+
+  // Insert space before each capital letter and capitalize the first letter
+  const spaced = str.replace(/([A-Z])/g, ' $1');
+  // Trim and capitalize first character
+  return spaced.charAt(0).toUpperCase() + spaced.slice(1);
+}
+
 export const getMonthGstName = () => {
   let today = new Date();
   let currentMonth = today.getMonth(); // current month (0-11)
