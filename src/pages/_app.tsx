@@ -24,6 +24,7 @@ type NextPageWithLayout = {
 };
 
 const MyApp = ({ Component, pageProps }: AppProps) => {
+  useDisableRightClick();
   const { isDesktopView } = useWindowDimesions();
   const pathname = usePathname();
 
@@ -32,7 +33,6 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
       (step) => step.route === pathname || `${step.route}/` === pathname
     );
   }, [StepperData, pathname]);
-  useDisableRightClick();
 
   const queryClient = useMemo(() => new QueryClient(), []);
 
