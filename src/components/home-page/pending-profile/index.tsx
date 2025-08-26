@@ -18,6 +18,7 @@ interface CardTypes {
   requestedLimit: number;
   approvedLimit: number;
   id: string;
+  productType: string;
   cta: {
     label: string;
     value: string;
@@ -143,9 +144,12 @@ const PendingProfiles = ({ layout }) => {
                     passHref
                   >
                     <a
-                      onClick={() =>
-                        setCookie('profileId', ele?.id, { path: '/' })
-                      }
+                      onClick={() => {
+                        setCookie('profileId', ele?.id, { path: '/' });
+                        setCookie('productType', ele?.productType, {
+                          path: '/',
+                        });
+                      }}
                       className={`block w-full rounded-[100px] p-3 text-center !text-xs font-medium ${
                         ele?.cta?.disable
                           ? '!bg-[#E8E8E8] !text-[#94979C]'
