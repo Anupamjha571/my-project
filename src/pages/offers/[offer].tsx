@@ -1,46 +1,51 @@
-import type { GetServerSidePropsContext } from 'next';
-import Image from 'next/image';
-import { useRouter } from 'next/router';
+import type { GetServerSidePropsContext } from "next";
+import dynamic from "next/dynamic";
+import Image from "next/image";
+import { useRouter } from "next/router";
 import React, {
   useCallback,
   useEffect,
   useMemo,
   useRef,
   useState,
-} from 'react';
-import { useCookies } from 'react-cookie';
-import { toast } from 'react-hot-toast';
+} from "react";
+import { useCookies } from "react-cookie";
+import { toast } from "react-hot-toast";
 
-import BottomSheet from '@/components/bottomSheet';
-import CouponButton from '@/components/dynamic-layout/button';
-import Loader from '@/components/loader';
-import MyLottieAnimation from '@/components/lottieAnimation';
-import RedeemCard from '@/components/offers-card-components/redeemCard';
-import TermsNCondition from '@/components/offers-card-components/terms';
-import { useFetch } from '@/hooks/useFetch';
-import useEasebuzzLoadScript from '@/hooks/useLoadScript';
-import useNewHttp from '@/hooks/useNewHttp';
-import animationData from '@/public/animations/offer.json';
-import OfferIcon from '@/public/offerIcon.svg';
-import SuccessCheck from '@/public/success-check.svg';
-import SwiggyLogoIcon from '@/public/swiggy-icon.svg';
-import DetailsTemplate from '@/templates/DetailsTemplate';
+import BottomSheet from "@/components/bottomSheet";
+import CouponButton from "@/components/dynamic-layout/button";
+import Loader from "@/components/loader";
+import RedeemCard from "@/components/offers-card-components/redeemCard";
+import TermsNCondition from "@/components/offers-card-components/terms";
+import { useFetch } from "@/hooks/useFetch";
+import useEasebuzzLoadScript from "@/hooks/useLoadScript";
+import useNewHttp from "@/hooks/useNewHttp";
+import animationData from "@/public/animations/offer.json";
+import OfferIcon from "@/public/offerIcon.svg";
+import SuccessCheck from "@/public/success-check.svg";
+import SwiggyLogoIcon from "@/public/swiggy-icon.svg";
+import DetailsTemplate from "@/templates/DetailsTemplate";
 import {
   BUY_COUPON,
   EASE_BUZZ_PG,
   GET_COUPON_BY_ID,
   GET_COUPONS_DISCOUNT,
   GET_COUPONS_OFFERS,
-} from '@/utils/APIConstant';
-import { CookieNames } from '@/utils/constants';
-import FetchApi from '@/utils/FetchApi';
+} from "@/utils/APIConstant";
+import { CookieNames } from "@/utils/constants";
+import FetchApi from "@/utils/FetchApi";
 import {
   callFlutterHandlers,
   fetchWithAuth,
   flutterPaymentHandlers,
   formatCurrency,
-} from '@/utils/helper';
-import { attachParams } from '@/utils/urlHelper';
+} from "@/utils/helper";
+import { attachParams } from "@/utils/urlHelper";
+
+const MyLottieAnimation = dynamic(
+  () => import("@/components/lottieAnimation"),
+  { ssr: false }
+);
 
 interface CouponSelection {
   id: string;
@@ -73,12 +78,12 @@ const CouponSuccessScreen = ({
   return (
     <div
       className={` absolute left-0 top-0 z-50 flex size-full items-center justify-center ${
-        show ? 'bg-gray-0/30' : ''
+        show ? "bg-gray-0/30" : ""
       }`}
     >
       <div
         className={`bg-white-0 ${
-          show ? 'scale-100' : 'scale-0'
+          show ? "scale-100" : "scale-0"
         } delay-400 relative flex w-3/4 flex-col items-center justify-center rounded-lg p-6 transition-all ease-linear`}
       >
         <div className="absolute left-0 top-0 z-0 size-full">
@@ -91,8 +96,8 @@ const CouponSuccessScreen = ({
               {` "${appliedCoupon?.code}" applied`}
             </header>
             <header className="text-center text-base font-medium">
-              You saved Rs{' '}
-              {Math.round((price * appliedCoupon?.discountToCustomer) / 100)}{' '}
+              You saved Rs{" "}
+              {Math.round((price * appliedCoupon?.discountToCustomer) / 100)}{" "}
               with this promocode
             </header>
           </div>
@@ -172,14 +177,14 @@ const CouponSelection = ({
   >;
   pageData: any;
 }) => {
-  const [couponCode, setCouponCode] = useState('');
-  const [couponError, setCouponError] = useState('');
+  const [couponCode, setCouponCode] = useState("");
+  const [couponError, setCouponError] = useState("");
   const [showAllCoupon, setShowAllCoupon] = useState(false);
-  const [cookies] = useCookies(['token']);
+  const [cookies] = useCookies(["token"]);
   useEffect(() => {
     if (!showAllCoupon) {
-      setCouponError('');
-      setCouponCode('');
+      setCouponError("");
+      setCouponCode("");
     }
   }, [showAllCoupon]);
   const getCouponDiscount = async (code: string) => {
@@ -187,9 +192,9 @@ const CouponSelection = ({
     try {
       const url = attachParams(GET_COUPONS_DISCOUNT, {
         code,
-        productCode: pageData?.payload?.productCode || '',
+        productCode: pageData?.payload?.productCode || "",
       });
-      const res = await FetchApi(url?.href, 'GET', {
+      const res = await FetchApi(url?.href, "GET", {
         Authorization: `Bearer ${cookies?.token}`,
       });
 
@@ -231,12 +236,12 @@ const CouponSelection = ({
           </div>
         </div>
         <CouponButton
-          btnName={appliedCoupon ? 'Remove' : 'Apply'}
+          btnName={appliedCoupon ? "Remove" : "Apply"}
           btnType="secondary"
           className={`h-fit border !py-1 ${
             appliedCoupon
-              ? 'border-[#CE4141] !text-[#CE4141]'
-              : 'border-blue-900'
+              ? "border-[#CE4141] !text-[#CE4141]"
+              : "border-blue-900"
           } `}
           onClick={() => {
             if (appliedCoupon) {
@@ -252,21 +257,21 @@ const CouponSelection = ({
         <div className="absolute left-0 top-0 z-50 h-screen w-full bg-black-10 bg-opacity-50">
           <div className="fixed bottom-0 left-0 w-full">
             <BottomSheet
-              heading={'Coupons'}
+              heading={"Coupons"}
               toggleSupplierModal={() => setShowAllCoupon(false)}
             >
               <div className="flex max-h-[70vh] min-h-[50vh] flex-col  gap-4 p-4">
                 <div className="flex flex-col">
                   <div
                     className={`${
-                      couponError ? 'border border-red-100' : ''
+                      couponError ? "border border-red-100" : ""
                     } flex items-center gap-1 rounded-md bg-gray-c2`}
                   >
                     <input
                       value={couponCode}
                       onChange={(e) => {
                         setCouponCode(e.target?.value?.trim());
-                        setCouponError('');
+                        setCouponError("");
                       }}
                       type="text"
                       placeholder="Have a coupon code? Type here"
@@ -279,8 +284,8 @@ const CouponSelection = ({
                       disabled={!!couponError}
                       className={`!h-full !border-none !bg-gray-c2 px-4 text-sm ${
                         !!couponCode.trim() && !couponError
-                          ? '!text-blue-950'
-                          : ''
+                          ? "!text-blue-950"
+                          : ""
                       }`}
                       onClick={() => getCouponDiscount(couponCode.trim())}
                     />
@@ -326,8 +331,8 @@ const CouponSelection = ({
                       <div
                         className={`flex size-5 items-center justify-center rounded-full border ${
                           off?.id === appliedCoupon?.id
-                            ? 'border-blue-950'
-                            : 'border-gray-0'
+                            ? "border-blue-950"
+                            : "border-gray-0"
                         } `}
                       >
                         {off?.id === appliedCoupon?.id && (
@@ -399,8 +404,8 @@ const CouponCardDetails = ({
               key={i}
               className={`flex h-7 flex-1 cursor-pointer items-center justify-center whitespace-nowrap px-4 py-3 text-xxs font-bold ${
                 price === ele?.price
-                  ? 'bg-blue-900 text-white-0'
-                  : 'text-black '
+                  ? "bg-blue-900 text-white-0"
+                  : "text-black "
               }`}
               onClick={() => {
                 onPriceChangeHandler(ele?.price);
@@ -480,11 +485,11 @@ const Offer = ({ data }) => {
   }) => {
     if (!data) return;
     const url = attachParams(GET_COUPONS_OFFERS, {
-      brandId: data?.payload?.brandId || '',
-      productCode: data?.payload?.productCode || '',
+      brandId: data?.payload?.brandId || "",
+      productCode: data?.payload?.productCode || "",
       categoryId: data?.payload?.categoryId || null,
     });
-    const res = await FetchApi(url?.href, 'GET', {
+    const res = await FetchApi(url?.href, "GET", {
       Authorization: `Bearer ${cookies?.token}`,
     });
     return res;
@@ -495,7 +500,7 @@ const Offer = ({ data }) => {
     isLoading: isOffersListLoading,
     isFetching: isOffersListFetching,
   } = useFetch({
-    name: ['getOffersList', data],
+    name: ["getOffersList", data],
     fn: () => getOffersList(data),
   });
 
@@ -530,10 +535,10 @@ const Offer = ({ data }) => {
   ) => {
     if (!data) return;
     const url = attachParams(GET_COUPONS_DISCOUNT, {
-      code: data?.code || '',
-      productCode: pageData?.payload?.productCode || '',
+      code: data?.code || "",
+      productCode: pageData?.payload?.productCode || "",
     });
-    const res = await FetchApi(url?.href, 'GET', {
+    const res = await FetchApi(url?.href, "GET", {
       Authorization: `Bearer ${cookies?.token}`,
     });
     setAppliedCoupon(res?.payload);
@@ -541,7 +546,7 @@ const Offer = ({ data }) => {
   };
 
   const { data: discountCoupon, refetch } = useFetch({
-    name: ['discountCoupon', appliedCoupon],
+    name: ["discountCoupon", appliedCoupon],
     fn: () => getCouponDiscount(appliedCoupon, data),
   });
 
@@ -553,7 +558,7 @@ const Offer = ({ data }) => {
     totalPrice: 0,
     loader: false,
   });
-  const [errorMsg, setErrorMsg] = useState('');
+  const [errorMsg, setErrorMsg] = useState("");
   const [errorBuyCouponReq, errorBuyCouponLoading, sendBuyCouponReq] =
     useNewHttp();
   const [errorPgCouponReq, errorPgCouponLoading, sendPgCouponReq] =
@@ -564,7 +569,7 @@ const Offer = ({ data }) => {
     if (!router.isReady) return;
     const sdkModal =
       document.querySelector('iframe[src*="easebuzz"]') ||
-      document.querySelector('.easebuzz-checkout-modal');
+      document.querySelector(".easebuzz-checkout-modal");
     if (sdkModal) {
       sdkModal.parentElement?.remove();
     }
@@ -587,7 +592,7 @@ const Offer = ({ data }) => {
           totalPrice: prev.price * newCounter,
         };
       }
-      toast.error('You can not add more coupons');
+      toast.error("You can not add more coupons");
 
       return prev;
     });
@@ -657,11 +662,11 @@ const Offer = ({ data }) => {
       if (resData?.payload) {
         body2 = {
           userId,
-          paymentType: 'COUPON_PAYMENT',
+          paymentType: "COUPON_PAYMENT",
           amount: totalPrice,
-          partnerId: '1000',
+          partnerId: "1000",
           sdl: `${process.env.NEXT_PUBLIC_MERCHANT}/offer-success?quantity=${state.counter}&price=${state.price}&totalPrice=${totalPrice}`,
-          fdl: 'https://www.google.com/',
+          fdl: "https://www.google.com/",
           pgEnable: true,
           myCouponId: resData?.payload?.id,
           couponId: resData?.payload?.couponId,
@@ -675,7 +680,7 @@ const Offer = ({ data }) => {
       }
     };
 
-    await sendBuyCouponReq?.(BUY_COUPON, 'POST', body, getRes);
+    await sendBuyCouponReq?.(BUY_COUPON, "POST", body, getRes);
 
     async function getRes2(res2) {
       if (!res2?.payload) return;
@@ -688,11 +693,11 @@ const Offer = ({ data }) => {
               myCouponId: res2?.payload?.myCouponId,
               transactionId: res2?.payload?.transactionRefId,
             };
-            sendCopuponPatch?.(EASE_BUZZ_PG, 'PATCH', newBody, getPatchRes);
+            sendCopuponPatch?.(EASE_BUZZ_PG, "PATCH", newBody, getPatchRes);
           } else {
             // setState((prev) => ({ ...prev, loader: false }));
-            toast.error('Payment process incomplete. Please try again.');
-            router.push('/offers');
+            toast.error("Payment process incomplete. Please try again.");
+            router.push("/offers");
           }
           return;
         }
@@ -720,27 +725,27 @@ const Offer = ({ data }) => {
           async function getPatchRes(data) {
             setState((prev) => ({ ...prev, loader: true }));
             if (data?.payload === null) {
-              toast.success('Coupon bought successfully.');
+              toast.success("Coupon bought successfully.");
               router.push(
                 `/offer-success?quantity=${state.counter}&price=${state.price}&totalPrice=${totalPrice}`
               );
-            } else toast.error('Coupon buy failed. Please try again.');
+            } else toast.error("Coupon buy failed. Please try again.");
             setState((prev) => ({ ...prev, loader: false }));
           }
-          if (response?.status === 'success')
-            sendCopuponPatch?.(EASE_BUZZ_PG, 'PATCH', newBody, getPatchRes);
+          if (response?.status === "success")
+            sendCopuponPatch?.(EASE_BUZZ_PG, "PATCH", newBody, getPatchRes);
           else {
             setState((prev) => ({ ...prev, loader: false }));
-            toast.error('Payment process incomplete. Please try again.');
+            toast.error("Payment process incomplete. Please try again.");
             router.push(`/offers/${router.query?.offer}`);
           }
         },
-        theme: '#24091',
+        theme: "#24091",
       };
       easebuzzCheckout.initiatePayment(options);
     }
 
-    if (body2) await sendPgCouponReq?.(EASE_BUZZ_PG, 'POST', body2, getRes2);
+    if (body2) await sendPgCouponReq?.(EASE_BUZZ_PG, "POST", body2, getRes2);
   }, [state, data, sendBuyCouponReq, sendPgCouponReq]);
 
   useEffect(() => {
@@ -754,11 +759,11 @@ const Offer = ({ data }) => {
 
   useEffect(() => {
     if (
-      payload?.status === 'MAX_REDEEMED' ||
-      payload?.status === 'OUT_OF_STOCK'
+      payload?.status === "MAX_REDEEMED" ||
+      payload?.status === "OUT_OF_STOCK"
     ) {
       setErrorMsg(payload?.error);
-    } else setErrorMsg('');
+    } else setErrorMsg("");
 
     if (payload) {
       const selectedPrice = payload?.multiCoupon?.filter(
@@ -787,7 +792,7 @@ const Offer = ({ data }) => {
         </div>
       )}
 
-      <div className={`${loader && 'opacity-30'}`}>
+      <div className={`${loader && "opacity-30"}`}>
         <DetailsTemplate
           heading="Buy Voucher"
           className="!bg-custom-g1 !pb-72"
@@ -833,19 +838,19 @@ const Offer = ({ data }) => {
           !payload?.redeem?.onlineRedeemingStep?.points?.length ? (
             <RedeemCard data={payload?.redeem?.points} />
           ) : (
-            ''
+            ""
           )}
           <RedeemCard
             data={payload?.redeem?.offlineRedeemingStep?.points}
-            title={'How to redeem offline'}
+            title={"How to redeem offline"}
           />
           <RedeemCard
             data={payload?.redeem?.onlineRedeemingStep?.points}
-            title={'How to redeem online'}
+            title={"How to redeem online"}
           />
-          {price ? <TermsNCondition data={payload?.termCondition} /> : ''}
+          {price ? <TermsNCondition data={payload?.termCondition} /> : ""}
 
-          <div className="fixed bottom-0 left-0 w-full bg-white-0 p-4 shadow-[3px_-7px_5px_0px_rgba(238,230,230,0.75)] z-50">
+          <div className="fixed bottom-0 left-0 z-50 w-full bg-white-0 p-4 shadow-[3px_-7px_5px_0px_rgba(238,230,230,0.75)]">
             <p className="mb-2 text-xs text-red-600" role="alert">
               {errorMsg}
             </p>
@@ -866,7 +871,7 @@ const Offer = ({ data }) => {
                   if (!errorMsg) onBuyNowHandler();
                 }}
                 className={`!h-fit !px-6 !py-2 !text-base ${
-                  errorMsg ? 'bg-gray-0' : ''
+                  errorMsg ? "bg-gray-0" : ""
                 }`}
               />
             </div>
@@ -894,8 +899,10 @@ const Offer = ({ data }) => {
 export default Offer;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
-  const couponId = context.query.offer || '';
+  const couponId = context.query.offer || "";
   const tokenCookie = context.req.cookies.token;
+
+  console.log(`${GET_COUPON_BY_ID}/${couponId}`);
 
   return fetchWithAuth(`${GET_COUPON_BY_ID}/${couponId}`, tokenCookie, context);
 }

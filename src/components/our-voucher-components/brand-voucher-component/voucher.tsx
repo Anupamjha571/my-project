@@ -1,10 +1,8 @@
-import Image from 'next/image';
-import router from 'next/router';
-import React from 'react';
+import Image from "next/image";
+import Link from "next/link";
+import React from "react";
 
 const Voucher = ({ data }) => {
-  console.log(data);
-
   return (
     <>
       <div className="mt-4 flex items-center justify-between ">
@@ -24,9 +22,9 @@ const Voucher = ({ data }) => {
       <div className="mt-6 flex h-screen w-[500px] flex-col gap-4 overflow-y-scroll">
         {data?.payload?.map((ele, i) => (
           <div key={i}>
-            <div
+            <Link
               className="flex items-center gap-4 p-2"
-              onClick={() => router.push('/our-voucher/swiggy-voucher')}
+              href={`/our-voucher/voucher?name=${ele?.name}&id=${ele?.id}`}
             >
               <div className="flex  size-14 items-center justify-center rounded-2xl">
                 <Image
@@ -45,10 +43,10 @@ const Voucher = ({ data }) => {
                   {ele?.discount}
                 </p>
               </div>
-            </div>
+            </Link>
             <Image
               src="/line.svg"
-              alt=""
+              alt="line"
               width={400}
               height={25}
               className=""

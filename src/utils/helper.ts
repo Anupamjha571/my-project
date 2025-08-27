@@ -1,23 +1,23 @@
 /* eslint-disable prefer-const */
-import type { IncomingMessage } from 'http';
-import moment from 'moment';
-import type { GetServerSidePropsContext } from 'next';
-import Router from 'next/router';
+import type { IncomingMessage } from "http";
+import moment from "moment";
+import type { GetServerSidePropsContext } from "next";
+import Router from "next/router";
 
-import PaymentPendingSvg from '@/public/payment-pending.svg';
+import PaymentPendingSvg from "@/public/payment-pending.svg";
 
-import { BASIC_TOKEN_V1, REFRESH_TOKEN_V1 } from './APIConstant';
-import { ImageConstants, SpanValues } from './constants';
-import type { SubType, TyType } from './interfaceConstants';
+import { BASIC_TOKEN_V1, REFRESH_TOKEN_V1 } from "./APIConstant";
+import { ImageConstants, SpanValues } from "./constants";
+import type { SubType, TyType } from "./interfaceConstants";
 
 export const capitalize = (str: string) => {
-  const arr = str?.split(' ');
+  const arr = str?.split(" ");
 
   for (let i = 0; i < arr?.length; i += 1) {
     arr[i] = arr[i].charAt(0).toUpperCase() + arr[i].slice(1).toLowerCase();
   }
 
-  return arr?.join(' ');
+  return arr?.join(" ");
 };
 
 export const TitleCaseCapitalize = (str: string) => {
@@ -30,7 +30,7 @@ export const TitleCaseCapitalize = (str: string) => {
       arr[i] = arr[i].charAt(0).toLowerCase() + arr[i].slice(1).toLowerCase();
   }
 
-  return arr?.join(' ');
+  return arr?.join(" ");
 };
 
 export const sendDeeplink = (path: string, query: string) => {
@@ -43,7 +43,7 @@ export const sendDeeplink = (path: string, query: string) => {
 };
 
 export const sendMessageToApp = (dataJson) => {
-  if (!window || typeof window === 'undefined') {
+  if (!window || typeof window === "undefined") {
   } else if (window?.ReactNativeWebView) {
     window.ReactNativeWebView.postMessage(JSON.stringify(dataJson));
   }
@@ -51,11 +51,11 @@ export const sendMessageToApp = (dataJson) => {
 
 export const setLocalStorage = (key, value) => {
   localStorage.setItem(key, value);
-  if (!window || typeof window === 'undefined') {
+  if (!window || typeof window === "undefined") {
   } else if (window?.ReactNativeWebView) {
     window.ReactNativeWebView.postMessage(
       JSON.stringify({
-        message: 'set_item_localStorage',
+        message: "set_item_localStorage",
         payload: {
           key: `web_${key}`,
           value,
@@ -67,11 +67,11 @@ export const setLocalStorage = (key, value) => {
 
 export const deleteLocalStorage = (key) => {
   localStorage.removeItem(key);
-  if (!window || typeof window === 'undefined') {
+  if (!window || typeof window === "undefined") {
   } else if (window?.ReactNativeWebView) {
     window.ReactNativeWebView.postMessage(
       JSON.stringify({
-        message: 'delete_item_localStorage',
+        message: "delete_item_localStorage",
         payload: {
           key: `web_${key}`,
         },
@@ -81,7 +81,7 @@ export const deleteLocalStorage = (key) => {
 };
 
 export const formatCurrency = (amount: number) => {
-  return amount?.toLocaleString('en-IN', {
+  return amount?.toLocaleString("en-IN", {
     maximumFractionDigits: 0,
     // style: 'currency',
     // currency: 'INR',
@@ -98,7 +98,7 @@ export const disableField = (form: any, disable: boolean, field: string) => {
 };
 
 export function getWindowDimensions() {
-  if (typeof window !== 'undefined') {
+  if (typeof window !== "undefined") {
     const { innerWidth: width, innerHeight: height } = window;
     return {
       width,
@@ -112,27 +112,27 @@ export function getWindowDimensions() {
 }
 
 export const getStatusColor = (status: string) => {
-  let statusColor = '';
-  if (status === 'PAID') {
-    statusColor = 'text-[#58BF68]';
-  } else if (status === 'PARTIAL_PAID') {
-    statusColor = 'text-[#FF9A6C]';
+  let statusColor = "";
+  if (status === "PAID") {
+    statusColor = "text-[#58BF68]";
+  } else if (status === "PARTIAL_PAID") {
+    statusColor = "text-[#FF9A6C]";
   } else {
-    statusColor = 'text-red-100';
+    statusColor = "text-red-100";
   }
   return statusColor;
 };
 
 export const getStatusWords = (status: string) => {
-  let statusWord = '';
-  if (status === 'PAID') {
-    statusWord = 'Paid';
-  } else if (status === 'PARTIAL_PAID') {
-    statusWord = 'Partial Paid';
-  } else if (status === 'CANCELLED') {
-    statusWord = 'Cancelled';
+  let statusWord = "";
+  if (status === "PAID") {
+    statusWord = "Paid";
+  } else if (status === "PARTIAL_PAID") {
+    statusWord = "Partial Paid";
+  } else if (status === "CANCELLED") {
+    statusWord = "Cancelled";
   } else {
-    statusWord = 'UnPaid';
+    statusWord = "UnPaid";
   }
   return statusWord;
 };
@@ -149,11 +149,11 @@ export const getValueAndLabel = (columnData) => {
 };
 
 export const getTrimmedData = (obj) => {
-  if (obj && typeof obj === 'object') {
+  if (obj && typeof obj === "object") {
     Object.keys(obj).map((key) => {
-      if (typeof obj[key] === 'object') {
+      if (typeof obj[key] === "object") {
         getTrimmedData(obj[key]);
-      } else if (typeof obj[key] === 'string') {
+      } else if (typeof obj[key] === "string") {
         obj[key] = obj[key].trim();
       }
     });
@@ -176,7 +176,7 @@ export const getActualPaymentForPartner = (
 
 export function getDateIntoMS(date) {
   if (!date) return;
-  const [day, month, year] = date.split('-');
+  const [day, month, year] = date.split("-");
 
   // Create a new Date object using the parsed values
   const myDate = new Date(`${year}-${month}-${day}`);
@@ -208,7 +208,7 @@ export const getMinDate = (): string => {
     currentDate.getMonth(),
     currentDate.getDate()
   );
-  return minDate.toISOString().split('T')[0];
+  return minDate.toISOString().split("T")[0];
 };
 
 const getCurrentFinancialYear = () => {
@@ -225,14 +225,14 @@ export const getLastTwoFinancialYears = () => {
   const secondLastFinancialYear = currentFinancialYear - 2;
   return [
     {
-      type: 'file',
+      type: "file",
       id: `itr_1`,
       fileLabel: `Itr ${currentFinancialYear - 1}-${currentFinancialYear}`,
       docType: `ITR_${currentFinancialYear - 1}_${currentFinancialYear}`,
       placeholder: `ITR ${currentFinancialYear - 1}-${currentFinancialYear}`,
-      name: '',
-      fileId: '',
-      isUploaded: '',
+      name: "",
+      fileId: "",
+      isUploaded: "",
       form: {
         required: `Itr ${
           currentFinancialYear - 1
@@ -240,14 +240,14 @@ export const getLastTwoFinancialYears = () => {
       },
     },
     {
-      type: 'file',
+      type: "file",
       id: `itr_2`,
       fileLabel: `Itr ${secondLastFinancialYear}-${lastFinancialYear}`,
       docType: `ITR_${secondLastFinancialYear}_${lastFinancialYear}`,
       placeholder: `ITR ${secondLastFinancialYear}-${lastFinancialYear}`,
-      isUploaded: '',
-      name: '',
-      fileId: '',
+      isUploaded: "",
+      name: "",
+      fileId: "",
       form: {
         required: `Itr ${secondLastFinancialYear}-${lastFinancialYear} is required`,
       },
@@ -256,12 +256,12 @@ export const getLastTwoFinancialYears = () => {
 };
 
 export function parseCookies(req: IncomingMessage): Record<string, string> {
-  const cookieHeader = req.headers.cookie || '';
+  const cookieHeader = req.headers.cookie || "";
   return Object.fromEntries(
     cookieHeader
-      .split(';')
-      .map((cookie) => cookie.trim().split('='))
-      .map(([key, ...val]) => [key, decodeURIComponent(val.join('='))])
+      .split(";")
+      .map((cookie) => cookie.trim().split("="))
+      .map(([key, ...val]) => [key, decodeURIComponent(val.join("="))])
   );
 }
 
@@ -280,32 +280,32 @@ export async function RefreshAuthToken(
   // };
 
   const response = await fetch(endpoint, {
-    method: 'POST',
+    method: "POST",
     headers: {
-      'Content-Type': 'application/x-www-form-urlencoded',
+      "Content-Type": "application/x-www-form-urlencoded",
       Authorization: BASIC_TOKEN_V1,
     },
     body: new URLSearchParams({
-      grant_type: 'refresh_token',
+      grant_type: "refresh_token",
       refresh_token: refreshToken,
     }).toString(),
   });
 
-  if (response.status === 401 && typeof window !== 'undefined') {
-    document.cookie = 'token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC';
+  if (response.status === 401 && typeof window !== "undefined") {
+    document.cookie = "token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC";
     document.cookie =
-      'refreshToken=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC';
-    document.cookie = 'userId=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC';
-    Router.replace('/login');
+      "refreshToken=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC";
+    document.cookie = "userId=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC";
+    Router.replace("/login");
     return;
   }
   const data = await response.json();
 
-  if (typeof window !== 'undefined') {
+  if (typeof window !== "undefined") {
     // Delete cookies
-    document.cookie = 'token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC';
+    document.cookie = "token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC";
     document.cookie =
-      'refreshToken=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC';
+      "refreshToken=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC";
 
     // Set cookies
     document.cookie = `token=${data.access_token}; path=/;`;
@@ -327,7 +327,7 @@ export async function fetchWithAuth(
 
   const makeRequest = async (authToken?: string) => {
     return fetch(endpoint, {
-      method: 'GET',
+      method: "GET",
       headers: {
         Authorization: `Bearer ${authToken || token}`,
         ...customHeaders,
@@ -337,7 +337,7 @@ export async function fetchWithAuth(
 
   try {
     let response = await makeRequest();
-    console.log('response status:', response);
+    console.log(response);
 
     if (response.status === 401) {
       // Refresh token flow
@@ -349,7 +349,7 @@ export async function fetchWithAuth(
 
       if (refreshed?.access_token) {
         // Set new tokens in cookie (server-side)
-        res.setHeader('Set-Cookie', [
+        res.setHeader("Set-Cookie", [
           `token=${refreshed.access_token}; Path=/;`,
           `refreshToken=${refreshed.refresh_token}; Path=/;`,
         ]);
@@ -357,7 +357,7 @@ export async function fetchWithAuth(
         // Retry with new token
         response = await makeRequest(refreshed.access_token);
       } else {
-        const destination = '/login';
+        const destination = "/login";
 
         return {
           redirect: {
@@ -380,20 +380,18 @@ export async function fetchWithAuth(
     // }
 
     const data = await response.json();
-    console.log('Data fetched successfully:', data);
 
     return {
       props: { data },
     };
   } catch (error) {
-    console.error('Fetch failed:', error);
     return {
-      props: { data: null, error: 'Fetch failed' },
+      props: { data: null, error: "Fetch failed" },
     };
   }
 
   const apiRes = await fetch(endpoint, {
-    method: 'GET',
+    method: "GET",
     headers: {
       Authorization: `Bearer ${token}`,
     },
@@ -401,7 +399,7 @@ export async function fetchWithAuth(
 
   if (apiRes.status === 401 && !context.req) {
     // If it's a client-side redirect
-    Router.replace('/login');
+    Router.replace("/login");
     return { props: {} }; // Return empty props to prevent flickering
   }
   if (apiRes.status === 401) {
@@ -422,12 +420,12 @@ export async function fetchWithAuth(
   };
 }
 
-export const flattenObject = (obj, parentKey = '', res = {}) => {
+export const flattenObject = (obj, parentKey = "", res = {}) => {
   for (let key in obj) {
     if (obj.hasOwnProperty(key)) {
       const propName = parentKey ? `${parentKey}.${key}` : key;
       if (
-        typeof obj[key] === 'object' &&
+        typeof obj[key] === "object" &&
         obj[key] !== null &&
         !Array.isArray(obj[key])
       ) {
@@ -442,10 +440,10 @@ export const flattenObject = (obj, parentKey = '', res = {}) => {
 
 export function convertToTitleCase(str: string | undefined) {
   if (!str) return;
-  if (str === '/') return 'Dashboard';
+  if (str === "/") return "Dashboard";
 
   // Remove leading and trailing slashes
-  const trimmedStr = str?.replace(/^\/|\/$/g, '');
+  const trimmedStr = str?.replace(/^\/|\/$/g, "");
 
   // Split the string by hyphen
   const words = trimmedStr?.split(/[_/]/);
@@ -453,7 +451,7 @@ export function convertToTitleCase(str: string | undefined) {
   // Capitalize the first letter of each word and join them with a space
   const titleCaseStr = words
     ?.map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(' ');
+    .join(" ");
 
   return titleCaseStr;
 }
@@ -477,52 +475,52 @@ export const getMonthGstName = () => {
     if (i < 0) {
       // Adjust for negative months (e.g., wrap around to previous year)
       months.push({
-        type: 'file',
+        type: "file",
         id: `${i}`,
-        isUploaded: '',
-        fileLabel: 'Gst',
-        fileId: '',
+        isUploaded: "",
+        fileLabel: "Gst",
+        fileId: "",
         docType: `GST_STATEMENT_${moment()
           .month(i + 12)
-          .format('MMM')
+          .format("MMM")
           .toUpperCase()}_${moment()
           .year(startYear)
           .month(i + 12)
-          .format('YYYY')
+          .format("YYYY")
           .toUpperCase()}`,
         placeholder: moment()
           .year(startYear)
           .month(i + 12)
-          .format('MMM YYYY'),
+          .format("MMM YYYY"),
         form: {
           required: `GST_STATEMENT_${moment()
             .year(startYear)
             .month(i + 12)
-            .format('MMM YYYY')
+            .format("MMM YYYY")
             .toUpperCase()} is required`,
         },
       });
     } else {
       months.push({
-        type: 'file',
+        type: "file",
         id: `${i}`,
-        isUploaded: '',
-        fileLabel: 'Gst',
-        fileId: '',
+        isUploaded: "",
+        fileLabel: "Gst",
+        fileId: "",
         docType: `GST_STATEMENT_${moment()
           .month(i)
-          .format('MMM')
+          .format("MMM")
           .toUpperCase()}_${moment()
           .year(startYear)
           .month(i)
-          .format('YYYY')
+          .format("YYYY")
           .toUpperCase()}`,
-        placeholder: moment().year(startYear).month(i).format('MMM YYYY'),
+        placeholder: moment().year(startYear).month(i).format("MMM YYYY"),
         form: {
           required: `GST_STATEMENT_${moment()
             .year(startYear)
             .month(i)
-            .format('MMM YYYY')
+            .format("MMM YYYY")
             .toUpperCase()} is required`,
         },
       });
@@ -536,33 +534,33 @@ export function getQuarterGstName() {
   const lastTwoQuarter = [];
   for (let i = 4; i > 0; i -= 1) {
     const quarter = `${moment()
-      .subtract(3 * i, 'month')
-      .startOf('quarter')
-      .format('MMM')
+      .subtract(3 * i, "month")
+      .startOf("quarter")
+      .format("MMM")
       .toUpperCase()}_${moment()
-      .subtract(3 * i, 'month')
-      .endOf('quarter')
-      .format('MMM_YYYY')
+      .subtract(3 * i, "month")
+      .endOf("quarter")
+      .format("MMM_YYYY")
       .toUpperCase()}`;
     const quarterName = `${moment()
-      .subtract(3 * i, 'month')
-      .startOf('quarter')
-      .format('MMM_YYYY')
+      .subtract(3 * i, "month")
+      .startOf("quarter")
+      .format("MMM_YYYY")
       .toUpperCase()}_${moment()
-      .subtract(3 * i, 'month')
-      .endOf('quarter')
-      .format('MMM_YYYY')
+      .subtract(3 * i, "month")
+      .endOf("quarter")
+      .format("MMM_YYYY")
       .toUpperCase()}`;
 
     const dateData = {
-      type: 'file',
-      isUploaded: '',
+      type: "file",
+      isUploaded: "",
       id: `quarter_${i}`,
-      fileLabel: 'Gst',
+      fileLabel: "Gst",
       docType: `GST_STATEMENT_${quarterName}`,
       placeholder: quarterName,
-      fileId: '',
-      name: '',
+      fileId: "",
+      name: "",
       form: {
         required: `GST_STATEMENT_${quarter} is required`,
       },
@@ -576,19 +574,19 @@ export function getQuarterGstName() {
 export async function callFlutterHandlers(data) {
   try {
     const response = await window.flutter_inappwebview.callHandler(
-      'javascriptSide',
+      "javascriptSide",
       data
     );
     return response;
   } catch (err) {
     console.log(err);
-    return '';
+    return "";
   }
 }
 
 export function LoadScriptForRazorPay(src) {
   return new Promise((resolve) => {
-    const script = document.createElement('script');
+    const script = document.createElement("script");
     script.src = src;
     script.onload = () => {
       resolve(true);
@@ -602,20 +600,20 @@ export function LoadScriptForRazorPay(src) {
 
 export const getColSpanValue = (span: string) => {
   const value = SpanValues.filter((v) => span === v.key);
-  return value.length > 0 ? value?.[0].value : '';
+  return value.length > 0 ? value?.[0].value : "";
 };
 
 export function formatKey(key: string) {
   return key
     ?.toLowerCase()
-    .replace(/_/g, ' ') // Replace underscores with spaces
+    .replace(/_/g, " ") // Replace underscores with spaces
     .replace(/\b\w/g, (char) => char.toUpperCase()); // Capitalize first letter of each word
 }
 
 export const formatObBoardingBody = (data, fields) => {
   const res = Object.entries(data || {}).reduce((acc, [key, value]) => {
     const field = fields?.find((item) => item?.id === key);
-    acc[key] = field?.type === 'number' ? Number(value) : value;
+    acc[key] = field?.type === "number" ? Number(value) : value;
     return acc;
   }, {});
 
@@ -623,29 +621,29 @@ export const formatObBoardingBody = (data, fields) => {
     const result: Record<string, any> = {};
 
     const addressData = {
-      addressLine1: data.addressLine1 || '',
-      addressLine2: data.addressLine2 || '',
-      addressLine3: data.addressLine3 || '',
-      pincode: data.pincode || '',
-      city: data.city || '',
-      state: data.state || '',
+      addressLine1: data.addressLine1 || "",
+      addressLine2: data.addressLine2 || "",
+      addressLine3: data.addressLine3 || "",
+      pincode: data.pincode || "",
+      city: data.city || "",
+      state: data.state || "",
     };
 
     for (const [key, value] of Object.entries(data)) {
       // Replace address-related keys with structured address object
-      if (key.toLowerCase().includes('address')) {
+      if (key.toLowerCase().includes("address")) {
         result[key] = addressData;
       }
 
       // Skip unwanted address-related keys from being added to result
       else if (
         ![
-          'addressLine1',
-          'addressLine2',
-          'addressLine3',
-          'pincode',
-          'city',
-          'state',
+          "addressLine1",
+          "addressLine2",
+          "addressLine3",
+          "pincode",
+          "city",
+          "state",
         ].includes(key)
       ) {
         result[key] = value;
@@ -662,7 +660,7 @@ export const formatObBoardingBody = (data, fields) => {
 
 export function LoadScript(src: string) {
   return new Promise((resolve) => {
-    const script = document.createElement('script');
+    const script = document.createElement("script");
     script.src = src;
     script.onload = () => {
       resolve(true);
@@ -681,18 +679,18 @@ export const getDynamicRoutes = (type: TyType, subTy?: SubType) => {
   //   { type: 'PRE_BILL', route: '/pre-bill' },
   // ];
   const allRoutes: { [key: string]: string } = {
-    LOAN: '/loans',
-    POST_BILL: '/bill-screen',
-    PRE_BILL: '/pre-bill',
-    BBPS_DEFAULT: `/pre-bill/${subTy || ''}`,
+    LOAN: "/loans",
+    POST_BILL: "/bill-screen",
+    PRE_BILL: "/pre-bill",
+    BBPS_DEFAULT: `/pre-bill/${subTy || ""}`,
   };
 
   // const route = allRoutes.find((ele) => ele.type === type);
-  return allRoutes[type] || '/';
+  return allRoutes[type] || "/";
 };
 
 export const handleRedirectToSuccessFormFlutter = (
-  page = '/bbps-payment-suceess'
+  page = "/bbps-payment-suceess"
 ) => {
   const intentUrl = `intent://kredmint.web.app?data=${page}#Intent;scheme=kredmint-scheme;package=com.schn9891.onecodewebnew;end`;
   // const intentUrl = `${process.env.NEXT_PUBLIC_MERCHANT}/paymentPage?data=${page}`;
@@ -719,14 +717,14 @@ export function formatText(str: string) {
   if (!str) return;
   return str
     ?.toLowerCase() // Convert to lowercase
-    ?.replace(/_/g, ' ') // Replace underscores with spaces
+    ?.replace(/_/g, " ") // Replace underscores with spaces
     ?.replace(/\b\w/g, (char) => char.toUpperCase()); // Capitalize first letter of each word
 }
 
 export function getCookieValue(name: string) {
-  const cookies = document.cookie.split('; ');
+  const cookies = document.cookie.split("; ");
   const cookie = cookies.find((c) => c.startsWith(`${name}=`));
-  return cookie ? decodeURIComponent(cookie.split('=')[1]) : null;
+  return cookie ? decodeURIComponent(cookie.split("=")[1]) : null;
 }
 
 export async function oneAppCallback({ flow, intent, args }) {
@@ -734,18 +732,18 @@ export async function oneAppCallback({ flow, intent, args }) {
     if (window?.flutter_inappwebview?.oneAppCallBack) {
       window.flutter_inappwebview.oneAppCallback({ flow, intent, args });
     } else {
-      console.error('window.flutter_inappwebview.oneAppCallback not found');
+      console.error("window.flutter_inappwebview.oneAppCallback not found");
     }
   } catch (error) {
-    console.error('Error while calling one app call back');
+    console.error("Error while calling one app call back");
   }
 }
 
 export function formatToDDMMYYYY(dateInput: Date) {
   const date = new Date(dateInput);
 
-  const day = String(date.getDate()).padStart(2, '0');
-  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, "0");
+  const month = String(date.getMonth() + 1).padStart(2, "0");
   const year = date.getFullYear();
 
   return `${day}/${month}/${year}`;
@@ -753,7 +751,7 @@ export function formatToDDMMYYYY(dateInput: Date) {
 // calculate number of years from a specific date to current date
 export function calculateYearsFromToday(pastDateStr: string) {
   if (!pastDateStr) return 0;
-  const [day, month, year] = pastDateStr.split('-');
+  const [day, month, year] = pastDateStr.split("-");
   const formattedDate = new Date(`${year}-${month}-${day}`);
   const msPerYear = 1000 * 60 * 60 * 24 * 365;
   const years = (Date.now() - formattedDate.getTime()) / msPerYear;
@@ -762,8 +760,8 @@ export function calculateYearsFromToday(pastDateStr: string) {
 // oldest date
 export function getOldestDate(dates: string[]) {
   return dates?.reduce((oldest, current) => {
-    const [cd, cm, cy] = current.split('-').map(Number);
-    const [od, om, oy] = oldest.split('-').map(Number);
+    const [cd, cm, cy] = current.split("-").map(Number);
+    const [od, om, oy] = oldest.split("-").map(Number);
     const currDate = new Date(cy, cm - 1, cd);
     const oldDate = new Date(oy, om - 1, od);
     return currDate < oldDate ? current : oldest;
@@ -784,7 +782,7 @@ export const calculateWaitTime = (lastTime: number) => {
 
 export async function flutterPaymentHandlers(paymentInitRes: {
   payload: {
-    pgName?: 'ORA' | 'CASH_FREE' | 'ZEAL';
+    pgName?: "ORA" | "CASH_FREE" | "ZEAL";
     pgSessionId: string;
     orderId: string;
     meta?: { key: string; description?: string; name?: string };
@@ -796,15 +794,15 @@ export async function flutterPaymentHandlers(paymentInitRes: {
   const { pgName, pgSessionId, orderId, meta, name, orderAmount } =
     paymentInitRes?.payload;
   let pgOptions = null;
-  if (pgName === 'ORA') {
+  if (pgName === "ORA") {
     pgOptions = {
       key: meta?.key, // Enter the Key ID generated from the Dashboard
       amount: orderAmount, // Amount is in currency subunits. Default currency is INR. Hence, 50000 refers to 50000 paise
-      currency: 'INR',
-      name: meta?.name || 'Kredmint',
-      description: meta?.description || 'Payment',
+      currency: "INR",
+      name: meta?.name || "Kredmint",
+      description: meta?.description || "Payment",
       image:
-        'https://kredmint-public.s3.ap-south-1.amazonaws.com/kredmint-logo.png',
+        "https://kredmint-public.s3.ap-south-1.amazonaws.com/kredmint-logo.png",
       order_id: pgSessionId, // This is a sample Order ID. Pass the `id` obtained in the response of Step 1
       handler(response: {
         razorpay_order_id?: string;
@@ -815,19 +813,19 @@ export async function flutterPaymentHandlers(paymentInitRes: {
       },
       prefill: {
         name,
-        email: '',
-        contact: localStorage.getItem('phone'),
+        email: "",
+        contact: localStorage.getItem("phone"),
       },
       theme: {
-        color: '#0A4492',
+        color: "#0A4492",
       },
     };
-  } else if (pgName === 'CASH_FREE') {
+  } else if (pgName === "CASH_FREE") {
     pgOptions = {
       pgSessionId,
       orderId,
     };
-  } else if (['ZEAL', 'EaseBuzz'].some((ele) => pgName === ele)) {
+  } else if (["ZEAL", "EaseBuzz"].some((ele) => pgName === ele)) {
     pgOptions = {
       pgSessionId,
       orderId,
@@ -844,7 +842,7 @@ export async function flutterPaymentHandlers(paymentInitRes: {
   return response;
 }
 export const dateIntoISO = (input: string) => {
-  const [day, month, year] = input.split('-');
+  const [day, month, year] = input.split("-");
   const dateObj = new Date(Number(year), Number(month) - 1, Number(day));
   const isoString = dateObj.toISOString();
   return isoString;
@@ -864,17 +862,17 @@ export function formatTimeAgo(timestamp: number) {
   const past = moment(timestamp);
   const duration = moment.duration(now.diff(past));
 
-  const years = now.diff(past, 'years');
+  const years = now.diff(past, "years");
   if (years >= 1) {
     return `${years}years ago`;
   }
 
-  const months = now.diff(past, 'months');
+  const months = now.diff(past, "months");
   if (months >= 1) {
     return `${months}months ago`;
   }
 
-  const days = now.diff(past, 'days');
+  const days = now.diff(past, "days");
   if (days >= 1) {
     return `${days}days ago`;
   }
@@ -888,10 +886,10 @@ export function formatTimeAgo(timestamp: number) {
     return `${totalMinutes}minutes ago`;
   }
 
-  const totalHours = `${duration.asHours()}`.split('.')[0];
+  const totalHours = `${duration.asHours()}`.split(".")[0];
   const decimalPart = duration.asHours() % 1;
   const remainingMinutes = Math.floor(decimalPart * 60);
-  const hoursStr = String(totalHours).padStart(2, '0');
-  const minutesStr = String(remainingMinutes).padStart(2, '0');
+  const hoursStr = String(totalHours).padStart(2, "0");
+  const minutesStr = String(remainingMinutes).padStart(2, "0");
   return `${hoursStr}hours ${minutesStr}minutes ago`;
 }

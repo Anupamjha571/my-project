@@ -1,33 +1,73 @@
 import React from "react";
 import Image from "next/image";
 
-const Quantity = () => {
+const Quantity = ({
+  selectedAmount,
+  setSelectedAmount,
+  quantity,
+  setQuantity,
+  setPurchasedAmount,
+  data,
+}) => {
+  const handleSelectAmount = (amount) => {
+    setSelectedAmount(amount);
+    setPurchasedAmount(amount * quantity);
+  };
+
+  const decrement = () => {
+    const newQuantity = quantity > 1 ? quantity - 1 : 1;
+    setQuantity(newQuantity);
+    setPurchasedAmount(selectedAmount * newQuantity);
+  };
+
+  const increment = () => {
+    const newQuantity = quantity + 1;
+    setQuantity(newQuantity);
+    setPurchasedAmount(selectedAmount * newQuantity);
+  };
+
   return (
     <>
-      <div className=" bg-white-0 rounded-xl  w-full h-full p-3  mt-3 text-left">
-        <h4 className="p-3 ">Select Amount</h4>
-        <div className="mt-2 flex gap-7 pl-3">
-          {["500", "1000", "1500", "2000"].map((item, i) => (
+      <h5 className="text-left mb-2">
+        <b>Select Amount</b>
+      </h5>
+      <div className="bg-white-0 rounded-xl w-full h-full p-2 text-left shadow-sm mb-3">
+        <div className="flex gap-4 pl-2 overflow-x-auto">
+          {data?.multiCoupon?.map((item, i) => (
             <span
               key={i}
-              className="rounded-full px-4 py-2 flex  text-sm cursor-pointer shadow bg-[#F2F5FF] text-[#477DFF]  justify-between"
+              onClick={() => handleSelectAmount(item.price)}
+              className={`rounded-full px-5 py-2 mb-1 flex text-sm cursor-pointer shadow justify-between ${
+                selectedAmount === item.price
+                  ? "bg-[#477DFF] text-white-0"
+                  : "bg-[#F2F5FF] text-[#477DFF]"
+              }`}
             >
-              {item}
+              {item.price}
             </span>
           ))}
         </div>
       </div>
-      <div className="flex  justify-between gap-3 w-full p-3 mt-3   bg-white-0 rounded-xl ">
-        <h4>Select Quantity</h4>
-
-        <Image
-          src="/subtract.svg"
-          alt="subtract"
-          width={33}
-          height={34}
-        ></Image>
-
-        <Image src="/add.svg" alt="add" width={33} height={34}></Image>
+      <h5 className="text-left mb-2">
+        <b>Select Quantity</b>
+      </h5>
+      <div className="flex justify-between items-center gap-3 w-full p-3 bg-white-0 rounded-xl shadow-sm">
+        <button onClick={decrement} aria-label="Subtract quantity">
+          <Image src="/subtract.svg" alt="subtract" width={33} height={34} />
+        </button>
+        <span className="text-lg font-semibold">{quantity}</span>
+        <button
+          onClick={increment}
+          aria-label="Add quantity"
+          disabled={selectedAmount * quantity === data?.maxRedemption}
+          className={`${
+            selectedAmount * quantity === data?.maxRedemption
+              ? "opacity-50 cursor-not-allowed"
+              : ""
+          }`}
+        >
+          <Image src="/add.svg" alt="add" width={33} height={34} />
+        </button>
       </div>
     </>
   );
