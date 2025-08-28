@@ -901,11 +901,3 @@ export function formatTimeAgo(timestamp: number) {
   const minutesStr = String(remainingMinutes).padStart(2, '0');
   return `${hoursStr}hours ${minutesStr}minutes ago`;
 }
-
-export function camelCaseToWords(str: string) {
-  if (str.length === 0) return;
-  // Insert space before each capital letter and capitalize the first letter
-  const spaced = str.replace(/([A-Z])/g, ' $1');
-  // Trim and capitalize first character
-  return spaced.charAt(0).toUpperCase() + spaced.slice(1);
-}
