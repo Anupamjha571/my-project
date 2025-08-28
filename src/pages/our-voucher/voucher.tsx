@@ -1,5 +1,4 @@
 import type { GetServerSidePropsContext } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useState } from "react";
@@ -8,26 +7,33 @@ import Payment from "@/components/our-voucher-components/swiggy-voucher-componen
 import Quantity from "@/components/our-voucher-components/swiggy-voucher-components/quantitycard.jsx";
 import Card from "@/components/our-voucher-components/swiggy-voucher-components/swiggy-voucher-card.jsx";
 import Term from "@/components/our-voucher-components/swiggy-voucher-components/term.jsx";
+import useNewHttp from "@/hooks/useNewHttp";
 import DetailsTemplate from "@/templates/DetailsTemplate";
-import { GET_COUPON_BY_ID } from "@/utils/APIConstant";
+import { GET_COUPON_BY_ID, GET_DISCOUNT_VOUCHER } from "@/utils/APIConstant";
 import { fetchWithAuth } from "@/utils/helper";
 
-function Voucher({ data }) {
+function Voucher({ data, categoryData }) {
   const router = useRouter();
 
   const [purchasedAmount, setPurchasedAmount] = useState();
+  const [errorGetProducts, loaderGetProducts, sendGetProducts] = useNewHttp();
 
-  const value = [
-    { name: "Total Payment", data: "₹1500" },
-    { name: "Swiggy Discount", data: "-₹150" },
-    { name: "Total Payable", data: "₹1350" },
-  ];
+  // const value = [
+  //   { name: "Total Payment", data: "₹1500" },
+  //   { name: "Swiggy Discount", data: "-₹150" },
+  //   { name: "Total Payable", data: "₹1350" },
+  // ];
 
   const [selectedAmount, setSelectedAmount] = useState(
     data?.payload?.multiCoupon[0].price || 0
   );
+  const discountToCustomer =
+    categoryData?.payload?.[0]?.discountToCustomer || 0;
+
   const [quantity, setQuantity] = useState(1);
-  console.log(data);
+  const totalAmount = selectedAmount * quantity;
+  const discountAmount = Math.round((totalAmount * discountToCustomer) / 100);
+  const totalPayable = totalAmount - discountAmount;
 
   return (
     <>
@@ -64,17 +70,18 @@ function Voucher({ data }) {
               />
             </div>
             <div className="mt-4 text-center">
-              <p className="text-[14px] text-green-600">5% OFF</p>
-              <div className="flex justify-center gap-2 text-[20px]">
-                <h4 className="font-semibold">₹1350 </h4>
-                <Image
-                  src="/₹1500.svg"
-                  alt="Original Price"
-                  width={40}
-                  height={24}
-                />
+              <p className="text-[14px] text-green-600">
+                {discountToCustomer}% OFF
+              </p>
+              <div className="flex items-center justify-center gap-2 text-[20px]">
+                <span className="font-semibold">₹{totalPayable} </span>
+                <span className="text-[16px] text-gray-0">
+                  <del> {selectedAmount * quantity}</del>
+                </span>
               </div>
-              <p className="text-[14px] text-green-600">You saved ₹150</p>
+              <p className="text-[14px] text-green-600">
+                You saved ₹ {discountAmount}
+              </p>
               <Quantity
                 setPurchasedAmount={setPurchasedAmount}
                 data={data?.payload}
@@ -109,7 +116,17 @@ function Voucher({ data }) {
               />
             </div>
             <div className="mb-12 mt-3.5">
-              <Payment heading="Payment summary" data={value} />
+              <Payment
+                heading="Payment summary"
+                data={data?.payload}
+                purchasedAmount={purchasedAmount}
+                selectedAmount={selectedAmount * quantity}
+                quantity={quantity}
+                totalPayable={totalPayable}
+                discountAmount={discountAmount}
+                discount={categoryData?.payload[0]?.discountToCustomer}
+                totalAmount={totalAmount}
+              />
             </div>
             <div className="fixed bottom-2 left-0 flex w-full justify-center">
               <Link href="/our-voucher/payment-success">
@@ -131,11 +148,26 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const couponId = context.query.id || "";
   const tokenCookie = context.req.cookies.token;
 
-  const data = await fetchWithAuth(
+  const firstApiResponse = await fetchWithAuth(
     `${GET_COUPON_BY_ID}/single/brandId?id=${couponId}`,
     tokenCookie,
     context
   );
 
-  return data;
+  const productCode = firstApiResponse?.props?.data?.payload?.productCode;
+
+  const secondApiResponse = await fetchWithAuth(
+    `${GET_DISCOUNT_VOUCHER}?brandId=${couponId}&productCode=${encodeURIComponent(
+      productCode
+    )}`,
+    tokenCookie,
+    context
+  );
+
+  return {
+    props: {
+      data: firstApiResponse?.props?.data,
+      categoryData: secondApiResponse?.props?.data,
+    },
+  };
 }

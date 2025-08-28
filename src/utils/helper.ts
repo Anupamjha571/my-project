@@ -337,7 +337,7 @@ export async function fetchWithAuth(
 
   try {
     let response = await makeRequest();
-    console.log(response);
+    console.log("response", response);
 
     if (response.status === 401) {
       // Refresh token flow
@@ -380,6 +380,7 @@ export async function fetchWithAuth(
     // }
 
     const data = await response.json();
+    console.log("data", data);
 
     return {
       props: { data },

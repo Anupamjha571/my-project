@@ -1,19 +1,17 @@
-import type { GetServerSidePropsContext } from 'next';
+import type { GetServerSidePropsContext } from "next";
 
-import Search from '@/components/our-voucher-components/brand-voucher-component/searchbar';
-import Voucher from '@/components/our-voucher-components/brand-voucher-component/voucher';
-import DetailsTemplate from '@/templates/DetailsTemplate';
-import { GET_BRAND_CATEGORY, GET_BRAND_VOUCHER } from '@/utils/APIConstant';
-import { fetchWithAuth } from '@/utils/helper';
-import { attachParams } from '@/utils/urlHelper';
+import Search from "@/components/our-voucher-components/brand-voucher-component/searchbar";
+import Voucher from "@/components/our-voucher-components/brand-voucher-component/voucher";
+import DetailsTemplate from "@/templates/DetailsTemplate";
+import { GET_BRAND_CATEGORY, GET_BRAND_VOUCHER } from "@/utils/APIConstant";
+import { fetchWithAuth } from "@/utils/helper";
+import { attachParams } from "@/utils/urlHelper";
 
 function Brands({ data }: { data: { payload: any } | null }) {
-  console.log(data);
-
   return (
     <div className=" ">
       <DetailsTemplate
-        heading={'Brand Voucher'}
+        heading={"Brand Voucher"}
         className="mt-0 overflow-hidden px-0"
         paddingX="px-0"
         headerBottomMargin="mb-0"
@@ -38,16 +36,16 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     Authorization: `Basic b2F1dGhfY2xpZW50X2lkOnNlY3JldC1hcHA=`,
   };
   const url = attachParams(GET_BRAND_VOUCHER, {
-    categoryId: context.query.categoryId || '',
+    categoryId: context.query.categoryId || "",
   });
 
   const categoryData = await fetchWithAuth(
     GET_BRAND_CATEGORY,
-    '',
+    "",
     context,
     body
   );
-  const VoucherData = await fetchWithAuth(url.href, '', context, body);
+  const VoucherData = await fetchWithAuth(url.href, "", context, body);
 
   return {
     props: {
