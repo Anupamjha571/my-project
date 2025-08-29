@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import Card from "@/components/our-voucher-components/voucher-history-component/card.jsx";
+import Card from "@/components/our-voucher-components/voucher-history-component/card";
 import DetailsTemplate from "@/templates/DetailsTemplate";
 
 function Voucherexpire() {

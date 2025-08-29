@@ -1,4 +1,5 @@
 import type { GetServerSidePropsContext } from "next";
+import { useState } from "react";
 
 import Search from "@/components/our-voucher-components/brand-voucher-component/searchbar";
 import Voucher from "@/components/our-voucher-components/brand-voucher-component/voucher";
@@ -8,6 +9,9 @@ import { fetchWithAuth } from "@/utils/helper";
 import { attachParams } from "@/utils/urlHelper";
 
 function Brands({ data }: { data: { payload: any } | null }) {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState<string>("");
+  console.log(data);
   return (
     <div className=" ">
       <DetailsTemplate
@@ -18,11 +22,21 @@ function Brands({ data }: { data: { payload: any } | null }) {
         paddingY="py-0"
       >
         <div className=" whitespace-nowrap bg-[#EDF2FF] p-4">
-          <Search data={data?.payload?.category} />
+          <Search
+            data={data?.payload?.category}
+            searchTerm={searchTerm}
+            setSearchTerm={setSearchTerm}
+            selectedCategory={selectedCategory}
+            setSelectedCategory={setSelectedCategory}
+          />
         </div>
         {/* <Link href="/our-voucher/swiggy-voucher"> */}
         <div className="p-4">
-          <Voucher data={data?.payload?.voucher} />
+          <Voucher
+            data={data?.payload?.voucher}
+            searchTerm={searchTerm}
+            selectedCategory={selectedCategory}
+          />
         </div>
         {/* </Link>s */}
       </DetailsTemplate>
@@ -32,7 +46,7 @@ function Brands({ data }: { data: { payload: any } | null }) {
 
 export default Brands;
 export async function getServerSideProps(context: GetServerSidePropsContext) {
-  const body = {
+  const tokenCookie = {
     Authorization: `Basic b2F1dGhfY2xpZW50X2lkOnNlY3JldC1hcHA=`,
   };
   const url = attachParams(GET_BRAND_VOUCHER, {
@@ -43,9 +57,10 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     GET_BRAND_CATEGORY,
     "",
     context,
-    body
+    tokenCookie
   );
-  const VoucherData = await fetchWithAuth(url.href, "", context, body);
+
+  const VoucherData = await fetchWithAuth(url.href, "", context, tokenCookie);
 
   return {
     props: {

@@ -1,5 +1,5 @@
-import Search from "@/components/our-voucher-components/brand-voucher-component/searchbar.jsx";
-import Button from "@/components/our-voucher-components/history-component/button.jsx";
+import Search from "@/components/our-voucher-components/brand-voucher-component/searchbar";
+import Button from "@/components/our-voucher-components/history-component/button";
 import DetailsTemplate from "@/templates/DetailsTemplate";
 
 function App() {

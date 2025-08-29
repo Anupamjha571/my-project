@@ -3,10 +3,10 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { useState } from "react";
 
-import Payment from "@/components/our-voucher-components/swiggy-voucher-components/paymentcard.jsx";
-import Quantity from "@/components/our-voucher-components/swiggy-voucher-components/quantitycard.jsx";
-import Card from "@/components/our-voucher-components/swiggy-voucher-components/swiggy-voucher-card.jsx";
-import Term from "@/components/our-voucher-components/swiggy-voucher-components/term.jsx";
+import Payment from "@/components/our-voucher-components/swiggy-voucher-components/paymentcard";
+import Quantity from "@/components/our-voucher-components/swiggy-voucher-components/quantitycard";
+import Term from "@/components/our-voucher-components/swiggy-voucher-components/term";
+import Card from "@/components/our-voucher-components/swiggy-voucher-components/voucher-card";
 import useNewHttp from "@/hooks/useNewHttp";
 import DetailsTemplate from "@/templates/DetailsTemplate";
 import {
@@ -114,7 +114,7 @@ function Voucher({ data, categoryData, flashData }) {
                 quantity={quantity}
                 totalPayable={totalPayable}
                 discountAmount={discountAmount}
-                discount={categoryData?.payload[0]?.discountToCustomer}
+                discount={categoryData?.payload?.[0]?.discountToCustomer}
                 totalAmount={totalAmount}
               />
             </div>
