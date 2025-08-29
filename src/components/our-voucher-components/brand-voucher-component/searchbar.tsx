@@ -1,10 +1,17 @@
-import Image from 'next/image';
-import React, { useState } from 'react';
+import Image from "next/image";
+import React, { useMemo, useState } from "react";
 
-const Search = ({ data }: { data: { payload: any } | null }) => {
-  const [change, setChange] = useState('');
-  const [searchTerm, setSearchTerm] = useState('');
+const Search = ({ data }: { data: { payload: any[] } | null }) => {
+  const [change, setChange] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
 
+  const filteredData = useMemo(() => {
+    if (!data?.payload) return [];
+
+    return data.payload.filter((item) =>
+      item?.name?.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+  }, [searchTerm, data]);
   return (
     <>
       <div className="flex  h-[47px] items-center justify-between rounded-full border-2 border-transparent bg-white-0 px-4 shadow ">
@@ -15,6 +22,7 @@ const Search = ({ data }: { data: { payload: any } | null }) => {
           height={16}
           className="size-4"
         />
+
         <input
           className="mx-2 flex-1 text-sm outline-none"
           placeholder="Search brands"
@@ -27,7 +35,7 @@ const Search = ({ data }: { data: { payload: any } | null }) => {
           width={16}
           height={16}
           className="size-4 cursor-pointer"
-          onClick={() => setSearchTerm('')}
+          onClick={() => setSearchTerm("")}
         />
       </div>
 
@@ -38,8 +46,8 @@ const Search = ({ data }: { data: { payload: any } | null }) => {
             onClick={() => setChange(item)}
             className={`cursor-pointer rounded-full px-4 py-2 text-sm ${
               change === item
-                ? 'bg-blue-500 text-white-0'
-                : 'bg-white-0 text-black-10'
+                ? "bg-blue-500 text-white-0"
+                : "bg-white-0 text-black-10"
             }`}
           >
             {item?.name}

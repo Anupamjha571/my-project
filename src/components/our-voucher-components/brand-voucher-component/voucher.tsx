@@ -15,7 +15,7 @@ const Voucher = ({ data }) => {
             height={16}
             className="size-4"
           />
-          <span>Sort</span>
+          <span>{data?.payload?.sort}Sort</span>
         </div>
       </div>
 

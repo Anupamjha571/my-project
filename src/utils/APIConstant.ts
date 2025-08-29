@@ -146,3 +146,4 @@ export const OUR_VOUCHER = `${process.env.NEXT_PUBLIC_MASTER}/layout/page`;
 export const GET_BRAND_CATEGORY = `${process.env.NEXT_PUBLIC_MASTER}/coupon/category/active`;
 export const GET_BRAND_VOUCHER = `${process.env.NEXT_PUBLIC_MASTER}/coupon/brand/search`;
 export const GET_DISCOUNT_VOUCHER = `${MASTER_CONFIG_V1}/coupon/promocode/offers`;
+export const GET_FLASH_OFF = `${MASTER_CONFIG_V1}/coupon/promocode`;

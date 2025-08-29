@@ -9,10 +9,14 @@ import Card from "@/components/our-voucher-components/swiggy-voucher-components/
 import Term from "@/components/our-voucher-components/swiggy-voucher-components/term.jsx";
 import useNewHttp from "@/hooks/useNewHttp";
 import DetailsTemplate from "@/templates/DetailsTemplate";
-import { GET_COUPON_BY_ID, GET_DISCOUNT_VOUCHER } from "@/utils/APIConstant";
+import {
+  GET_COUPON_BY_ID,
+  GET_DISCOUNT_VOUCHER,
+  GET_FLASH_OFF,
+} from "@/utils/APIConstant";
 import { fetchWithAuth } from "@/utils/helper";
 
-function Voucher({ data, categoryData }) {
+function Voucher({ data, categoryData, flashData }) {
   const router = useRouter();
 
   const [purchasedAmount, setPurchasedAmount] = useState();
@@ -45,20 +49,6 @@ function Voucher({ data, categoryData }) {
           headerBottomMargin="mb-0"
           paddingY="py-0"
         >
-          {/* <div className="flex justify-between p-4 ">
-        <div className="flex ">
-          <Image
-            src="/BackArrow.svg"
-            alt="Back Arrow"
-            width={24}
-            height={24}
-            className="pr-3"
-          />
-          <h4>Swiggy Voucher</h4>
-        </div>
-        <Image src="/HeadPhoneIcon.svg" alt="Support" width={24} height={24} />
-      </div> */}
-
           <div className="size-full bg-[#F7F7F7] p-5">
             <div className="items-center">
               <Card
@@ -131,7 +121,7 @@ function Voucher({ data, categoryData }) {
             <div className="fixed bottom-2 left-0 flex w-full justify-center">
               <Link href="/our-voucher/payment-success">
                 <div className="rounded-full bg-[#244CA1] px-[93px] py-3 font-semibold text-white-0 shadow-lg">
-                  Proceed to pay ₹1350
+                  Proceed to pay ₹ {totalPayable}
                 </div>
               </Link>
             </div>
@@ -164,10 +154,27 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     context
   );
 
+  // const code = secondApiResponse?.props?.data?.payload?.code;
+  const arr = secondApiResponse?.props?.data?.payload?.map(
+    (ele) => ele?.discountToCustomer
+  );
+  const max = Math.max(arr);
+  const code = secondApiResponse?.props?.data?.payload?.find(
+    (ele) => ele?.discountToCustomer === max
+  ).code;
+  const thirdApiResponse = await fetchWithAuth(
+    `${GET_FLASH_OFF}?code=${encodeURIComponent(
+      code
+    )}&productCode=${encodeURIComponent(productCode)}`,
+    tokenCookie,
+    context
+  );
+
   return {
     props: {
       data: firstApiResponse?.props?.data,
       categoryData: secondApiResponse?.props?.data,
+      flashData: thirdApiResponse?.props?.data,
     },
   };
 }
