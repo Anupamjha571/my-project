@@ -1,6 +1,6 @@
-import Image from "next/image";
-import Link from "next/link";
-import React from "react";
+import Image from 'next/image';
+import Link from 'next/link';
+import React, { useMemo } from 'react';
 
 const Voucher = ({
   data,
@@ -11,26 +11,26 @@ const Voucher = ({
   searchTerm: string;
   selectedCategory: string;
 }) => {
-  const filteredData = data?.payload?.filter((ele, i) => {
-    const matchesSearch = ele?.name
-      ?.toLowerCase()
-      .includes(searchTerm.toLowerCase());
+  const filteredData = useMemo(() =>
+    data?.payload?.filter(
+      (ele) => {
+        const matchesSearch = ele?.name
+          ?.toLowerCase()
+          .includes(searchTerm.toLowerCase());
 
-    const matchesCategory = selectedCategory
-      ? ele.brandDetails?.some((bd: any) =>
-          bd.finalBrandName
-            ?.toLowerCase()
-            .includes(selectedCategory.name.toLowerCase())
-        )
-      : true;
-
-    return matchesSearch && matchesCategory;
-  });
+        return matchesSearch;
+      },
+      [searchTerm, data?.payload]
+    )
+  );
 
   return (
     <>
       <div className="mt-4 flex items-center justify-between ">
-        <h5>{data?.payload?.length} vouchers</h5>
+        <h5>
+          {filteredData?.length ? filteredData?.length : data?.payload?.length}{' '}
+          Vouchers
+        </h5>
         {/* <div className="flex h-[33px] items-center gap-2 rounded-full border-2 border-transparent bg-[#F0F4FF] px-3 text-[12px] text-[#477DFF] ">
           <Image
             src="/set.svg"

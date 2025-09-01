@@ -1,28 +1,22 @@
-import Image from "next/image";
-import React, { useState } from "react";
+import Image from 'next/image';
+import { useRouter } from 'next/router';
+import React from 'react';
 
 const Search = ({
   data,
   searchTerm,
   setSearchTerm,
-  selectedCategory,
-  setSelectedCategory,
 }: {
   data: { payload: any } | null;
   searchTerm: string;
-  setSearchTerm: (term: string) => void;
   selectedCategory: string;
   setSelectedCategory: (category: string) => void;
 }) => {
-  const [change, setChange] = useState("");
-
-  const filteredData = data?.payload?.filter((item) =>
-    item?.name?.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const router = useRouter();
 
   return (
     <>
-      <div className="flex  h-[47px] items-center justify-between rounded-full border-2 border-transparent bg-white-0 px-4 shadow ">
+      <div className="flex h-[47px] items-center justify-between rounded-full border-2 border-transparent bg-white-0 px-4 shadow">
         <Image
           src="/search.svg"
           alt="search icon"
@@ -42,7 +36,7 @@ const Search = ({
           width={16}
           height={16}
           className="size-4 cursor-pointer"
-          onClick={() => setSearchTerm("")}
+          onClick={() => setSearchTerm('')}
         />
       </div>
 
@@ -50,11 +44,16 @@ const Search = ({
         {data?.payload?.map((item, i) => (
           <span
             key={i}
-            onClick={() => setSelectedCategory(item)}
+            onClick={() =>
+              router.replace({
+                pathname: '/our-voucher/brands/',
+                query: { categoryId: item?.id },
+              })
+            }
             className={`cursor-pointer rounded-full px-4 py-2 text-sm ${
-              selectedCategory?.id === item.id
-                ? "bg-blue-500 text-white-0"
-                : "bg-white-0 text-black-10"
+              router?.query?.categoryId === item.id
+                ? 'bg-blue-500 text-white-0'
+                : 'bg-white-0 text-black-10'
             }`}
           >
             {item?.name}

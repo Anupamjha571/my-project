@@ -1,32 +1,26 @@
-import type { GetServerSidePropsContext } from "next";
-import Link from "next/link";
-import { useRouter } from "next/router";
-import { useState } from "react";
+import type { GetServerSidePropsContext } from 'next';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import { useState } from 'react';
 
-import Payment from "@/components/our-voucher-components/swiggy-voucher-components/paymentcard";
-import Quantity from "@/components/our-voucher-components/swiggy-voucher-components/quantitycard";
-import Term from "@/components/our-voucher-components/swiggy-voucher-components/term";
-import Card from "@/components/our-voucher-components/swiggy-voucher-components/voucher-card";
-import useNewHttp from "@/hooks/useNewHttp";
-import DetailsTemplate from "@/templates/DetailsTemplate";
+import Payment from '@/components/our-voucher-components/swiggy-voucher-components/paymentcard';
+import Quantity from '@/components/our-voucher-components/swiggy-voucher-components/quantitycard';
+import Term from '@/components/our-voucher-components/swiggy-voucher-components/term';
+import Card from '@/components/our-voucher-components/swiggy-voucher-components/voucher-card';
+import useNewHttp from '@/hooks/useNewHttp';
+import DetailsTemplate from '@/templates/DetailsTemplate';
 import {
   GET_COUPON_BY_ID,
   GET_DISCOUNT_VOUCHER,
   GET_FLASH_OFF,
-} from "@/utils/APIConstant";
-import { fetchWithAuth } from "@/utils/helper";
+} from '@/utils/APIConstant';
+import { fetchWithAuth } from '@/utils/helper';
 
 function Voucher({ data, categoryData, flashData }) {
   const router = useRouter();
 
   const [purchasedAmount, setPurchasedAmount] = useState();
   const [errorGetProducts, loaderGetProducts, sendGetProducts] = useNewHttp();
-
-  // const value = [
-  //   { name: "Total Payment", data: "₹1500" },
-  //   { name: "Swiggy Discount", data: "-₹150" },
-  //   { name: "Total Payable", data: "₹1350" },
-  // ];
 
   const [selectedAmount, setSelectedAmount] = useState(
     data?.payload?.multiCoupon[0].price || 0
@@ -135,7 +129,7 @@ function Voucher({ data, categoryData, flashData }) {
 export default Voucher;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
-  const couponId = context.query.id || "";
+  const couponId = context.query.id || '';
   const tokenCookie = context.req.cookies.token;
 
   const firstApiResponse = await fetchWithAuth(
