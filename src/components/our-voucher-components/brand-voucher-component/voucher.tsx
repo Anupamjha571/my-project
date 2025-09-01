@@ -11,17 +11,12 @@ const Voucher = ({
   searchTerm: string;
   selectedCategory: string;
 }) => {
-  const filteredData = useMemo(() =>
-    data?.payload?.filter(
-      (ele) => {
-        const matchesSearch = ele?.name
-          ?.toLowerCase()
-          .includes(searchTerm.toLowerCase());
-
-        return matchesSearch;
-      },
-      [searchTerm, data?.payload]
-    )
+  const filteredData = useMemo(
+    () =>
+      data?.payload?.filter((ele) =>
+        ele?.name?.toLowerCase().includes(searchTerm.toLowerCase())
+      ),
+    [searchTerm, data?.payload]
   );
 
   return (
@@ -31,16 +26,6 @@ const Voucher = ({
           {filteredData?.length ? filteredData?.length : data?.payload?.length}{' '}
           Vouchers
         </h5>
-        {/* <div className="flex h-[33px] items-center gap-2 rounded-full border-2 border-transparent bg-[#F0F4FF] px-3 text-[12px] text-[#477DFF] ">
-          <Image
-            src="/set.svg"
-            alt="sort icon"
-            width={16}
-            height={16}
-            className="size-4"
-          />
-          <span>{data?.payload?.sort}Sort</span>
-        </div> */}
       </div>
 
       <div className="mt-6 flex h-screen w-[500px] flex-col gap-4 overflow-y-scroll">
@@ -53,7 +38,7 @@ const Voucher = ({
               <div className="flex  size-14 items-center justify-center rounded-2xl">
                 <Image
                   src={ele?.logo}
-                  alt="logo"
+                  alt={`${ele?.name} logo`}
                   width={40}
                   height={40}
                   className="size-14"

@@ -45,10 +45,13 @@ const Search = ({
           <span
             key={i}
             onClick={() =>
-              router.replace({
-                pathname: '/our-voucher/brands/',
-                query: { categoryId: item?.id },
-              })
+              router.replace(
+                {
+                  pathname: '/our-voucher/brands/',
+                  query: { categoryId: item?.id },
+                },
+                { shallow: true }
+              )
             }
             className={`cursor-pointer rounded-full px-4 py-2 text-sm ${
               router?.query?.categoryId === item.id
