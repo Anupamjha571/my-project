@@ -101,6 +101,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     setFocus,
     setError,
     clearErrors,
+    getValues,
   } = useForm();
   const filedValues = watch();
 
@@ -264,6 +265,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 regex: rest?.regex ? new RegExp(rest?.regex) : '',
                 regexMessage: rest?.regexMessage || '',
                 accept: rest?.accept || '',
+                isFieldOptional: rest?.isOptional || '',
               },
             ];
         }
@@ -774,6 +776,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 allFiles={allFiles}
                 setKycErrors={setKycErrors}
                 kycErrors={kycErrors}
+                getValues={getValues}
               />
             </div>
           )}
@@ -835,6 +838,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                   allFiles={allFiles}
                   setKycErrors={setKycErrors}
                   kycErrors={kycErrors}
+                  getValues={getValues}
                 />
               </div>
             )}

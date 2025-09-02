@@ -45,6 +45,7 @@ const FormWrapper = (props) => {
     fileUploadHandeler,
     password,
     disableBtn,
+    getValues,
   } = props;
   const formRef = useRef();
   return (
@@ -328,6 +329,7 @@ const FormWrapper = (props) => {
               disable={disable}
               onPaste={onPaste}
               watch={watch}
+              getValues={getValues}
             />
           );
         })}

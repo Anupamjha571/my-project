@@ -36,6 +36,7 @@ export interface FormFieldProps {
   regex?: string;
   regexMessage?: string;
   verified?: boolean;
+  isFieldOptional?: string;
 }
 
 export interface WithChildren {

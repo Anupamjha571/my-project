@@ -102,6 +102,8 @@ export const Input = ({
   regex,
   regexMessage,
   verified,
+  isFieldOptional,
+  getValues,
 }: FormFieldProps) => {
   const value = watch(id);
   const [showVal, setShowVal] = useState('password');
@@ -189,7 +191,14 @@ export const Input = ({
             }}
             {...register(id, {
               ...form,
-              validate: (value: string) => {},
+              validate: (fieldValue: string) => {
+                if (!isFieldOptional) return true;
+                const checkboxChecked = getValues(`${id}_checkbox`);
+                if (!fieldValue && !checkboxChecked) {
+                  return 'Please either fill the field or check the box.';
+                }
+                return true;
+              },
               pattern: {
                 value: regex,
                 message: regexMessage,
@@ -205,6 +214,20 @@ export const Input = ({
           className="absolute right-4 top-4"
         />
       ) : null}
+      {isFieldOptional ? (
+        <div className="mt-1 flex items-center gap-4">
+          <input
+            type="checkbox"
+            id={`${id}_checkbox`}
+            {...register(`${id}_checkbox`)}
+          />
+          <label className={`text-xxs text-black-1000`}>
+            {isFieldOptional}
+          </label>
+        </div>
+      ) : (
+        ''
+      )}
       <div className="mt-1 text-xxs text-red-100">{errors?.[id]?.message}</div>
     </div>
   );
