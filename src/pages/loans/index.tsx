@@ -1,5 +1,5 @@
-import React from 'react';
 import Head from 'next/head';
+import React from 'react';
 
 import ProfilesUi from '@/components/ProfilesUi';
 import GlobalTemplate from '@/templates/GlobalTemplate';

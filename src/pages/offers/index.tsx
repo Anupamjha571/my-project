@@ -1,4 +1,5 @@
 import type { GetServerSidePropsContext } from 'next';
+import Head from 'next/head';
 import { useRouter } from 'next/router';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 
@@ -10,9 +11,8 @@ import SearchInput from '@/components/searchInput';
 // import Button from '@/components/button';
 import GlobalTemplate from '@/templates/GlobalTemplate';
 import { GET_ALL_COUPONS } from '@/utils/APIConstant';
-import { capitalize, fetchWithAuth } from '@/utils/helper';
-import Head from 'next/head';
 import { META_TITLE } from '@/utils/constants';
+import { capitalize, fetchWithAuth } from '@/utils/helper';
 // import { getPath } from '@/utils/urlHelper';
 
 interface OffersProps {

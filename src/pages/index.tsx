@@ -1,7 +1,7 @@
+import Head from 'next/head';
 import { useRouter } from 'next/router';
 import React, { useEffect } from 'react';
 import { useCookies } from 'react-cookie';
-import Head from 'next/head';
 
 import CopyRight from '@/components/copy-right';
 import DynamicHomePage from '@/components/dynamicLayout';

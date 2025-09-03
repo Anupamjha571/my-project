@@ -33,9 +33,9 @@ const Login = () => {
   } = useForm();
 
   useEffect(() => {
-    CookieNames.forEach((cookie) => {
-      removeCookie(cookie, { path: '/' });
-    });
+    // CookieNames.forEach((cookie) => {
+    //   removeCookie(cookie, { path: '/' });
+    // });
 
     // if (window.flutter_inappwebview) {
     //   callFlutterHandlers({

@@ -16,13 +16,15 @@ import { DetailsProvide } from '@/context/DetailsContext';
 import { UserDataProvider } from '@/context/UserDataContext';
 import useDisableRightClick from '@/hooks/useDisableRightClick';
 import useWindowDimesions from '@/hooks/useWindowDimensions';
-import { StepperData } from '@/utils/constants';
+import DashboardLayout from '@/layouts/DashboardLayout';
+import { StepperData, VoucherUrls } from '@/utils/constants';
 
 type NextPageWithLayout = {
   getLayout?: (page: ReactElement) => ReactNode;
 };
 
 const MyApp = ({ Component, pageProps }: AppProps) => {
+  useDisableRightClick();
   const { isDesktopView } = useWindowDimesions();
   const pathname = usePathname();
 
@@ -31,65 +33,68 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
       (step) => step.route === pathname || `${step.route}/` === pathname
     );
   }, [StepperData, pathname]);
-  useDisableRightClick();
-  const queryClient = new QueryClient();
+
+  const queryClient = useMemo(() => new QueryClient(), []);
+
   useEffect(() => {
     if (top !== self) {
       top.location = self.location;
     }
   }, []);
 
-  const getUserContextData =
-    (Component as NextPageWithLayout).getLayout ??
-    ((page) => <UserDataProvider>{page}</UserDataProvider>);
+  const renderPage = () => {
+    const page = <Component {...pageProps} />;
+
+    if (isStepperRoute) {
+      return <UserDataProvider>{page}</UserDataProvider>;
+    }
+
+    // Fallback to DashboardLayout if no custom layout is defined
+    const getLayout =
+      (Component as NextPageWithLayout).getLayout ??
+      ((page) => <DashboardLayout>{page}</DashboardLayout>);
+
+    const isDashboardUrl = VoucherUrls.some((ele) => ele === pathname);
+
+    return isDashboardUrl ? getLayout(page) : page;
+  };
 
   return (
     <>
-      {/* <Script src='https://sdk.cashfree.com/js/v3/cashfree.js' /> */}
       <Script
         strategy="lazyOnload"
         src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS}`}
       />
       <Script strategy="lazyOnload" id="google-analytics">
         {`
-                    window.dataLayer = window.dataLayer || [];
-                    function gtag(){dataLayer.push(arguments);}
-                    gtag('js', new Date());
-                    gtag('config', '${process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS}', {
-                    page_path: window.location.pathname,
-                    });
-                `}
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', '${process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS}', {
+            page_path: window.location.pathname,
+          });
+        `}
       </Script>
+
       <QueryClientProvider client={queryClient}>
         <CibilProvider>
-          <NextTopLoader />
           <DetailsProvide>
-            {isDesktopView ? (
-              <div className="relative hidden sm:block">
-                {isStepperRoute ? (
-                  getUserContextData(<Component {...pageProps} />)
-                ) : (
-                  <Component {...pageProps} />
-                )}
-              </div>
-            ) : (
-              <div className="block sm:hidden">
-                {isStepperRoute ? (
-                  getUserContextData(<Component {...pageProps} />)
-                ) : (
-                  <Component {...pageProps} />
-                )}
-              </div>
-            )}
-          </DetailsProvide>
-          <Toaster
-            position="top-right"
-            toastOptions={{
-              duration: 1000,
-              success: {
-                style: {
-                  background: 'green',
-                  color: 'white',
+            <NextTopLoader />
+            <div
+              className={isDesktopView ? 'hidden sm:block' : 'block sm:hidden'}
+            >
+              {renderPage()}
+            </div>
+
+            <Toaster
+              position="top-right"
+              toastOptions={{
+                duration: 1000,
+                success: {
+                  style: {
+                    background: 'green',
+                    color: 'white',
+                  },
                 },
                 error: {
                   style: {
@@ -97,12 +102,11 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
                     color: 'white',
                   },
                 },
-              },
-            }}
-          />
+              }}
+            />
 
-          <Script src="https://checkout.razorpay.com/v1/checkout.js" />
-          {/* <Script src='https://sdk.cashfree.com/js/v3/cashfree.js' /> */}
+            <Script src="https://checkout.razorpay.com/v1/checkout.js" />
+          </DetailsProvide>
         </CibilProvider>
       </QueryClientProvider>
     </>

@@ -44,13 +44,14 @@ type IMainProps = {
   headerBgColor?: string;
   bodyClassName?: string;
   isShowTabHidden?: boolean;
+  limit: boolean;
 };
 
 const GlobalTemplate = (props: IMainProps) => {
   const router = useRouter();
   const [showSideBar, setShowSideBar] = useState(false);
   const [errorUser, loadingDelete, sendUserGet] = useNewHttp();
-  const [cookies] = useCookies(CookieNames);
+  const [cookies, setCookie, removeCookie] = useCookies(CookieNames);
 
   const userData = useUserData();
   const [isFlutterWebView, setIsFlutterWebView] = useState(false);
@@ -127,6 +128,9 @@ const GlobalTemplate = (props: IMainProps) => {
             logout: true,
           });
         }
+        CookieNames.forEach((cookie) => {
+          removeCookie(cookie, { path: '/' });
+        });
         await router.replace('/login');
         return;
       }
@@ -197,6 +201,10 @@ const GlobalTemplate = (props: IMainProps) => {
                 img={props.img}
                 setShowSideBar={setShowSideBar}
                 headerBgColor={props?.headerBgColor}
+                limit={props?.limit}
+                avaliableLimit={userData?.walletData?.availableCredit || 0}
+                loadAvaliableCredit={userData?.loadingWalletDetails}
+                updateAvaliableCredit={userData?.fetchWalletDeatils}
               />
               {!props?.isShowTabHidden && (
                 <div className="flex gap-4 px-4 pt-4">

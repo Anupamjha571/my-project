@@ -114,7 +114,17 @@ const ActiveProductCard: React.FC<ActiveProductTypes> = ({
           btnName="Manage"
           loader={false}
           className="!p-[9px] !text-[11px]"
-          onClick={() => {
+          onClick={async () => {
+            if (data.type === 'VOUCHER') {
+              await router.push('/promocode/dashboard');
+              return;
+            }
+
+            if (data.type === 'BBPS') {
+              await router.push(`/product-details/${data.type}`);
+              return;
+            }
+
             if (data?.count === 1) {
               setCookie('profileId', data?.userProfileId, { path: '/' });
               router.push(

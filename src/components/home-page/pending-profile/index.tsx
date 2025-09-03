@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
 
 import useNewHttp from '@/hooks/useNewHttp';
@@ -65,8 +65,8 @@ const PendingProfiles = ({ layout }) => {
     setProfilesData(data?.payload?.pendingProfiles);
   }
 
-  useEffect(() => {
-    if (cookies?.accountId || cookies.userId) {
+  const fetchProfilesData = useCallback(() => {
+    if (cookies?.accountId || cookies.userId)
       sendPendingProfileReq(
         `${GET_PROFILE_DATA}?accountId=${
           cookies.accountId || cookies.userId || cookies?.profileId
@@ -75,8 +75,11 @@ const PendingProfiles = ({ layout }) => {
         null,
         getRes
       );
-    }
   }, [cookies?.accountId, cookies.userId, cookies?.profileId]);
+
+  useEffect(() => {
+    fetchProfilesData();
+  }, []);
 
   return (
     <>

@@ -153,6 +153,7 @@ const Index = () => {
     setCookie('token', data?.access_token, { path: '/' });
     setCookie('refreshToken', data?.refresh_token, { path: '/' });
     setCookie('version', data?.version, { path: '/' });
+    setCookie('orgId', data?.orgId, { path: '/' });
 
     // router.replace('/');
     // return;

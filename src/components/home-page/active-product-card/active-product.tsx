@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
+import toast from 'react-hot-toast';
 
 import useNewHttp from '@/hooks/useNewHttp';
 import { GET_WALLET_BY_ACCOUNT_ID } from '@/utils/APIConstant';
@@ -66,11 +67,14 @@ const ActiveProduct: React.FC<ActiveProductProps> = ({
   }, [allProducts]);
 
   async function getWalletData(walletData: any) {
+    if (walletData?.errorMessage) {
+      toast.error(walletData?.errorMessage);
+      return;
+    }
     setWalletsData(walletData?.payload);
   }
 
-  useEffect(() => {
-    if (!productsData?.length) return;
+  const fetchWalletData = useCallback(() => {
     sendGetWalletReq(
       `${GET_WALLET_BY_ACCOUNT_ID}?accountId=${
         cookies?.accountId || cookies?.userId || cookies?.profileId
@@ -79,12 +83,12 @@ const ActiveProduct: React.FC<ActiveProductProps> = ({
       null,
       getWalletData
     );
-  }, [
-    productsData?.length,
-    cookies?.accountId,
-    cookies?.userId,
-    cookies?.profileId,
-  ]);
+  }, [cookies?.accountId, cookies?.userId, cookies?.profileId]);
+
+  useEffect(() => {
+    if (!productsData?.length) return;
+    fetchWalletData();
+  }, [productsData?.length]);
 
   return (
     <>
