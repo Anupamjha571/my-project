@@ -6,13 +6,13 @@ const UNDERWRITING = `${process.env.NEXT_PUBLIC_UNDERWRITING}`;
 const OFFERS_URL = `${process.env.NEXT_PUBLIC_OFFER}`;
 const ACCOUNT_V1 = `${process.env.NEXT_PUBLIC_ACCOUNT_V1}`;
 
-export const did = "05080095516537368704280141537360914412301670571511763";
-export const bn = "123";
+export const did = '05080095516537368704280141537360914412301670571511763';
+export const bn = '123';
 
 export const BASIC_TOKEN =
-  "Basic UXFwd2RaNlZiVGtOcG0wRmtYc2NDekd5ZDY6VzRwcW9YUndKN2RzeUczejh3dWd5OEJERDd2SHZy";
+  'Basic UXFwd2RaNlZiVGtOcG0wRmtYc2NDekd5ZDY6VzRwcW9YUndKN2RzeUczejh3dWd5OEJERDd2SHZy';
 
-export const BASIC_TOKEN_V1 = "Basic b2F1dGhfY2xpZW50X2lkOnNlY3JldC1hcHA=";
+export const BASIC_TOKEN_V1 = 'Basic b2F1dGhfY2xpZW50X2lkOnNlY3JldC1hcHA=';
 
 export const WORKFLOW_NAMES = `${MASTER_CONFIG}workflow/old/`;
 export const PAGE_CONSTANTS = `${MASTER_CONFIG}page/`;

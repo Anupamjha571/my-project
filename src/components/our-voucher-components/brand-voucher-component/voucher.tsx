@@ -53,13 +53,7 @@ const Voucher = ({
                 </p>
               </div>
             </Link>
-            <Image
-              src="/line.svg"
-              alt="line"
-              width={400}
-              height={25}
-              className=""
-            />
+            <hr></hr>
           </div>
         ))}
       </div>

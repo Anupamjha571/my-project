@@ -75,6 +75,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     os: 'WEB',
     dt: 'BROWSER',
   };
+
   const url = attachParams(OUR_VOUCHER, {
     id: 'PAGE-101',
     type: 'VOUCHER',

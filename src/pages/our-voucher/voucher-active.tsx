@@ -1,17 +1,17 @@
-import Image from "next/image";
-import Link from "next/link";
+import Image from 'next/image';
+import Link from 'next/link';
 
-import Voucher from "@/components/our-voucher-components/payment-success-component/voucherpin";
-import Term from "@/components/our-voucher-components/swiggy-voucher-components/term";
-import Card from "@/components/our-voucher-components/voucher-history-component/card";
-import DetailsTemplate from "@/templates/DetailsTemplate";
+import Voucher from '@/components/our-voucher-components/payment-success-component/voucherpin';
+import Term from '@/components/our-voucher-components/swiggy-voucher-components/term';
+import Card from '@/components/our-voucher-components/voucher-history-component/cardcomponent';
+import DetailsTemplate from '@/templates/DetailsTemplate';
 
 function History() {
   const card = [
-    { heading: "Valid", value: "till 15 July 2025" },
-    { heading: "Issued", value: "21 Jan 2025" },
+    { heading: 'Valid', value: 'till 15 July 2025' },
+    { heading: 'Issued', value: '21 Jan 2025' },
     {
-      heading: "Status",
+      heading: 'Status',
       value: (
         <Image
           src="/active.svg"
@@ -22,13 +22,13 @@ function History() {
         />
       ),
     },
-    { heading: "Amount paid", value: "₹1350" },
+    { heading: 'Amount paid', value: '₹1350' },
   ];
 
   const terms = [
-    "Access Swiggy money from the account section in Swiggy App.",
-    "Access Swiggy money from the account section in Swiggy App.",
-    "Access Swiggy money from the account section in Swiggy App.",
+    'Access Swiggy money from the account section in Swiggy App.',
+    'Access Swiggy money from the account section in Swiggy App.',
+    'Access Swiggy money from the account section in Swiggy App.',
   ];
 
   return (

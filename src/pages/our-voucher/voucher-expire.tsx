@@ -1,15 +1,15 @@
-import Image from "next/image";
+import Image from 'next/image';
 
-import Card from "@/components/our-voucher-components/voucher-history-component/card";
-import DetailsTemplate from "@/templates/DetailsTemplate";
+import Card from '@/components/our-voucher-components/voucher-history-component/cardcomponent';
+import DetailsTemplate from '@/templates/DetailsTemplate';
 
 function Voucherexpire() {
   const card = [
-    { heading: "Valid", value: "Expired 16 August 2025" },
-    { heading: "Issued", value: "21 Jan 2025" },
+    { heading: 'Valid', value: 'Expired 16 August 2025' },
+    { heading: 'Issued', value: '21 Jan 2025' },
 
     {
-      heading: "Status",
+      heading: 'Status',
       value: (
         <Image
           src="/expiregrey.svg"
@@ -21,13 +21,13 @@ function Voucherexpire() {
       ),
     },
 
-    { heading: "Amount paid", value: "₹1350" },
+    { heading: 'Amount paid', value: '₹1350' },
   ];
 
   return (
     <>
       <DetailsTemplate
-        heading={"Voucher Expired"}
+        heading={'Voucher Expired'}
         className="mt-0  px-0"
         paddingX="px-0"
         headerBottomMargin="mb-0"
