@@ -3,7 +3,7 @@ export default async function handler(req, res) {
     const { userId } = req.query;
     try {
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_USER}/user?id=${userId}`,
+        `${process.env.NEXT_PUBLIC_USER}/user/?id=${userId}`,
         {
           method: 'GET',
           headers: {
