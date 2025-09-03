@@ -56,6 +56,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
     setFocus,
     setError,
     clearErrors,
+    getValues,
   } = useForm();
   const filedValues = watch();
 
@@ -479,6 +480,8 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
                   setFocus={setFocus}
                   btnType={DirectorDetailsScreenText.btnType}
                   formBtn={true}
+                  clearErrors={clearErrors}
+                  getValues={getValues}
                 />
               </div>
             </div>

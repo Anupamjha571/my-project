@@ -517,6 +517,14 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 
             const updatedValues = { ...filedValues };
 
+            if (apiData?.errorMessage) {
+              setError(gstKey, {
+                type: 'custom',
+                message: apiData?.errorMessage,
+              });
+              return;
+            }
+
             if (apiData?.payload?.gstInStatus === 'Cancelled') {
               setError(gstKey, {
                 type: 'custom',
@@ -729,8 +737,6 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     return <SuccessCard data={data} />;
   }
 
-  console.log({ allFiles }, 'ONBOARDING');
-
   return (
     <>
       <Head>
@@ -776,6 +782,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 allFiles={allFiles}
                 setKycErrors={setKycErrors}
                 kycErrors={kycErrors}
+                clearErrors={clearErrors}
                 getValues={getValues}
               />
             </div>
@@ -838,6 +845,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                   allFiles={allFiles}
                   setKycErrors={setKycErrors}
                   kycErrors={kycErrors}
+                  clearErrors={clearErrors}
                   getValues={getValues}
                 />
               </div>

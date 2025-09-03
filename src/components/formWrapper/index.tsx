@@ -46,6 +46,7 @@ const FormWrapper = (props) => {
     password,
     disableBtn,
     getValues,
+    clearErrors,
   } = props;
   const formRef = useRef();
   return (
@@ -330,6 +331,7 @@ const FormWrapper = (props) => {
               onPaste={onPaste}
               watch={watch}
               getValues={getValues}
+              clearErrors={clearErrors}
             />
           );
         })}

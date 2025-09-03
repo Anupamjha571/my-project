@@ -1,3 +1,4 @@
+import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { useEffect } from 'react';
 import { useCookies } from 'react-cookie';
@@ -12,7 +13,6 @@ import Logo from '@/public/login_logo.svg';
 import { AuthMain } from '@/templates/AuthMain';
 import { CookieNames, LoginScreenText, META_TITLE } from '@/utils/constants';
 import { getCurrentURL } from '@/utils/urlHelper';
-import Head from 'next/head';
 
 // privacy RBI secure2
 // import { SEND_OTP } from '@/utils/APIConstant';
@@ -28,6 +28,8 @@ const Login = () => {
     formState: { errors },
     watch,
     setFocus,
+    getValues,
+    clearErrors,
   } = useForm();
 
   useEffect(() => {
@@ -131,6 +133,8 @@ const Login = () => {
               watch={watch}
               setFocus={setFocus}
               submitHandler={submitHandler}
+              clearErrors={clearErrors}
+              getValues={getValues}
             />
             {/* <div className="mt-4 flex flex-col justify-between gap-4">
             <div className="flex w-full items-center justify-between">

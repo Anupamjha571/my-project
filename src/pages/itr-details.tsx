@@ -41,6 +41,7 @@ const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
     setError,
     clearErrors,
     reset,
+    getValues,
   } = useForm();
   const allFields = watch();
 
@@ -164,6 +165,8 @@ const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
                 btnDivClass={'h-[1vh]'}
                 setFocus={setFocus}
                 hidebtn={true}
+                clearErrors={clearErrors}
+                getValues={getValues}
               />
             </div>
             <ButtonForUpload
@@ -197,6 +200,8 @@ const ItrDetails: React.FC<OnBoardingProps> = ({ data }) => {
                 btnDivClass={'!h-[0vh]'}
                 setFocus={setFocus}
                 hidebtn={true}
+                clearErrors={clearErrors}
+                getValues={getValues}
               />
             </div>
             <div className="pb-10">

@@ -40,6 +40,8 @@ const DirectorDetails = () => {
     setValue,
     reset,
     setFocus,
+    getValues,
+    clearErrors,
   } = useForm();
 
   const submitHandler = async (data: any) => {
@@ -116,6 +118,8 @@ const DirectorDetails = () => {
                 btnClass={OnBoardingCardBtnClass}
                 btnDivClass={'h-[7vh]'}
                 setFocus={setFocus}
+                clearErrors={clearErrors}
+                getValues={getValues}
               />
             </div>
             <div className="mt-2 flex items-center justify-center gap-2">
@@ -154,6 +158,8 @@ const DirectorDetails = () => {
                     btnClass={OnBoardingCardBtnClass}
                     btnDivClass={'h-[7vh]'}
                     setFocus={setFocus}
+                    clearErrors={clearErrors}
+                    getValues={getValues}
                   />
                 </div>
               </div>

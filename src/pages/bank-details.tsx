@@ -89,6 +89,8 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
     setValue,
     setFocus,
     reset,
+    getValues,
+    clearErrors,
   } = useForm();
 
   async function getPostRes(data: any) {
@@ -396,6 +398,8 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
             setFilePassword={setFilePassword}
             password={filePassword}
             fileUploadHandeler={fileUploadHandeler}
+            clearErrors={clearErrors}
+            getValues={getValues}
           />
         )}
       </>

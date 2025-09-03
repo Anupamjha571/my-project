@@ -28,6 +28,8 @@ const NameDetails = () => {
     formState: { errors },
     watch,
     setFocus,
+    getValues,
+    clearErrors,
   } = useForm();
   const [_, loading, sendPostReq] = useNewHttp();
 
@@ -104,6 +106,8 @@ const NameDetails = () => {
               watch={watch}
               setFocus={setFocus}
               submitHandler={onSubmit}
+              clearErrors={clearErrors}
+              getValues={getValues}
             />
           </div>
           {/* <div className="mt-2 flex items-center justify-center gap-2">

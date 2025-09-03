@@ -41,6 +41,7 @@ const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
     setFocus,
     setError,
     clearErrors,
+    getValues,
   } = useForm();
 
   async function getPostRes(data: any) {
@@ -137,6 +138,8 @@ const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
                 hidebtn={true}
                 btnDivClass={'!h-[0vh]'}
                 setFocus={setFocus}
+                clearErrors={clearErrors}
+                getValues={getValues}
               />
               {/* <p>Your email has been automatically fetched.</p> */}
             </div>
@@ -173,6 +176,8 @@ const GstDetails: React.FC<OnBoardingProps> = ({ data }) => {
                 btnDivClass={'!h-[0vh]'}
                 setFocus={setFocus}
                 hidebtn={true}
+                clearErrors={clearErrors}
+                getValues={getValues}
               />
               {/* <p>Your email has been automatically fetched.</p> */}
             </div>

@@ -33,6 +33,8 @@ const BuisnessDetails = () => {
     watch,
     setValue,
     setFocus,
+    getValues,
+    clearErrors,
   } = useForm();
 
   async function getPostRes(data: any) {
@@ -119,6 +121,8 @@ const BuisnessDetails = () => {
                 btnClass={`${OnBoardingCardBtnClass} bottom-[11%]`}
                 btnDivClass={'h-[7vh]'}
                 setFocus={setFocus}
+                clearErrors={clearErrors}
+                getValues={getValues}
               />
             </div>
             <div className="mt-2 flex items-center justify-center gap-2">
@@ -142,6 +146,8 @@ const BuisnessDetails = () => {
             btnClass={`${OnBoardingCardBtnClass} bottom-[11%]`}
             btnDivClass={'h-[7vh]'}
             setFocus={setFocus}
+            clearErrors={clearErrors}
+            getValues={getValues}
           />
         </div>
       )}
