@@ -621,7 +621,18 @@ export function formatKey(key: string) {
 export const formatObBoardingBody = (data, fields) => {
   const res = Object.entries(data || {}).reduce((acc, [key, value]) => {
     const field = fields?.find((item) => item?.id === key);
-    acc[key] = field?.type === 'number' ? Number(value) : value;
+
+    if (field) {
+      if (field?.isOptional) {
+        acc[key] = value || null;
+      } else {
+        acc[key] = field?.type === 'number' ? Number(value) : value;
+      }
+    } else {
+      acc[key] = value; // fallback if no field found
+    }
+
+    // acc[key] = field?.type === 'number' ? Number(value) : value;
     return acc;
   }, {});
 
