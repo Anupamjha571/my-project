@@ -12,7 +12,7 @@ const useNewHttp = () => {
   const [cookies, setCookie, removeCookie] = useCookies(CookieNames);
   const router = useRouter();
 
-  function formatBody(body, isUrlEncoded: boolean | undefined) {
+  function formatBody(body: any, isUrlEncoded: boolean | undefined) {
     if (isUrlEncoded) return body;
     if (body) return JSON.stringify(body);
     return null;
@@ -57,6 +57,9 @@ const useNewHttp = () => {
           });
           return;
         }
+        CookieNames.forEach((cookie) => {
+          removeCookie(cookie, { path: '/' });
+        });
         await router.replace('/login');
         return;
         const refreshed = await RefreshAuthToken(

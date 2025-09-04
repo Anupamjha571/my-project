@@ -14,6 +14,7 @@ interface ButtonProps {
   formBtn?: boolean;
   disabled?: boolean;
   borderColor?: string;
+  type?: "submit" | "button" | "reset" | undefined ;
 }
 
 const Button: FC<ButtonProps> = ({
@@ -26,6 +27,7 @@ const Button: FC<ButtonProps> = ({
   formBtn,
   disabled,
   borderColor,
+  type = 'submit',
 }) => {
   const btnStyle = `w-full rounded-[100px] p-3 text-center text-sm font-medium ${
     btnType === 'primary'
@@ -47,6 +49,7 @@ const Button: FC<ButtonProps> = ({
             } ${disabled ? disabledStyle : ''}`}
             onClick={onClick}
             disabled={!!disabled}
+            type={type}
           >
             {!loader ? (
               <>

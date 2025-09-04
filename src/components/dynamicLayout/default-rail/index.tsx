@@ -1,11 +1,18 @@
 import Image from 'next/image';
 import { useRouter } from 'next/router';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
+import toast from 'react-hot-toast';
 
 import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
-import { GET_PROFILE_BY_PRODUCT } from '@/utils/APIConstant';
+import CrossIcon from '@/public/cross-icon.svg';
+import {
+  BILL_NOTIFICATION,
+  GET_BILL_DETAILS,
+  GET_PROFILE_BY_PRODUCT,
+  MARK_READ_NOTIFICATION,
+} from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
 import { getDynamicRoutes } from '@/utils/helper';
 import type { CtaType, SubType, TyType } from '@/utils/interfaceConstants';
@@ -49,8 +56,30 @@ const DefaultRail = ({ layout, isDefaultRail }: RailInterface) => {
   const { isDesktopView } = useWindowDimensions();
   const router = useRouter();
   const [cookies, setCookie] = useCookies(CookieNames);
+  const [errorNotification, loadingNotification, sendNotificationReq] =
+    useNewHttp();
   const [errorLoadReq, loadingGetReq, sendGetReq] = useNewHttp();
   const [loader, setLoader] = useState(false);
+  const [notificationData, setNotificationData] = useState([]);
+
+  const fetchNotificationData = () => {
+    if (!layout?.footer) return;
+    const url = attachParams(`${BILL_NOTIFICATION}`, {
+      accId: cookies?.userId || cookies?.aaccountId || '',
+      type: layout?.footer,
+    });
+    sendNotificationReq?.(
+      url.href,
+      'GET',
+      null,
+      async (data: { payload: any }) => setNotificationData(data?.payload)
+    );
+  };
+
+  useEffect(() => {
+    fetchNotificationData();
+  }, [layout?.footer]);
+
   const redirectToScreen = async (
     ty: TyType,
     subTy: SubType,
@@ -151,6 +180,48 @@ const DefaultRail = ({ layout, isDefaultRail }: RailInterface) => {
     }
   };
 
+  const onNotificationMark = (id: string) => {
+    sendGetReq(
+      `${MARK_READ_NOTIFICATION}?accId=${
+        cookies?.userId || cookies?.accountId || ''
+      }&notificationId=${id}`,
+      'PATCH',
+      null,
+      (res: any) => {
+        if (res?.errorMessage) {
+          toast.error(res?.errorMessage);
+          return;
+        }
+        fetchNotificationData();
+      }
+    );
+  };
+
+  const onPayBill = (id: string) => {
+    sendGetReq(
+      `${GET_BILL_DETAILS}/${
+        cookies?.userId || cookies?.accountId || ''
+      }/bill/${id}`,
+      'GET',
+      null,
+      async (data: any) => {
+        if (data?.errorMessage) {
+          toast.error(data?.errorMessage);
+          return;
+        }
+        router.push({
+          pathname: 'bill-fetch',
+          query: {
+            data: JSON.stringify(data?.payload),
+            subTy: data?.payload?.subType,
+          },
+        });
+      }
+    );
+  };
+
+  const loading = loader || loadingGetReq || loadingNotification;
+
   return (
     <div
       className="flex flex-col gap-3 px-4 pb-5 text-custom-b2"
@@ -171,37 +242,80 @@ const DefaultRail = ({ layout, isDefaultRail }: RailInterface) => {
           />
         )}
       </div>
-      <div
-        className={`grid ${
-          layout?.cts?.length && layout?.cts?.length === 3
-            ? 'grid-cols-3'
-            : `grid-cols-4`
-        }  gap-3 rounded-lg border border-[#EEE] bg-white-0 p-3 ${
-          loader || loadingGetReq ? 'opacity-60' : ''
-        }`}
-      >
-        {layout?.cts?.map((item) => (
-          <div
-            key={item?.t}
-            className="flex h-full flex-1 flex-col items-center"
-            onClick={() => redirectToScreen(item?.ty, item?.subTy, item?.cta)}
-          >
+      <div className="rounded-lg border border-[#EEE] bg-white-0 p-3">
+        <div
+          className={`grid ${
+            layout?.cts?.length && layout?.cts?.length === 3
+              ? 'grid-cols-3'
+              : `grid-cols-4`
+          }  gap-3 ${loading ? 'opacity-60' : ''}`}
+        >
+          {layout?.cts?.map((item) => (
             <div
-              className={`relative flex size-12 items-center justify-center rounded-full`}
+              key={item?.t}
+              className="flex h-full flex-1 flex-col items-center"
+              onClick={() => redirectToScreen(item?.ty, item?.subTy, item?.cta)}
             >
-              <AppIcon icon={item?.icon} />
+              <div
+                className={`relative flex size-12 items-center justify-center rounded-full`}
+              >
+                <AppIcon icon={item?.icon} />
 
-              {item?.tag && (
-                <header className="absolute -bottom-2 whitespace-nowrap rounded-full bg-custom-b1 px-1.5 py-[0.5px] text-xxs text-white-0">
-                  {item?.tag || ''}
-                </header>
-              )}
+                {item?.tag && (
+                  <header className="absolute -bottom-2 whitespace-nowrap rounded-full bg-custom-b1 px-1.5 py-[0.5px] text-xxs text-white-0">
+                    {item?.tag || ''}
+                  </header>
+                )}
+              </div>
+              <header className="mt-[0.4rem] text-center text-xs leading-4">
+                {item?.t}
+              </header>
             </div>
-            <header className="mt-[0.4rem] text-center text-xs leading-4">
-              {item?.t}
-            </header>
-          </div>
-        ))}
+          ))}
+        </div>
+        {layout?.footer && notificationData?.length ? (
+          <footer
+            className={`mt-4 flex w-full gap-4 overflow-y-auto ${
+              loading ? 'opacity-60' : ''
+            }`}
+          >
+            {notificationData?.map((ele, i) => (
+              <div
+                className="relative flex w-full min-w-[284px] items-center justify-between gap-1 rounded-xl bg-blue-c24 p-3"
+                key={i}
+              >
+                <div className="flex gap-3">
+                  <Image
+                    src={ele?.icon}
+                    alt="JvnlLogo"
+                    className="size-10"
+                    height={40}
+                    width={40}
+                  />
+                  <div className="flex flex-col gap-1">
+                    <h5 className="text-xs font-medium text-blue-c7">
+                      {ele?.subTitle}
+                    </h5>
+                    {/* <p className="!m-0 text-xxs text-red-c3">{ele?.subTitle}</p> */}
+                  </div>
+                </div>
+                <Button
+                  btnName="Pay Now"
+                  btnType="primary"
+                  className="!w-[162px] !rounded-lg"
+                  onClick={() => onPayBill(ele?.billId)}
+                />
+
+                <Image
+                  src={CrossIcon}
+                  alt="CrossIcon"
+                  className="absolute right-1 top-1 size-4 rounded-[50px] bg-white-0"
+                  onClick={() => onNotificationMark(ele?.billId)}
+                />
+              </div>
+            ))}
+          </footer>
+        ) : null}
       </div>
     </div>
   );

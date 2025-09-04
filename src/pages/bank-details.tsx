@@ -413,7 +413,7 @@ const BankDetails: React.FC<OnBoardingProps> = ({ data }) => {
           <Loader />
         </div>
       )}
-      <div className={`${loading && 'opacity-40'}`}>
+      <div className={`${loading && 'opacity-40'} pb-10`}>
         {!isDesktopView ? (
           <div className="block sm:hidden">
             {/* <AuthMain

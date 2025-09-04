@@ -245,6 +245,8 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                   required:
                     type === 'file' && rest?.value?.length
                       ? false
+                      : rest?.mandatory && type === 'checkbox'
+                      ? 'Please check the box to continue with the submission.'
                       : rest?.mandatory
                       ? `${label} is required`
                       : false,
@@ -261,7 +263,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 files: rest?.value,
                 docType: rest?.docType,
                 docCount: rest?.docCount,
-                minCount: rest?.minCount,
+                minCount: rest?.minDocCount,
                 regex: rest?.regex ? new RegExp(rest?.regex) : '',
                 regexMessage: rest?.regexMessage || '',
                 accept: rest?.accept || '',

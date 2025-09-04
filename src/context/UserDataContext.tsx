@@ -3,11 +3,15 @@ import { createContext, useContext, useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
 
 import useNewHttp from '@/hooks/useNewHttp';
+import { TOTAL_WALLET } from '@/utils/APIConstant';
 import { CookieNames } from '@/utils/constants';
 
 interface UserDataContextType {
   userData: any[];
-  loading: boolean;
+  loadingWalletDetailsloading: boolean;
+  walletData: { availableCredit: number } | {};
+  fetchWalletDeatils: () => void;
+  loadingWalletDetails: boolean;
 }
 
 const UserDataContext = createContext<UserDataContextType | undefined>(
@@ -23,11 +27,28 @@ export const UserDataProvider: React.FC<UserDataProviderProps> = ({
 }) => {
   const [cookies] = useCookies(CookieNames);
   const [userData, setUserData] = useState<any[]>([]);
-  const [_, loading, sendGetReq] = useNewHttp();
+  const [_, loadingUserData, sendGetReq] = useNewHttp();
+  const [errorWallet, loadingWalletDetails, sendGetWalletDetails] =
+    useNewHttp();
+
+  const [walletData, setWalletData] = useState({});
 
   async function getRes(data: any) {
     setUserData(data?.payload);
   }
+
+  async function getWalletRes(data: any) {
+    setWalletData(data?.payload || {});
+  }
+
+  const fetchWalletDeatils = () => {
+    sendGetWalletDetails(
+      `${TOTAL_WALLET}${cookies.accountId || cookies?.userId || ''}`,
+      'GET',
+      null,
+      getWalletRes
+    );
+  };
 
   const fetchUserData = async () => {
     try {
@@ -51,10 +72,19 @@ export const UserDataProvider: React.FC<UserDataProviderProps> = ({
     ) {
       fetchUserData();
     }
+    if (cookies?.accountId || cookies?.userId) fetchWalletDeatils();
   }, [cookies]);
 
   return (
-    <UserDataContext.Provider value={{ userData, loading }}>
+    <UserDataContext.Provider
+      value={{
+        userData,
+        loading: Boolean(loadingUserData),
+        walletData,
+        fetchWalletDeatils,
+        loadingWalletDetails: Boolean(loadingWalletDetails),
+      }}
+    >
       {children}
     </UserDataContext.Provider>
   );
@@ -63,8 +93,8 @@ export const UserDataProvider: React.FC<UserDataProviderProps> = ({
 export const useUserData = (): UserDataContextType => {
   const context = useContext(UserDataContext);
   const cond = Object.values(context || {}).some((ele) => ele === undefined);
-  if (cond) {
-    throw new Error('useUserData must be used within a UserDataProvider');
-  }
+  // if (cond) {
+  //   throw new Error('useUserData must be used within a UserDataProvider');
+  // }
   return context;
 };

@@ -9,6 +9,7 @@ module.exports = withBundleAnalyzer({
       'kredmint-dev-doc.s3.amazonaws.com',
       'kredmint-public.s3.ap-south-1.amazonaws.com',
       'storage.googleapis.com',
+      'static.mobikwik.com',
     ],
   },
   env: {

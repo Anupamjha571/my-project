@@ -455,6 +455,15 @@ export function convertToTitleCase(str: string | undefined) {
   return titleCaseStr;
 }
 
+export function camelCaseToWords(str: string) {
+  if (!str) return;
+
+  // Insert space before each capital letter and capitalize the first letter
+  const spaced = str.replace(/([A-Z])/g, ' $1');
+  // Trim and capitalize first character
+  return spaced.charAt(0).toUpperCase() + spaced.slice(1);
+}
+
 export const getMonthGstName = () => {
   let today = new Date();
   let currentMonth = today.getMonth(); // current month (0-11)
@@ -851,6 +860,12 @@ export async function flutterPaymentHandlers(paymentInitRes: {
   });
   return response;
 }
+export const dateIntoISO = (input: string) => {
+  const [day, month, year] = input.split('-');
+  const dateObj = new Date(Number(year), Number(month) - 1, Number(day));
+  const isoString = dateObj.toISOString();
+  return isoString;
+};
 
 export const getImageByKey = (key: string) => {
   if (!key) return;
@@ -861,10 +876,39 @@ export const getImageByKey = (key: string) => {
   return found ? found.value : PaymentPendingSvg; // Return the corresponding value or null if not found
 };
 
-export function camelCaseToWords(str: string) {
-  if (str.length === 0) return;
-  // Insert space before each capital letter and capitalize the first letter
-  const spaced = str.replace(/([A-Z])/g, ' $1');
-  // Trim and capitalize first character
-  return spaced.charAt(0).toUpperCase() + spaced.slice(1);
+export function formatTimeAgo(timestamp: number) {
+  const now = moment();
+  const past = moment(timestamp);
+  const duration = moment.duration(now.diff(past));
+
+  const years = now.diff(past, 'years');
+  if (years >= 1) {
+    return `${years}years ago`;
+  }
+
+  const months = now.diff(past, 'months');
+  if (months >= 1) {
+    return `${months}months ago`;
+  }
+
+  const days = now.diff(past, 'days');
+  if (days >= 1) {
+    return `${days}days ago`;
+  }
+
+  const seconds = Math.floor(duration.asSeconds());
+  if (seconds < 60) {
+    return `${seconds}seconds ago`;
+  }
+  const totalMinutes = Math.floor(duration.asMinutes());
+  if (totalMinutes < 60) {
+    return `${totalMinutes}minutes ago`;
+  }
+
+  const totalHours = `${duration.asHours()}`.split('.')[0];
+  const decimalPart = duration.asHours() % 1;
+  const remainingMinutes = Math.floor(decimalPart * 60);
+  const hoursStr = String(totalHours).padStart(2, '0');
+  const minutesStr = String(remainingMinutes).padStart(2, '0');
+  return `${hoursStr}hours ${minutesStr}minutes ago`;
 }

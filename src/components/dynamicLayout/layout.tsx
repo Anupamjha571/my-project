@@ -50,6 +50,7 @@ export interface LayoutDataInterface {
   ty: TyType;
   dynamic: boolean;
   cts: InnerLayoutData[] | null;
+  footer: string | null;
 }
 
 export const getSliderSetting = (

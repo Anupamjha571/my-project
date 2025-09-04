@@ -1,10 +1,10 @@
+import Head from 'next/head';
 import React, { useEffect } from 'react';
 
 import CreditScoreForm from '@/components/credit-score/CreditScoreForm';
 import Loader from '@/components/loader';
 import { useUserData } from '@/context/UserDataContext';
 import DetailsTemplate from '@/templates/DetailsTemplate';
-import Head from 'next/head';
 import { META_TITLE } from '@/utils/constants';
 
 const Cibil = () => {

@@ -42,6 +42,7 @@ const CreditScoreForm: React.FC<CreditScoreFormProps> = ({
     setFocus,
     setError,
     clearErrors,
+    getValues,
   } = useForm();
   const router = useRouter();
   const filedValues = watch();
@@ -125,6 +126,7 @@ const CreditScoreForm: React.FC<CreditScoreFormProps> = ({
           btnText={'Proceed'}
           formBtn={true}
           disableBtn={!filedValues?.gstCheckbox}
+          getValues={getValues}
         />
       </div>
     </div>
