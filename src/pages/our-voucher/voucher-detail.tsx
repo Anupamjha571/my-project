@@ -111,7 +111,11 @@ function Voucher({ data, categoryData, flashData }) {
               />
             </div>
             <div className="fixed bottom-2 left-0 flex w-full justify-center">
-              <Link href="/our-voucher/payment-success">
+              <Link
+                href={`/our-voucher/payment-success?id=${
+                  router.query?.id || ''
+                }`}
+              >
                 <div className="rounded-full bg-[#244CA1] px-[93px] py-3 font-semibold text-white-0 shadow-lg">
                   Proceed to pay ₹ {totalPayable}
                 </div>

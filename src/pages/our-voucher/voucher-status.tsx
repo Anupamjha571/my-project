@@ -45,7 +45,7 @@ function Voucherexpire({
         {isActive && (
           <>
             <div className="mt-3 w-full ">
-              <VoucherPin />
+              <VoucherPin statuscard={voucher} />
             </div>
 
             {/* <div className="mt-3 w-full items-center">
@@ -75,25 +75,19 @@ function Voucherexpire({
 
 export default Voucherexpire;
 export async function getServerSideProps(context: GetServerSidePropsContext) {
-  const tokenCookie = {
-    Authorization: `Bearer ${context.req.cookies.token}`,
-  };
+  const { token } = context.req.cookies;
+  const userId = String(context.query.userId || '');
+  const status = String(context.query.status || '');
+  const voucherId = String(context.query.id || '');
 
-  const userId = context.query.userId || '';
-  const status = context.query.status || '';
-  const voucherId = context.query.id || '';
+  const url = attachParams(ALL_MY_COUPON, { userId, status });
 
-  const url = attachParams(ALL_MY_COUPON, {
-    userId: String(userId),
-    status: String(status),
-  });
-
-  const cardData = await fetchWithAuth(url.href, '', context, tokenCookie);
+  const cardData = await fetchWithAuth(url.href, token, context);
 
   const vouchers = cardData?.props?.data?.payload || [];
 
   const selectedVoucher =
-    vouchers.find((voucheritem: any) => voucheritem.id === voucherId) || null;
+    vouchers.find((voucher: any) => voucher.id === voucherId) || null;
 
   return {
     props: {

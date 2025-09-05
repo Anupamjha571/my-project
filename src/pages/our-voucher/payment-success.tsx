@@ -3,16 +3,10 @@ import Link from 'next/link';
 import Successheading from '@/components/our-voucher-components/payment-success-component/success';
 import Voucherpin from '@/components/our-voucher-components/payment-success-component/voucherpin';
 import Term from '@/components/our-voucher-components/swiggy-voucher-components/term';
-import Vouchercard from '@/components/our-voucher-components/swiggy-voucher-components/voucher-card';
+import Voucher from '@/components/our-voucher-components/swiggy-voucher-components/voucher-card';
 import DetailsTemplate from '@/templates/DetailsTemplate';
 
 function PaymentPage() {
-  const terms = [
-    'Access Swiggy money from the account section in Swiggy App.',
-    'Access Swiggy money from the account section in Swiggy App.',
-    'Access Swiggy money from the account section in Swiggy App.',
-  ];
-
   return (
     <>
       <div className="bg-gradient-to-t from-[#0E8012] to-[#0CA110]">
@@ -25,29 +19,21 @@ function PaymentPage() {
           customHeaderStyle={'bg-[#0CA110] text-white-0'}
           arrowClass={'invert'}
         >
-          {/* <div className="flex justify-between p-5">
-          <Image src="/BackArrow.svg" width={23} height={23} />
-
-          <Image src="/HeadphoneIcon.svg" width={23} height={23} />
-        </div> */}
           <div className="  p-5  ">
             <Successheading />
           </div>
 
           <div className="size-full   overflow-hidden rounded-t-2xl bg-white-0 shadow-lg ">
             <div className="  p-5">
-              <Vouchercard />
+              <Voucher />
             </div>
 
             <div className="  p-5">
               <Voucherpin />
             </div>
 
-            <div className="  p-5">
-              <Term heading={'How to Redeem'} data={terms} />
-            </div>
             <div className="mb-16 p-5">
-              <Term heading={'Terms & conditions'} data={terms} />
+              <Term heading={'Terms & conditions'} />
             </div>
             <div className="fixed bottom-3 flex w-full justify-center">
               <Link href="/our-voucher/history">

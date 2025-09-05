@@ -62,7 +62,7 @@ const Card = ({
 
               <div className="flex justify-between p-3">
                 <span>
-                  <h4 className="text-[12px] text-[#3B3E43]">Validity</h4>
+                  <h4 className="text-[12px] text-[#3B3E43]"></h4>
                   <h6 className="text-[12px] text-black-100"></h6>
                 </span>
                 <span className="text-[12px] text-[#3B3E43]">

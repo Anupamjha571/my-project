@@ -45,21 +45,14 @@ function Brands({ data }: { data: { payload: any } | null }) {
 
 export default Brands;
 export async function getServerSideProps(context: GetServerSidePropsContext) {
-  const tokenCookie = {
-    Authorization: `Basic b2F1dGhfY2xpZW50X2lkOnNlY3JldC1hcHA=`,
-  };
+  const { token } = context.req.cookies;
   const url = attachParams(GET_BRAND_VOUCHER, {
     categoryId: context.query.categoryId || '',
   });
 
-  const categoryData = await fetchWithAuth(
-    GET_BRAND_CATEGORY,
-    '',
-    context,
-    tokenCookie
-  );
+  const categoryData = await fetchWithAuth(GET_BRAND_CATEGORY, token, context);
 
-  const VoucherData = await fetchWithAuth(url.href, '', context, tokenCookie);
+  const VoucherData = await fetchWithAuth(url.href, token, context);
 
   return {
     props: {

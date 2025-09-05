@@ -1,35 +1,29 @@
 import React from 'react';
 
-const Voucher = () => {
+const Voucher = ({ statuscard }: { statuscard: any }) => {
+  const handleCopy = () => {
+    navigator.clipboard.writeText(statuscard.productCode);
+  };
+
   return (
-    <div>
-      <div className="mt-0">
-        <h3 className="text-[16px] ">
-          <b>Voucher code and pin</b>
-        </h3>
-        {[{ value: '', code: '', pin: '' }].map((voucher, i) => (
-          <div
-            key={i}
-            className="mt-4 rounded-[11px] border border-[#FAFAFA] bg-white-0 shadow-[0_1px_4px_0_rgba(142,142,142,0.25)]  "
+    <div className="mt-0">
+      <h3 className="text-[16px] font-bold">Voucher code and pin</h3>
+
+      <div className="mt-4 rounded-[11px] border border-[#FAFAFA] bg-white-0 shadow-[0_1px_4px_0_rgba(142,142,142,0.25)]">
+        <div className="mt-1 flex gap-3  p-2 text-black-1000">
+          Voucher Value :<div> ₹{statuscard?.price}</div>
+        </div>
+        <hr />
+
+        <div className="mt-1 flex items-center justify-between p-2 text-black-1000">
+          <h6>Voucher Code : {statuscard?.productCode || ''}</h6>
+          <button
+            onClick={handleCopy}
+            className="cursor-pointer rounded-[12px] bg-[#F2F5FF] p-[8px] text-[12px] text-blue-600"
           >
-            <div className=" mt-1 items-center  justify-between rounded-md p-2">
-              <input className="text-black " placeholder="Voucher value" />
-            </div>
-            <hr></hr>
-
-            <div className="mt-1 flex items-center  justify-between rounded-md p-2">
-              <input className="text-black " placeholder="Voucher code" />
-              <div className="cursor-pointer  rounded-[12px] bg-[#F2F5FF] p-[8px] text-[12px] text-blue-600">
-                Copy code
-              </div>
-            </div>
-
-            <hr></hr>
-            <div className=" mt-1 items-center  justify-between rounded-md p-2 pb-5">
-              <input className="text-black " placeholder="Voucher PIN" />
-            </div>
-          </div>
-        ))}
+            Copy code
+          </button>
+        </div>
       </div>
     </div>
   );

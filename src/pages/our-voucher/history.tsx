@@ -32,19 +32,13 @@ function App({ statuscard }: { statuscard: { payload: any } | null }) {
 
 export default App;
 export async function getServerSideProps(context: GetServerSidePropsContext) {
-  const tokenCookie = {
-    Authorization: `Bearer ${context.req.cookies.token}`,
-  };
+  const { token } = context.req.cookies;
+  const userId = String(context.query.userId || '');
+  const status = String(context.query.status || '');
 
-  const userId = context.query.userId || '';
-  const status = context.query.status || '';
+  const url = attachParams(ALL_MY_COUPON, { userId, status });
 
-  const url = attachParams(ALL_MY_COUPON, {
-    userId: String(userId),
-    status: String(status),
-  });
-
-  const cardData = await fetchWithAuth(url.href, '', context, tokenCookie);
+  const cardData = await fetchWithAuth(url.href, token, context);
 
   return {
     props: {

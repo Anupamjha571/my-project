@@ -33,7 +33,7 @@ const Voucher = ({
           <div key={i}>
             <Link
               className="flex items-center gap-4 p-2"
-              href={`/our-voucher/voucher?name=${ele?.name}&id=${ele?.id}`}
+              href={`/our-voucher/voucher-detail?name=${ele?.name}&id=${ele?.id}`}
             >
               <div className="flex  size-14 items-center justify-center rounded-2xl">
                 <Image
