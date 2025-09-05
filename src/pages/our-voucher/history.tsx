@@ -33,7 +33,7 @@ function App({ statuscard }: { statuscard: { payload: any } | null }) {
 export default App;
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const tokenCookie = {
-    Authorization: `Bearer 49ae5bba-463e-40ea-bbe9-7b67410ef930`,
+    Authorization: `Bearer ${context.req.cookies.token}`,
   };
 
   const userId = context.query.userId || '';

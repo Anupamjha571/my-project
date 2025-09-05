@@ -4,11 +4,10 @@ const Voucher = () => {
   return (
     <div>
       <div className="mt-0">
-        <h3 className="text-[16px]">Voucher code and pin</h3>
-        {[
-          { value: '', code: '', pin: '' },
-          { value: '', code: '', pin: '' },
-        ].map((voucher, i) => (
+        <h3 className="text-[16px] ">
+          <b>Voucher code and pin</b>
+        </h3>
+        {[{ value: '', code: '', pin: '' }].map((voucher, i) => (
           <div
             key={i}
             className="mt-4 rounded-[11px] border border-[#FAFAFA] bg-white-0 shadow-[0_1px_4px_0_rgba(142,142,142,0.25)]  "

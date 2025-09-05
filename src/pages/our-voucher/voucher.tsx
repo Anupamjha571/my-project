@@ -88,7 +88,6 @@ function Voucher({ data, categoryData, flashData }) {
                         ? data?.payload.redeem?.offlineRedeemingStep
                         : data?.payload?.redeem
                     }
-                    showTab={true}
                   />
                 </div>
               )}
@@ -96,7 +95,6 @@ function Voucher({ data, categoryData, flashData }) {
               <Term
                 heading="Terms & conditions"
                 data={data?.payload?.termCondition}
-                showTab={false}
               />
             </div>
             <div className="mb-12 mt-3.5">
@@ -155,7 +153,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const max = Math.max(arr);
   const code = secondApiResponse?.props?.data?.payload?.find(
     (ele) => ele?.discountToCustomer === max
-  ).code;
+  )?.code;
   const thirdApiResponse = await fetchWithAuth(
     `${GET_FLASH_OFF}?code=${encodeURIComponent(
       code

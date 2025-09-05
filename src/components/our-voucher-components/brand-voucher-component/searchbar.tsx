@@ -41,6 +41,13 @@ const Search = ({
       </div>
 
       <div className="mt-5 flex gap-3 overflow-x-auto whitespace-nowrap [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <button
+          className="rounded-full bg-white-0 px-4 text-sm hover:bg-blue-500"
+          onClick={() => window.location.reload()}
+        >
+          ALL
+        </button>
+
         {data?.payload?.map((item, i) => (
           <span
             key={i}

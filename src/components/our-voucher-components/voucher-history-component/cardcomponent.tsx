@@ -1,17 +1,29 @@
-const Card = ({ data }) => {
+const Card = ({ statuscard }: { statuscard: any[] }) => {
   return (
-    <div className="h-64 w-full rounded-2xl bg-white-0 p-5 text-center">
-      <h1 className="text-center">₹1500</h1>
-      <h6 className="text-center">2 voucher</h6>
+    <div className="size-full rounded-2xl bg-white-0 p-5 text-center">
+      <h1 className="text-center">₹ {statuscard?.price}</h1>
+      <h6 className="text-center"> {statuscard?.quantity} voucher</h6>
       <hr></hr>
 
       <div className="mb-4 grid grid-cols-1">
-        {data?.map((ele, i) => (
-          <div key={i} className="mt-3 flex items-center justify-between">
-            <h6>{ele.heading}</h6>
-            <h6>{ele.value}</h6>
+        <div className="mt-3 flex items-center justify-between">
+          <h6>Status</h6>
+          <div
+            className={`rounded-full px-2 py-1 text-xs text-white-0 ${
+              statuscard?.status === 'COMPLETED'
+                ? 'bg-green-10'
+                : statuscard?.status === 'FAILED'
+                ? 'bg-red-100'
+                : 'bg-yellow-500'
+            }`}
+          >
+            {statuscard?.status}
           </div>
-        ))}
+        </div>
+        <div className="mt-3 flex items-center justify-between">
+          <h6>Amount Paid</h6>
+          <h6> ₹{statuscard?.totalPrice}</h6>
+        </div>
       </div>
     </div>
   );
