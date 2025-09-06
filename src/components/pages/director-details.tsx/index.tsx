@@ -396,6 +396,12 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
 
   useEffect(() => {
     if (filedValues?.checkbox === true) {
+      clearErrors('paddressLine1');
+      clearErrors('paddressLine2');
+      clearErrors('paddressLine3');
+      clearErrors('pcity');
+      clearErrors('pstate');
+      clearErrors('pPincode');
       reset(
         {
           ...filedValues,
