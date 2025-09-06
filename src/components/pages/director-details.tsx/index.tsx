@@ -69,6 +69,16 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   );
 
   useEffect(() => {
+    Object.entries(filedValues || {}).forEach(([key, val]) => {
+      if (val !== undefined && val !== null && val !== '') {
+        if (errors[key]) {
+          clearErrors(key);
+        }
+      }
+    });
+  }, [filedValues, errors, clearErrors]);
+
+  useEffect(() => {
     if (data?.payload?.prvPageId && data?.payload?.prePageEnable)
       setCookie('prevPgId', data?.payload?.prvPageId, { path: '/' });
     else removeCookie('prevPgId', { path: '/' });
@@ -396,6 +406,8 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
 
   useEffect(() => {
     if (filedValues?.checkbox === true) {
+      // Need to remove these
+
       clearErrors('paddressLine1');
       clearErrors('paddressLine2');
       clearErrors('paddressLine3');
