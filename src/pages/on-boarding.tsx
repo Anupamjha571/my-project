@@ -488,6 +488,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
       ([key, value]) =>
         key.includes('gst') &&
         !key.includes('certificate') &&
+        !key.includes('card') &&
         String(value)?.length === 15
     );
 
