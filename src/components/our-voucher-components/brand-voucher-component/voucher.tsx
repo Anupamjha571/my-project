@@ -21,14 +21,14 @@ const Voucher = ({
 
   return (
     <>
-      <div className="mt-4 flex items-center justify-between ">
+      <div className="mt-2 flex items-center justify-between ">
         <h5>
-          {filteredData?.length ? filteredData?.length : data?.payload?.length}{' '}
+          {filteredData?.length ? filteredData?.length : data?.payload?.length}
           Vouchers
         </h5>
       </div>
 
-      <div className="mt-6 flex h-screen w-[500px] flex-col gap-4 overflow-y-scroll">
+      <div className="mt-3 flex max-h-[70vh] w-[500px] flex-col gap-4 overflow-y-auto">
         {filteredData?.map((ele, i) => (
           <div key={i}>
             <Link

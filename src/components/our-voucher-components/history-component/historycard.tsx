@@ -2,16 +2,16 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 const Card = ({
-  statuscard,
+  status,
   selectedStatus,
 }: {
-  statuscard: any[];
+  status: any[];
   selectedStatus: string;
 }) => {
   const filteredVouchers =
     selectedStatus === 'ALL'
-      ? statuscard
-      : statuscard.filter((voucher) => voucher.status === selectedStatus);
+      ? status
+      : status.filter((voucher) => voucher.status === selectedStatus);
 
   return (
     <>
@@ -37,14 +37,15 @@ const Card = ({
 
             <div className="size-full rounded-r-2xl shadow">
               <div className="flex justify-between p-3">
-                <div className="flex gap-2">
+                <div className=" flex gap-2">
                   <Image
                     src={voucher?.brandLogo}
                     width={40}
                     height={40}
                     alt={`${voucher.image?.fileName || 'Voucher'} logo`}
+                    className="size-12 "
                   />
-                  <h6 className="mt-3.5 text-[14px] text-black-100">
+                  <h6 className="mt-1.5 align-middle text-[14px] text-black-100">
                     {voucher.image?.fileName || ''}
                   </h6>
                 </div>

@@ -6,7 +6,7 @@ import { ALL_MY_COUPON } from '@/utils/APIConstant';
 import { fetchWithAuth } from '@/utils/helper';
 import { attachParams } from '@/utils/urlHelper';
 
-function App({ statuscard }: { statuscard: { payload: any } | null }) {
+function App({ status }: { status: { payload: any } | null }) {
   return (
     <>
       <DetailsTemplate
@@ -22,7 +22,7 @@ function App({ statuscard }: { statuscard: { payload: any } | null }) {
           </div> */}
 
         <div className="">
-          <Button statuscard={statuscard?.payload?.data || []} />
+          <Button status={status?.payload?.data || []} />
         </div>
         {/* </div> */}
       </DetailsTemplate>
@@ -42,7 +42,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   return {
     props: {
-      statuscard: {
+      status: {
         payload: {
           data: cardData?.props?.data || [],
         },

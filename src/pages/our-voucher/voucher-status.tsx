@@ -10,12 +10,8 @@ import { ALL_MY_COUPON } from '@/utils/APIConstant';
 import { fetchWithAuth } from '@/utils/helper';
 import { attachParams } from '@/utils/urlHelper';
 
-function Voucherexpire({
-  statuscard,
-}: {
-  statuscard: { payload: any } | null;
-}) {
-  const voucher = statuscard?.payload?.data;
+function Voucherexpire({ status }: { status: { payload: any } | null }) {
+  const voucher = status?.payload?.data;
   const isActive = voucher?.status === 'COMPLETED';
 
   return (
@@ -39,20 +35,20 @@ function Voucherexpire({
         </div>
 
         <div className="w-full items-center text-center">
-          <Card statuscard={voucher} />
+          <Card status={voucher} />
         </div>
 
         {isActive && (
           <>
             <div className="mt-3 w-full ">
-              <VoucherPin statuscard={voucher} />
+              <VoucherPin status={voucher} />
             </div>
 
             {/* <div className="mt-3 w-full items-center">
               <Term heading="How to Redeem" />
             </div> */}
 
-            <div className="mb-20 mt-3">
+            <div className="mb-20 mt-3 ">
               <Term
                 heading="Terms & conditions"
                 data={voucher?.termCondition || []}
@@ -61,10 +57,12 @@ function Voucherexpire({
           </>
         )}
 
-        <div className="fixed inset-x-0 bottom-3 flex w-full justify-center">
+        <div className="fixed inset-x-0 bottom-0  flex w-full justify-center ">
           <Link href="/our-voucher/history">
-            <div className="rounded-full bg-[#244CA1] px-[135px] py-3 font-semibold text-white-0 shadow-lg">
-              Go to home
+            <div className="rounded-full bg-white-0 pb-3 ">
+              <div className="rounded-full bg-[#244CA1] px-[135px] py-3 font-semibold text-white-0 shadow-lg  ">
+                Go to home
+              </div>
             </div>
           </Link>
         </div>
@@ -91,7 +89,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   return {
     props: {
-      statuscard: {
+      status: {
         payload: {
           data: selectedVoucher,
         },

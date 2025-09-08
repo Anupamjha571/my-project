@@ -30,7 +30,7 @@ function Brands({ data }: { data: { payload: any } | null }) {
           />
         </div>
         {/* <Link href="/our-voucher/swiggy-voucher"> */}
-        <div className="p-4">
+        <div className=" p-4">
           <Voucher
             data={data?.payload?.voucher}
             searchTerm={searchTerm}

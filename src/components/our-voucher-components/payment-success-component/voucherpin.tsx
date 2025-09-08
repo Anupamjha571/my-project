@@ -1,8 +1,8 @@
 import React from 'react';
 
-const Voucher = ({ statuscard }: { statuscard: any }) => {
+const Voucher = ({ status }: { status: any }) => {
   const handleCopy = () => {
-    navigator.clipboard.writeText(statuscard.productCode);
+    navigator.clipboard.writeText(status.productCode);
   };
 
   return (
@@ -11,18 +11,20 @@ const Voucher = ({ statuscard }: { statuscard: any }) => {
 
       <div className="mt-4 rounded-[11px] border border-[#FAFAFA] bg-white-0 shadow-[0_1px_4px_0_rgba(142,142,142,0.25)]">
         <div className="mt-1 flex gap-3  p-2 text-black-1000">
-          Voucher Value :<div> ₹{statuscard?.price}</div>
+          Voucher Value :<div> ₹{status?.price}</div>
         </div>
         <hr />
 
         <div className="mt-1 flex items-center justify-between p-2 text-black-1000">
-          <h6>Voucher Code : {statuscard?.productCode || ''}</h6>
-          <button
-            onClick={handleCopy}
-            className="cursor-pointer rounded-[12px] bg-[#F2F5FF] p-[8px] text-[12px] text-blue-600"
-          >
-            Copy code
-          </button>
+          <h6>Voucher Code : {status?.productCode || ''}</h6>
+          <div className="tooltip" data-tip="copied">
+            <button
+              onClick={handleCopy}
+              className="btn cursor-pointer rounded-[12px] bg-[#F2F5FF] p-[8px] text-[12px] text-blue-600"
+            >
+              Copy code
+            </button>
+          </div>
         </div>
       </div>
     </div>

@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 import Historycard from './historycard';
 
-const Voucher = ({ statuscard }: { statuscard: any }) => {
+const Voucher = ({ status }: { status: any }) => {
   const [change, setChange] = useState('ALL');
 
   return (
@@ -24,10 +24,7 @@ const Voucher = ({ statuscard }: { statuscard: any }) => {
       </div>
 
       <div className="mt-9">
-        <Historycard
-          statuscard={statuscard?.payload || []}
-          selectedStatus={change}
-        />
+        <Historycard status={status?.payload || []} selectedStatus={change} />
       </div>
     </div>
   );

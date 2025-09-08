@@ -110,14 +110,20 @@ function Voucher({ data, categoryData, flashData }) {
                 totalAmount={totalAmount}
               />
             </div>
-            <div className="fixed bottom-2 left-0 flex w-full justify-center">
+            <div className="fixed bottom-0 left-0 flex w-full justify-center">
               <Link
-                href={`/our-voucher/payment-success?id=${
-                  router.query?.id || ''
-                }`}
+                href={{
+                  pathname: '/our-voucher/payment-success',
+                  query: {
+                    name: router?.query?.name || '',
+                    id: router?.query?.id || '',
+                  },
+                }}
               >
-                <div className="rounded-full bg-[#244CA1] px-[93px] py-3 font-semibold text-white-0 shadow-lg">
-                  Proceed to pay ₹ {totalPayable}
+                <div className="rounded-full bg-white-0 pb-3 ">
+                  <div className="rounded-full bg-[#244CA1] px-[93px] py-3 font-semibold text-white-0 shadow-lg">
+                    Proceed to pay ₹ {totalPayable}
+                  </div>
                 </div>
               </Link>
             </div>
