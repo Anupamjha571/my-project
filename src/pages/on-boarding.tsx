@@ -212,67 +212,67 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 
     if (!apiFields?.length) return;
 
-    const newArr = apiFields?.flatMap(
-      ({ label, type, fieldId, option, disabled, placeholder, ...rest }) => {
-        switch (type) {
-          case 'address':
-            return [
-              {
-                inputType: 'heading',
-                label,
-                span: 'one',
-              },
-              ...AddressConstants,
-            ];
-          case 'bank':
-            return [
-              {
-                inputType: 'heading',
-                label,
-                span: 'one',
-              },
-              ...BankAccountConstants,
-            ];
-          default:
-            return [
-              {
-                label,
-                type,
-                inputType: type,
-                id: fieldId || rest?.id,
-                placeholder,
-                form: {
-                  required:
-                    type === 'file' && rest?.value?.length
-                      ? false
-                      : rest?.mandatory && type === 'checkbox'
-                      ? 'Please check the box to continue with the submission.'
-                      : rest?.mandatory
-                      ? `${label} is required`
-                      : false,
+    const newArr = apiFields
+      ?.filter((ele) => !ele?.hidden)
+      ?.flatMap(
+        ({ label, type, fieldId, option, disabled, placeholder, ...rest }) => {
+          switch (type) {
+            case 'address':
+              return [
+                {
+                  inputType: 'heading',
+                  label,
+                  span: 'one',
                 },
-                span:
-                  type === 'radio' ||
-                  type === 'heading' ||
-                  type === 'file' ||
-                  type === 'checkbox'
-                    ? 'one'
-                    : 'two',
-                options: option,
-                disable: disabled,
-                files: rest?.value,
-                docType: rest?.docType,
-                docCount: rest?.docCount,
-                minCount: rest?.minDocCount,
-                regex: rest?.regex ? new RegExp(rest?.regex) : '',
-                regexMessage: rest?.regexMessage || '',
-                accept: rest?.accept || '',
-                isFieldOptional: rest?.isOptional || '',
-              },
-            ];
+                ...AddressConstants,
+              ];
+            case 'bank':
+              return [
+                {
+                  inputType: 'heading',
+                  label,
+                  span: 'one',
+                },
+                ...BankAccountConstants,
+              ];
+            default:
+              return [
+                {
+                  label,
+                  type,
+                  inputType: type,
+                  id: fieldId || rest?.id,
+                  placeholder,
+                  form: {
+                    required:
+                      type === 'file' && rest?.value?.length
+                        ? false
+                        : rest?.mandatory
+                        ? `${label} is required`
+                        : false,
+                  },
+                  span:
+                    type === 'radio' ||
+                    type === 'heading' ||
+                    type === 'file' ||
+                    type === 'checkbox'
+                      ? 'one'
+                      : 'two',
+                  options: option,
+                  disable: disabled,
+                  files: rest?.value,
+                  docType: rest?.docType,
+                  docCount: rest?.docCount,
+                  minCount: rest?.minCount,
+                  regex: rest?.regex ? new RegExp(rest?.regex) : '',
+                  regexMessage: rest?.regexMessage || '',
+                  accept: rest?.accept || '',
+                  isFieldOptional: rest?.isOptional || '',
+                },
+              ];
+          }
         }
-      }
-    );
+      );
 
     const kycDocValues = apiFields
       ?.filter((ele) => {
@@ -492,6 +492,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
       ([key, value]) =>
         key.includes('gst') &&
         !key.includes('certificate') &&
+        !key.includes('card') &&
         String(value)?.length === 15
     );
 
