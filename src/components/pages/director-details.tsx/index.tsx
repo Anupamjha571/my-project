@@ -278,6 +278,33 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
     }
   }, [filedValues?.pincode]);
 
+  const getPermanentPincodeRes = async (data) => {
+    const apiData = await data;
+    reset(
+      {
+        ...filedValues,
+        pcity: apiData?.payload?.division,
+        pstate: apiData?.payload?.state,
+      },
+      {
+        keepErrors: true,
+        keepDirty: true,
+        keepTouched: true,
+      }
+    );
+  };
+
+  useEffect(() => {
+    if (filedValues?.pPincode?.length === 6) {
+      sendGetPincodeReq?.(
+        `${PIN_CODE}${filedValues?.pPincode}`,
+        'GET',
+        null,
+        getPermanentPincodeRes
+      );
+    }
+  }, [filedValues?.pPincode]);
+
   useEffect(() => {
     if (edit) return;
     const isPanDuplicate = directors.some(
