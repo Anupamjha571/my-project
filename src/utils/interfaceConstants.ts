@@ -97,6 +97,7 @@ export interface FieldsConstantFromApi {
   regexMessage?: string;
   accept?: string;
   isOptional?: string;
+  hidden?: boolean;
 }
 
 export interface OnBoardingProps {

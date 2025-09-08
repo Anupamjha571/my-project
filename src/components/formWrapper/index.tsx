@@ -9,6 +9,7 @@ import { getColSpanValue } from '@/utils/helper';
 import Button from '../Button';
 import { Checkbox, FileInput, Input, LoginInput } from '../Input';
 import KYCFileUploader from '../kyc-file-upload';
+import PreFilledCard from '../pre-filled-card';
 import ToggleButton from '../ToggleBtn';
 
 const FormWrapper = (props) => {
@@ -240,6 +241,16 @@ const FormWrapper = (props) => {
                   watch={watch}
                   setValue={setValue}
                 />
+              </div>
+            );
+          }
+          if (item?.inputType === 'card') {
+            return (
+              <div
+                key={index}
+                className={`mb-5 ${getColSpanValue(item?.span)}`}
+              >
+                <PreFilledCard values={item?.files} />
               </div>
             );
           }
