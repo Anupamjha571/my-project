@@ -171,13 +171,13 @@ const BillFetch = () => {
           ? capitalizeFirstLetter(formatHeading(renderData?.subType))
           : ''
       }
-      className='pb-24'
+      className="pb-24"
       img={BillFetchSvg}
       onClick={() => router.push('/')}
     >
-      <div className='relative'>
+      <div className="relative">
         {loader && (
-          <div className='absolute left-2/4 top-2/4'>
+          <div className="absolute left-2/4 top-2/4">
             <Loader />
           </div>
         )}
@@ -190,7 +190,7 @@ const BillFetch = () => {
           }}
           className={`${loader ? 'opacity-50' : ''}`}
         >
-          <div className='mb-6'>
+          <div className="mb-6">
             {/* {(renderData?.opId || renderData?.opName) && (
               <div className='flex flex-col gap-1 items-center'>
                 {renderData?.opId && (
@@ -209,19 +209,19 @@ const BillFetch = () => {
                 )}
               </div>
             )} */}
-            <div className='border-purple-c1 bg-purple-c1 mt-4 flex flex-col items-center justify-center gap-2 rounded-t-lg border border-b-0 border-solid p-3'>
-              <p className='text-xs font-normal text-black-c1'>
+            <div className="mt-4 flex flex-col items-center justify-center gap-2 rounded-t-lg border border-b-0 border-solid border-purple-c1 bg-purple-c1 p-3">
+              <p className="text-xs font-normal text-black-c1">
                 {billDetails.heading}
               </p>
-              <h1 className='text-2xl font-medium text-black-c1'>
+              <h1 className="text-2xl font-medium text-black-c1">
                 ₹
                 {renderData?.billData?.billAmount
                   ? formatCurrency(renderData?.billData?.billAmount)
                   : 0}
               </h1>
             </div>
-            <div className='border-purple-c2 bg-purple-c2 flex flex-col items-center justify-center gap-2  rounded-b-lg border border-solid py-[6px]'>
-              <label className='text-xs font-medium text-black-c1'>
+            <div className="flex flex-col items-center justify-center gap-2 rounded-b-lg border  border-solid border-purple-c2 bg-purple-c2 py-[6px]">
+              <label className="text-xs font-medium text-black-c1">
                 Bill due on {renderData?.billData?.dueDate}
               </label>
             </div>
@@ -229,15 +229,15 @@ const BillFetch = () => {
           <Seperator />
           {renderData?.subType === 'FAST_TAG' && (
             <>
-              <div className='my-2 flex flex-col gap-1'>
-                <header className='text-xs'>Enter Amount</header>
+              <div className="my-2 flex flex-col gap-1">
+                <header className="text-xs">Enter Amount</header>
                 <Input
                   register={register}
                   label={'Enter Amount'}
                   type={'number'}
-                  inputType='number'
-                  id='amount'
-                  placeholder='Enter Amount'
+                  inputType="number"
+                  id="amount"
+                  placeholder="Enter Amount"
                   form={{
                     required: 'Enter Amount',
                     min: {

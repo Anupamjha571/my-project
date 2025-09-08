@@ -197,6 +197,12 @@ export const Input = ({
             {...register(id, {
               ...form,
               validate: (fieldValue: string) => {
+                if (id === 'denomination') {
+                  return (
+                    Number(fieldValue) % 50 === 0 ||
+                    'Should be in the multiple of 50'
+                  );
+                }
                 if (!isFieldOptional) return true;
                 if (!fieldValue && !checkboxChecked) {
                   return 'Please either fill the field or check the box.';
@@ -258,6 +264,7 @@ export const Checkbox = ({
   disable,
   onCheckboxChange,
   span,
+  margins,
 }: {
   id: string;
   label: string;
@@ -268,10 +275,11 @@ export const Checkbox = ({
   disable?: boolean;
   onCheckboxChange?: any;
   span: string;
+  margins: string;
 }) => {
   return (
     <div className={`mb-5 ${getColSpanValue(span)}`}>
-      <div className="flex">
+      <div className={`flex ${margins}`}>
         <input
           type="checkbox"
           id={id}
@@ -319,6 +327,7 @@ export const FileInput = ({
   password,
   setFilePassword,
   fileUploadHandeler,
+  minCount,
 }: any) => {
   const fileNameClass = `text-base truncate ${name && 'px-1'}`;
   return (
@@ -368,6 +377,7 @@ export const FileInput = ({
                 className="size-3"
               />
               <div className={fileNameClass}>{name || placeholder}</div>
+              <span>*</span>
             </div>
           </label>
 
@@ -375,6 +385,7 @@ export const FileInput = ({
           <input
             type="file"
             id={id}
+            min={minCount}
             name="file"
             accept={accept || 'application/pdf'}
             placeholder={placeholder}

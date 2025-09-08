@@ -330,3 +330,11 @@ export type ChartData = {
 export interface PaymentHistoryProps {
   chartData?: ChartData;
 }
+export type RequestTable = {
+  voucherId: string;
+  voucherCode: string;
+  voucherName: string;
+  voucherType: string;
+  voucherAmount: number;
+  voucherStatus: string;
+};

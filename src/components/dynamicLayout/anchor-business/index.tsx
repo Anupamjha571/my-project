@@ -25,6 +25,7 @@ interface AnchorBusinessProps {
 const AnchorBusiness: React.FC<AnchorBusinessProps> = ({ layout }) => {
   const [cookies] = useCookies(CookieNames);
   const [statusData, setStatusData] = useState([]);
+  const [statusDataCount, setStatusDataCount] = useState(0);
   const [anchorRetailerData, setAnchorRetailerData] = useState([]);
   const [anchorLenderData, setAnchorLenderData] = useState([]);
   const [limit, setLimit] = useState({});
@@ -109,6 +110,16 @@ const AnchorBusiness: React.FC<AnchorBusinessProps> = ({ layout }) => {
     fetchData();
   }, [cookies]);
 
+  useEffect(() => {
+    if (statusData.length) {
+      const val = statusData.reduce((acc, curr) => {
+        return (acc += curr?.retailerCount);
+      }, 0);
+
+      setStatusDataCount(val);
+    }
+  }, [statusData]);
+
   return (
     <div className="relative">
       {loaderAnchorData ? (
@@ -136,7 +147,7 @@ const AnchorBusiness: React.FC<AnchorBusinessProps> = ({ layout }) => {
             anchorRetailerData?.length ||
             anchorLenderData?.length ? (
               <div className="mt-8 grid animate-fade-in-up grid-cols-3 gap-6 transition-all duration-500 ease-out">
-                {statusData?.length ? (
+                {statusData?.length && statusDataCount ? (
                   <RetailerSummary statusData={statusData} />
                 ) : null}
                 {anchorRetailerData?.length ? (
