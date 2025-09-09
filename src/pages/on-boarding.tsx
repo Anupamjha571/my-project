@@ -245,7 +245,9 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                   placeholder,
                   form: {
                     required:
-                      type === 'file' && rest?.value?.length
+                      type === 'checkbox'
+                        ? 'consent is required'
+                        : type === 'file' && rest?.value?.length
                         ? false
                         : rest?.mandatory
                         ? `${label} is required`
