@@ -596,6 +596,8 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
           }
         );
       }
+    } else {
+      setGstApiRes(null);
     }
   }, [filedValues]);
 
