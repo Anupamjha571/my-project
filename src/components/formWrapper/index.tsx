@@ -260,7 +260,7 @@ const FormWrapper = (props) => {
                 key={index}
                 className={`mb-5 ${getColSpanValue(item?.span)}`}
               >
-                <PreFilledCard values={item?.files} />
+                <PreFilledCard values={item?.values} />
               </div>
             );
           }

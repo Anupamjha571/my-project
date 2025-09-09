@@ -19,16 +19,21 @@ const PreFilledCard = ({ values }) => {
                           Address
                         </div>
                         <div className="text-xs font-bold text-black-1000">
-                          {[
-                            data?.address?.addressLine1 || data?.addressLine1,
-                            data?.address?.addressLine2 || data?.addressLine2,
-                            data?.address?.addressLine3 || data?.addressLine3,
-                            data?.address?.pincode || data?.pincode,
-                            data?.address?.city || data?.city,
-                            data?.address?.state || data?.state,
-                          ]
-                            ?.filter(Boolean) // Removes undefined, null, empty string, etc.
-                            ?.join(', ')}
+                          {data?.address?.addressLines
+                            ? data?.address?.addressLines
+                            : [
+                                data?.address?.addressLine1 ||
+                                  data?.addressLine1,
+                                data?.address?.addressLine2 ||
+                                  data?.addressLine2,
+                                data?.address?.addressLine3 ||
+                                  data?.addressLine3,
+                                data?.address?.pincode || data?.pincode,
+                                data?.address?.city || data?.city,
+                                data?.address?.state || data?.state,
+                              ]
+                                .filter(Boolean)
+                                .join(', ')}
                         </div>
                       </div>
                     </div>
