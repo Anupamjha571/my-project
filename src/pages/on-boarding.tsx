@@ -23,7 +23,6 @@ import LoiSummary from '@/components/pages/loi-summary';
 import MandateSign from '@/components/pages/mandate-sign';
 import PreKyc from '@/components/pages/pre-kyc';
 import ProcessingFees from '@/components/pages/processing-fees';
-import SuccessCard from '@/components/pages/success';
 import useNewHttp from '@/hooks/useNewHttp';
 import useWindowDimesions from '@/hooks/useWindowDimensions';
 import BusinessSvg from '@/public/business-img.svg';
@@ -263,7 +262,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                       : 'two',
                   options: option,
                   disable: disabled,
-                  files: rest?.value,
+                  files: type === 'file' ? rest?.value : [],
                   docType: rest?.docType,
                   docCount: rest?.docCount,
                   minCount: rest?.minCount,
@@ -740,7 +739,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   };
 
   if (data?.payload?.page?.category === 'Success') {
-    return <SuccessCard data={data} />;
+    // return <SuccessCard data={data} />;
   }
 
   return (
