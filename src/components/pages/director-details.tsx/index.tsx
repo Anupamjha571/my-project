@@ -45,6 +45,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   const [errorGetPincode, loading, sendGetPincodeReq] = useNewHttp();
   const [errorPanCheck, panCheckLoading, sendPanCheckReq] = useNewHttp();
   const [edit, setEdit] = useState(false);
+  const [manualError, setManualError] = useState(false);
 
   const {
     register,
@@ -69,6 +70,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   );
 
   useEffect(() => {
+    if (manualError) return;
     Object.entries(filedValues || {}).forEach(([key, val]) => {
       if (val !== undefined && val !== null && val !== '') {
         if (errors[key]) {
@@ -76,7 +78,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
         }
       }
     });
-  }, [filedValues, errors, clearErrors]);
+  }, [filedValues, errors, clearErrors, manualError]);
 
   useEffect(() => {
     if (data?.payload?.prvPageId && data?.payload?.prePageEnable)
@@ -337,24 +339,34 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
       const validate = async (apiData: PanApiRes) => {
         const message = apiData?.payload?.valid;
 
+        if (apiData?.errorCode === 429 || apiData?.errorMessage) {
+          setError('pan', {
+            type: 'custom',
+            message: apiData?.errorMessage || 'Wrong PAN number',
+          });
+        }
+
         if (message === false) {
+          setManualError(true);
           setError('pan', { type: 'custom', message: 'Wrong PAN number' });
-          setFields(DirectorDetailsConstants);
+          // setFields(DirectorDetailsConstants);
           return;
         }
         clearErrors('pan');
 
         if (apiData?.payload?.nameMatched === false) {
+          setManualError(true);
           setError('name', {
             type: 'custom',
             message: `Provided name doesn't align with PAN`,
           });
-          setFields(DirectorDetailsConstants);
+          // setFields(DirectorDetailsConstants);
           return;
         }
         clearErrors('name');
 
         if (apiData?.payload?.dobMatched === false) {
+          setManualError(true);
           setError('dob', {
             type: 'custom',
             message: `Provided dob doesn't align with PAN`,
@@ -362,7 +374,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
           return;
         }
         clearErrors('dob');
-
+        setManualError(false);
         const newFields = [...fields]?.map((ele) => {
           if (ele?.id === 'name' || ele?.id === 'pan') {
             return {
