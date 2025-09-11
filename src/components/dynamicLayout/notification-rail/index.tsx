@@ -1,21 +1,21 @@
-import Link from 'next/link';
-import { useRouter } from 'next/router';
-import React, { useMemo } from 'react';
-import { useCookies } from 'react-cookie';
-import Slider from 'react-slick';
+import Link from "next/link";
+import { useRouter } from "next/router";
+import React, { useMemo } from "react";
+import { useCookies } from "react-cookie";
+import Slider from "react-slick";
 
-import { useFetch } from '@/hooks/useFetch';
-import useWindowDimensions from '@/hooks/useWindowDimensions';
-import { NOTIFICATION_LEADS } from '@/utils/APIConstant';
-import { CookieNames } from '@/utils/constants';
-import FetchApi from '@/utils/FetchApi';
-import type { NotificationDetails } from '@/utils/interfaceConstants';
-import { attachParams } from '@/utils/urlHelper';
+import { useFetch } from "@/hooks/useFetch";
+import useWindowDimensions from "@/hooks/useWindowDimensions";
+import { NOTIFICATION_LEADS } from "@/utils/APIConstant";
+import { CookieNames } from "@/utils/constants";
+import FetchApi from "@/utils/FetchApi";
+import type { NotificationDetails } from "@/utils/interfaceConstants";
+import { attachParams } from "@/utils/urlHelper";
 
-import Button from '../button';
-import Carousel from '../carousel';
-import { AppIcon } from '../default-rail';
-import type { LayoutDataInterface } from '../layout';
+import Button from "../button";
+import Carousel from "../carousel";
+import { AppIcon } from "../default-rail";
+import type { LayoutDataInterface } from "../layout";
 
 const NotificationRail = ({ layout }: { layout: LayoutDataInterface }) => {
   const [cookies, setCookie] = useCookies(CookieNames);
@@ -26,7 +26,7 @@ const NotificationRail = ({ layout }: { layout: LayoutDataInterface }) => {
     const url = attachParams(NOTIFICATION_LEADS, {
       accId: cookies?.userId || cookies?.accountId,
     });
-    const data = await FetchApi(url.href, 'GET', {
+    const data = await FetchApi(url.href, "GET", {
       Authorization: `Bearer ${cookies?.token}`,
     });
     return data;
@@ -37,7 +37,7 @@ const NotificationRail = ({ layout }: { layout: LayoutDataInterface }) => {
     isLoading: invoicesDataLoading,
     isFetching: isInvoicesDataFetching,
   } = useFetch({
-    name: ['getNotification', layout?.dynamic],
+    name: ["getNotification", layout?.dynamic],
     fn: () => getNotificationData(layout?.dynamic),
   });
   const settings = useMemo(() => {
@@ -54,8 +54,8 @@ const NotificationRail = ({ layout }: { layout: LayoutDataInterface }) => {
       appendDots: (dots: any) => (
         <div
           style={{
-            top: '100%',
-            position: 'absolute',
+            top: "100%",
+            position: "absolute",
           }}
         >
           <ul
@@ -95,9 +95,9 @@ const NotificationRail = ({ layout }: { layout: LayoutDataInterface }) => {
   }, [invoicesData]);
 
   const handleClick = async (notification: NotificationDetails) => {
-    if (notification?.type === 'LOAN_APPLICATION') {
-      setCookie('profileId', notification?.profileId, { path: '/' });
-      await router.push('/on-boarding');
+    if (notification?.type === "LOAN_APPLICATION") {
+      setCookie("profileId", notification?.profileId, { path: "/" });
+      await router.push("/on-boarding");
     }
   };
 
@@ -113,7 +113,7 @@ const NotificationRail = ({ layout }: { layout: LayoutDataInterface }) => {
       {invoicesData?.payload?.length ? (
         <div
           className="flex flex-col gap-3 pb-5 text-custom-b2"
-          style={{ background: `#${layout?.bgClr || 'red'}` }}
+          style={{ background: `#${layout?.bgClr || "red"}` }}
         >
           <div className="flex items-center  justify-between px-4">
             <div className="flex flex-col gap-0">
@@ -126,7 +126,7 @@ const NotificationRail = ({ layout }: { layout: LayoutDataInterface }) => {
               <Button
                 btnName={layout?.ct}
                 btnType="default"
-                onClick={() => console.log('')}
+                onClick={() => console.log("")}
               />
             )}
           </div>
@@ -145,7 +145,7 @@ const NotificationRail = ({ layout }: { layout: LayoutDataInterface }) => {
                         className="!flex items-center justify-between rounded-lg border border-[#EEE] bg-white-0 p-3 px-4"
                         key={ind}
                       >
-                        <div className="flex items-center gap-3">
+                        <div className="relative flex items-center gap-3">
                           <AppIcon
                             icon={notification?.icon}
                             className="!h-8 !w-8"
@@ -193,17 +193,17 @@ const NotificationRail = ({ layout }: { layout: LayoutDataInterface }) => {
 
                       <Link
                         href={
-                          notification?.type === 'LOAN_APPLICATION'
-                            ? '/on-boarding'
-                            : '#'
+                          notification?.type === "LOAN_APPLICATION"
+                            ? "/on-boarding"
+                            : "#"
                         }
                         className="rounded-md bg-blue-100 p-2 text-xxs text-white-0"
                         onClick={() =>
-                          notification?.type === 'LOAN_APPLICATION'
-                            ? setCookie('profileId', notification?.profileId, {
-                                path: '/',
+                          notification?.type === "LOAN_APPLICATION"
+                            ? setCookie("profileId", notification?.profileId, {
+                                path: "/",
                               })
-                            : ''
+                            : ""
                         }
                       >
                         Continue
@@ -222,7 +222,7 @@ const NotificationRail = ({ layout }: { layout: LayoutDataInterface }) => {
           )}
         </div>
       ) : (
-        ''
+        ""
       )}
     </>
   );

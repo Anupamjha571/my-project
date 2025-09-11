@@ -38,6 +38,7 @@ export interface FormFieldProps {
   regex?: string;
   regexMessage?: string;
   verified?: boolean;
+  isFieldOptional?: string;
 }
 
 export interface WithChildren {
@@ -95,8 +96,10 @@ export interface FieldsConstantFromApi {
   docCount: number;
   minCount: number;
   disabled: boolean;
-  regexMessage: string;
-  accept: string;
+  regexMessage?: string;
+  accept?: string;
+  isOptional?: string;
+  hidden?: boolean;
 }
 
 export interface OnBoardingProps {
@@ -151,6 +154,7 @@ export interface OnBoardingProps {
         businessType: string;
         businessCategory: string;
         liabilityInterestDays: number;
+        productAttribute: any;
       };
       staticPageRes: {
         promoterId: string;
@@ -299,6 +303,8 @@ export interface PanApiRes {
     nameMatched: boolean;
     dobMatched: boolean;
   };
+  errorCode: number;
+  errorMessage: string;
 }
 export interface BottomSheetData {
   acctType: string;

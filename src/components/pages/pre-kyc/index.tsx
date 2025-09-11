@@ -95,17 +95,23 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
     );
   };
 
-  const getOtpRes = (res: { payload: boolean }) =>
-    res?.payload && setModal(true);
+  const getOtpRes = (res: { payload: boolean }, isToast: boolean) => {
+    if (res?.payload) {
+      setModal(true);
+      if (isToast) toast.success('Otp send successfully');
+    }
+  };
 
-  const onSendOtp = (promoter: any) => {
+  const onSendOtp = (promoter: any, isToast: boolean) => {
     const url = attachParams(SEND_PROMOTER_OTP, {
       userProfileId:
         cookies?.profileId || cookies?.userId || cookies?.accountId,
       mobile: promoter?.mobile,
       pan: promoter?.promoterPan,
     });
-    sendOtpReq(url.href, 'POST', null, getOtpRes);
+    sendOtpReq(url.href, 'POST', null, (res: { payload: boolean }) =>
+      getOtpRes(res, isToast)
+    );
   };
 
   const getVerifyOtpRes = async (res: {
@@ -164,7 +170,7 @@ const PreKyc: React.FC<OnBoardingProps> = ({ data }) => {
     manualKycDocs
   ) => {
     if (customKyc) {
-      setAllFiles(manualKycDocs || []);
+      setAllFiles(manualKycDocs?.length ? manualKycDocs : []);
       setManualKyc(true);
       return;
     }

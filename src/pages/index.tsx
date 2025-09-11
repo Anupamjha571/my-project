@@ -1,3 +1,4 @@
+import Head from 'next/head';
 import { useRouter } from 'next/router';
 import React, { useEffect } from 'react';
 import { useCookies } from 'react-cookie';
@@ -16,7 +17,7 @@ import useWindowDimensions from '@/hooks/useWindowDimensions';
 import DesktopTemplate from '@/templates/DesktopTemplate';
 import GlobalTemplate from '@/templates/GlobalTemplate';
 import { HOME_PAGE_LAYOUT } from '@/utils/APIConstant';
-import { CookieNames } from '@/utils/constants';
+import { CookieNames, META_TITLE } from '@/utils/constants';
 import FetchApi from '@/utils/FetchApi';
 import { callFlutterHandlers } from '@/utils/helper';
 import { attachParams } from '@/utils/urlHelper';
@@ -63,57 +64,66 @@ const Home = () => {
 
   if (!isDesktopView) {
     return (
-      <GlobalTemplate
-        meta={null}
-        showHeader={true}
-        disableTab={true}
-        apiData={[]}
-        className="!m-0 !bg-white-300 !p-0"
-        headerBgColor="bg-blue-900"
-        bodyClassName="!bg-white-300 flex flex-col"
-        tColor="text-white-0"
-        isShowTabHidden={true}
-        limit={true}
-      >
-        <DynamicHomePage
-          isLoading={isLoading}
-          pageData={pageData}
-          className="h-full overflow-auto"
-        />
-      </GlobalTemplate>
+      <div>
+        <Head>
+          <title>{META_TITLE.HOME}</title>
+        </Head>
+        <GlobalTemplate
+          meta={null}
+          showHeader={true}
+          disableTab={true}
+          apiData={[]}
+          className="!m-0 !bg-white-300 !p-0"
+          headerBgColor="bg-blue-900"
+          bodyClassName="!bg-white-300 flex flex-col"
+          tColor="text-white-0"
+          isShowTabHidden={true}
+        >
+          <DynamicHomePage
+            isLoading={isLoading}
+            pageData={pageData}
+            className="h-full overflow-auto"
+          />
+        </GlobalTemplate>
+      </div>
     );
   }
 
   return (
-    <div className={`relative ${isLoading ? 'h-screen' : ''} `}>
-      {isLoading ? (
-        <div className="absolute left-2/4 top-2/4">
-          <Loader />
-        </div>
-      ) : (
-        <div className={`bg-blue-c13 ${isLoading ? 'opacity-35' : ''}`}>
-          <Header />
+    <div>
+      <Head>
+        <title>{META_TITLE.HOME}</title>
+      </Head>
+      <div className={`relative ${isLoading ? 'h-screen' : ''} `}>
+        {isLoading ? (
+          <div className="absolute left-2/4 top-2/4">
+            <Loader />
+          </div>
+        ) : (
+          <div className={`bg-blue-c13 ${isLoading ? 'opacity-35' : ''}`}>
+            <Header />
 
-          <DesktopTemplate>
-            <div className="mb-28 grid grid-cols-7">
-              <div className="col-span-5 border-r border-solid border-blue-c14  px-6 xl:pr-10">
-                <DynamicHomePage
-                  isLoading={isLoading}
-                  pageData={pageData}
-                  // className="h-full overflow-hidden"
-                />
+            <DesktopTemplate>
+              <div className="mb-28 grid grid-cols-7">
+                <div className="col-span-5 border-r border-solid border-blue-c14  px-6 xl:pr-10">
+                  <DynamicHomePage
+                    isLoading={isLoading}
+                    pageData={pageData}
+                    // className="h-full overflow-hidden"
+                  />
+                </div>
+                <div className="col-span-2 px-6 xl:pl-10">
+                  <WhatsNew />
+                  <GoToApp />
+                  <Integration />
+                  <SafeData />
+                </div>
               </div>
-              <div className="col-span-2 px-6 xl:pl-10">
-                <WhatsNew />
-                <GoToApp />
-                <Integration />
-                <SafeData />
-              </div>
-            </div>
-          </DesktopTemplate>
-          <CopyRight />
-        </div>
-      )}
+            </DesktopTemplate>
+            <CopyRight />
+          </div>
+        )}
+      </div>{' '}
     </div>
   );
 };

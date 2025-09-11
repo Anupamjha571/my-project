@@ -1,4 +1,5 @@
 import type { GetServerSidePropsContext } from 'next';
+import Head from 'next/head';
 import { useRouter } from 'next/router';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 
@@ -10,6 +11,7 @@ import SearchInput from '@/components/searchInput';
 // import Button from '@/components/button';
 import GlobalTemplate from '@/templates/GlobalTemplate';
 import { GET_ALL_COUPONS } from '@/utils/APIConstant';
+import { META_TITLE } from '@/utils/constants';
 import { capitalize, fetchWithAuth } from '@/utils/helper';
 // import { getPath } from '@/utils/urlHelper';
 
@@ -131,24 +133,27 @@ const Offers: React.FC<OffersProps> = ({ data }) => {
   );
 
   return (
-    <GlobalTemplate
-      meta={null}
-      // tColor={'#000000'}
-      pageTitle={'Offers'}
-      showHeader={true}
-      bodyClassName="!bg-white-300"
-      limit={false}
-    >
-      <div className="pb-20">
-        <SearchInput
-          placeholder={'Please search your categories & coupons.'}
-          handleOnChange={searchHandle}
-          className="rounded-[111px] !bg-white-0"
-          inputClass="!bg-white-0"
-        />
-        {renderContent}
-      </div>
-      {/* {!basicDetailsCompleted && (
+    <div>
+      <Head>
+        <title>{META_TITLE.OFFERS}</title>
+      </Head>
+      <GlobalTemplate
+        meta={null}
+        // tColor={'#000000'}
+        pageTitle={'Offers'}
+        showHeader={true}
+        bodyClassName="!bg-white-300"
+      >
+        <div className="pb-20">
+          <SearchInput
+            placeholder={'Please search your categories & coupons.'}
+            handleOnChange={searchHandle}
+            className="rounded-[111px] !bg-white-0"
+            inputClass="!bg-white-0"
+          />
+          {renderContent}
+        </div>
+        {/* {!basicDetailsCompleted && (
         <div
           className={`modal modal-bottom ${
             !basicDetailsCompleted ? 'modal-open' : '
@@ -173,7 +178,8 @@ const Offers: React.FC<OffersProps> = ({ data }) => {
           </div>
         </div>
       )} */}
-    </GlobalTemplate>
+      </GlobalTemplate>
+    </div>
   );
 };
 

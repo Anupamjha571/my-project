@@ -102,10 +102,15 @@ export const Input = ({
   regex,
   regexMessage,
   verified,
+  isFieldOptional,
+  getValues,
+  clearErrors,
 }: FormFieldProps) => {
   const value = watch(id);
   const [showVal, setShowVal] = useState('password');
   const { isDesktopView } = useWindowDimesions();
+
+  const checkboxChecked = getValues(`${id}_checkbox`);
 
   const condition =
     id?.toLowerCase()?.includes('pass') ||
@@ -120,7 +125,9 @@ export const Input = ({
       <div
         className={`relative flex w-full rounded-lg border border-solid bg-white-0 text-base leading-5 text-black-1000 outline-none ${
           errorFields ? 'border-[#FF0000]' : 'border-gray-100'
-        } ${disabled ? 'opacity-80' : ''}`}
+        } ${
+          disabled || (isFieldOptional && checkboxChecked) ? 'opacity-80' : ''
+        }`}
       >
         <div
           className={`flex h-10 w-full flex-col justify-center p-3 ${
@@ -157,7 +164,7 @@ export const Input = ({
                 : 'normal-case'
             } placeholder:normal-case`}
             type={condition ? showVal : type}
-            disabled={disabled}
+            disabled={disabled || (isFieldOptional && checkboxChecked)}
             placeholder={`${placeholder} ${form?.required ? `*` : ''}`}
             id={id}
             maxLength={max}
@@ -189,12 +196,22 @@ export const Input = ({
             }}
             {...register(id, {
               ...form,
-              validate: (val) => {
+              validate: (fieldValue: string) => {
                 if (id === 'denomination') {
                   return (
-                    Number(val) % 50 === 0 || 'Should be in the multiple of 50'
+                    Number(fieldValue) % 50 === 0 ||
+                    'Should be in the multiple of 50'
                   );
                 }
+                if (!isFieldOptional) return true;
+                if (!fieldValue && !checkboxChecked) {
+                  return 'Please either fill the field or check the box.';
+                }
+                if (fieldValue && checkboxChecked) {
+                  return 'Either fill the field OR check the box, not both.';
+                }
+
+                return true;
               },
               pattern: {
                 value: regex,
@@ -211,6 +228,27 @@ export const Input = ({
           className="absolute right-4 top-4"
         />
       ) : null}
+      {isFieldOptional ? (
+        <div className="mt-2 flex items-center gap-4">
+          <input
+            type="checkbox"
+            id={`${id}_checkbox`}
+            {...register(`${id}_checkbox`, {
+              onChange: (e) => {
+                clearErrors(id);
+              },
+            })}
+            disabled={!!value}
+          />
+          <label
+            className={`text-xs ${value ? 'text-gray-400' : 'text-black-1000'}`}
+          >
+            {isFieldOptional}
+          </label>
+        </div>
+      ) : (
+        ''
+      )}
       <div className="mt-1 text-xxs text-red-100">{errors?.[id]?.message}</div>
     </div>
   );

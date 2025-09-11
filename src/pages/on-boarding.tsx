@@ -1,4 +1,5 @@
 import type { GetServerSidePropsContext } from 'next';
+import Head from 'next/head';
 import { useRouter } from 'next/router';
 import React, {
   useCallback,
@@ -44,6 +45,7 @@ import {
   BankAccountConstants,
   CookieNames,
   KycConstantTest,
+  META_TITLE,
   OnBoardingCardBtnClass,
   OnBoardingDetailsScreenText,
 } from '@/utils/constants';
@@ -63,6 +65,13 @@ import GstDetails from './gst-details';
 import ItrDetails from './itr-details';
 import ReviewScreen from './review-screen';
 
+function formatDate(inputDate: string) {
+  const input = inputDate;
+  const [day, month, year] = input.split(/[/-]/);
+  const formatted = `${year}-${month}-${day}`;
+  return formatted;
+}
+
 const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   const router = useRouter();
   const pinCodeRef = useRef('');
@@ -80,6 +89,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   const [kycErrors, setKycErrors] = useState<string[]>(
     KycConstantTest.Required_doc
   );
+  const [gstApiRes, setGstApiRes] = useState(null);
 
   const {
     register,
@@ -91,6 +101,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
     setFocus,
     setError,
     clearErrors,
+    getValues,
   } = useForm();
   const filedValues = watch();
 
@@ -159,7 +170,9 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
       !data?.payload?.digioKycResponse &&
       !data?.payload?.staticPageRes?.length
     ) {
-      return <KycDetails data={data} />;
+      return (
+        <KycDetails data={data} allFiles={allFiles} setAllFiles={setAllFiles} />
+      );
     }
 
     if (category?.includes('promoter')) {
@@ -199,66 +212,71 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 
     if (!apiFields?.length) return;
 
-    const newArr = apiFields?.flatMap(
-      ({ label, type, fieldId, option, disabled, placeholder, ...rest }) => {
-        switch (type) {
-          case 'address':
-            return [
-              {
-                inputType: 'heading',
-                label,
-                span: 'one',
-              },
-              ...AddressConstants,
-            ];
-          case 'bank':
-            return [
-              {
-                inputType: 'heading',
-                label,
-                span: 'one',
-              },
-              ...BankAccountConstants,
-            ];
-          default:
-            return [
-              {
-                label,
-                type,
-                inputType: type,
-                id: fieldId || rest?.id,
-                placeholder,
-                form: {
-                  required:
-                    type === 'file' && rest?.value?.length
-                      ? false
-                      : rest?.mandatory && type === 'checkbox'
-                      ? 'Please check the box to continue with the submission.'
-                      : rest?.mandatory
-                      ? `${label} is required`
-                      : false,
+    const newArr = apiFields
+      ?.filter((ele) => !ele?.hidden)
+      ?.flatMap(
+        ({ label, type, fieldId, option, disabled, placeholder, ...rest }) => {
+          switch (type) {
+            case 'address':
+              return [
+                {
+                  inputType: 'heading',
+                  label,
+                  span: 'one',
                 },
-                span:
-                  type === 'radio' ||
-                  type === 'heading' ||
-                  type === 'file' ||
-                  type === 'checkbox'
-                    ? 'one'
-                    : 'two',
-                options: option,
-                disable: disabled,
-                files: rest?.value,
-                docType: rest?.docType,
-                docCount: rest?.docCount,
-                minCount: rest?.minDocCount,
-                regex: rest?.regex ? new RegExp(rest?.regex) : '',
-                regexMessage: rest?.regexMessage || '',
-                accept: rest?.accept || '',
-              },
-            ];
+                ...AddressConstants,
+              ];
+            case 'bank':
+              return [
+                {
+                  inputType: 'heading',
+                  label,
+                  span: 'one',
+                },
+                ...BankAccountConstants,
+              ];
+            default:
+              return [
+                {
+                  label,
+                  type,
+                  inputType: type,
+                  id: fieldId || rest?.id,
+                  placeholder,
+                  form: {
+                    required:
+                      type === 'checkbox'
+                        ? 'consent is required'
+                        : type === 'file' && rest?.value?.length
+                        ? false
+                        : rest?.mandatory
+                        ? `${label} is required`
+                        : false,
+                  },
+                  span:
+                    type === 'radio' ||
+                    type === 'heading' ||
+                    type === 'file' ||
+                    type === 'checkbox' ||
+                    type === 'card'
+                      ? 'one'
+                      : 'two',
+                  options: option,
+                  disable: disabled,
+                  files: type === 'file' ? rest?.value : [],
+                  docType: rest?.docType,
+                  docCount: rest?.docCount,
+                  minCount: rest?.minCount,
+                  regex: rest?.regex ? new RegExp(rest?.regex) : '',
+                  regexMessage: rest?.regexMessage || '',
+                  accept: rest?.accept || '',
+                  isFieldOptional: rest?.isOptional || '',
+                  values: type === 'card' ? rest?.value : {},
+                },
+              ];
+          }
         }
-      }
-    );
+      );
 
     const kycDocValues = apiFields
       ?.filter((ele) => {
@@ -281,30 +299,41 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 
     const values = apiFields.reduce((acc, { fieldId, value }) => {
       acc[fieldId] = value;
+
+      if (fieldId?.includes('incorporationdate') && value) {
+        const formatedDate = formatDate(value);
+        acc[fieldId] = formatedDate;
+      }
+
       return acc;
     }, {});
 
     const AddressValues = Object.entries(values || {}).filter(([key]) =>
       key.toLowerCase().includes('address')
     );
-
-    reset({
-      ...values,
-      addressLine1: AddressValues?.[0]?.[1]?.addressLine1,
-      addressLine2: AddressValues?.[0]?.[1]?.addressLine2,
-      addessLine3: AddressValues?.[0]?.[1]?.addressLine3,
-      city: AddressValues?.[0]?.[1]?.city,
-      state: AddressValues?.[0]?.[1]?.state,
-      pincode: AddressValues?.[0]?.[1]?.pincode,
-    });
+    setTimeout(
+      () =>
+        reset({
+          ...values,
+          addressLine1: AddressValues?.[0]?.[1]?.addressLine1,
+          addressLine2: AddressValues?.[0]?.[1]?.addressLine2,
+          addessLine3: AddressValues?.[0]?.[1]?.addressLine3,
+          city: AddressValues?.[0]?.[1]?.city,
+          state: AddressValues?.[0]?.[1]?.state,
+          pincode: AddressValues?.[0]?.[1]?.pincode,
+        }),
+      0
+    );
     setFields(newArr);
-  }, [data?.payload?.page?.fields]);
+  }, [data?.payload?.page?.fields, reset]);
 
   useEffect(() => {
+    if (data?.payload?.product)
+      setCookie('productType', data?.payload?.product, { path: '/' });
     if (data?.payload?.prvPageId && data?.payload?.prePageEnable)
       setCookie('prevPgId', data?.payload?.prvPageId, { path: '/' });
     else removeCookie('prevPgId', { path: '/' });
-  }, [data?.payload?.prvPageId]);
+  }, [data?.payload?.prvPageId, data?.payload?.product]);
 
   async function getPostRes(apiRes: any) {
     if (apiRes?.payload?.nextPageId) {
@@ -362,6 +391,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
         pageId: data?.payload?.pageId,
         pageCategory: data?.payload?.page?.category,
         prvPageId: data?.payload?.page?.prvPageId,
+        staticPageRes: gstApiRes,
       };
 
       // const kycFields = fields?.filter((ele) => {
@@ -466,6 +496,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
       ([key, value]) =>
         key.includes('gst') &&
         !key.includes('certificate') &&
+        !key.includes('card') &&
         String(value)?.length === 15
     );
 
@@ -492,6 +523,14 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
             }
 
             const updatedValues = { ...filedValues };
+
+            if (apiData?.errorMessage) {
+              setError(gstKey, {
+                type: 'custom',
+                message: apiData?.errorMessage,
+              });
+              return;
+            }
 
             if (apiData?.payload?.gstInStatus === 'Cancelled') {
               setError(gstKey, {
@@ -541,22 +580,24 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                     apiData?.payload?.constitution_of_business?.toLowerCase() ??
                     apiData?.payload?.businessType?.toLowerCase();
 
-                  newFields = disableField(newFields, true, k);
+                  // newFields = disableField(newFields, true, k);
                   updatedValues[k] = businessType;
                 } else if (k?.toLowerCase().includes('incorporationdate')) {
                   const input = apiData?.payload?.dateOfRegistration;
-                  const [day, month, year] = input.split(/[/-]/);
-                  const formatted = `${year}-${month}-${day}`;
+                  const formatted = formatDate(input);
                   updatedValues[k] = formatted;
                 }
               });
             }
+            setGstApiRes(apiData?.payload);
             setFields([...newFields]);
 
             reset(updatedValues);
           }
         );
       }
+    } else {
+      setGstApiRes(null);
     }
   }, [filedValues]);
 
@@ -707,6 +748,9 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
 
   return (
     <>
+      <Head>
+        <title>{META_TITLE.ON_BOARDING}</title>
+      </Head>
       {isDesktopView ? (
         <MainForDesktop
           title={headings}
@@ -747,6 +791,8 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                 allFiles={allFiles}
                 setKycErrors={setKycErrors}
                 kycErrors={kycErrors}
+                clearErrors={clearErrors}
+                getValues={getValues}
               />
             </div>
           )}
@@ -808,6 +854,8 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
                   allFiles={allFiles}
                   setKycErrors={setKycErrors}
                   kycErrors={kycErrors}
+                  clearErrors={clearErrors}
+                  getValues={getValues}
                 />
               </div>
             )}

@@ -120,6 +120,11 @@ const ActiveProductCard: React.FC<ActiveProductTypes> = ({
               return;
             }
 
+            if (data.type === 'BBPS') {
+              await router.push(`/product-details/${data.type}`);
+              return;
+            }
+
             if (data?.count === 1) {
               setCookie('profileId', data?.userProfileId, { path: '/' });
               router.push(

@@ -45,6 +45,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
   const [errorGetPincode, loading, sendGetPincodeReq] = useNewHttp();
   const [errorPanCheck, panCheckLoading, sendPanCheckReq] = useNewHttp();
   const [edit, setEdit] = useState(false);
+  const [manualError, setManualError] = useState(false);
 
   const {
     register,
@@ -56,6 +57,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
     setFocus,
     setError,
     clearErrors,
+    getValues,
   } = useForm();
   const filedValues = watch();
 
@@ -67,6 +69,17 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
     }),
     [data]
   );
+
+  useEffect(() => {
+    if (manualError) return;
+    Object.entries(filedValues || {}).forEach(([key, val]) => {
+      if (val !== undefined && val !== null && val !== '') {
+        if (errors[key]) {
+          clearErrors(key);
+        }
+      }
+    });
+  }, [filedValues, errors, clearErrors, manualError]);
 
   useEffect(() => {
     if (data?.payload?.prvPageId && data?.payload?.prePageEnable)
@@ -268,6 +281,33 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
     }
   }, [filedValues?.pincode]);
 
+  const getPermanentPincodeRes = async (data) => {
+    const apiData = await data;
+    reset(
+      {
+        ...filedValues,
+        pcity: apiData?.payload?.division,
+        pstate: apiData?.payload?.state,
+      },
+      {
+        keepErrors: true,
+        keepDirty: true,
+        keepTouched: true,
+      }
+    );
+  };
+
+  useEffect(() => {
+    if (filedValues?.pPincode?.length === 6) {
+      sendGetPincodeReq?.(
+        `${PIN_CODE}${filedValues?.pPincode}`,
+        'GET',
+        null,
+        getPermanentPincodeRes
+      );
+    }
+  }, [filedValues?.pPincode]);
+
   useEffect(() => {
     if (edit) return;
     const isPanDuplicate = directors.some(
@@ -300,24 +340,34 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
       const validate = async (apiData: PanApiRes) => {
         const message = apiData?.payload?.valid;
 
+        if (apiData?.errorCode === 429 || apiData?.errorMessage) {
+          setError('pan', {
+            type: 'custom',
+            message: apiData?.errorMessage || 'Wrong PAN number',
+          });
+        }
+
         if (message === false) {
+          setManualError(true);
           setError('pan', { type: 'custom', message: 'Wrong PAN number' });
-          setFields(DirectorDetailsConstants);
+          // setFields(DirectorDetailsConstants);
           return;
         }
         clearErrors('pan');
 
         if (apiData?.payload?.nameMatched === false) {
+          setManualError(true);
           setError('name', {
             type: 'custom',
             message: `Provided name doesn't align with PAN`,
           });
-          setFields(DirectorDetailsConstants);
+          // setFields(DirectorDetailsConstants);
           return;
         }
         clearErrors('name');
 
         if (apiData?.payload?.dobMatched === false) {
+          setManualError(true);
           setError('dob', {
             type: 'custom',
             message: `Provided dob doesn't align with PAN`,
@@ -325,7 +375,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
           return;
         }
         clearErrors('dob');
-
+        setManualError(false);
         const newFields = [...fields]?.map((ele) => {
           if (ele?.id === 'name' || ele?.id === 'pan') {
             return {
@@ -396,6 +446,14 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
 
   useEffect(() => {
     if (filedValues?.checkbox === true) {
+      // Need to remove these
+
+      clearErrors('paddressLine1');
+      clearErrors('paddressLine2');
+      clearErrors('paddressLine3');
+      clearErrors('pcity');
+      clearErrors('pstate');
+      clearErrors('pPincode');
       reset(
         {
           ...filedValues,
@@ -479,6 +537,8 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
                   setFocus={setFocus}
                   btnType={DirectorDetailsScreenText.btnType}
                   formBtn={true}
+                  clearErrors={clearErrors}
+                  getValues={getValues}
                 />
               </div>
             </div>

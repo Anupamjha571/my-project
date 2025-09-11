@@ -41,7 +41,7 @@ export const REFRESH_TOKEN_V1 = `${process.env.NEXT_PUBLIC_AUTH_V1}/oauth/token`
 
 export const PIN_CODE = `${MASTER_CONFIG_V1}/pincode/`;
 export const VALIDATE_GST = `${MASTER_CONFIG_V1}/kyc/validate/gst?gstin=`;
-export const VALIDATE_PAN = `${MASTER_CONFIG_V1}/kyc/validate/pan`;
+export const VALIDATE_PAN = `${MASTER_CONFIG_V1}/kyc/validate/pan/v3`;
 
 export const MASTER_BANK_V1 = `${MASTER_CONFIG_V1}/kyc/validate/bank`;
 export const VALIDATE_IFSC_V1 = `${MASTER_CONFIG_V1}/kyc/validate/ifsc?ifsc=`;

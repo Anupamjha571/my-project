@@ -40,6 +40,7 @@ const BankAccountDetails: React.FC<OnBoardingProps> = ({ data }) => {
     setFocus,
     setError,
     clearErrors,
+    getValues,
   } = useForm();
   const values = watch();
 
@@ -206,6 +207,8 @@ const BankAccountDetails: React.FC<OnBoardingProps> = ({ data }) => {
         successMsg={successMsg}
         handleVerification={handleVerification}
         formBtn={true}
+        clearErrors={clearErrors}
+        getValues={getValues}
       />
     </div>
   );

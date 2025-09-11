@@ -17,6 +17,8 @@ const EmailPage = () => {
     formState: { errors },
     watch,
     setFocus,
+    getValues,
+    clearErrors,
   } = useForm();
   const submitHandler = async (data: any) => router.push('/');
   return (
@@ -59,6 +61,8 @@ const EmailPage = () => {
           watch={watch}
           submitHandler={submitHandler}
           setFocus={setFocus}
+          clearErrors={clearErrors}
+          getValues={getValues}
         />
       </div>
       {/* <div className="mt-2 flex items-center justify-center gap-2">

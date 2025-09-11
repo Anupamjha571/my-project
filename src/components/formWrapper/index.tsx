@@ -12,6 +12,7 @@ import FormMultiSelect from '../formMultiSelect';
 import { Checkbox, FileInput, Input, LoginInput } from '../Input';
 import KYCFileUploader from '../kyc-file-upload';
 import MultiSelectWithSearch from '../multiSelectWithSearch';
+import PreFilledCard from '../pre-filled-card';
 import ToggleButton from '../ToggleBtn';
 
 const FormWrapper = (props) => {
@@ -49,6 +50,7 @@ const FormWrapper = (props) => {
     password,
     disableBtn,
     getValues,
+    clearErrors,
     trigger,
     control,
     wrapperCols,
@@ -252,6 +254,16 @@ const FormWrapper = (props) => {
               </div>
             );
           }
+          if (item?.inputType === 'card') {
+            return (
+              <div
+                key={index}
+                className={`mb-5 ${getColSpanValue(item?.span)}`}
+              >
+                <PreFilledCard values={item?.values} />
+              </div>
+            );
+          }
 
           if (item?.inputType === 'select') {
             const value = watch(item?.id);
@@ -404,6 +416,8 @@ const FormWrapper = (props) => {
               disable={disable}
               onPaste={onPaste}
               watch={watch}
+              getValues={getValues}
+              clearErrors={clearErrors}
             />
           );
         })}
