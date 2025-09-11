@@ -297,6 +297,8 @@ export interface PanApiRes {
     nameMatched: boolean;
     dobMatched: boolean;
   };
+  errorCode: number;
+  errorMessage: string;
 }
 export interface BottomSheetData {
   acctType: string;
