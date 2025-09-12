@@ -337,7 +337,6 @@ export async function fetchWithAuth(
 
   try {
     let response = await makeRequest();
-    console.log('response', response);
 
     if (response.status === 401) {
       // Refresh token flow

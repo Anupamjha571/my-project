@@ -30,6 +30,7 @@ import GridComp from './voucher-rails/GridComp';
 import GridPremiumCard from './voucher-rails/GridPremiumCard';
 
 export interface InnerLayoutData {
+  id: string;
   t: string;
   st: string;
   tag: string;
@@ -215,6 +216,7 @@ const DynamicLayout = ({ layoutData }: LayoutLoadingInterface) => {
       </div>
     );
   }
+  // new data
 
   return (
     <div className="flex flex-col">

@@ -41,7 +41,7 @@ const Navbar = ({ className }: { className?: string }) => {
       iconSelected: OfferIconSelected,
       icon: OffersSvg,
       name: 'Offers',
-      key: '/offers',
+      key: '/our-voucher',
     },
   ];
 

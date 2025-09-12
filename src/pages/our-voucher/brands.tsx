@@ -1,5 +1,5 @@
 import type { GetServerSidePropsContext } from 'next';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import Search from '@/components/our-voucher-components/brand-voucher-component/searchbar';
 import Voucher from '@/components/our-voucher-components/brand-voucher-component/voucher';
@@ -11,8 +11,10 @@ import { attachParams } from '@/utils/urlHelper';
 function Brands({ data }: { data: { payload: any } | null }) {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('');
+  const gridRef = useRef<HTMLDivElement>(null);
+
   return (
-    <div className=" ">
+    <div>
       <DetailsTemplate
         heading={'Brand Voucher'}
         className="mt-0 overflow-hidden px-0"
@@ -20,7 +22,7 @@ function Brands({ data }: { data: { payload: any } | null }) {
         headerBottomMargin="mb-0"
         paddingY="py-0"
       >
-        <div className=" whitespace-nowrap bg-[#EDF2FF] p-4">
+        <div className="whitespace-nowrap bg-[#EDF2FF] p-4">
           <Search
             data={data?.payload?.category}
             searchTerm={searchTerm}
@@ -29,21 +31,21 @@ function Brands({ data }: { data: { payload: any } | null }) {
             setSelectedCategory={setSelectedCategory}
           />
         </div>
-        {/* <Link href="/our-voucher/swiggy-voucher"> */}
-        <div className=" p-4">
+
+        <div className="p-4" ref={gridRef}>
           <Voucher
             data={data?.payload?.voucher}
             searchTerm={searchTerm}
             selectedCategory={selectedCategory}
           />
         </div>
-        {/* </Link>s */}
       </DetailsTemplate>
     </div>
   );
 }
 
 export default Brands;
+
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const { token } = context.req.cookies;
   const url = attachParams(GET_BRAND_VOUCHER, {
@@ -51,7 +53,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   });
 
   const categoryData = await fetchWithAuth(GET_BRAND_CATEGORY, token, context);
-
   const VoucherData = await fetchWithAuth(url.href, token, context);
 
   return {

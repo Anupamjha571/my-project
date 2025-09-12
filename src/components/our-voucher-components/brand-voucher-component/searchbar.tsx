@@ -1,18 +1,38 @@
 import Image from 'next/image';
 import { useRouter } from 'next/router';
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 
 const Search = ({
   data,
   searchTerm,
   setSearchTerm,
+  selectedCategory,
+  setSelectedCategory,
 }: {
-  data: { payload: any } | null;
+  data: any;
   searchTerm: string;
   selectedCategory: string;
   setSelectedCategory: (category: string) => void;
 }) => {
   const router = useRouter();
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const selectedCategoryRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    if (selectedCategoryRef.current && scrollContainerRef.current) {
+      const container = scrollContainerRef.current;
+      const selected = selectedCategoryRef.current;
+
+      const containerRect = container.getBoundingClientRect();
+      const selectedRect = selected.getBoundingClientRect();
+
+      const offset = selectedRect.left - containerRect.left;
+      container.scrollTo({
+        left: offset - container.clientWidth / 2 + selected.clientWidth / 2,
+        behavior: 'smooth',
+      });
+    }
+  }, []);
 
   return (
     <>
@@ -40,35 +60,46 @@ const Search = ({
         />
       </div>
 
-      <div className="mt-5 flex gap-3 overflow-x-auto whitespace-nowrap [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div
+        ref={scrollContainerRef}
+        className="mt-5 flex gap-3 overflow-x-auto whitespace-nowrap [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
         <button
-          className="rounded-full bg-white-0 px-4 text-sm hover:bg-blue-500"
-          onClick={() => window.location.reload()}
+          className="rounded-full bg-white-0 px-4 text-sm hover:bg-blue-500 hover:text-white-0"
+          onClick={() => {
+            setSelectedCategory('');
+            router.replace('/our-voucher/brands/');
+          }}
         >
           ALL
         </button>
 
-        {data?.payload?.map((item, i) => (
-          <span
-            key={i}
-            onClick={() =>
-              router.replace(
-                {
-                  pathname: '/our-voucher/brands/',
-                  query: { categoryId: item?.id },
-                },
-                { shallow: true }
-              )
-            }
-            className={`cursor-pointer rounded-full px-4 py-2 text-sm ${
-              router?.query?.categoryId === item.id
-                ? 'bg-blue-500 text-white-0'
-                : 'bg-white-0 text-black-10'
-            }`}
-          >
-            {item?.name}
-          </span>
-        ))}
+        {data?.payload?.map((item, i) => {
+          const isSelected = router?.query?.categoryId === item.id;
+          return (
+            <span
+              key={i}
+              ref={isSelected ? selectedCategoryRef : null}
+              onClick={() => {
+                setSelectedCategory(item.id);
+                router.replace(
+                  {
+                    pathname: '/our-voucher/brands/',
+                    query: { categoryId: item?.id },
+                  },
+                  { shallow: true }
+                );
+              }}
+              className={`cursor-pointer rounded-full px-4 py-2 text-sm ${
+                isSelected
+                  ? 'bg-blue-500 text-white-0'
+                  : 'bg-white-0 text-black-10'
+              }`}
+            >
+              {item?.name}
+            </span>
+          );
+        })}
       </div>
     </>
   );

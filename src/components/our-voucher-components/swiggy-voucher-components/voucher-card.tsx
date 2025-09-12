@@ -28,7 +28,7 @@ const Card = ({ cardName, data, selectedAmount, quantity }) => {
               alt="brand image"
               width={20}
               height={20}
-              className=" size-9 rounded-full object-cover"
+              className=" size-8 rounded-full object-cover"
             />
           )}
 

@@ -1,11 +1,13 @@
 import type { GetServerSidePropsContext } from 'next';
 import { useRouter } from 'next/router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 
+import Popup from '@/components/our-voucher-components/brand-voucher-component/popup';
 import Payment from '@/components/our-voucher-components/swiggy-voucher-components/paymentcard';
 import Quantity from '@/components/our-voucher-components/swiggy-voucher-components/quantitycard';
 import Term from '@/components/our-voucher-components/swiggy-voucher-components/term';
+import ViewCoupon from '@/components/our-voucher-components/swiggy-voucher-components/viewcoupon';
 import Card from '@/components/our-voucher-components/swiggy-voucher-components/voucher-card';
 import useEasebuzzLoadScript from '@/hooks/useLoadScript';
 import useNewHttp from '@/hooks/useNewHttp';
@@ -20,6 +22,7 @@ import { fetchWithAuth } from '@/utils/helper';
 
 function Voucher({ data, categoryData, flashData }) {
   const router = useRouter();
+  const [showPopup, setShowPopup] = useState(true);
   const [loader, setLoader] = useState(false);
   const [purchasedAmount, setPurchasedAmount] = useState();
   const [errorGetProducts, loaderGetProducts, sendGetProducts] = useNewHttp();
@@ -27,17 +30,34 @@ function Voucher({ data, categoryData, flashData }) {
   const [selectedAmount, setSelectedAmount] = useState(
     data?.payload?.multiCoupon[0].price || 0
   );
-  const discountToCustomer =
-    categoryData?.payload?.[0]?.discountToCustomer || 0;
 
   const [quantity, setQuantity] = useState(1);
+  const [appliedCoupon, setAppliedCoupon] = useState(
+    categoryData?.payload?.[1] || categoryData?.payload?.[0]
+  );
+  const [selectedCoupon, setSelectedCoupon] = useState(
+    categoryData?.payload?.[0] || null
+  );
+  const offersList = categoryData?.payload || [];
+
+  const discountToCustomer = appliedCoupon?.discountToCustomer || 0;
   const totalAmount = selectedAmount * quantity;
   const discountAmount = Math.round((totalAmount * discountToCustomer) / 100);
   const totalPayable = totalAmount - discountAmount;
 
+  // Payment page
+
   useEasebuzzLoadScript(process.env.NEXT_PUBLIC_EASEBUZZ_PG_SCRIPT);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowPopup(true);
+    }, 500);
+    return () => clearTimeout(timer);
+  }, []);
+
   const handlePayment = () => {
-    const key = data?.payload?.key;
+    const key = categoryData?.payload?.id;
     const env = process.env.NEXT_PUBLIC_EASEBUZZ_ENV;
 
     if (!key || !env) {
@@ -100,91 +120,110 @@ function Voucher({ data, categoryData, flashData }) {
 
   return (
     <>
-      <div>
-        <DetailsTemplate
-          heading={`${router?.query?.name} Voucher`}
-          className="mt-0  px-0"
-          paddingX="px-0"
-          headerBottomMargin="mb-0"
-          paddingY="py-0"
+      {showPopup && (
+        <Popup
+          onClose={() => setShowPopup(false)}
+          appliedCoupon={appliedCoupon}
         >
-          <div className="size-full bg-[#F7F7F7] p-5">
-            <div className="items-center">
-              <Card
-                cardName={router?.query?.name}
-                data={data?.payload}
-                purchasedAmount={purchasedAmount}
-                selectedAmount={selectedAmount * quantity}
-                quantity={quantity}
-              />
-            </div>
-            <div className="mt-4 text-center">
-              <p className="text-[14px] text-green-600">
-                {discountToCustomer}% OFF
-              </p>
-              <div className="flex items-center justify-center gap-2 text-[20px]">
-                <span className="font-semibold">₹{totalPayable} </span>
-                <span className="text-[16px] text-gray-0">
-                  <del> {selectedAmount * quantity}</del>
-                </span>
-              </div>
-              <p className="text-[14px] text-green-600">
-                You saved ₹ {discountAmount}
-              </p>
-              <Quantity
-                setPurchasedAmount={setPurchasedAmount}
-                data={data?.payload}
-                selectedAmount={selectedAmount}
-                setSelectedAmount={setSelectedAmount}
-                quantity={quantity}
-                setQuantity={setQuantity}
-              />
-            </div>
+          <p className="mt-2 text-lg">
+            Saved ₹{discountAmount} with this coupon
+          </p>
+        </Popup>
+      )}
 
-            {data?.payload?.redeem &&
-              Object.keys(data?.payload?.redeem).length > 0 && (
-                <div className="mt-3 items-center">
-                  <Term
-                    heading="How to Redeem"
-                    data={
-                      data?.payload?.redeem?.onlineRedeemingStep
-                        ? data?.payload.redeem?.onlineRedeemingStep
-                        : data?.payload.redeem?.offlineRedeemingStep
-                        ? data?.payload.redeem?.offlineRedeemingStep
-                        : data?.payload?.redeem
-                    }
-                  />
-                </div>
-              )}
-            <div className="mt-3.5">
-              <Term
-                heading="Terms & conditions"
-                data={data?.payload?.termCondition}
-              />
+      <DetailsTemplate
+        heading={`${router?.query?.name} Voucher`}
+        className="mt-0 px-0"
+        paddingX="px-0"
+        headerBottomMargin="mb-0"
+        paddingY="py-0"
+      >
+        <div className="size-full bg-[#F7F7F7] p-5">
+          <Card
+            cardName={router?.query?.name}
+            data={data?.payload}
+            purchasedAmount={purchasedAmount}
+            selectedAmount={selectedAmount * quantity}
+            quantity={quantity}
+          />
+
+          <div className="mt-4 text-center">
+            <p className="text-[14px] text-green-600">
+              {discountToCustomer}% OFF
+            </p>
+            <div className="flex items-center justify-center gap-2 text-[20px]">
+              <span className="font-semibold">₹{totalPayable}</span>
+              <span className="text-[16px] text-gray-0">
+                <del>{selectedAmount * quantity}</del>
+              </span>
             </div>
-            <div className="mb-12 mt-3.5">
-              <Payment
-                heading="Payment summary"
-                data={data?.payload}
-                purchasedAmount={purchasedAmount}
-                selectedAmount={selectedAmount * quantity}
-                quantity={quantity}
-                totalPayable={totalPayable}
-                discountAmount={discountAmount}
-                discount={categoryData?.payload?.[0]?.discountToCustomer}
-                totalAmount={totalAmount}
-              />
-            </div>
-            <button
-              className="w-full rounded-full bg-[#244CA1] px-6 py-3 font-semibold text-white-0 shadow-lg"
-              onClick={handlePayment}
-              disabled={loader}
-            >
-              {loader ? 'Processing...' : `Proceed to Pay ₹${totalPayable}`}
-            </button>
+            <p className="text-[14px] text-green-600">
+              You saved ₹{discountAmount}
+            </p>
+
+            <Quantity
+              setPurchasedAmount={setPurchasedAmount}
+              data={data?.payload}
+              selectedAmount={selectedAmount}
+              setSelectedAmount={setSelectedAmount}
+              quantity={quantity}
+              setQuantity={setQuantity}
+            />
           </div>
-        </DetailsTemplate>
-      </div>
+
+          {data?.payload?.redeem &&
+            Object.keys(data?.payload?.redeem).length > 0 && (
+              <div className="mt-3 items-center">
+                <Term
+                  heading="How to Redeem"
+                  data={
+                    data?.payload?.redeem?.onlineRedeemingStep ||
+                    data?.payload?.redeem?.offlineRedeemingStep ||
+                    data?.payload?.redeem
+                  }
+                />
+              </div>
+            )}
+
+          <ViewCoupon
+            offersList={offersList}
+            selectedCoupon={selectedCoupon}
+            setSelectedCoupon={setSelectedCoupon}
+            appliedCoupon={appliedCoupon}
+            setAppliedCoupon={setAppliedCoupon}
+            pageData={data}
+          />
+
+          <div className="mt-3.5">
+            <Payment
+              heading="Payment summary"
+              data={data?.payload}
+              purchasedAmount={purchasedAmount}
+              selectedAmount={selectedAmount * quantity}
+              quantity={quantity}
+              totalPayable={totalPayable}
+              discountAmount={discountAmount}
+              discount={discountToCustomer}
+              totalAmount={totalAmount}
+            />
+          </div>
+
+          <div className="mb-12 mt-3.5">
+            <Term
+              heading="Terms & conditions"
+              data={data?.payload?.termCondition}
+            />
+          </div>
+
+          <button
+            className="fixed inset-x-0 bottom-0 w-full rounded-full bg-[#244CA1] px-4 py-3 font-semibold text-white-0 shadow-lg"
+            onClick={handlePayment}
+            disabled={loader}
+          >
+            {loader ? 'Processing...' : `Proceed to Pay ₹${totalPayable}`}
+          </button>
+        </div>
+      </DetailsTemplate>
     </>
   );
 }
@@ -192,7 +231,7 @@ function Voucher({ data, categoryData, flashData }) {
 export default Voucher;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
-  const couponId = context.query.id || '';
+  const couponId = context.query.id as string;
   const tokenCookie = context.req.cookies.token;
 
   const firstApiResponse = await fetchWithAuth(
@@ -211,14 +250,14 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     context
   );
 
-  // const code = secondApiResponse?.props?.data?.payload?.code;
   const arr = secondApiResponse?.props?.data?.payload?.map(
     (ele) => ele?.discountToCustomer
   );
-  const max = Math.max(arr);
+  const max = Math.max(...arr);
   const code = secondApiResponse?.props?.data?.payload?.find(
     (ele) => ele?.discountToCustomer === max
   )?.code;
+
   const thirdApiResponse = await fetchWithAuth(
     `${GET_FLASH_OFF}?code=${encodeURIComponent(
       code

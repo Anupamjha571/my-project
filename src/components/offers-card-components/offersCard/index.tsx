@@ -16,7 +16,7 @@ interface OffersCardProps {
 const OffersCard: React.FC<OffersCardProps> = ({ item }) => {
   return (
     <Link
-      href={`/offers/${item?.id}`}
+      href={'our-voucher'}
       className="col-span-1 flex h-full flex-col overflow-hidden rounded-xl border border-solid border-[E8E8E8] bg-white-0 text-black-10"
     >
       <div className="!h-24 w-full">

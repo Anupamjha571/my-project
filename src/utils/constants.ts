@@ -432,7 +432,7 @@ export const StepperData = [
   },
   {
     pageName: 'Offers',
-    route: '/offers',
+    route: '/our-voucher',
     headings: DirectorDetailsScreenText,
   },
   {
