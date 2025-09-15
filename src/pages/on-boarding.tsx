@@ -575,7 +575,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
             }
             setGstApiRes(apiData?.payload);
             setFields([...newFields]);
-
+            toast.success('GST verified successfully ✅');
             reset(updatedValues);
           }
         );
@@ -727,8 +727,6 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
   if (data?.payload?.page?.category === 'Success') {
     return <SuccessCard data={data} />;
   }
-
-  console.log({ allFiles }, 'ONBOARDING');
 
   return (
     <>
