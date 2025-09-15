@@ -19,6 +19,7 @@ import {
   DirectorDetailsConstants,
   DirectorDetailsScreenText,
   OnBoardingCardBtnClass,
+  VerificationText,
 } from '@/utils/constants';
 import { formatToDDMMYYYY } from '@/utils/helper';
 import type { OnBoardingProps, PanApiRes } from '@/utils/interfaceConstants';
@@ -385,6 +386,7 @@ const DirectorDetails: React.FC<OnBoardingProps> = ({ data }) => {
           return { ...ele };
         });
         setFields([...newFields]);
+        toast.success(`PAN ${VerificationText}`);
       };
 
       const dateLength = filedValues?.dob?.match(/\d+/g);

@@ -48,6 +48,7 @@ import {
   META_TITLE,
   OnBoardingCardBtnClass,
   OnBoardingDetailsScreenText,
+  VerificationText,
 } from '@/utils/constants';
 import {
   callFlutterHandlers,
@@ -575,7 +576,7 @@ const Onboarding: React.FC<OnBoardingProps> = ({ data }) => {
             }
             setGstApiRes(apiData?.payload);
             setFields([...newFields]);
-            toast.success('GST verified successfully ✅');
+            toast.success(`GST ${VerificationText}`);
             reset(updatedValues);
           }
         );

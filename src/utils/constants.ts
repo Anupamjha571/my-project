@@ -1481,3 +1481,5 @@ export const META_TITLE = {
   OFFER_DETAILS: 'Kredmint - Offer Details',
   COUPON_DETAILS: 'Kredmint - Coupon Details',
 };
+
+export const VerificationText = 'verified successfully ✅';
