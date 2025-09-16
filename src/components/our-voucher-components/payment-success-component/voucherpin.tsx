@@ -1,6 +1,6 @@
 import React from 'react';
 
-const Voucher = ({ status }: { status: any }) => {
+const Voucher = ({ status, totalPrice, quantity }: { status: any }) => {
   const handleCopy = () => {
     navigator.clipboard.writeText(status.productCode);
   };

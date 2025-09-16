@@ -58,7 +58,7 @@ function Voucherexpire({ status }: { status: { payload: any } | null }) {
         )}
 
         <div className="fixed inset-x-0 bottom-0  flex w-full justify-center ">
-          <Link href="/our-voucher/history">
+          <Link href="/our-voucher">
             <div className="rounded-full bg-white-0 pb-3 ">
               <div className="rounded-full bg-[#244CA1] px-[135px] py-3 font-semibold text-white-0 shadow-lg  ">
                 Go to home
@@ -85,7 +85,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const vouchers = cardData?.props?.data?.payload || [];
 
   const selectedVoucher =
-    vouchers.find((voucher: any) => voucher.id === voucherId) || null;
+    vouchers.find((voucher: any) => voucher?.couponId === voucherId) || null;
 
   return {
     props: {

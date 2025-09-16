@@ -1,6 +1,8 @@
+import { max } from 'moment';
 import type { GetServerSidePropsContext } from 'next';
 import { useRouter } from 'next/router';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCookies } from 'react-cookie';
 import toast from 'react-hot-toast';
 
 import Popup from '@/components/our-voucher-components/brand-voucher-component/popup';
@@ -9,10 +11,10 @@ import Quantity from '@/components/our-voucher-components/swiggy-voucher-compone
 import Term from '@/components/our-voucher-components/swiggy-voucher-components/term';
 import ViewCoupon from '@/components/our-voucher-components/swiggy-voucher-components/viewcoupon';
 import Card from '@/components/our-voucher-components/swiggy-voucher-components/voucher-card';
-import useEasebuzzLoadScript from '@/hooks/useLoadScript';
 import useNewHttp from '@/hooks/useNewHttp';
 import DetailsTemplate from '@/templates/DetailsTemplate';
 import {
+  BUY_COUPON,
   EASE_BUZZ_PG,
   GET_COUPON_BY_ID,
   GET_DISCOUNT_VOUCHER,
@@ -22,13 +24,13 @@ import { fetchWithAuth } from '@/utils/helper';
 
 function Voucher({ data, categoryData, flashData }) {
   const router = useRouter();
+  const [cookies] = useCookies(['userId', 'accountId', 'source']);
   const [showPopup, setShowPopup] = useState(true);
   const [loader, setLoader] = useState(false);
   const [purchasedAmount, setPurchasedAmount] = useState();
-  const [errorGetProducts, loaderGetProducts, sendGetProducts] = useNewHttp();
 
   const [selectedAmount, setSelectedAmount] = useState(
-    data?.payload?.multiCoupon[0].price || 0
+    data?.payload?.multiCoupon?.[0]?.price || 0
   );
 
   const [quantity, setQuantity] = useState(1);
@@ -38,85 +40,169 @@ function Voucher({ data, categoryData, flashData }) {
   const [selectedCoupon, setSelectedCoupon] = useState(
     categoryData?.payload?.[0] || null
   );
-  const offersList = categoryData?.payload || [];
 
+  const offersList = categoryData?.payload || [];
   const discountToCustomer = appliedCoupon?.discountToCustomer || 0;
+
   const totalAmount = selectedAmount * quantity;
   const discountAmount = Math.round((totalAmount * discountToCustomer) / 100);
   const totalPayable = totalAmount - discountAmount;
 
-  // Payment page
+  const [errorBuyCouponReq, , sendBuyCouponReq] = useNewHttp();
+  const [errorPgCouponReq, , sendPgCouponReq] = useNewHttp();
+  const [errorCouponPatch, , sendCouponPatch] = useNewHttp();
 
-  useEasebuzzLoadScript(process.env.NEXT_PUBLIC_EASEBUZZ_PG_SCRIPT);
+  const previousAmount = useRef(selectedAmount);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
+    if (previousAmount.current !== selectedAmount) {
       setShowPopup(true);
-    }, 500);
-    return () => clearTimeout(timer);
+    }
+    previousAmount.current = selectedAmount;
+  }, [selectedAmount]);
+
+  //  Easebuzz SDK
+  useEffect(() => {
+    const scriptId = 'easebuzz-sdk';
+    if (!document.getElementById(scriptId)) {
+      const script = document.createElement('script');
+      script.id = scriptId;
+      script.src = process.env.NEXT_PUBLIC_EASEBUZZ_PG_SCRIPT!;
+      script.async = true;
+      document.body.appendChild(script);
+    }
   }, []);
 
-  const handlePayment = () => {
-    const key = categoryData?.payload?.id;
-    const env = process.env.NEXT_PUBLIC_EASEBUZZ_ENV;
-
-    if (!key || !env) {
-      toast.error('Payment configuration missing.');
-      return;
-    }
-
-    if (
-      typeof window === 'undefined' ||
-      typeof window.EasebuzzCheckout !== 'function'
-    ) {
-      toast.error('Payment gateway is not ready. Please try again later.');
-      return;
-    }
+  const onBuyNowHandler = useCallback(async () => {
+    if (!selectedAmount || loader) return;
 
     setLoader(true);
+    const finalAmount = Number(totalPayable.toFixed(0));
+    const now = Date.now();
+    const {
+      expirationDate: expiryDate,
+      productCode,
+      id: myCouponId,
+      brandLogo,
+      brandId,
+      multiCoupon,
+    } = data?.payload || {};
 
-    const easebuzzCheckout = new window.EasebuzzCheckout(key, env);
+    const couponMatch = multiCoupon?.find(
+      (ele) => ele?.price === selectedAmount
+    );
+    const couponId = couponMatch?.couponId;
 
-    const newBody = {
-      userId: data?.payload?.userId,
-      myCouponId: data?.payload?.id,
-      transactionId: flashData?.payload?.transactionRefId,
+    const userId = cookies?.userId || cookies?.accountId;
+
+    const body = {
+      couponId,
+      purchaseDate: now,
+      expiryDate,
+      quantity,
+      price: selectedAmount,
+      totalPrice: finalAmount,
+      userId,
+      productCode,
+      brandLogo,
+      brandId,
+      promocode: appliedCoupon?.code || null,
     };
 
-    const options = {
-      access_key: flashData?.payload?.pgSessionId,
-      onResponse: (response) => {
-        if (!response) {
-          toast.error('No response from payment gateway.');
-          setLoader(false);
-          return;
-        }
+    let pgBody;
 
-        const getPatchRes = async (patchData) => {
-          if (patchData?.payload === null) {
-            toast.success('Coupon bought successfully.');
-            router.push(
-              `/offer-success?quantity=${quantity}&price=${selectedAmount}&totalPrice=${totalPayable}`
-            );
-          } else {
-            toast.error('Coupon buy failed. Please try again.');
-          }
-          setLoader(false);
+    const getRes = (resData) => {
+      if (resData?.payload) {
+        pgBody = {
+          userId,
+          paymentType: 'COUPON_PAYMENT',
+          amount: finalAmount,
+          partnerId: '1000',
+          sdl: `${process.env.NEXT_PUBLIC_MERCHANT}/offer-success?quantity=${quantity}&price=${selectedAmount}&totalPrice=${finalAmount}`,
+          fdl: 'https://www.google.com/',
+          pgEnable: true,
+          myCouponId: resData?.payload?.id,
+          couponId: resData?.payload?.couponId,
         };
-
-        if (response?.status === 'success') {
-          sendGetProducts(EASE_BUZZ_PG, 'PATCH', newBody, getPatchRes);
-        } else {
-          toast.error('Payment process incomplete. Please try again.');
-          setLoader(false);
-          router.push(`/offers/${router.query?.offer}`);
-        }
-      },
-      theme: '#24091',
+      }
     };
 
-    easebuzzCheckout.initiatePayment(options);
-  };
+    await sendBuyCouponReq(BUY_COUPON, 'POST', body, getRes);
+
+    if (!pgBody) {
+      setLoader(false);
+      return;
+    }
+
+    const getRes2 = async (res2) => {
+      const pgPayload = res2?.payload;
+      if (!pgPayload) {
+        setLoader(false);
+        return;
+      }
+
+      const transactionId = pgPayload?.transactionRefId;
+      const myCouponId = pgPayload?.myCouponId || data?.payload?.id;
+
+      const patchBody = {
+        userId,
+        myCouponId,
+        transactionId,
+      };
+
+      const onPatchRes = (patchData) => {
+        setLoader(false);
+        if (patchData?.payload === null) {
+          toast.success('Coupon bought successfully.');
+          router.push(
+            `/payment-success?quantity=${quantity}&price=${selectedAmount}&totalPrice=${finalAmount}`
+          );
+        } else {
+          toast.error('Coupon buy failed. Please try again.');
+        }
+      };
+
+      if (typeof window.EasebuzzCheckout === 'undefined') {
+        toast.error('Payment script not loaded. Please try again.');
+        setLoader(false);
+        return;
+      }
+
+      const easebuzzCheckout = new window.EasebuzzCheckout(
+        pgPayload.key,
+        process.env.NEXT_PUBLIC_EASEBUZZ_ENV
+      );
+
+      easebuzzCheckout.initiatePayment({
+        access_key: pgPayload.pgSessionId,
+        onResponse: async (response) => {
+          if (response?.status === 'success') {
+            const patchBody = {
+              userId,
+              myCouponId: pgPayload?.myCouponId || data?.payload?.id,
+              transactionId: response?.txnid || pgPayload?.transactionRefId,
+            };
+
+            const onPatchRes = (patchData) => {
+              setLoader(false);
+
+              router.push(
+                `payment-success?id=${couponId}&quantity=${quantity}&price=${selectedAmount}&totalPrice=${finalAmount}`
+              );
+            };
+
+            sendCouponPatch(EASE_BUZZ_PG, 'PATCH', patchBody, onPatchRes);
+          } else {
+            setLoader(false);
+          }
+        },
+
+        theme: '#24091',
+      });
+    };
+
+    await sendPgCouponReq(EASE_BUZZ_PG, 'POST', pgBody, getRes2);
+  }, [selectedAmount, quantity, appliedCoupon, data, totalPayable, cookies]);
 
   return (
     <>
@@ -154,7 +240,7 @@ function Voucher({ data, categoryData, flashData }) {
             <div className="flex items-center justify-center gap-2 text-[20px]">
               <span className="font-semibold">₹{totalPayable}</span>
               <span className="text-[16px] text-gray-0">
-                <del>{selectedAmount * quantity}</del>
+                <del>₹{selectedAmount * quantity}</del>
               </span>
             </div>
             <p className="text-[14px] text-green-600">
@@ -216,8 +302,8 @@ function Voucher({ data, categoryData, flashData }) {
           </div>
 
           <button
-            className="fixed inset-x-0 bottom-0 w-full rounded-full bg-[#244CA1] px-4 py-3 font-semibold text-white-0 shadow-lg"
-            onClick={handlePayment}
+            onClick={onBuyNowHandler}
+            className="fixed inset-x-5 bottom-0 w-[350px] rounded-full bg-[#244CA1] px-1 py-3 font-semibold text-white-0 shadow-lg"
             disabled={loader}
           >
             {loader ? 'Processing...' : `Proceed to Pay ₹${totalPayable}`}
@@ -253,7 +339,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const arr = secondApiResponse?.props?.data?.payload?.map(
     (ele) => ele?.discountToCustomer
   );
-  const max = Math.max(...arr);
+
   const code = secondApiResponse?.props?.data?.payload?.find(
     (ele) => ele?.discountToCustomer === max
   )?.code;

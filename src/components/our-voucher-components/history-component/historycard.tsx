@@ -18,7 +18,7 @@ const Card = ({
       {filteredVouchers.map((voucher, index) => (
         <Link
           key={voucher.id || index}
-          href={`/our-voucher/voucher-status?id=${voucher.id}`}
+          href={`/our-voucher/voucher-status?id=${voucher.couponId}`}
         >
           <div className="mt-6 flex size-full h-full">
             <div className="flex min-h-full w-12 flex-col justify-center gap-3 rounded-l-2xl bg-blue-100">

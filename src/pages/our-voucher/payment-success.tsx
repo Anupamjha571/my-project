@@ -8,18 +8,11 @@ import DetailsTemplate from '@/templates/DetailsTemplate';
 import { GET_COUPON_BY_ID } from '@/utils/APIConstant';
 import { fetchWithAuth } from '@/utils/helper';
 
-function PaymentPage({ status }) {
+function PaymentPage({ status, quantity, price, totalPrice }) {
   const voucher = status?.payload?.data;
-  const isActive = voucher?.payload?.status === 'Active';
 
   return (
-    <div
-      className={
-        isActive
-          ? 'bg-gradient-to-t from-[#0E8012] to-[#0CA110]'
-          : 'bg-gradient-to-t from-[#B00020] to-[#D32F2F]'
-      }
-    >
+    <div className={'bg-gradient-to-t from-[#0E8012] to-[#0CA110]'}>
       <DetailsTemplate
         heading={'Payment'}
         className="mt-0 px-0"
@@ -27,10 +20,9 @@ function PaymentPage({ status }) {
         headerBottomMargin="mb-0"
         paddingY="py-0"
         customHeaderStyle={'bg-[#0CA110] text-white-0'}
-        arrowClass={'invert'}
       >
         <div className="p-5">
-          <Successheading status={voucher?.payload} />
+          <Successheading status={voucher?.payload} totalPrice={totalPrice} />
         </div>
 
         <div className="size-full overflow-hidden rounded-t-2xl bg-white-0 shadow-lg">
@@ -39,7 +31,7 @@ function PaymentPage({ status }) {
           </div> */}
 
           <div className="p-5">
-            <Voucherpin status={voucher?.payload} />
+            <Voucherpin status={voucher?.payload} totalPrice={totalPrice} />
           </div>
 
           {voucher?.payload?.redeem &&
@@ -66,7 +58,7 @@ function PaymentPage({ status }) {
           </div>
 
           <div className="fixed bottom-0 flex w-full justify-center">
-            <Link href="/our-voucher/history">
+            <Link href="/our-voucher">
               <div className="rounded-sm bg-white-0 pb-3">
                 <div className="shadow-l rounded-full bg-[#244CA1] px-[130px] py-3 font-semibold text-white-0">
                   Go to home
@@ -83,9 +75,10 @@ function PaymentPage({ status }) {
 export default PaymentPage;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
-  const couponId = context.query.id;
+  const { id: couponId, quantity, price, totalPrice } = context.query;
   const tokenCookie = context.req.cookies.token;
 
+  // Fetch the coupon data
   const cardData = await fetchWithAuth(
     `${GET_COUPON_BY_ID}/single/brandId?id=${couponId}`,
     tokenCookie,
@@ -99,6 +92,10 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           data: cardData?.props?.data || null,
         },
       },
+      // Pass these values as numbers (with fallbacks)
+      quantity: Number(quantity) || 1,
+      price: Number(price) || 0,
+      totalPrice: Number(totalPrice) || 0,
     },
   };
 }
