@@ -1,4 +1,3 @@
-import { max } from 'moment';
 import type { GetServerSidePropsContext } from 'next';
 import { useRouter } from 'next/router';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -194,6 +193,9 @@ function Voucher({ data, categoryData, flashData }) {
             sendCouponPatch(EASE_BUZZ_PG, 'PATCH', patchBody, onPatchRes);
           } else {
             setLoader(false);
+            router.push(
+              `payment-success?id=${couponId}&quantity=${quantity}&price=${selectedAmount}&totalPrice=${finalAmount}`
+            );
           }
         },
 
@@ -340,6 +342,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     (ele) => ele?.discountToCustomer
   );
 
+  const max = Math.max(...arr);
   const code = secondApiResponse?.props?.data?.payload?.find(
     (ele) => ele?.discountToCustomer === max
   )?.code;
