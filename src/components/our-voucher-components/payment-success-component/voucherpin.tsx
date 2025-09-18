@@ -7,7 +7,7 @@ const Voucher = ({ status, totalPrice, quantity }: { status: any }) => {
 
   return (
     <div className="mt-0">
-      <h3 className="text-[16px] font-bold">Voucher code and pin</h3>
+      <h3 className="text-[16px] font-bold">Voucher code and value</h3>
 
       <div className="mt-4 rounded-[11px] border border-[#FAFAFA] bg-white-0 shadow-[0_1px_4px_0_rgba(142,142,142,0.25)]">
         <div className="mt-1 flex gap-3  p-2 text-black-1000">

@@ -42,10 +42,11 @@ function PaymentPage({
         </div>
 
         <div className="size-full overflow-hidden rounded-t-2xl bg-white-0 shadow-lg">
-          <div className="p-5">
-            <Voucherpin status={voucher} totalPrice={totalPrice} />
-          </div>
-
+          {isActive && (
+            <div className="p-5">
+              <Voucherpin status={voucher} totalPrice={totalPrice} />
+            </div>
+          )}
           {voucher?.redeem && Object.keys(voucher.redeem).length > 0 && (
             <div className="items-center p-5">
               <Term
@@ -58,14 +59,12 @@ function PaymentPage({
               />
             </div>
           )}
-
           <div className="mb-16 p-5">
             <Term
               heading="Terms & conditions"
               data={voucher?.termCondition || []}
             />
           </div>
-
           <div className="fixed bottom-0 flex w-full justify-center">
             <Link href="/our-voucher">
               <div className="rounded-sm bg-white-0 pb-3">

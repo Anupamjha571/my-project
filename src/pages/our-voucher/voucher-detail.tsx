@@ -117,7 +117,7 @@ function Voucher({ data, categoryData, flashData }) {
           paymentType: 'COUPON_PAYMENT',
           amount: finalAmount,
           partnerId: '1000',
-          sdl: `${process.env.NEXT_PUBLIC_MERCHANT}/offer-success?quantity=${quantity}&price=${selectedAmount}&totalPrice=${finalAmount}`,
+          sdl: `${process.env.NEXT_PUBLIC_MERCHANT}/payment-success?id=${couponId}&quantity=${quantity}&price=${selectedAmount}&totalPrice=${finalAmount}`,
           fdl: 'https://www.google.com/',
           pgEnable: true,
           myCouponId: resData?.payload?.id,
@@ -175,7 +175,10 @@ function Voucher({ data, categoryData, flashData }) {
       easebuzzCheckout.initiatePayment({
         access_key: pgPayload.pgSessionId,
         onResponse: async (response) => {
-          if (response?.status === 'success') {
+          if (
+            response?.status === 'success' ||
+            response?.status === 'failure'
+          ) {
             const patchBody = {
               userId,
               myCouponId: pgPayload?.myCouponId || data?.payload?.id,
@@ -189,13 +192,9 @@ function Voucher({ data, categoryData, flashData }) {
                 `payment-success?id=${couponId}&quantity=${quantity}&price=${selectedAmount}&totalPrice=${finalAmount}`
               );
             };
-
             sendCouponPatch(EASE_BUZZ_PG, 'PATCH', patchBody, onPatchRes);
           } else {
             setLoader(false);
-            router.push(
-              `payment-success?id=${couponId}&quantity=${quantity}&price=${selectedAmount}&totalPrice=${finalAmount}`
-            );
           }
         },
 
