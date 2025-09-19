@@ -1,6 +1,21 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
+function getStatus(code: string) {
+  let color = '';
+
+  switch (code) {
+    case 'COMPLETED':
+      color = 'bg-green-10';
+      break;
+    case 'FAILED':
+      color = 'bg-red-100';
+      break;
+    default:
+      color = 'bg-yellow-500';
+  }
+  return color;
+}
 const Card = ({
   status,
   selectedStatus,
@@ -18,7 +33,7 @@ const Card = ({
       {filteredVouchers.map((voucher, index) => (
         <Link
           key={voucher.id || index}
-          href={`/our-voucher/voucher-status?id=${voucher.couponId}`}
+          href={`/our-voucher/voucher-status?id=${voucher.id}`}
         >
           <div className="mt-6 flex size-full h-full">
             <div className="flex min-h-full w-12 flex-col justify-center gap-3 rounded-l-2xl bg-blue-100">
@@ -39,14 +54,14 @@ const Card = ({
               <div className="flex justify-between p-3">
                 <div className=" flex gap-2">
                   <Image
-                    src={voucher?.brandLogo}
+                    src={voucher?.brandLogo || '/placeholder.svg'}
                     width={40}
                     height={40}
-                    alt={`${voucher.image?.fileName || 'Voucher'} logo`}
+                    alt={`${voucher?.image?.fileName || 'Voucher'} logo`}
                     className="size-12 "
                   />
                   <h6 className="mt-1.5 align-middle text-[14px] text-black-100">
-                    {voucher.image?.fileName || ''}
+                    {voucher.image?.fileName || voucher?.productCode}
                   </h6>
                 </div>
                 <div>
@@ -69,13 +84,9 @@ const Card = ({
                 <span className="text-[12px] text-[#3B3E43]">
                   <h6 className="text-center">Status</h6>
                   <div
-                    className={`rounded-full px-2 py-1 text-xs text-white-0 ${
-                      voucher.status === 'COMPLETED'
-                        ? 'bg-green-10'
-                        : voucher.status === 'FAILED'
-                        ? 'bg-red-100'
-                        : 'bg-yellow-500'
-                    }`}
+                    className={`rounded-full px-2 py-1 text-xs text-white-0 ${getStatus(
+                      voucher?.status
+                    )}`}
                   >
                     {voucher.status}
                   </div>

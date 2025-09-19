@@ -25,7 +25,9 @@ function Voucherexpire({ status }: { status: { payload: any } | null }) {
       <div className="h-full bg-[#F7F7F7] p-5">
         <div className="p-8">
           <Image
-            src={voucher?.brandLogo || voucher?.image?.url}
+            src={
+              voucher?.brandLogo || voucher?.image?.url || '/placeholder.svg'
+            }
             width={45}
             height={45}
             alt={voucher?.image?.fileName || 'Voucher Image'}
@@ -43,10 +45,6 @@ function Voucherexpire({ status }: { status: { payload: any } | null }) {
             <div className="mt-3 w-full ">
               <VoucherPin status={voucher} />
             </div>
-
-            {/* <div className="mt-3 w-full items-center">
-              <Term heading="How to Redeem" />
-            </div> */}
 
             <div className="mb-20 mt-3 ">
               <Term
@@ -85,7 +83,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const vouchers = cardData?.props?.data?.payload || [];
 
   const selectedVoucher =
-    vouchers.find((voucher: any) => voucher?.couponId === voucherId) || null;
+    vouchers.find((voucher: any) => voucher?.id === voucherId) || null;
 
   return {
     props: {

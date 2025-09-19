@@ -352,3 +352,170 @@ export interface VoucherProps {
   heading: string;
   redirection?: URL;
 }
+
+export interface QuantityProps {
+  selectedAmount: number;
+  setSelectedAmount: React.Dispatch<React.SetStateAction<number>>;
+  quantity: number;
+  setQuantity: React.Dispatch<React.SetStateAction<number>>;
+  setPurchasedAmount: React.Dispatch<React.SetStateAction<number>>;
+  data: {
+    multiCoupon: {
+      price: number;
+    }[];
+    maxRedemption: number;
+  };
+}
+
+export type VoucherItem = {
+  id: string;
+  name: string;
+  logo?: string;
+  discount?: string;
+};
+
+export type VoucherItemProps = {
+  data: {
+    payload: VoucherItem[];
+  };
+  searchTerm: string;
+  selectedCategory: string;
+};
+
+export interface Category {
+  id: string;
+  name: string;
+}
+
+export interface SearchBar {
+  data: {
+    payload: Category[];
+  };
+  searchTerm: string;
+  selectedCategory: string;
+  setSearchTerm: (term: string) => void;
+  setSelectedCategory: (categoryId: string) => void;
+}
+
+export interface MultiCoupon {
+  price: number;
+  couponId: string;
+}
+
+export type CouponSelection = {
+  id: string;
+  code: string;
+  description: string;
+  discountToCustomer?: number;
+};
+
+export interface CouponProps {
+  offersList: CouponSelection[];
+  selectedCoupon: CouponSelection | null;
+  setSelectedCoupon: React.Dispatch<
+    React.SetStateAction<CouponSelection | null>
+  >;
+  appliedCoupon: CouponSelection | null;
+  setAppliedCoupon: React.Dispatch<
+    React.SetStateAction<CouponSelection | null>
+  >;
+  pageData: any;
+}
+
+export interface TermProps {
+  heading: string;
+  data: {
+    points?: string[];
+    [key: string]: any;
+  };
+}
+export interface CardData {
+  brandLogo?: string;
+  validity?: string;
+}
+
+export interface CardProps {
+  cardName: any;
+  purchasedAmount: number;
+  data: CardData;
+  selectedAmount: number;
+  quantity: number;
+}
+export interface StatusProp {
+  price: number;
+  quantity: number;
+  status: string;
+  totalPrice: number;
+}
+export interface PaymentProp {
+  data: any;
+  purchasedAmount: number;
+  heading: string;
+  selectedAmount: number;
+  discount: number;
+  totalPayable: number;
+  discountAmount: number;
+  quantity: number;
+  totalAmount: number;
+}
+
+export interface VoucherPayload {
+  multiCoupon: MultiCoupon[];
+  expirationDate: number;
+  maxRedemption: number;
+  brandId: string;
+  productCode: string;
+  brandLogo: string;
+  redeem?: any;
+  termCondition?: any;
+  id?: string;
+}
+export interface VoucherCardProps {
+  data: {
+    payload: VoucherPayload;
+  };
+  categoryData: {
+    payload: any[];
+  };
+}
+export interface CategoryItem {
+  discountToCustomer: number;
+  code: string;
+}
+
+export interface EasebuzzCheckoutOptions {
+  access_key: string;
+  onResponse: (response: EasebuzzResponse) => void | Promise<void>;
+  theme?: string;
+}
+
+export interface EasebuzzResponse {
+  status?: 'success' | 'failure' | string;
+  txnid?: string;
+  [key: string]: any; // Allow other properties if needed
+}
+
+export interface EasebuzzCheckoutInstance {
+  initiatePayment: (options: EasebuzzCheckoutOptions) => void;
+}
+
+export interface BuyCouponPayload {
+  id: string;
+  couponId: string;
+}
+
+export interface BuyCouponResponse {
+  payload?: BuyCouponPayload;
+}
+
+export interface PgPayload {
+  transactionRefId?: string;
+  myCouponId?: string;
+  key: string;
+  pgSessionId: string;
+  [key: string]: any;
+}
+
+export interface PgResponse {
+  payload?: PgPayload;
+}

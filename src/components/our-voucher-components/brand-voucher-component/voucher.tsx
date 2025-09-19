@@ -2,15 +2,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import React, { useMemo } from 'react';
 
-const Voucher = ({
-  data,
-  searchTerm,
-  selectedCategory,
-}: {
-  data: any;
-  searchTerm: string;
-  selectedCategory: string;
-}) => {
+import type { VoucherItemProps } from '@/utils/interfaceConstants';
+
+const Voucher: React.FC<VoucherItemProps> = ({ data, searchTerm }) => {
   const filteredData = useMemo(
     () =>
       data?.payload?.filter((ele) =>
@@ -37,7 +31,7 @@ const Voucher = ({
             >
               <div className="flex  size-14 items-center justify-center rounded-2xl">
                 <Image
-                  src={ele?.logo}
+                  src={ele?.logo || '/placeholder.svg'}
                   alt={`${ele?.name} logo`}
                   width={40}
                   height={40}

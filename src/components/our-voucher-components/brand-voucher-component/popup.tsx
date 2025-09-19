@@ -11,8 +11,8 @@ const Popup = ({
   appliedCoupon?: { name?: string };
 }) => {
   return (
-    <div className="fixed inset-0 z-10 flex  items-center justify-center bg-black-10 bg-opacity-50">
-      <div className="relative  max-w-sm rounded-2xl bg-white-0 p-10 shadow-lg">
+    <div className="fixed inset-0 z-10 flex items-center justify-center  bg-gray-500/50  ">
+      <div className="relative  max-w-sm rounded-2xl bg-white-0 p-10  shadow-lg">
         <button
           className="absolute right-3 top-3 rounded-full p-1 hover:bg-blue-100"
           onClick={onClose}

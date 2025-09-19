@@ -1,4 +1,22 @@
-const Card = ({ status }: { status: any[] }) => {
+import type { StatusProp } from '@/utils/interfaceConstants';
+
+function getStatus(code: string) {
+  let color = '';
+
+  switch (code) {
+    case 'COMPLETED':
+      color = 'bg-green-10';
+      break;
+    case 'FAILED':
+      color = 'bg-red-100';
+      break;
+    default:
+      color = 'bg-yellow-500';
+  }
+  return color;
+}
+
+const Card = ({ status }: { status: StatusProp }) => {
   return (
     <div className="size-full rounded-2xl bg-white-0 p-5 text-center">
       <h1 className="text-center">₹ {status?.price}</h1>
@@ -9,13 +27,9 @@ const Card = ({ status }: { status: any[] }) => {
         <div className="mt-3 flex items-center justify-between">
           <h6>Status</h6>
           <div
-            className={`rounded-full px-2 py-1 text-xs text-white-0 ${
-              status?.status === 'COMPLETED'
-                ? 'bg-green-10'
-                : status?.status === 'FAILED'
-                ? 'bg-red-100'
-                : 'bg-yellow-500'
-            }`}
+            className={`rounded-full px-2 py-1 text-xs text-white-0 ${getStatus(
+              status?.status
+            )}`}
           >
             {status?.status}
           </div>

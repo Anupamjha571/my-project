@@ -10,26 +10,23 @@ import { attachParams } from '@/utils/urlHelper';
 
 function OurVouchers({ data }: { data: { payload: any } | null }) {
   return (
-    // <div className={`flex flex-col gap-2`}>
-    // </div>
-
-    <div>
+    <>
       <Head>
         <title>{META_TITLE.OFFERS}</title>
       </Head>
       <GlobalTemplate
         meta={null}
-        // tColor={'#000000'}
         pageTitle={'Brand vouchers'}
         showHeader={true}
         bodyClassName="!bg-white-300"
+        limit={false}
       >
         <DynamicLayout
           layoutData={data?.payload?.rs || []}
           data={data?.payload?.voucher}
         />
       </GlobalTemplate>
-    </div>
+    </>
   );
 }
 

@@ -44,6 +44,9 @@ export interface InnerLayoutData {
 interface LayoutLoadingInterface {
   isLoading?: boolean;
   layoutData: LayoutDataInterface[];
+  data: {
+    payload: {};
+  };
 }
 
 export interface LayoutDataInterface {

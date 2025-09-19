@@ -20,13 +20,35 @@ import {
   GET_FLASH_OFF,
 } from '@/utils/APIConstant';
 import { fetchWithAuth } from '@/utils/helper';
+import type {
+  BuyCouponResponse,
+  CategoryItem,
+  EasebuzzResponse,
+  PgResponse,
+  VoucherCardProps,
+} from '@/utils/interfaceConstants';
 
-function Voucher({ data, categoryData, flashData }) {
+declare global {
+  interface Window {
+    EasebuzzCheckout: {
+      new (key: string, env: any): {
+        initiatePayment: (options: {
+          access_key: string;
+          onResponse: (response: any) => void;
+          theme?: string;
+        }) => void;
+      };
+    };
+  }
+}
+
+function Voucher({ data, categoryData }: VoucherCardProps) {
   const router = useRouter();
-  const [cookies] = useCookies(['userId', 'accountId', 'source']);
+  const [cookies] = useCookies(['userId', 'accountId']);
   const [showPopup, setShowPopup] = useState(true);
   const [loader, setLoader] = useState(false);
-  const [purchasedAmount, setPurchasedAmount] = useState();
+  const [purchasedAmount, setPurchasedAmount] = useState<number>(0);
+  const [redirecting, setRedirecting] = useState(false);
 
   const [selectedAmount, setSelectedAmount] = useState(
     data?.payload?.multiCoupon?.[0]?.price || 0
@@ -47,9 +69,9 @@ function Voucher({ data, categoryData, flashData }) {
   const discountAmount = Math.round((totalAmount * discountToCustomer) / 100);
   const totalPayable = totalAmount - discountAmount;
 
-  const [errorBuyCouponReq, , sendBuyCouponReq] = useNewHttp();
-  const [errorPgCouponReq, , sendPgCouponReq] = useNewHttp();
-  const [errorCouponPatch, , sendCouponPatch] = useNewHttp();
+  const [, , sendBuyCouponReq] = useNewHttp() as [any, any, Function];
+  const [, , sendPgCouponReq] = useNewHttp() as [any, any, Function];
+  const [, , sendCouponPatch] = useNewHttp() as [any, any, Function];
 
   const previousAmount = useRef(selectedAmount);
 
@@ -60,7 +82,6 @@ function Voucher({ data, categoryData, flashData }) {
     previousAmount.current = selectedAmount;
   }, [selectedAmount]);
 
-  //  Easebuzz SDK
   useEffect(() => {
     const scriptId = 'easebuzz-sdk';
     if (!document.getElementById(scriptId)) {
@@ -81,7 +102,6 @@ function Voucher({ data, categoryData, flashData }) {
     const {
       expirationDate: expiryDate,
       productCode,
-      id: myCouponId,
       brandLogo,
       brandId,
       multiCoupon,
@@ -91,7 +111,6 @@ function Voucher({ data, categoryData, flashData }) {
       (ele) => ele?.price === selectedAmount
     );
     const couponId = couponMatch?.couponId;
-
     const userId = cookies?.userId || cookies?.accountId;
 
     const body = {
@@ -110,7 +129,7 @@ function Voucher({ data, categoryData, flashData }) {
 
     let pgBody;
 
-    const getRes = (resData) => {
+    const getRes = (resData: BuyCouponResponse) => {
       if (resData?.payload) {
         pgBody = {
           userId,
@@ -133,7 +152,7 @@ function Voucher({ data, categoryData, flashData }) {
       return;
     }
 
-    const getRes2 = async (res2) => {
+    const getRes2 = async (res2: PgResponse) => {
       const pgPayload = res2?.payload;
       if (!pgPayload) {
         setLoader(false);
@@ -142,24 +161,6 @@ function Voucher({ data, categoryData, flashData }) {
 
       const transactionId = pgPayload?.transactionRefId;
       const myCouponId = pgPayload?.myCouponId || data?.payload?.id;
-
-      const patchBody = {
-        userId,
-        myCouponId,
-        transactionId,
-      };
-
-      const onPatchRes = (patchData) => {
-        setLoader(false);
-        if (patchData?.payload === null) {
-          toast.success('Coupon bought successfully.');
-          router.push(
-            `/payment-success?quantity=${quantity}&price=${selectedAmount}&totalPrice=${finalAmount}`
-          );
-        } else {
-          toast.error('Coupon buy failed. Please try again.');
-        }
-      };
 
       if (typeof window.EasebuzzCheckout === 'undefined') {
         toast.error('Payment script not loaded. Please try again.');
@@ -174,36 +175,49 @@ function Voucher({ data, categoryData, flashData }) {
 
       easebuzzCheckout.initiatePayment({
         access_key: pgPayload.pgSessionId,
-        onResponse: async (response) => {
+        onResponse: async (response: EasebuzzResponse) => {
           if (
             response?.status === 'success' ||
             response?.status === 'failure'
           ) {
             const patchBody = {
               userId,
-              myCouponId: pgPayload?.myCouponId || data?.payload?.id,
-              transactionId: response?.txnid || pgPayload?.transactionRefId,
+              myCouponId,
+              transactionId: response?.txnid || transactionId,
             };
 
-            const onPatchRes = (patchData) => {
+            const onPatchRes = () => {
               setLoader(false);
-
+              setRedirecting(true);
               router.push(
                 `payment-success?id=${couponId}&quantity=${quantity}&price=${selectedAmount}&totalPrice=${finalAmount}`
               );
             };
-            sendCouponPatch(EASE_BUZZ_PG, 'PATCH', patchBody, onPatchRes);
+
+            await sendCouponPatch(EASE_BUZZ_PG, 'PATCH', patchBody, onPatchRes);
           } else {
             setLoader(false);
           }
         },
-
         theme: '#24091',
       });
     };
 
     await sendPgCouponReq(EASE_BUZZ_PG, 'POST', pgBody, getRes2);
   }, [selectedAmount, quantity, appliedCoupon, data, totalPayable, cookies]);
+
+  if (redirecting) {
+    return (
+      <div className="z-50 flex h-screen items-center justify-center bg-white-100">
+        <div className="text-center">
+          <p className="mb-4 text-lg font-medium text-gray-800">
+            Redirecting to payment confirmation...
+          </p>
+          <div className="mx-auto size-10 animate-spin rounded-full border-4 border-blue-500 border-t-transparent" />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <>
@@ -259,7 +273,7 @@ function Voucher({ data, categoryData, flashData }) {
           </div>
 
           {data?.payload?.redeem &&
-            Object.keys(data?.payload?.redeem).length > 0 && (
+            Object.keys(data?.payload?.redeem || {}).length > 0 && (
               <div className="mt-3 items-center">
                 <Term
                   heading="How to Redeem"
@@ -310,6 +324,11 @@ function Voucher({ data, categoryData, flashData }) {
             {loader ? 'Processing...' : `Proceed to Pay ₹${totalPayable}`}
           </button>
         </div>
+        {loader && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-500/50 ">
+            <div className="size-16 animate-spin rounded-full border-4 border-white-0 border-t-blue-700 "></div>
+          </div>
+        )}
       </DetailsTemplate>
     </>
   );
@@ -321,32 +340,31 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const couponId = context.query.id as string;
   const tokenCookie = context.req.cookies.token;
 
-  const firstApiResponse = await fetchWithAuth(
+  const mainApiResponse = await fetchWithAuth(
     `${GET_COUPON_BY_ID}/single/brandId?id=${couponId}`,
     tokenCookie,
     context
   );
 
-  const productCode = firstApiResponse?.props?.data?.payload?.productCode;
+  const productCode = mainApiResponse?.props?.data?.payload?.productCode;
 
-  const secondApiResponse = await fetchWithAuth(
+  const categoryApiResponse = await fetchWithAuth(
     `${GET_DISCOUNT_VOUCHER}?brandId=${couponId}&productCode=${encodeURIComponent(
       productCode
     )}`,
     tokenCookie,
     context
   );
+  const payload = categoryApiResponse?.props?.data?.payload as
+    | CategoryItem[]
+    | undefined;
 
-  const arr = secondApiResponse?.props?.data?.payload?.map(
-    (ele) => ele?.discountToCustomer
-  );
-
+  const arr = payload?.map((ele) => ele.discountToCustomer) || [];
   const max = Math.max(...arr);
-  const code = secondApiResponse?.props?.data?.payload?.find(
-    (ele) => ele?.discountToCustomer === max
-  )?.code;
+  const code =
+    payload?.find((ele) => ele.discountToCustomer === max)?.code || '';
 
-  const thirdApiResponse = await fetchWithAuth(
+  const flashApiResponse = await fetchWithAuth(
     `${GET_FLASH_OFF}?code=${encodeURIComponent(
       code
     )}&productCode=${encodeURIComponent(productCode)}`,
@@ -356,9 +374,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   return {
     props: {
-      data: firstApiResponse?.props?.data,
-      categoryData: secondApiResponse?.props?.data,
-      flashData: thirdApiResponse?.props?.data,
+      data: mainApiResponse?.props?.data,
+      categoryData: categoryApiResponse?.props?.data,
+      flashData: flashApiResponse?.props?.data,
     },
   };
 }

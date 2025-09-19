@@ -44,7 +44,7 @@ function PaymentPage({
         <div className="size-full overflow-hidden rounded-t-2xl bg-white-0 shadow-lg">
           {isActive && (
             <div className="p-5">
-              <Voucherpin status={voucher} totalPrice={totalPrice} />
+              <Voucherpin status={voucher} />
             </div>
           )}
           {voucher?.redeem && Object.keys(voucher.redeem).length > 0 && (
@@ -68,7 +68,7 @@ function PaymentPage({
           <div className="fixed bottom-0 flex w-full justify-center">
             <Link href="/our-voucher">
               <div className="rounded-sm bg-white-0 pb-3">
-                <div className="shadow-l rounded-full bg-[#244CA1] px-[130px] py-3 font-semibold text-white-0">
+                <div className="rounded-full bg-[#244CA1] px-[130px] py-3 font-semibold text-white-0 shadow-sm">
                   Go to home
                 </div>
               </div>

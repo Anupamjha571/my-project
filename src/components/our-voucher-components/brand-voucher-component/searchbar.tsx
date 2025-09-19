@@ -2,17 +2,13 @@ import Image from 'next/image';
 import { useRouter } from 'next/router';
 import React, { useEffect, useRef } from 'react';
 
-const Search = ({
+import type { SearchBar } from '@/utils/interfaceConstants';
+
+const Search: React.FC<SearchBar> = ({
   data,
   searchTerm,
   setSearchTerm,
-  selectedCategory,
   setSelectedCategory,
-}: {
-  data: any;
-  searchTerm: string;
-  selectedCategory: string;
-  setSelectedCategory: (category: string) => void;
 }) => {
   const router = useRouter();
   const scrollContainerRef = useRef<HTMLDivElement>(null);

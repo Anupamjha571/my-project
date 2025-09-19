@@ -1,7 +1,9 @@
-import React from "react";
-import Image from "next/image";
+import Image from 'next/image';
+import React from 'react';
 
-const Quantity = ({
+import type { QuantityProps } from '@/utils/interfaceConstants';
+
+const Quantity: React.FC<QuantityProps> = ({
   selectedAmount,
   setSelectedAmount,
   quantity,
@@ -9,7 +11,7 @@ const Quantity = ({
   setPurchasedAmount,
   data,
 }) => {
-  const handleSelectAmount = (amount) => {
+  const handleSelectAmount = (amount: number) => {
     setSelectedAmount(amount);
     setPurchasedAmount(amount * quantity);
   };
@@ -28,19 +30,19 @@ const Quantity = ({
 
   return (
     <>
-      <h5 className="text-left mb-2">
+      <h5 className="mb-2 text-left">
         <b>Select Amount</b>
       </h5>
-      <div className="bg-white-0 rounded-xl w-full h-full p-2 text-left shadow-sm mb-3">
-        <div className="flex gap-4 pl-2 overflow-x-auto">
+      <div className="mb-3 size-full rounded-xl bg-white-0 p-2 text-left shadow-sm">
+        <div className="flex gap-4 overflow-x-auto pl-2">
           {data?.multiCoupon?.map((item, i) => (
             <span
               key={i}
               onClick={() => handleSelectAmount(item.price)}
-              className={`rounded-full px-5 py-2 mb-1 flex text-sm cursor-pointer shadow justify-between ${
+              className={`mb-1 flex cursor-pointer justify-between rounded-full px-5 py-2 text-sm shadow ${
                 selectedAmount === item.price
-                  ? "bg-[#477DFF] text-white-0"
-                  : "bg-[#F2F5FF] text-[#477DFF]"
+                  ? 'bg-[#477DFF] text-white-0'
+                  : 'bg-[#F2F5FF] text-[#477DFF]'
               }`}
             >
               {item.price}
@@ -48,10 +50,10 @@ const Quantity = ({
           ))}
         </div>
       </div>
-      <h5 className="text-left mb-2">
+      <h5 className="mb-2 text-left">
         <b>Select Quantity</b>
       </h5>
-      <div className="flex justify-between items-center gap-3 w-full p-3 bg-white-0 rounded-xl shadow-sm">
+      <div className="flex w-full items-center justify-between gap-3 rounded-xl bg-white-0 p-3 shadow-sm">
         <button onClick={decrement} aria-label="Subtract quantity">
           <Image src="/subtract.svg" alt="subtract" width={33} height={34} />
         </button>
@@ -62,8 +64,8 @@ const Quantity = ({
           disabled={selectedAmount * quantity === data?.maxRedemption}
           className={`${
             selectedAmount * quantity === data?.maxRedemption
-              ? "opacity-50 cursor-not-allowed"
-              : ""
+              ? 'cursor-not-allowed opacity-50'
+              : ''
           }`}
         >
           <Image src="/add.svg" alt="add" width={33} height={34} />

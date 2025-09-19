@@ -1,20 +1,20 @@
 import Image from 'next/image';
 
-const Card = ({ cardName, data, selectedAmount, quantity }) => {
+import type { CardProps } from '@/utils/interfaceConstants';
+
+const Card: React.FC<CardProps> = ({
+  cardName,
+  data,
+  selectedAmount,
+  quantity,
+}) => {
   return (
     <>
       <div className="h-[138px] items-center  rounded-t-2xl bg-[linear-gradient(180deg,_#224079_0%,_#3F76DF_100%)]  p-5  text-center ">
         <div>
           <div className="p-5 ">
-            <p className="text-white flex items-center justify-center  gap-2 text-3xl font-bold text-white-0">
+            <p className=" flex items-center justify-center  gap-2 text-3xl font-bold text-white-0">
               ₹ {selectedAmount}
-              {/* <Image
-                src="/pencil.svg"
-                width={16}
-                height={16}
-                alt="pencil"
-                className=""
-              /> */}
             </p>
             <p className="text-[12px] text-white-0">{quantity} voucher</p>
           </div>

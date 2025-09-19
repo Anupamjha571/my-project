@@ -7,12 +7,12 @@ const Voucher = ({ status }: { status: any }) => {
 
   return (
     <div className="rounded-t-2xl bg-white-0 p-5">
-      <div className="mt-1 flex size-full gap-3 overflow-x-auto whitespace-nowrap text-xs">
+      <div className="mt-1 flex size-full gap-3 overflow-x-auto whitespace-nowrap text-xs ">
         {['ALL', 'COMPLETED', 'PENDING', 'FAILED', 'EXPIRED'].map((item, i) => (
           <span
             key={i}
             onClick={() => setChange(item)}
-            className={`my-2 cursor-pointer rounded-full px-4 py-2 text-xs shadow-sm ${
+            className={`my-2 cursor-pointer rounded-full px-4 py-2 text-xs shadow ${
               change === item
                 ? 'bg-blue-500 text-white-0'
                 : 'bg-white-0 text-black-10'
@@ -23,7 +23,7 @@ const Voucher = ({ status }: { status: any }) => {
         ))}
       </div>
 
-      <div className="mt-9">
+      <div className="mt-4">
         <Historycard status={status?.payload || []} selectedStatus={change} />
       </div>
     </div>

@@ -4,26 +4,7 @@ import React, { useEffect, useState } from 'react';
 import BottomSheet from '@/components/bottomSheet';
 import CouponButton from '@/components/dynamic-layout/button';
 import OfferIcon from '@/public/offerIcon.svg';
-
-type CouponSelection = {
-  id: string;
-  code: string;
-  description: string;
-  discountToCustomer?: number;
-};
-
-interface Props {
-  offersList: CouponSelection[];
-  selectedCoupon: CouponSelection | null;
-  setSelectedCoupon: React.Dispatch<
-    React.SetStateAction<CouponSelection | null>
-  >;
-  appliedCoupon: CouponSelection | null;
-  setAppliedCoupon: React.Dispatch<
-    React.SetStateAction<CouponSelection | null>
-  >;
-  pageData: any;
-}
+import type { CouponProps } from '@/utils/interfaceConstants';
 
 const ViewCoupon = ({
   offersList,
@@ -31,7 +12,7 @@ const ViewCoupon = ({
   setSelectedCoupon,
   appliedCoupon,
   setAppliedCoupon,
-}: Props) => {
+}: CouponProps) => {
   const [couponCode, setCouponCode] = useState('');
   const [couponError, setCouponError] = useState('');
   const [showAllCoupon, setShowAllCoupon] = useState(false);
@@ -109,13 +90,9 @@ const ViewCoupon = ({
           />
         ) : (
           <CouponButton
-            btnName={
-              <span className="text-2xl font-semibold text-black-100">
-                {'>'}
-              </span>
-            }
+            btnName=">"
             btnType="secondary"
-            className="h-fit py-1 text-base"
+            className="h-fit border py-1 text-lg"
             onClick={() => setShowAllCoupon(true)}
           />
         )}
@@ -178,7 +155,7 @@ const ViewCoupon = ({
                         <Image src={OfferIcon} alt="offer" className="h-fit" />
                         <div className="flex flex-col gap-1">
                           <header className="text-xs tracking-[-0.12px]">
-                            "{off.code}"
+                            {off.code}
                           </header>
                           <header className="text-xxs text-custom-g3">
                             {off.description}

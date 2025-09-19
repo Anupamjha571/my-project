@@ -1,10 +1,11 @@
 import React from 'react';
 
-const Payment = ({
+import type { PaymentProp } from '@/utils/interfaceConstants';
+
+const Payment: React.FC<PaymentProp> = ({
   heading,
   selectedAmount,
   discount,
-  totalAmount,
   totalPayable,
   discountAmount,
 }) => {

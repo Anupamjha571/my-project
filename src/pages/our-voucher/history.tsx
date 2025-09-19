@@ -16,15 +16,9 @@ function App({ status }: { status: { payload: any } | null }) {
         headerBottomMargin="mb-0"
         paddingY="py-0"
       >
-        {/* <div className=" size-full bg-[#EDF2FF]">
-          <div className="p-5">
-            <Search />
-          </div> */}
-
         <div className="">
           <Button status={status?.payload?.data || []} />
         </div>
-        {/* </div> */}
       </DetailsTemplate>
     </>
   );
