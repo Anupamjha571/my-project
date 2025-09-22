@@ -92,7 +92,7 @@ const ViewCoupon = ({
           <CouponButton
             btnName=">"
             btnType="secondary"
-            className="h-fit border py-1 text-lg"
+            className=" py-0 text-[22px]"
             onClick={() => setShowAllCoupon(true)}
           />
         )}

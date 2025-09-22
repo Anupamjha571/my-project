@@ -52,14 +52,15 @@ const Card = ({
 
             <div className="size-full rounded-r-2xl shadow">
               <div className="flex justify-between p-3">
-                <div className=" flex gap-2">
+                <div className=" flex gap-3 ">
                   <Image
                     src={voucher?.brandLogo || '/placeholder.svg'}
                     width={40}
                     height={40}
                     alt={`${voucher?.image?.fileName || 'Voucher'} logo`}
-                    className="size-12 rounded-xl "
+                    className="size-12 rounded-lg "
                   />
+
                   <h6 className="mt-1.5 align-middle text-[14px] text-black-100">
                     {voucher.image?.fileName || voucher?.productCode}
                   </h6>

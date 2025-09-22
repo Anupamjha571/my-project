@@ -20,63 +20,52 @@ function PaymentPage({
   const isActive = voucher?.status === 'COMPLETED';
 
   return (
-    <div
-      className={
-        isActive
-          ? 'bg-gradient-to-t from-[#0E8012] to-[#0CA110]'
-          : 'bg-gradient-to-t from-[#A11010] to-[#ad1f1f]'
-      }
+    <DetailsTemplate
+      heading="Payment"
+      className="mt-0 px-0"
+      paddingX="px-0"
+      headerBottomMargin="mb-0"
+      paddingY="py-0"
     >
-      <DetailsTemplate
-        heading="Payment"
-        className="mt-0 px-0"
-        paddingX="px-0"
-        headerBottomMargin="mb-0"
-        paddingY="py-0"
-        customHeaderStyle={
-          isActive ? 'bg-[#0CA110] text-white-0' : 'bg-[#A11010] text-white-0'
-        }
-      >
-        <div className="p-5">
-          <Successheading status={voucher} totalPrice={totalPrice} />
-        </div>
+      <div className="">
+        <Successheading status={voucher} totalPrice={totalPrice} />
+      </div>
 
-        <div className="size-full overflow-hidden rounded-t-2xl bg-white-0 shadow-lg">
-          {isActive && (
-            <div className="p-5">
-              <Voucherpin status={voucher} />
-            </div>
-          )}
-          {voucher?.redeem && Object.keys(voucher.redeem).length > 0 && (
-            <div className="items-center p-5">
-              <Term
-                heading="How to Redeem"
-                data={
-                  voucher.redeem.onlineRedeemingStep ||
-                  voucher.redeem.offlineRedeemingStep ||
-                  voucher.redeem
-                }
-              />
-            </div>
-          )}
-          <div className="mb-16 p-5">
+      <div className="size-full overflow-hidden rounded-t-2xl bg-white-0 shadow-lg">
+        {isActive && (
+          <div className="p-5">
+            <Voucherpin status={voucher} />
+          </div>
+        )}
+        {voucher?.redeem && Object.keys(voucher.redeem).length > 0 && (
+          <div className="items-center p-5">
             <Term
-              heading="Terms & conditions"
-              data={voucher?.termCondition || []}
+              heading="How to Redeem"
+              data={
+                voucher.redeem.onlineRedeemingStep ||
+                voucher.redeem.offlineRedeemingStep ||
+                voucher.redeem
+              }
             />
           </div>
-          <div className="fixed bottom-0 flex w-full justify-center">
-            <Link href="/our-voucher">
-              <div className="rounded-sm bg-white-0 pb-3">
-                <div className="rounded-full bg-[#244CA1] px-[130px] py-3 font-semibold text-white-0 shadow-sm">
-                  Go to home
-                </div>
-              </div>
-            </Link>
-          </div>
+        )}
+        <div className="mb-16 p-5">
+          <Term
+            heading="Terms & conditions"
+            data={voucher?.termCondition || []}
+          />
         </div>
-      </DetailsTemplate>
-    </div>
+        <div className="fixed bottom-0 flex w-full justify-center">
+          <Link href="/our-voucher">
+            <div className="rounded-sm bg-white-0 pb-3">
+              <div className="rounded-full bg-[#244CA1] px-[130px] py-3 font-semibold text-white-0 shadow-sm">
+                Go to home
+              </div>
+            </div>
+          </Link>
+        </div>
+      </div>
+    </DetailsTemplate>
   );
 }
 

@@ -235,12 +235,12 @@ function Voucher({ data, categoryData }: VoucherCardProps) {
 
       <DetailsTemplate
         heading={`${router?.query?.name} Voucher`}
-        className="mt-0 px-0"
+        className=" mt-0 px-0"
         paddingX="px-0"
         headerBottomMargin="mb-0"
         paddingY="py-0"
       >
-        <div className="relative size-full bg-[#F7F7F7] p-5">
+        <div className=" size-full bg-[#F7F7F7] p-5">
           <Card
             cardName={router?.query?.name}
             data={data?.payload}
