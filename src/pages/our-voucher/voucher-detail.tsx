@@ -4,12 +4,13 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useCookies } from 'react-cookie';
 import toast from 'react-hot-toast';
 
+import Loader from '@/components/loader';
 import Popup from '@/components/our-voucher-components/brand-voucher-component/popup';
-import Payment from '@/components/our-voucher-components/swiggy-voucher-components/paymentcard';
-import Quantity from '@/components/our-voucher-components/swiggy-voucher-components/quantitycard';
-import Term from '@/components/our-voucher-components/swiggy-voucher-components/term';
-import ViewCoupon from '@/components/our-voucher-components/swiggy-voucher-components/viewcoupon';
-import Card from '@/components/our-voucher-components/swiggy-voucher-components/voucher-card';
+import Payment from '@/components/our-voucher-components/voucher-components/paymentcard';
+import Quantity from '@/components/our-voucher-components/voucher-components/quantitycard';
+import Term from '@/components/our-voucher-components/voucher-components/term';
+import ViewCoupon from '@/components/our-voucher-components/voucher-components/viewcoupon';
+import Card from '@/components/our-voucher-components/voucher-components/voucher-card';
 import useNewHttp from '@/hooks/useNewHttp';
 import DetailsTemplate from '@/templates/DetailsTemplate';
 import {
@@ -213,7 +214,7 @@ function Voucher({ data, categoryData }: VoucherCardProps) {
           <p className="mb-4 text-lg font-medium text-gray-800">
             Redirecting to payment confirmation...
           </p>
-          <div className="mx-auto size-10 animate-spin rounded-full border-4 border-blue-500 border-t-transparent" />
+          <Loader />
         </div>
       </div>
     );
@@ -239,7 +240,7 @@ function Voucher({ data, categoryData }: VoucherCardProps) {
         headerBottomMargin="mb-0"
         paddingY="py-0"
       >
-        <div className="size-full bg-[#F7F7F7] p-5">
+        <div className="relative size-full bg-[#F7F7F7] p-5">
           <Card
             cardName={router?.query?.name}
             data={data?.payload}
@@ -325,8 +326,8 @@ function Voucher({ data, categoryData }: VoucherCardProps) {
           </button>
         </div>
         {loader && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-500/50 ">
-            <div className="size-16 animate-spin rounded-full border-4 border-white-0 border-t-blue-700 "></div>
+          <div className="fixed  inset-0 flex  items-center justify-center bg-black-10 opacity-55 ">
+            <Loader />
           </div>
         )}
       </DetailsTemplate>

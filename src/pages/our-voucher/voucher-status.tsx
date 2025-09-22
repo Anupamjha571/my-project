@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import VoucherPin from '@/components/our-voucher-components/payment-success-component/voucherpin';
-import Term from '@/components/our-voucher-components/swiggy-voucher-components/term';
+import Term from '@/components/our-voucher-components/voucher-components/term';
 import Card from '@/components/our-voucher-components/voucher-history-component/cardcomponent';
 import DetailsTemplate from '@/templates/DetailsTemplate';
 import { ALL_MY_COUPON } from '@/utils/APIConstant';

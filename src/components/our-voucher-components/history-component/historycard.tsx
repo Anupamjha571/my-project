@@ -58,7 +58,7 @@ const Card = ({
                     width={40}
                     height={40}
                     alt={`${voucher?.image?.fileName || 'Voucher'} logo`}
-                    className="size-12 "
+                    className="size-12 rounded-xl "
                   />
                   <h6 className="mt-1.5 align-middle text-[14px] text-black-100">
                     {voucher.image?.fileName || voucher?.productCode}

@@ -35,7 +35,7 @@ const Voucher: React.FC<VoucherItemProps> = ({ data, searchTerm }) => {
                   alt={`${ele?.name} logo`}
                   width={40}
                   height={40}
-                  className="size-14"
+                  className="size-14 rounded-xl"
                 />
               </div>
               <div>
