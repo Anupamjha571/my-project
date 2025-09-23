@@ -4,11 +4,12 @@ import Historycard from './historycard';
 
 const Voucher = ({ status }: { status: any }) => {
   const [change, setChange] = useState('ALL');
+  const category = ['ALL', 'COMPLETED', 'PENDING', 'FAILED', 'EXPIRED'];
 
   return (
     <div className="rounded-t-2xl bg-white-0 p-5">
       <div className="mt-1 flex size-full gap-3 overflow-x-auto whitespace-nowrap text-xs ">
-        {['ALL', 'COMPLETED', 'PENDING', 'FAILED', 'EXPIRED'].map((item, i) => (
+        {category.map((item, i) => (
           <span
             key={i}
             onClick={() => setChange(item)}

@@ -10,7 +10,7 @@ import { ALL_MY_COUPON } from '@/utils/APIConstant';
 import { fetchWithAuth } from '@/utils/helper';
 import { attachParams } from '@/utils/urlHelper';
 
-function Voucherexpire({ status }: { status: { payload: any } | null }) {
+function Voucherstatus({ status }: { status: { payload: any } | null }) {
   const voucher = status?.payload?.data;
   const isActive = voucher?.status === 'COMPLETED';
 
@@ -57,7 +57,7 @@ function Voucherexpire({ status }: { status: { payload: any } | null }) {
 
         <div className="fixed inset-x-0 bottom-0  flex w-full justify-center ">
           <Link href="/our-voucher">
-            <div className="rounded-full bg-[#244CA1] px-[135px] py-3 font-semibold text-white-0 shadow-lg  ">
+            <div className="rounded-full bg-[#244CA1] px-32 py-3 font-semibold text-white-0 shadow-lg  ">
               Go to home
             </div>
           </Link>
@@ -67,7 +67,7 @@ function Voucherexpire({ status }: { status: { payload: any } | null }) {
   );
 }
 
-export default Voucherexpire;
+export default Voucherstatus;
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const { token } = context.req.cookies;
   const userId = String(context.query.userId || '');

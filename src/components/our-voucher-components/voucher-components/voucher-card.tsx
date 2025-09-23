@@ -16,11 +16,11 @@ const Card: React.FC<CardProps> = ({
             <p className=" flex items-center justify-center  gap-2 text-3xl font-bold text-white-0">
               ₹ {selectedAmount}
             </p>
-            <p className="text-[12px] text-white-0">{quantity} voucher</p>
+            <p className="text-xs text-white-0">{quantity} voucher</p>
           </div>
         </div>
       </div>
-      <div className="flex h-[48px]  items-center justify-between space-x-1  rounded-b-2xl  bg-[#2A4F95]  px-4">
+      <div className="flex h-12  items-center justify-between space-x-1  rounded-b-2xl  bg-[#2A4F95]  px-4">
         <div className="flex items-center justify-center gap-2">
           {data?.brandLogo && (
             <Image

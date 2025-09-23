@@ -33,8 +33,9 @@ function OurVouchers({ data }: { data: { payload: any } | null }) {
 export default OurVouchers;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
+  const token = context.req.cookies?.token || '';
   const body = {
-    Authorization: `Basic b2F1dGhfY2xpZW50X2lkOnNlY3JldC1hcHA=`,
+    Authorization: `Bearer ${token}`,
     bn: '1',
     os: 'WEB',
     dt: 'BROWSER',
@@ -45,5 +46,5 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     type: 'VOUCHER',
   });
 
-  return fetchWithAuth(url.href, '', context, body);
+  return fetchWithAuth(url.href, token, context, body);
 }

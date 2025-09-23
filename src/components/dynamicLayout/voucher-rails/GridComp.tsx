@@ -29,10 +29,10 @@ const GridComp: React.FC<VoucherProps> = ({ layout, heading }) => {
                 />
 
                 <div className="flex flex-col text-center">
-                  <label className="text-[12px] font-medium text-[#3B3E43]">
+                  <label className="text-xs font-medium text-[#3B3E43]">
                     {ele?.t}
                   </label>
-                  <span className="text-[12px] font-semibold text-[#168819]">
+                  <span className="text-xs font-semibold text-[#168819]">
                     {ele?.st}
                   </span>
                 </div>

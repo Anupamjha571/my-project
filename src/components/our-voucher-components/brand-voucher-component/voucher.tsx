@@ -22,7 +22,7 @@ const Voucher: React.FC<VoucherItemProps> = ({ data, searchTerm }) => {
         </h5>
       </div>
 
-      <div className="mt-3 flex max-h-[70vh] w-[500px] flex-col gap-4 overflow-y-auto">
+      <div className="mt-3 flex max-h-[70vh] w-full flex-col gap-4 overflow-y-auto">
         {filteredData?.map((ele, i) => (
           <div key={i}>
             <Link

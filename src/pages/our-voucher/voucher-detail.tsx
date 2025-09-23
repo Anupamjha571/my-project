@@ -250,16 +250,14 @@ function Voucher({ data, categoryData }: VoucherCardProps) {
           />
 
           <div className="mt-4 text-center">
-            <p className="text-[14px] text-green-600">
-              {discountToCustomer}% OFF
-            </p>
-            <div className="flex items-center justify-center gap-2 text-[20px]">
+            <p className="text-sm text-green-600">{discountToCustomer}% OFF</p>
+            <div className="flex items-center justify-center gap-2 text-xl">
               <span className="font-semibold">₹{totalPayable}</span>
-              <span className="text-[16px] text-gray-0">
+              <span className="text-base text-gray-0">
                 <del>₹{selectedAmount * quantity}</del>
               </span>
             </div>
-            <p className="text-[14px] text-green-600">
+            <p className="text-sm text-green-600">
               You saved ₹{discountAmount}
             </p>
 
@@ -319,7 +317,7 @@ function Voucher({ data, categoryData }: VoucherCardProps) {
 
           <button
             onClick={onBuyNowHandler}
-            className="fixed inset-x-5 bottom-0 w-[350px] rounded-full bg-[#244CA1] px-1 py-3 font-semibold text-white-0 shadow-lg"
+            className="w-88 fixed inset-x-5 bottom-0 rounded-full bg-[#244CA1] px-16 py-3 font-semibold text-white-0 shadow-lg"
             disabled={loader}
           >
             {loader ? 'Processing...' : `Proceed to Pay ₹${totalPayable}`}

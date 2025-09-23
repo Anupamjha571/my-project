@@ -57,7 +57,7 @@ function PaymentPage({
         </div>
         <div className="fixed bottom-0 flex w-full justify-center">
           <Link href="/our-voucher">
-            <div className="rounded-full bg-[#244CA1] px-[130px] py-3 font-semibold text-white-0 shadow-sm">
+            <div className="rounded-full bg-[#244CA1] px-32 py-3 font-semibold text-white-0 shadow-sm">
               Go to home
             </div>
           </Link>

@@ -61,15 +61,13 @@ const Card = ({
                     className="size-12 rounded-lg "
                   />
 
-                  <h6 className="mt-1.5 align-middle text-[14px] text-black-100">
+                  <h6 className="mt-1.5 align-middle text-sm text-black-100">
                     {voucher.image?.fileName || voucher?.productCode}
                   </h6>
                 </div>
                 <div>
-                  <h6 className="text-[18px] text-black-100">
-                    ₹{voucher.price}
-                  </h6>
-                  <h6 className="text-[12px] text-black-100">
+                  <h6 className="text-lg text-black-100">₹{voucher.price}</h6>
+                  <h6 className="text-xs text-black-100">
                     {voucher.quantity} Voucher
                   </h6>
                 </div>
@@ -79,10 +77,10 @@ const Card = ({
 
               <div className="flex justify-between p-3">
                 <span>
-                  <h4 className="text-[12px] text-[#3B3E43]"></h4>
-                  <h6 className="text-[12px] text-black-100"></h6>
+                  <h4 className="text-xs text-[#3B3E43]"></h4>
+                  <h6 className="text-xs text-black-100"></h6>
                 </span>
-                <span className="text-[12px] text-[#3B3E43]">
+                <span className="text-xs text-[#3B3E43]">
                   <h6 className="text-center">Status</h6>
                   <div
                     className={`rounded-full px-2 py-1 text-xs text-white-0 ${getStatus(
@@ -94,9 +92,9 @@ const Card = ({
                 </span>
               </div>
 
-              <div className="w-full rounded-br-2xl bg-[#F2F5FF] px-[92px] py-2">
+              <div className="w-full rounded-br-2xl bg-[#F2F5FF] px-24 py-2">
                 <span className="flex justify-center gap-4">
-                  <h6 className="text-[12px] text-[#477DFF]">View Detail</h6>
+                  <h6 className="text-xs text-[#477DFF]">View Detail</h6>
                   <Image
                     src="/right-vector.svg"
                     width={12}

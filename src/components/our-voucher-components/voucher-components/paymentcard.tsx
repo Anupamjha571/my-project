@@ -13,7 +13,7 @@ const Payment: React.FC<PaymentProp> = ({
     <>
       <h2 className="font-semibold">{heading}</h2>
 
-      <div className="mt-2 size-full rounded-[11px] border border-[#FAFAFA] bg-white-0 p-4 text-[12px] shadow-[0_1px_4px_0_rgba(142,142,142,0.25)] ">
+      <div className="mt-2 size-full rounded-xl border border-[#FAFAFA] bg-white-0 p-4 text-xs shadow-[0_1px_4px_0_rgba(142,142,142,0.25)] ">
         <span className="mb-4 flex justify-between ">
           <h6>Total Payment </h6> ₹{selectedAmount}
         </span>

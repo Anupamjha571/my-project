@@ -9,15 +9,16 @@ import DynamicHomePage from '..';
 
 const Grid = () => {
   const getAllVoucher = async () => {
-    console.log('Fetching all vouchers...');
-
     const url = attachParams(OUR_VOUCHER, {
       id: 'PAGE-101',
       type: 'VOUCHER',
     });
+    const token = document.cookie
+      .split('; ')
+      .find((row) => row.startsWith('token='))
+      ?.split('=')[1];
     const data = await FetchApi(url.href, 'GET', {
-      // Authorization: `Bearer ${cookies?.token}`,
-      Authorization: `Basic b2F1dGhfY2xpZW50X2lkOnNlY3JldC1hcHA=`,
+      Authorization: `Bearer ${token}`,
       bn: '1',
       os: 'WEB',
       dt: 'BROWSER',

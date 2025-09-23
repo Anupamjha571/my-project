@@ -29,11 +29,6 @@ const GridPremiumCard: React.FC<VoucherProps> = ({ layout, heading }) => {
                   backgroundPosition: 'center',
                 }}
               >
-                {/* <AppIcon
-                icon={ele?.icon}
-                className="!size-14"
-                loaderClassName="!rounded"
-              /> */}
                 <Image
                   src={ele?.icon || '/placeholder.png'}
                   alt="imagine"
