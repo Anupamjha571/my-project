@@ -14,7 +14,7 @@ function Brands({ data }: { data: { payload: any } | null }) {
   const gridRef = useRef<HTMLDivElement>(null);
 
   return (
-    <div>
+    <>
       <DetailsTemplate
         heading={'Brand Voucher'}
         className="mt-0 overflow-hidden px-0"
@@ -40,7 +40,7 @@ function Brands({ data }: { data: { payload: any } | null }) {
           />
         </div>
       </DetailsTemplate>
-    </div>
+    </>
   );
 }
 

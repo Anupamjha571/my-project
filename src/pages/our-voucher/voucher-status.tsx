@@ -46,7 +46,7 @@ function Voucherexpire({ status }: { status: { payload: any } | null }) {
               <VoucherPin status={voucher} />
             </div>
 
-            <div className="mb-20 mt-3 ">
+            <div className="mb-10 mt-3 ">
               <Term
                 heading="Terms & conditions"
                 data={voucher?.termCondition || []}
@@ -57,10 +57,8 @@ function Voucherexpire({ status }: { status: { payload: any } | null }) {
 
         <div className="fixed inset-x-0 bottom-0  flex w-full justify-center ">
           <Link href="/our-voucher">
-            <div className="rounded-full bg-white-0 pb-3 ">
-              <div className="rounded-full bg-[#244CA1] px-[135px] py-3 font-semibold text-white-0 shadow-lg  ">
-                Go to home
-              </div>
+            <div className="rounded-full bg-[#244CA1] px-[135px] py-3 font-semibold text-white-0 shadow-lg  ">
+              Go to home
             </div>
           </Link>
         </div>
