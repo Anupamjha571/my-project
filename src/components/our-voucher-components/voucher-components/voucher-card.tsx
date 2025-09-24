@@ -10,7 +10,7 @@ const Card: React.FC<CardProps> = ({
 }) => {
   return (
     <>
-      <div className="h-[138px] items-center  rounded-t-2xl bg-[linear-gradient(180deg,_#224079_0%,_#3F76DF_100%)]  p-5  text-center ">
+      <div className="h-32 items-center  rounded-t-2xl bg-[linear-gradient(180deg,_#224079_0%,_#3F76DF_100%)]  p-5  text-center ">
         <div>
           <div className="p-5 ">
             <p className=" flex items-center justify-center  gap-2 text-3xl font-bold text-white-0">

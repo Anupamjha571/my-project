@@ -17,7 +17,7 @@ const Voucher: React.FC<VoucherItemProps> = ({ data, searchTerm }) => {
     <>
       <div className="mt-2 flex items-center justify-between ">
         <h5>
-          {filteredData?.length ? filteredData?.length : data?.payload?.length}
+          {filteredData?.length ? filteredData?.length : data?.payload?.length}{' '}
           Vouchers
         </h5>
       </div>
