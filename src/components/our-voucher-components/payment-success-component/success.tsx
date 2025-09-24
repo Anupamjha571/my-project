@@ -26,7 +26,7 @@ const Heading = ({
             width={23}
             height={23}
             className={`inline-block size-12 rounded-full bg-white-0 ring-2 ${
-              isActive ? 'ring-[#BBEAC7]' : 'ring-[#F5B5B5]'
+              isActive ? 'ring-green-200' : 'ring-red-200'
             }`}
           />
         </div>

@@ -39,10 +39,8 @@ const Voucher: React.FC<VoucherItemProps> = ({ data, searchTerm }) => {
                 />
               </div>
               <div>
-                <p className="text-sm font-medium text-[#3B3E43]">
-                  {ele?.name}
-                </p>
-                <p className="text-base font-semibold text-[#168819]">
+                <p className="text-sm font-medium text-gray-800">{ele?.name}</p>
+                <p className="text-base font-semibold text-green-600">
                   {ele?.discount}
                 </p>
               </div>

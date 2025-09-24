@@ -36,10 +36,10 @@ const GridBasicComp: React.FC<VoucherProps> = ({ layout, heading }) => {
                   className="float-left size-14 "
                 />
                 <div className="overflow-hidden text-left">
-                  <label className="block text-sm font-medium text-[#3B3E43]">
+                  <label className="block text-sm font-medium text-zinc-700">
                     {ele?.t}
                   </label>
-                  <span className="text-sm font-semibold text-[#168819]">
+                  <span className="text-sm font-semibold text-green-600">
                     {ele?.st}
                   </span>
                   <Image

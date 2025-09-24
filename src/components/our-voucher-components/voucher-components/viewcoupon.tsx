@@ -85,7 +85,7 @@ const ViewCoupon = ({
           <CouponButton
             btnName="Remove"
             btnType="secondary"
-            className="h-fit border border-[#CE4141] !py-1 !text-[#CE4141]"
+            className="h-fit border border-red-600 !py-1 !text-red-600"
             onClick={handleApplyToggle}
           />
         ) : (

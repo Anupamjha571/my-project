@@ -240,7 +240,7 @@ function Voucher({ data, categoryData }: VoucherCardProps) {
         headerBottomMargin="mb-0"
         paddingY="py-0"
       >
-        <div className=" size-full bg-[#F7F7F7] p-5">
+        <div className=" size-full bg-gray-50 p-5">
           <Card
             cardName={router?.query?.name}
             data={data?.payload}
@@ -317,7 +317,7 @@ function Voucher({ data, categoryData }: VoucherCardProps) {
 
           <button
             onClick={onBuyNowHandler}
-            className="w-88 fixed inset-x-5 bottom-0 rounded-full bg-[#244CA1] px-16 py-3 font-semibold text-white-0 shadow-lg"
+            className="fixed inset-x-5 bottom-0 w-auto rounded-full bg-blue-900 px-16 py-3 font-semibold text-white-0 shadow-lg"
             disabled={loader}
           >
             {loader ? 'Processing...' : `Proceed to Pay ₹${totalPayable}`}

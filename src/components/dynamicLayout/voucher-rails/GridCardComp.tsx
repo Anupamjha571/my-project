@@ -36,7 +36,7 @@ const GridCardComp: React.FC<VoucherProps> = ({ layout }) => {
                 >
                   <div className="flex flex-col gap-2">
                     <h4 className="text-xs text-black-10">{ele?.t}</h4>
-                    <span className="text-xs text-[#168819]">{ele?.st}</span>
+                    <span className="text-xs text-green-600">{ele?.st}</span>
                   </div>
                   <div className="flex justify-end -space-x-2 overflow-hidden">
                     <Image

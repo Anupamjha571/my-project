@@ -17,12 +17,12 @@ function Voucherstatus({ status }: { status: { payload: any } | null }) {
   return (
     <DetailsTemplate
       heading={'Voucher Detail'}
-      className="mt-0 bg-[#F7F7F7] px-0"
+      className="mt-0 bg-gray-50 px-0"
       paddingX="px-0"
       headerBottomMargin="mb-0"
       paddingY="py-0"
     >
-      <div className="h-full bg-[#F7F7F7] p-5">
+      <div className="h-full bg-gray-50 p-5">
         <div className="p-8">
           <Image
             src={
@@ -55,9 +55,9 @@ function Voucherstatus({ status }: { status: { payload: any } | null }) {
           </>
         )}
 
-        <div className="fixed inset-x-0 bottom-0  flex w-full justify-center ">
+        <div className="fixed inset-x-0 bottom-0  flex  justify-center  ">
           <Link href="/our-voucher">
-            <div className="rounded-full bg-[#244CA1] px-32 py-3 font-semibold text-white-0 shadow-lg  ">
+            <div className="rounded-full bg-blue-900 px-32  py-3 font-semibold  text-white-0 shadow-lg">
               Go to home
             </div>
           </Link>

@@ -37,11 +37,11 @@ const GridPremiumCard: React.FC<VoucherProps> = ({ layout, heading }) => {
                   className="float-left size-14 rounded-full  "
                 />
                 <div className="h-16 w-full items-center rounded-lg bg-white-0 p-3 ">
-                  <label className="block text-[11px]   font-medium text-[#3B3E43]">
+                  <label className="block text-xxs  font-medium text-zinc-700">
                     {ele?.t}
                   </label>
                   <span className="mt-1 flex items-center justify-between gap-4">
-                    <h6 className="text-xs font-semibold  text-[#168819] ">
+                    <h6 className="text-xs font-semibold  text-green-600 ">
                       {ele?.st}
                     </h6>
                     <Image

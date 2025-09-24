@@ -13,7 +13,7 @@ const Heading = ({
       <h4>{heading}</h4>
       <Link
         href={`${redirection || '#'}`}
-        className="text-[12px] text-[#477DFF] underline decoration-dotted"
+        className="text-xs text-blue-500 underline decoration-dotted"
       >
         View all
       </Link>

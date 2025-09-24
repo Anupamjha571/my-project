@@ -9,7 +9,7 @@ const Voucher = ({ status }: { status: any }) => {
     <div className="mt-0">
       <h3 className="text-base font-bold">Voucher code and value</h3>
 
-      <div className="mt-4 rounded-xl border border-[#FAFAFA] bg-white-0 shadow-[0_1px_4px_0_rgba(142,142,142,0.25)]">
+      <div className="mt-4 rounded-xl border border-gray-50 bg-white-0 shadow-sm">
         <div className="mt-1 flex gap-3  p-2 text-black-1000">
           Voucher Value :<div> ₹{status?.price}</div>
         </div>
@@ -20,7 +20,7 @@ const Voucher = ({ status }: { status: any }) => {
           <div className="tooltip" data-tip="copied">
             <button
               onClick={handleCopy}
-              className="btn cursor-pointer rounded-xl bg-[#F2F5FF] p-2 text-xs text-blue-600"
+              className="btn cursor-pointer rounded-xl bg-indigo-50 p-2 text-xs text-blue-600"
             >
               Copy code
             </button>

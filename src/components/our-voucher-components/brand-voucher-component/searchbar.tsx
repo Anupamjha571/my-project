@@ -32,7 +32,7 @@ const Search: React.FC<SearchBar> = ({
 
   return (
     <>
-      <div className="flex h-[47px] items-center justify-between rounded-full border-2 border-transparent bg-white-0 px-4 shadow">
+      <div className="flex h-12 items-center justify-between rounded-full border-2 border-transparent bg-white-0 px-4 shadow">
         <Image
           src="/search.svg"
           alt="search icon"

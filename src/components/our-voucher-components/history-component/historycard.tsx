@@ -77,10 +77,10 @@ const Card = ({
 
               <div className="flex justify-between p-3">
                 <span>
-                  <h4 className="text-xs text-[#3B3E43]"></h4>
+                  <h4 className="text-xs text-zinc-800"></h4>
                   <h6 className="text-xs text-black-100"></h6>
                 </span>
-                <span className="text-xs text-[#3B3E43]">
+                <span className="text-xs text-zinc-800">
                   <h6 className="text-center">Status</h6>
                   <div
                     className={`rounded-full px-2 py-1 text-xs text-white-0 ${getStatus(
@@ -92,7 +92,7 @@ const Card = ({
                 </span>
               </div>
 
-              <div className="w-full rounded-br-2xl bg-[#F2F5FF] px-24 py-2">
+              <div className="w-full rounded-br-2xl bg-indigo-50 px-24 py-2">
                 <span className="flex justify-center gap-4">
                   <h6 className="text-xs text-[#477DFF]">View Detail</h6>
                   <Image
