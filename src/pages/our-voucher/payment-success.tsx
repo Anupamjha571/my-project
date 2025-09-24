@@ -27,11 +27,11 @@ function PaymentPage({
       headerBottomMargin="mb-0"
       paddingY="py-0"
     >
-      <div className="">
+      <div>
         <Successheading status={voucher} totalPrice={totalPrice} />
       </div>
 
-      <div className="size-full overflow-hidden rounded-t-2xl bg-white-0 shadow-lg">
+      <div className="size-full overflow-hidden rounded-t-2xl bg-gray-50 shadow-lg">
         {isActive && (
           <div className="p-5">
             <Voucherpin status={voucher} />

@@ -7,7 +7,7 @@ const Voucher = ({ status }: { status: any }) => {
   const category = ['ALL', 'COMPLETED', 'PENDING', 'FAILED', 'EXPIRED'];
 
   return (
-    <div className="rounded-t-2xl bg-white-0 p-5">
+    <div className="rounded-t-2xl bg-gray-50 p-5">
       <div className="mt-1 flex size-full gap-3 overflow-x-auto whitespace-nowrap text-xs ">
         {category.map((item, i) => (
           <span

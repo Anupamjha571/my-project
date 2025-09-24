@@ -16,7 +16,7 @@ function App({ status }: { status: { payload: any } | null }) {
         headerBottomMargin="mb-0"
         paddingY="py-0"
       >
-        <div className="">
+        <div>
           <Button status={status?.payload?.data || []} />
         </div>
       </DetailsTemplate>

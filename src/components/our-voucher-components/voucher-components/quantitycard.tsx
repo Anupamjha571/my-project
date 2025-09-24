@@ -41,8 +41,8 @@ const Quantity: React.FC<QuantityProps> = ({
               onClick={() => handleSelectAmount(item.price)}
               className={`mb-1 flex cursor-pointer justify-between rounded-full px-5 py-2 text-sm shadow ${
                 selectedAmount === item.price
-                  ? 'bg-[#477DFF] text-white-0'
-                  : 'bg-[#F2F5FF] text-[#477DFF]'
+                  ? 'bg-blue-500 text-white-0'
+                  : 'bg-slate-100 text-blue-500'
               }`}
             >
               {item.price}
