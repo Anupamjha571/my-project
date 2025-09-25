@@ -47,17 +47,15 @@ const ViewCoupon = ({
   };
 
   return (
-    <div className="mt-4">
+    <div className="mt-9">
       <div className="mb-4 flex justify-between">
-        <header className="text-base font-medium text-custom-b2">
-          <b>Coupons</b>
-        </header>
-        <CouponButton
-          btnName="View all coupons"
-          btnType="default"
-          className="w-fit text-blue-700"
+        <header className="text-base font-bold text-custom-b2">Coupons</header>
+        <h4
+          className="w-fit text-xs text-blue-600"
           onClick={() => setShowAllCoupon(true)}
-        />
+        >
+          View all coupons
+        </h4>
       </div>
       <div className="mt-3 flex items-center justify-between gap-2.5 rounded-xl bg-white-0 p-3">
         <div className="flex items-center gap-2.5">
@@ -85,7 +83,7 @@ const ViewCoupon = ({
           <CouponButton
             btnName="Remove"
             btnType="secondary"
-            className="h-fit border border-red-600 !py-1 !text-red-600"
+            className="h-fit border border-red-800 !py-1 !text-red-800"
             onClick={handleApplyToggle}
           />
         ) : (
@@ -166,7 +164,7 @@ const ViewCoupon = ({
                         className={`flex w-20 items-center justify-center rounded-md border px-2 py-1  font-medium ${
                           off.id === appliedCoupon?.id
                             ? 'border-transparent text-base text-green-10'
-                            : 'border-blue-950 text-xxs text-blue-950'
+                            : 'border-blue-100 text-xxs text-blue-100'
                         }`}
                       >
                         {off.id === appliedCoupon?.id ? 'Applied' : 'Apply Now'}

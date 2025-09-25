@@ -75,6 +75,7 @@ function Voucher({ data, categoryData }: VoucherCardProps) {
   const [, , sendCouponPatch] = useNewHttp() as [any, any, Function];
 
   const previousAmount = useRef(selectedAmount);
+  const prevCouponRef = useRef(appliedCoupon);
 
   useEffect(() => {
     if (previousAmount.current !== selectedAmount) {
@@ -82,6 +83,19 @@ function Voucher({ data, categoryData }: VoucherCardProps) {
     }
     previousAmount.current = selectedAmount;
   }, [selectedAmount]);
+
+  useEffect(() => {
+    const prev = prevCouponRef.current;
+
+    const isNewlyApplied =
+      appliedCoupon && (!prev || appliedCoupon.code !== prev.code);
+
+    if (isNewlyApplied) {
+      setShowPopup(true);
+    }
+
+    prevCouponRef.current = appliedCoupon;
+  }, [appliedCoupon]);
 
   useEffect(() => {
     const scriptId = 'easebuzz-sdk';
@@ -308,20 +322,21 @@ function Voucher({ data, categoryData }: VoucherCardProps) {
             />
           </div>
 
-          <div className="mb-12 mt-3.5">
+          <div className="mb-16 mt-3.5">
             <Term
               heading="Terms & conditions"
               data={data?.payload?.termCondition}
             />
           </div>
-
-          <button
-            onClick={onBuyNowHandler}
-            className="fixed inset-x-5 bottom-0 w-auto rounded-full bg-blue-900 px-16 py-3 font-semibold text-white-0 shadow-lg"
-            disabled={loader}
-          >
-            {loader ? 'Processing...' : `Proceed to Pay ₹${totalPayable}`}
-          </button>
+          <div className="fixed inset-x-0 bottom-0  bg-gray-50 px-5 pb-3">
+            <button
+              onClick={onBuyNowHandler}
+              className="mx-auto block w-full rounded-full bg-blue-900 px-16 py-3 font-semibold text-white-0 shadow-lg"
+              disabled={loader}
+            >
+              {loader ? 'Processing...' : `Proceed to Pay ₹${totalPayable}`}
+            </button>
+          </div>
         </div>
         {loader && (
           <div className="fixed  inset-0 flex  items-center justify-center bg-black-10 opacity-55 ">

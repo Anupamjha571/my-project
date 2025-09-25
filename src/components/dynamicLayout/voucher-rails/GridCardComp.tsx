@@ -24,14 +24,14 @@ const GridCardComp: React.FC<VoucherProps> = ({ layout }) => {
         <Heading heading={'By Category'} redirection={'/our-voucher/brands'} />
       </b>
       <div className="mt-4 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        <div className="mb-4 flex gap-4">
+        <div className="mb-4 flex gap-2">
           {grouped.map((col, colIndex) => (
-            <div key={colIndex} className="flex flex-col gap-4">
+            <div key={colIndex} className="flex flex-col gap-3">
               {col.map((ele, i) => (
                 <Link
                   key={i}
                   style={{ height: '102px', width: '140px' }}
-                  className="flex flex-col justify-between rounded-2xl border border-solid border-[#FAFAFA] p-3 shadow"
+                  className="mx-1 flex flex-col justify-between rounded-2xl border border-solid border-[#FAFAFA] p-3 shadow"
                   href={`/our-voucher/brands?categoryId=${ele?.cta?.action}`}
                 >
                   <div className="flex flex-col gap-2">

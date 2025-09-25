@@ -49,13 +49,13 @@ function PaymentPage({
             />
           </div>
         )}
-        <div className="mb-10 p-5">
+        <div className="mb-12 p-5">
           <Term
             heading="Terms & conditions"
             data={voucher?.termCondition || []}
           />
         </div>
-        <div className="fixed inset-x-5 bottom-0 flex w-auto justify-center">
+        <div className="fixed inset-x-0 bottom-0 flex w-auto justify-center bg-gray-50 pb-3">
           <Link href="/our-voucher">
             <div className="rounded-full bg-blue-900 px-32 py-3 font-semibold text-white-0 shadow-sm">
               Go to home

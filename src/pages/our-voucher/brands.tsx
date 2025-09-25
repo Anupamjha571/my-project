@@ -22,7 +22,7 @@ function Brands({ data }: { data: { payload: any } | null }) {
         headerBottomMargin="mb-0"
         paddingY="py-0"
       >
-        <div className="whitespace-nowrap bg-blue-50 p-4">
+        <div className="whitespace-nowrap bg-indigo-50 p-4">
           <Search
             data={data?.payload?.category}
             searchTerm={searchTerm}

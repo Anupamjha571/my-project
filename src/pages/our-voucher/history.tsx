@@ -10,8 +10,8 @@ function App({ status }: { status: { payload: any } | null }) {
   return (
     <>
       <DetailsTemplate
-        heading={' Voucher history'}
-        className="mt-0 overflow-y-auto px-0"
+        heading={' Voucher History'}
+        className="mt-0 overflow-y-auto  px-0"
         paddingX="px-0"
         headerBottomMargin="mb-0"
         paddingY="py-0"

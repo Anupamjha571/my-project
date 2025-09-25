@@ -17,14 +17,16 @@ const Payment: React.FC<PaymentProp> = ({
         <span className="mb-4 flex justify-between ">
           <h6>Total Payment </h6> ₹{selectedAmount}
         </span>
-        <span className="flex justify-between text-green-500">
-          <h6>Discount ({discount})%</h6> -₹{discountAmount}
-        </span>
+        {discountAmount > 0 && (
+          <span className="flex justify-between text-green-10">
+            <h6>Discount ({discount})%</h6> -₹{discountAmount}
+          </span>
+        )}
         <hr></hr>
-
-        <span className="mt-4 flex justify-between">
-          <h6>Total Payable </h6> ₹{totalPayable}
-        </span>
+        <div className="mt-4 flex justify-between">
+          <p className="text-sm font-bold">Total Payable </p>
+          <p className="text-sm font-bold"> ₹{totalPayable}</p>
+        </div>
       </div>
     </>
   );

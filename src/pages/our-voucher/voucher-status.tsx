@@ -46,7 +46,7 @@ function Voucherstatus({ status }: { status: { payload: any } | null }) {
               <VoucherPin status={voucher} />
             </div>
 
-            <div className="mb-10 mt-3 ">
+            <div className="mb-16 mt-3 ">
               <Term
                 heading="Terms & conditions"
                 data={voucher?.termCondition || []}
@@ -55,7 +55,7 @@ function Voucherstatus({ status }: { status: { payload: any } | null }) {
           </>
         )}
 
-        <div className="fixed inset-x-0 bottom-0  flex  justify-center  ">
+        <div className="fixed inset-x-0 bottom-0 flex justify-center bg-gray-50 pb-3 ">
           <Link href="/our-voucher">
             <div className="rounded-full bg-blue-900 px-32  py-3 font-semibold  text-white-0 shadow-lg">
               Go to home

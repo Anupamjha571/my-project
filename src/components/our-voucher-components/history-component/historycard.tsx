@@ -45,7 +45,7 @@ const Card = ({
                 .map((_, i) => (
                   <div
                     key={i}
-                    className="relative bottom-1.5 right-1.5 size-4 rounded-full bg-white-0"
+                    className="relative bottom-1.5 right-1.5 size-4 rounded-full bg-gray-50"
                   ></div>
                 ))}
             </div>

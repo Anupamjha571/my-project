@@ -1,19 +1,14 @@
 import type { GetServerSidePropsContext } from 'next';
-import Head from 'next/head';
 
 import DynamicLayout from '@/components/dynamicLayout/layout';
 import GlobalTemplate from '@/templates/GlobalTemplate';
 import { OUR_VOUCHER } from '@/utils/APIConstant';
-import { META_TITLE } from '@/utils/constants';
 import { fetchWithAuth } from '@/utils/helper';
 import { attachParams } from '@/utils/urlHelper';
 
 function OurVouchers({ data }: { data: { payload: any } | null }) {
   return (
     <>
-      <Head>
-        <title>{META_TITLE.OFFERS}</title>
-      </Head>
       <GlobalTemplate
         meta={null}
         pageTitle={'Brand vouchers'}
