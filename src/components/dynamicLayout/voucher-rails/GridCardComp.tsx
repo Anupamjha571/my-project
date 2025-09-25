@@ -31,7 +31,7 @@ const GridCardComp: React.FC<VoucherProps> = ({ layout }) => {
                 <Link
                   key={i}
                   style={{ height: '102px', width: '140px' }}
-                  className="mx-1 flex flex-col justify-between rounded-2xl border border-solid border-[#FAFAFA] p-3 shadow"
+                  className="m-0.5 flex flex-col justify-between rounded-2xl border border-solid border-[#FAFAFA] p-3 shadow"
                   href={`/our-voucher/brands?categoryId=${ele?.cta?.action}`}
                 >
                   <div className="flex flex-col gap-2">

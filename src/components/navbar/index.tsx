@@ -35,7 +35,7 @@ const Navbar = ({ className }: { className?: string }) => {
       iconSelected: RepaymentIconSelected,
       icon: RepaymentSvg,
       name: 'History',
-      key: 'our-voucher/history',
+      key: '/history',
     },
     {
       iconSelected: OfferIconSelected,

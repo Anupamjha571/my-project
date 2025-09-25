@@ -61,7 +61,11 @@ const Search: React.FC<SearchBar> = ({
         className="mt-5 flex gap-3 overflow-x-auto whitespace-nowrap [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         <button
-          className="rounded-full bg-white-0 px-4 text-sm hover:bg-blue-500 hover:text-white-0"
+          className={`rounded-full px-4 text-sm ${
+            !router.query.categoryId
+              ? 'bg-blue-500 text-white-0'
+              : 'bg-white-0 text-black-10 hover:bg-blue-500 hover:text-white-0'
+          }`}
           onClick={() => {
             setSelectedCategory('');
             router.replace('/our-voucher/brands/');

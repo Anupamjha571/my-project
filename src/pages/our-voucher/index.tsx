@@ -13,6 +13,7 @@ function OurVouchers({ data }: { data: { payload: any } | null }) {
         meta={null}
         pageTitle={'Brand vouchers'}
         showHeader={true}
+        headerBgColor="!bg-indigo-200"
         bodyClassName="!bg-white-300"
         limit={false}
       >
